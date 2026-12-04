@@ -75,6 +75,31 @@ export function botLoadout(tier, man, playerTier = 1) {
   return { loadout: { hull: h, hullMod: hm, turret: tt, turretMod: tm, paint: paint.id, skin }, rank: Math.floor(rand(r0, r1 + 0.999)) };
 }
 
+// Множители ТТХ из лобби: оборачиваем функции таблиц, а не правим общие данные — иначе настройки
+// одного боя протекли бы в следующий. Числа перемножаются, массивы вида dmg:[a,b] — поэлементно.
+const TUNE_FIELDS = ['hp', 'speed', 'turn', 'mass', 'rot', 'reload', 'dmg', 'dps', 'fuel', 'heal', 'freeze', 'shots', 'tankReload', 'charge', 'fullCharge', 'aimDmg', 'damage'];
+function tuneStats(base, tuning) {
+  if (!tuning || (!Object.keys(tuning.hull || {}).length && !Object.keys(tuning.turret || {}).length)) return base;
+  const cache = new Map();
+  const wrap = (fn, kind) => (id, mod) => {
+    const mul = (tuning[kind] || {})[id];
+    if (!mul) return fn(id, mod);
+    const key = kind + ':' + id + ':' + mod;
+    if (cache.has(key)) return cache.get(key);
+    const src = fn(id, mod);
+    const out = { ...src };
+    for (const [k, m] of Object.entries(mul)) {
+      if (!TUNE_FIELDS.includes(k) || !(m > 0) || Math.abs(m - 1) < 0.001) continue;
+      const v = out[k];
+      if (Array.isArray(v)) out[k] = v.map(x => (typeof x === 'number' ? x * m : x));
+      else if (typeof v === 'number') out[k] = v * m;
+    }
+    cache.set(key, out);
+    return out;
+  };
+  return { hull: wrap(base.hull, 'hull'), turret: wrap(base.turret, 'turret') };
+}
+
 export class Battle extends Emitter {
   constructor(app, cfg) {
     super();
@@ -82,20 +107,26 @@ export class Battle extends Emitter {
     this.cfg = { ...DEFAULT_CFG, ...cfg };
     this.mode = this.cfg.mode;
     this.teamMode = this.mode !== 'DM';
-    this.stats = { hull: S.hull, turret: S.turret };
+    this.stats = tuneStats({ hull: S.hull, turret: S.turret }, (this.cfg.net && this.cfg.net.lobby && this.cfg.net.lobby.tuning) || cfg.tuning);
     this.time = 0; this.roundStart = 0; this.state = 'loading'; this.paused = false;
-    this.tanks = []; this.bots = []; this.player = null;
-    this.score = { red: 0, blue: 0 };
+    this.tanks = []; this.bots = []; this.player = null;    this.score = { red: 0, blue: 0 };
     this.acc = 0; this.frameNo = 0;
     this.engines = new Map();
     this.mouseYaw = null;
     this.chatOpen = false;
     this.disposed = false;
     this.roundNo = 1;
+    // ---- сеть: client = мир не считаем, только применяем снапшоты; host = считаем и рассылаем
+    this.netClient = false;
+    this.netSession = null;
+    this.netTimeLeft = null;
+    this.nextNetId = 0;
   }
   get quality() { return this.app.R.qName; }
   get elapsed() { return this.time - this.roundStart; }
-  get timeLeft() { return this.cfg.timeLimit > 0 ? Math.max(0, this.cfg.timeLimit * 60 - this.elapsed) : null; }
+  get timeLeft() { if (this.netTimeLeft != null) return this.netTimeLeft; return this.cfg.timeLimit > 0 ? Math.max(0, this.cfg.timeLimit * 60 - this.elapsed) : null; }
+  // танк по сетевому идентификатору игрока (для инпутов с хоста)
+  playerByPeer(peerId) { for (const t of this.tanks) if (t.netPeer === peerId) return t; return null; }
 
   // ================================================================== loading
   async load(onProgress = () => {}) {
@@ -256,6 +287,37 @@ export class Battle extends Emitter {
     this.player = pl;
     const list = [pl];
     const names = shuffle(BOT_NAMES.slice().filter(n => n !== prof.name));
+    // ---- сетевой бой: состав задаёт хост, у всех сторон он одинаковый, порядок = netId
+    const netcfg = cfg.net;
+    let done = 0;
+    if (netcfg && Array.isArray(netcfg.players) && netcfg.players.length) {
+      list.length = 0; this.tanks = [];
+      this.nextNetId = 0;
+      for (const p of netcfg.players) {
+        const t = new Tank(this, { name: p.name, loadout: p.loadout, team: p.team || null, isPlayer: p.peerId === netcfg.myPeerId });
+        t.netPeer = p.peerId;
+        t.netId = this.nextNetId++;
+        if (t.isPlayer) { this.player = t; t.rankIdx = p.rank | 0; }
+        list.push(t);
+      }
+      for (const b of (netcfg.bots || [])) {
+        const t = new Tank(this, { name: b.name, loadout: b.loadout, team: b.team || null });
+        t.netId = this.nextNetId++;
+        list.push(t);
+      }
+      await Promise.all(list.map(async (t) => {
+        await t.build(man, this.quality);
+        t.paintName = (man.paints.find(p => p.id === t.loadout.paint) || man.holidayPaints.find(p => p.id === t.loadout.paint) || { name: '' }).name;
+        t.weapon = createWeapon(t, this);
+        this.scene.add(t.root);
+        onProgress(++done / list.length);
+      }));
+      this.tanks = list;
+      // ботов-контроллеров держит только хост: клиент мира не считает
+      if (!this.netClient) for (const t of list) if (!t.isPlayer && !t.netPeer) { t.bot = new Bot(this, t, cfg.botLevel); this.bots.push(t.bot); }
+      this.assignRoles();
+      return;
+    }
     const roster = Array.isArray(cfg.roster) && cfg.roster.length ? cfg.roster.slice(0, Math.max(1, (cfg.maxPlayers || 32) - 1)) : null;
     const pL = pl.loadout, pTier = Math.round(((pL.hullMod | 0) + (pL.turretMod | 0)) / 2);
     const mk = (name, team) => {
@@ -292,7 +354,7 @@ export class Battle extends Emitter {
         for (const t of shuffle(others)) { if (red < nRed) { t.team = 'red'; red++; } else t.team = 'blue'; }
       }
     } else for (const t of list) t.team = null;
-    let done = 0;
+
     await Promise.all(list.map(async (t) => {
       await t.build(man, this.quality);
       t.paintName = (man.paints.find(p => p.id === t.loadout.paint) || man.holidayPaints.find(p => p.id === t.loadout.paint) || { name: '' }).name;
@@ -374,8 +436,8 @@ export class Battle extends Emitter {
     if (target.effects.da > 0) d *= 0.5;
     const prot = S.paintProtection(target.paintName, weaponId);
     if (prot) d *= 1 - prot;
-    if (target.isPlayer && settings.get('dGod')) d = 0;
-    else if (attacker && attacker.isPlayer && !self && settings.get('dOneShot')) d = Math.max(d, target.hp + 1);
+    if (target.isPlayer && (this.cfg.netGod || settings.get('dGod'))) d = 0;
+    else if (attacker && attacker.isPlayer && !self && (this.cfg.netOneShot || settings.get('dOneShot'))) d = Math.max(d, target.hp + 1);
     if (!(d > 0)) return 0;
     target.hp -= d; target.lastDamageTime = this.time;
     if (attacker && !self) { target.lastHitBy = attacker; target.lastHitTime = this.time; attacker.stats.damage += d; }
@@ -598,6 +660,9 @@ export class Battle extends Emitter {
     this.handleKeys(dt);
     if (this.paused) { this.updateCamera(0); return; }
     this.readPlayerInput(dt);
+    // сеть: клиент не симулирует мир, он его рисует по снапшотам; хост считает и рассылает
+    if (this.netClient) { this.netClientFrame(dt); return; }
+    if (this.netSession && this.netSession.hostTick) this.netSession.hostTick(this, dt);
     this.acc += dt;
     let n = 0;
     while (this.acc >= STEP && n < 6) { this.step(STEP); this.acc -= STEP; n++; }
@@ -626,13 +691,25 @@ export class Battle extends Emitter {
     if (this.state === 'end') this.time += dt; // results countdown runs while the simulation idles
   }
 
+  // клиент сети: свой мир не считаем — рисуем последний снапшот, держим камеру и отправляем инпут
+  netClientFrame(dt) {
+    const s = this.netSession;
+    if (s && s.clientTick) s.clientTick(this, dt);
+    this.fx.update(dt);
+    if (this.skyBox) this.skyBox.follow(this.cam);
+    this.updateCamera(dt);
+    this.updateAim();
+    this.outlines.update(dt);
+    if (s) s.pumpClientInput(this.player, dt * 1000);
+  }
+
   step(h) {
-    this.time += h;
-    const playing = this.state === 'play';
+    this.time += h;    const playing = this.state === 'play';
     if (playing) for (const b of this.bots) if (b.t.alive) b.step(h);
     for (const t of this.tanks) if (t.body) t.physicsStep(h);
     for (const t of this.tanks) if (t.weapon) t.weapon.step(h, playing && t.alive && !!t.input.fire);
-    if (this.player && this.player.weapon && settings.get('dNoReload')) this.player.weapon.noReload();
+    if (this.cfg.netNoReload && this.state === 'play') { for (const t of this.tanks) if (t.weapon && t.alive) t.weapon.noReload(); }
+    else if (this.player && this.player.weapon && settings.get('dNoReload')) this.player.weapon.noReload();
     this.projectiles.step(h);
     this.physics.step(h);
     for (const t of this.tanks) t.postStep();

@@ -10,7 +10,7 @@ export class Shell {
     const click = (fn) => () => { audio.play('click', { ui: true, vol: 0.45 }); fn(); };
     const tab = (k, ic, label, fn) => { const b = el('button', { class: 'nav-tab', 'data-k': k, onclick: click(fn) }, el('span', { html: icon(ic, 16) }), label); return b; };
     const ib = (ic, title, fn) => el('button', { class: 'icon-btn', title, onclick: click(fn) }, el('span', { html: icon(ic, 17) }));
-    this.tabs = [tab('play', 'battles', 'Бой', () => app.goPlay()), tab('hangar', 'garage', 'Ангар', () => app.goHangar())];
+    this.tabs = [tab('play', 'battles', 'Бой', () => app.goPlay()), tab('hangar', 'garage', 'Ангар', () => app.goHangar()), tab('net', 'battles', 'Сеть', () => app.goNet())];
     this.me = el('button', { class: 'me', title: 'Сменить позывной', onclick: click(() => openName(app, false)) });
     this.bSound = ib(audio.muted ? 'mute' : 'sound', 'Звук', () => { audio.setMuted(!audio.muted); this.bSound.innerHTML = icon(audio.muted ? 'mute' : 'sound', 17); });
     this.root = el('div', { id: 'shell' },

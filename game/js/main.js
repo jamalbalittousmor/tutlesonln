@@ -14,7 +14,13 @@ import { PlayScreen } from './ui/play.js';
 import { HangarScreen } from './ui/hangar.js';
 import { openSettings } from './ui/settings.js';
 import { Hud } from './ui/hud.js';
+import { NetLobby } from './ui/netlobby.js';
+import { net } from './net/session.js';
+import { installHost, installClient } from './net/battleNet.js';
 import { setUiRoot, anyWindowOpen, closeTopWindow, confirmBox, openName, toast } from './ui/windows.js';
+
+const HULL_POOL = ['wasp', 'hunter', 'titan', 'dictator', 'hornet', 'viking', 'mammoth'];
+const TURRET_POOL = ['smoky', 'firebird', 'twins', 'railgun', 'isida', 'thunder', 'freeze', 'ricochet', 'shaft'];
 
 const TIPS = [
   'Управление мышью (как в World of Tanks): мышь — обзор и наведение, ЛКМ — выстрел, колесо — дистанция камеры.',
@@ -55,6 +61,7 @@ class App {
     this.battle = null; this.mode = 'boot'; this.loadingBattle = false;
     this.last = performance.now();
     window.__app = this;
+window.__net = net;
   }
 
   async start() {
@@ -73,6 +80,7 @@ class App {
     this.shell = new Shell(this, this.uiRoot);
     this.play = new PlayScreen(this, this.uiRoot);
     this.hangar = new HangarScreen(this, this.uiRoot);
+    this.netlobby = new NetLobby(this, this.uiRoot);
     const h = el('div'); this.uiRoot.append(h); this.hud = new Hud(this, h);
     this.loading = this.makeLoading(); this.uiRoot.append(this.loading.root);
     this.bindGlobal();
@@ -123,6 +131,7 @@ class App {
     this.mode = m;
     this.play && (m === 'play' ? this.play.show() : this.play.hide());
     this.hangar && (m === 'hangar' ? this.hangar.show() : this.hangar.hide());
+    this.netlobby && (m === 'net' ? this.netlobby.show() : this.netlobby.hide());
     if (this.shell) { this.shell.root.classList.toggle('hidden', m === 'battle' || m === 'loading'); this.shell.setMode(m); }
     document.body.dataset.mode = m;
     // one WebGL canvas for everything: full window in battle, behind the hangar screen in the hangar
@@ -144,6 +153,7 @@ class App {
   }
   goPlay() { if (this.loadingBattle) return; this.confirmLeave('Покинуть бой и вернуться к выбору карты?', () => this.setMode('play')); }
   goHangar() { if (this.loadingBattle) return; this.confirmLeave('Покинуть бой и перейти в ангар?', () => this.setMode('hangar')); }
+  goNet() { if (this.loadingBattle) return; this.confirmLeave('Покинуть бой и вернуться в лобби?', () => this.setMode('net')); }
   openSettings(tab) { return openSettings(this, tab); }
 
   async startBattle(cfg) {
@@ -174,6 +184,52 @@ class App {
     this.focusGame();
     audio.play('spawn', { ui: true, vol: 0.6 });
     audio.playMusic('battle'); audio.ambience(true);
+  }
+  // ---- сеть: сборка конфига боя из настроек лобби (только хост) и запуск боя у всех
+  startNetBattleFromLobby() {
+    if (!net.isHost) return;
+    const L = net.lobby;
+    const man = this.man;
+    const pTier = 3;
+    const botNames = ['Vovan_2000', 'DeD_MoPo3', 'Snaiper_RU', 'Bratok', 'Sanya_Pro', 'KoT_B_CanoGax', 'Tankist_86', 'Pyro_Max', 'Kolyan', 'Zloy_Ded', 'Dimon4ik', 'Mr_Railgun'];
+    const hulls = HULL_POOL.filter(h => !(L.hullsOff || []).includes(h));
+    const turrets = TURRET_POOL.filter(t => !(L.turretsOff || []).includes(t));
+    const pick = (arr, i) => arr[Math.floor(Math.random() * arr.length)] || arr[0];
+    const bots = [];
+    const nBots = Math.max(0, Math.min(20, L.bots | 0));
+    for (let i = 0; i < nBots; i++) {
+      bots.push({
+        name: botNames[i % botNames.length] + (i >= botNames.length ? '_' + (i + 1) : ''),
+        team: null,
+        loadout: {
+          hull: pick(hulls.length ? hulls : HULL_POOL, i), hullMod: L.botTier === 'low' ? 0 : 3,
+          turret: pick(turrets.length ? turrets : TURRET_POOL, i), turretMod: L.botTier === 'low' ? 0 : 3,
+          paint: 'colormap', skin: null,
+        },
+      });
+    }
+    const cfg = {
+      mapId: L.mapId, mode: L.mode, theme: null,
+      timeLimit: L.timeLimit | 0, scoreLimit: 0, maxPlayers: 16,
+      bots: nBots, botLevel: L.botLevel, botTier: L.botTier === 'any' ? 'mixed' : L.botTier,
+      supplies: L.supplies || 'all', ff: !!L.ff, sky: L.sky || 'auto',
+      netBots: bots,
+      tuning: L.tuning || { hull: {}, turret: {} },
+      netNoReload: !!L.noReload, netOneShot: !!L.oneShot, netGod: !!L.god,
+    };
+    net.start(cfg);
+  }
+
+  // вызывается у всех по сообщению START (хост — сразу после нажатия, клиент — по сети)
+  async startNetBattle(cfg) {
+    const bcfg = { ...cfg };
+    bcfg.net = { ...(bcfg.net || {}), myPeerId: (net.transport && net.transport.selfId) || '' };
+    bcfg.playerLoadout = (bcfg.net && bcfg.net.players ? (bcfg.net.players.find(p => p.peerId === bcfg.net.myPeerId) || {}).loadout : null) || profile.loadout();
+    await this.startBattle(bcfg);
+    const b = this.battle;
+    if (!b) return;
+    if (net.isHost) installHost(b, net); else installClient(b, net);
+    net.attachBattle(b);
   }
   // v9: cosmetic experience — the player's battle score is added to the profile XP; rank-up = sound + message
   bindXp(b) {

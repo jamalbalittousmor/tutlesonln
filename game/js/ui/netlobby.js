@@ -18,6 +18,8 @@ export class NetLobby {
     this.root = el('div', { id: 'netlobby', class: 'screen hidden' });
     root.append(this.root);
     this.maps = null;
+    const q = new URLSearchParams(location.search).get('room');
+    this.pendingRoom = q ? q.toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 12) : null;
     net.on('lobby', () => this.render());
     net.on('peer', () => this.render());
     net.on('peerLeft', () => this.render());
@@ -48,24 +50,33 @@ export class NetLobby {
 
   renderEntry() {
     const nick = el('input', { class: 'inp', value: profile.name, maxlength: 20, placeholder: 'Позывной' });
-    const code = el('input', { class: 'inp code', maxlength: 12, placeholder: 'код лобби' });
+    const code = el('input', { class: 'inp code', maxlength: 12, placeholder: 'код лобби', value: this.pendingRoom || '' });
     const tr = el('select', { class: 'inp' }, ...TRANSPORTS.map(t => el('option', { value: t.id, selected: t.id === DEFAULT_LOBBY.transport }, t.label)));
     const hint = el('div', { class: 'nl-hint' }, TRANSPORTS.find(t => t.id === DEFAULT_LOBBY.transport).hint);
     tr.onchange = () => { hint.textContent = (TRANSPORTS.find(t => t.id === tr.value) || {}).hint || ''; };
     this.msg = el('div', { class: 'nl-msg' });
     const go = async (fn) => {
-      try { await fn(); } catch (e) { this.status('Ошибка сети: ' + (e && e.message || e), true); }
+      try { await fn(); } catch (e) {
+        const m = String(e && e.message || e);
+        const hint = tr.value === 'local'
+          ? ' Нужны окна ОДНОГО браузера.'
+          : ' Если вы в одном браузере, выберите «Локально».';
+        this.status('Ошибка сети: ' + m + hint, true);
+        console.error(e);
+      }
     };
     const create = el('button', { class: 'btn primary', onclick: () => go(async () => {
       this.status('Создаю лобби…');
       await net.host(nick.value, { transport: tr.value });
+      history.replaceState(null, '', location.pathname);
       this.render();
     }) }, 'Создать лобби');
     const join = el('button', { class: 'btn', onclick: () => go(async () => {
       const c = (code.value || '').trim();
       if (c.length < 4) return this.status('Код слишком короткий', true);
       this.status('Подключаюсь…');
-      await net.join(c, nick.value);
+      await net.join(c, nick.value, tr.value);
+      history.replaceState(null, '', location.pathname);
       this.status('Ждём ответа хоста…');
       setTimeout(() => this.render(), 1200);
     }) }, 'Войти по коду');
@@ -99,8 +110,12 @@ export class NetLobby {
       el('span', { class: 'rt' }, p.rtt ? p.rtt + ' мс' : ''),
       isHost && !p.admin ? el('button', { class: 'btn ghost sm', onclick: () => net.kick(p.peerId) }, 'Кикнуть') : null)));
 
+    const copyCode = el('button', { class: 'btn sm', onclick: async () => {
+      try { await navigator.clipboard.writeText(code); this.status('Код ' + code + ' скопирован'); }
+      catch (e) { this.status('Код: ' + code); }
+    } }, 'Копировать код');
     const copy = el('button', { class: 'btn sm', onclick: async () => {
-      try { await navigator.clipboard.writeText(link); this.status('Ссылка скопирована'); }
+      try { await navigator.clipboard.writeText(link); this.status('Ссылка скопирована — по ней сразу входят в лобби'); }
       catch (e) { this.status('Ссылка: ' + link); }
     } }, 'Скопировать ссылку');
 

@@ -66,7 +66,8 @@ export class NetSession extends Emitter {
     this.seq = 0;
     this.lastInputSent = 0;
     this.hostLastSeen = 0;
-    this.remoteInputs = new Map(); // peerId → {frame, t}
+    this.remoteInputs = new Map(); // peerId → {frame, t, seq, at}
+    this._inputViolations = new Map();
     this.snap = null;              // последний снапшот (для применения в бою)
     this.audio = null;
     this._hb = null;
@@ -106,8 +107,9 @@ export class NetSession extends Emitter {
     this._startHeartbeat();
     // стучимся, пока не позовут: хост мог ещё не подняться
     this._hello();
-    this._helloRetry = setInterval(() => { if (!this.players.size) this._hello(); }, 1200);
-    setTimeout(() => { if (this._helloRetry) { clearInterval(this._helloRetry); this._helloRetry = null; } }, 30000);
+    // стучимся, пока не позовут: карточка хоста в списке — ещё не приглашение, поэтому условие — отсутствие WELCOME
+    this._helloRetry = setInterval(() => { if (!this.hostPeer) this._hello(); }, 2000);
+    setTimeout(() => { if (this._helloRetry) { clearInterval(this._helloRetry); this._helloRetry = null; } }, 120000);
     return this.code;
   }
 
@@ -228,6 +230,7 @@ export class NetSession extends Emitter {
         if (this._helloRetry) { clearInterval(this._helloRetry); this._helloRetry = null; }
         this.me.name = m.name || this.me.name;
         this.hostPeer = m.host;
+        if (this._helloRetry) { clearInterval(this._helloRetry); this._helloRetry = null; }
         this.lobby = { ...DEFAULT_LOBBY, ...(m.lobby || {}) };
         this.players.set(peerId, { peerId, name: m.host, ready: true, admin: true, team: null, lastSeen: now(), rtt: 0 });
         for (const x of m.players || []) if (!this.players.has(x.peerId)) this.players.set(x.peerId, { ...x, lastSeen: now(), rtt: 0 });
@@ -257,7 +260,26 @@ export class NetSession extends Emitter {
       }
       case MSG.INPUT: {
         if (!this.isHost) return;
-        this.remoteInputs.set(peerId, { frame: m.f, t: now() });
+        // Валидация на хосте. Не античит, но отсекает мусор и «турбо-палец»: кадры идут не чаще 40 Гц,
+        // seq строго растёт, числа конечные и в разумных пределах. Нарушения считаем, спам отбрасываем.
+        const f = m.f;
+        const okFrame = Array.isArray(f) && f.length >= 5
+          && Number.isFinite(f[0]) && Number.isFinite(f[1]) && Number.isFinite(f[2]) && Number.isFinite(f[3])
+          && (f[5] == null || Number.isFinite(f[5])) && (f[6] == null || Number.isFinite(f[6]));
+        const rec = this.remoteInputs.get(peerId);
+        const prevSeq = rec ? rec.seq : -1, prevAt = rec ? rec.at : 0;
+        const tNow = now();
+        if (!okFrame || f[0] <= prevSeq || (tNow - prevAt) < 20) {
+          this._inputViolations.set(peerId, (this._inputViolations.get(peerId) || 0) + 1);
+          return;
+        }
+        const clamp1 = (v) => Math.max(-1, Math.min(1, v));
+        this.remoteInputs.set(peerId, {
+          seq: f[0], at: tNow, t: tNow,
+          frame: [f[0], clamp1(f[1]), clamp1(f[2]), clamp1(f[3]), !!f[4],
+            f[5] == null ? null : Math.atan2(Math.sin(f[5]), Math.cos(f[5])),
+            f[6] == null ? null : Math.max(-1.6, Math.min(1.6, f[6])), !!f[7]],
+        });
         return;
       }
       case MSG.SNAP: {
@@ -269,6 +291,7 @@ export class NetSession extends Emitter {
       }
       case MSG.EVENT: {
         if (this.isHost) return;
+        if (this.clientEvent) this.clientEvent(m.e);
         this.emit('event', m.e);
         return;
       }
@@ -300,11 +323,12 @@ export class NetSession extends Emitter {
     }
   }
 
-  _hello() { this._send(null, MSG.HELLO, { name: this.me.name, proto: PROTO, loadout: profile.loadout(), rank: profile.rank }); }
+  _hello(peerId) { this._send(peerId || null, MSG.HELLO, { name: this.me.name, proto: PROTO, loadout: profile.loadout(), rank: profile.rank }); }
 
   _onPeerJoin(peerId) {
-    // хост здоровается первым, чтобы клиент не ждал своего таймера
-    if (this.isHost) this._send(peerId, MSG.CARD, { peerId: this.me.peerId, name: this.me.name, ready: true, admin: true });
+    // Хост представляется; клиент сразу стучится именно этому пиру — ждать таймера незачем.
+    if (this.isHost) { this._send(peerId, MSG.CARD, { peerId: this.me.peerId, name: this.me.name, ready: true, admin: true }); return; }
+    this._hello(peerId);
   }
 
   _onPeerLeave(peerId) { this._dropPeer(peerId); }
@@ -346,6 +370,8 @@ export class NetSession extends Emitter {
   }
 
   // хост: снапшот мира всем клиентам (собирает battleNet)
+  // Повторная выдача конфига конкретному пиру (опоздавший после старта)
+  resendStart(peerId, cfg) { if (cfg) this._send(peerId, MSG.START, { cfg }); }
   sendSnapshot(snap) { this._send(null, MSG.SNAP, snap); }
   // хост: событие для эффектов/фида (смерть, старт, конец)
   sendEvent(e) { this._send(null, MSG.EVENT, { e }); }

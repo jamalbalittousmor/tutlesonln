@@ -27,6 +27,9 @@ export class ITransport {
   leave() { throw new Error('not implemented'); }
 }
 
+const RELAYS = [
+  'wss://relay.damus.io', 'wss://nos.lol', 'wss://nostr.mom', 'wss://relay.primal.net', 'wss://relay.snort.social',
+];
 const ALPHABET = 'abcdefghjkmnpqrstuvwxyz23456789'; // без похожих 0/o/1/l/i — код диктуют голосом
 export function makeCode(len = 6) {
   let s = '';
@@ -103,7 +106,7 @@ export class TrysteroTransport extends ITransport {
   constructor(strategy = 'nostr', appId = 'to2011-demo.example') {
     super();
     this.kind = 'trystero-' + strategy;
-    this.strategy = strategy;
+    this.strategy = strategy; // пока только nostr: остальные стратегии не вендорены
     this.appId = appId;
     this.room = null;
     this.action = null;
@@ -112,26 +115,26 @@ export class TrysteroTransport extends ITransport {
   }
   get selfId() { return this.me; }
   async _load() {
-    const mod = this.strategy === 'bt'
-      ? await import('../../lib/trystero/torrent/index.mjs')
-      : await import('../../lib/trystero/nostr/index.mjs');
-    return mod;
+    return import('../../lib/trystero/nostr/index.mjs');
   }
   async _open(code) {
     const mod = await this._load();
     this.me = mod.selfId || 'self';
-    this.room = mod.joinRoom({ appId: this.appId + ':' + this.strategy }, code);
+    // Свой список релеев: дефолтный набор trystero содержит мёртвые адреса (404/таймауты), из-за них
+    // рукопожатие занимает десятки секунд. Здесь только те, что реально отвечают.
+    this.room = mod.joinRoom({ appId: this.appId + ':' + this.strategy, relayUrls: RELAYS }, code);
     // API trystero 0.26: makeAction отдаёт объект действия, а не пару функций
     const act = this.room.makeAction('m');
     this.action = act;
-    act.onMessage = (data, meta) => { if (this.msgCb) this.msgCb(meta && meta.peerId, data); };
-    this.room.onPeerJoin((id) => { this.joinCb && this.joinCb(id); });
-    this.room.onPeerLeave((id) => { this.leaveCb && this.leaveCb(id); });
+    act.onMessage = (data, meta) => { if (globalThis.__netDebug) console.log('[net] recv', data && data.t); if (this.msgCb) this.msgCb(meta && meta.peerId, data); };
+    // В этой версии trystero onPeerJoin/onPeerLeave — свойства-сеттеры, а не методы: присваиваем.
+    this.room.onPeerJoin = (id) => { if (this.joinCb) this.joinCb(id); };
+    this.room.onPeerLeave = (id) => { if (this.leaveCb) this.leaveCb(id); };
   }
   async createRoom(code) { await this._open(code); return code; }
   async joinRoom(code) { await this._open(code); return code; }
-  send(peerId, data) { if (this.action) this.action.send(data, { target: peerId }); }
-  broadcast(data) { if (this.action) this.action.send(data); }
+  send(peerId, data) { if (this.action) this.action.send(data, { target: peerId }).catch(() => { /* пир мог отвалиться */ }); }
+  broadcast(data) { if (this.action) this.action.send(data).catch(() => { /* нет активных пиров */ }); }
   onMessage(cb) { this.msgCb = cb; }
   onPeerJoin(cb) { this.joinCb = cb; }
   onPeerLeave(cb) { this.leaveCb = cb; }
@@ -140,13 +143,11 @@ export class TrysteroTransport extends ITransport {
 }
 
 export const TRANSPORTS = [
-  { id: 'trystero-nostr', label: 'Trystero · Nostr (по умолчанию)', hint: 'Публичные Nostr-релеи для рукопожатия, дальше прямой WebRTC между браузерами' },
-  { id: 'trystero-bt', label: 'Trystero · BitTorrent', hint: 'Сигналинг через публичные трекеры; иногда пробивает NAT иначе, чем Nostr' },
-  { id: 'local', label: 'Локально (BroadcastChannel)', hint: 'Только вкладки одного браузера: проверка лобби без интернета' },
+  { id: 'trystero-nostr', label: 'Через интернет · Trystero (Nostr)', hint: 'Друзья в разных сетях: рукопожатие через публичные Nostr-релеи, дальше прямой WebRTC' },
+  { id: 'local', label: 'Локально · вкладки одного браузера', hint: 'Только окна/вкладки ОДНОГО браузера на этой машине. Два разных браузера так не соединятся' },
 ];
 
 export function createTransport(id) {
   if (id === 'local') return new LocalTransport();
-  if (id === 'trystero-bt') return new TrysteroTransport('bt');
   return new TrysteroTransport('nostr');
 }

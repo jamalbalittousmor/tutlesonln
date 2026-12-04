@@ -16,7 +16,8 @@ import { openSettings } from './ui/settings.js';
 import { Hud } from './ui/hud.js';
 import { NetLobby } from './ui/netlobby.js';
 import { net } from './net/session.js';
-import { installHost, installClient } from './net/battleNet.js';
+import { installHost, installClient, rebuildTank, addPlayerTank } from './net/battleNet.js';
+import { openNetGarage } from './ui/netgarage.js';
 import { setUiRoot, anyWindowOpen, closeTopWindow, confirmBox, openName, toast } from './ui/windows.js';
 
 const HULL_POOL = ['wasp', 'hunter', 'titan', 'dictator', 'hornet', 'viking', 'mammoth'];
@@ -83,6 +84,9 @@ window.__net = net;
     this.netlobby = new NetLobby(this, this.uiRoot);
     const h = el('div'); this.uiRoot.append(h); this.hud = new Hud(this, h);
     this.loading = this.makeLoading(); this.uiRoot.append(this.loading.root);
+    window.addEventListener('keydown', (e) => {
+      if (e.code === 'KeyB' && this.mode === 'battle' && this.battle && net.role && !anyWindowOpen()) { e.preventDefault(); openNetGarage(this); }
+    });
     this.bindGlobal();
     this.setMode('play');
     if (profile.isNew) openName(this, true);
@@ -185,6 +189,39 @@ window.__net = net;
     audio.play('spawn', { ui: true, vol: 0.6 });
     audio.playMusic('battle'); audio.ambience(true);
   }
+  // Хост: проверить и применить смену техники (себе или клиенту по просьбе).
+  async applyNetLoadout(peerId, lo) {
+    const b = this.battle;
+    if (!b || !net.isHost || !lo) return false;
+    const tank = peerId === net.transport.selfId ? b.player : b.playerByPeer(peerId);
+    if (!tank) return false;
+    const L = net.lobby;
+    if ((L.hullsOff || []).includes(lo.hull) || (L.turretsOff || []).includes(lo.turret)) return false; // пул
+    const clean = {
+      hull: lo.hull, hullMod: Math.max(0, Math.min(3, lo.hullMod | 0)),
+      turret: lo.turret, turretMod: Math.max(0, Math.min(3, lo.turretMod | 0)),
+      paint: lo.paint || tank.loadout.paint, skin: null,
+    };
+    await rebuildTank(b, tank, clean);
+    const p = net.players.get(peerId);
+    if (p) p.loadout = { ...tank.loadout };
+    net.sendEvent({ k: 'loadout', id: tank.netId, lo: tank.loadout });
+    return true;
+  }
+
+  // Хост: игрок вошёл после старта — создать ему танк и выдать конфиг, где он уже есть.
+  async admitLateJoiner(peerId) {
+    const b = this.battle;
+    if (!b || !net.isHost || !net.started) return;
+    if (b.playerByPeer(peerId)) return;
+    const p = net.players.get(peerId);
+    if (!p) return;
+    const tank = await addPlayerTank(b, net, { peerId, name: p.name, team: p.team, loadout: p.loadout });
+    if (net.cfg && net.cfg.net && Array.isArray(net.cfg.net.players)) {
+      net.cfg.net.players.push({ peerId, name: p.name, team: tank.team, ready: true, loadout: tank.loadout, rank: p.rank | 0 });
+      net.resendStart(peerId, net.cfg);
+    }
+  }
   // ---- сеть: сборка конфига боя из настроек лобби (только хост) и запуск боя у всех
   startNetBattleFromLobby() {
     if (!net.isHost) return;
@@ -228,8 +265,16 @@ window.__net = net;
     await this.startBattle(bcfg);
     const b = this.battle;
     if (!b) return;
-    if (net.isHost) installHost(b, net); else installClient(b, net);
+    if (net.isHost) {
+      installHost(b, net);
+      // просьбы клиентов: смена техники
+      net.on('request', (peerId, kind, payload) => { if (kind === 'loadout') this.applyNetLoadout(peerId, payload); });
+    } else {
+      installClient(b, net);
+    }
     net.attachBattle(b);
+    // опоздавший: хост догружает танк и выдаёт ему полный конфиг
+    net.on('peer', (peerId) => this.admitLateJoiner(peerId));
   }
   // v9: cosmetic experience — the player's battle score is added to the profile XP; rank-up = sound + message
   bindXp(b) {

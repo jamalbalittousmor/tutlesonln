@@ -1,0 +1,7226 @@
+{
+ "version": 4,
+ "generated": "2026-11-06 01:57:13",
+ "source": "ы.zip",
+ "hulls": [
+  {
+   "id": "wasp",
+   "ru": "Васп",
+   "en": "Wasp",
+   "mods": [
+    {
+     "model": "hull_1.3ds",
+     "lightmap": "lightmap_h_1.jpg",
+     "details": "details_h_1.png",
+     "physics": {
+      "mass": 1000.0,
+      "damping": 1000.0,
+      "power": 200000.0,
+      "maxForward": 400.0,
+      "maxBackward": 400.0,
+      "turnInPlace": 1.27,
+      "offsetZ": 0.0,
+      "smallFriction": 50.0,
+      "partsRatio": 1.5,
+      "friction1": 0.05,
+      "friction2": 2.0,
+      "friction3": 2.0,
+      "traction1": 1.9,
+      "traction2": 0.05,
+      "turnFriction": 1.0,
+      "innerTrackForce": 0.39,
+      "outerTrackForce": 1.17,
+      "innerTrackDynamics": 0.5,
+      "outerTrackDynamics": 0.05,
+      "turnFrictionMoving": 1.0,
+      "innerTrackLimit": 0.39,
+      "outerTrackLimit": 1.17
+     }
+    },
+    {
+     "model": "hull_1.3ds",
+     "lightmap": "lightmap_h_1_1_.jpg",
+     "details": "details_h_1_1_.png",
+     "physics": {
+      "mass": 1000.0,
+      "damping": 1000.0,
+      "power": 200000.0,
+      "maxForward": 450.0,
+      "maxBackward": 450.0,
+      "turnInPlace": 1.27,
+      "offsetZ": 0.0,
+      "smallFriction": 50.0,
+      "partsRatio": 1.5,
+      "friction1": 0.05,
+      "friction2": 2.0,
+      "friction3": 2.0,
+      "traction1": 1.9,
+      "traction2": 0.05,
+      "turnFriction": 1.0,
+      "innerTrackForce": 0.39,
+      "outerTrackForce": 1.17,
+      "innerTrackDynamics": 0.5,
+      "outerTrackDynamics": 0.05,
+      "turnFrictionMoving": 1.0,
+      "innerTrackLimit": 0.39,
+      "outerTrackLimit": 1.17
+     }
+    },
+    {
+     "model": "hull_1.3ds",
+     "lightmap": "lightmap_h_1_2_.jpg",
+     "details": "details_h_1_2_.png",
+     "physics": {
+      "mass": 1000.0,
+      "damping": 1000.0,
+      "power": 200000.0,
+      "maxForward": 550.0,
+      "maxBackward": 550.0,
+      "turnInPlace": 1.27,
+      "offsetZ": 0.0,
+      "smallFriction": 50.0,
+      "partsRatio": 1.5,
+      "friction1": 0.05,
+      "friction2": 2.0,
+      "friction3": 2.0,
+      "traction1": 1.9,
+      "traction2": 0.05,
+      "turnFriction": 1.0,
+      "innerTrackForce": 0.39,
+      "outerTrackForce": 1.17,
+      "innerTrackDynamics": 0.5,
+      "outerTrackDynamics": 0.05,
+      "turnFrictionMoving": 1.0,
+      "innerTrackLimit": 0.39,
+      "outerTrackLimit": 1.17
+     }
+    },
+    {
+     "model": "hull_1.3ds",
+     "lightmap": "lightmap_h_1_3_.jpg",
+     "details": "details_h_1_3_.png",
+     "physics": {
+      "mass": 1000.0,
+      "damping": 1000.0,
+      "power": 200000.0,
+      "maxForward": 700.0,
+      "maxBackward": 700.0,
+      "turnInPlace": 1.27,
+      "offsetZ": 0.0,
+      "smallFriction": 50.0,
+      "partsRatio": 1.5,
+      "friction1": 0.05,
+      "friction2": 2.0,
+      "friction3": 2.0,
+      "traction1": 1.9,
+      "traction2": 0.05,
+      "turnFriction": 1.0,
+      "innerTrackForce": 0.39,
+      "outerTrackForce": 1.17,
+      "innerTrackDynamics": 0.5,
+      "outerTrackDynamics": 0.05,
+      "turnFrictionMoving": 1.0,
+      "innerTrackLimit": 0.39,
+      "outerTrackLimit": 1.17
+     }
+    }
+   ]
+  },
+  {
+   "id": "hunter",
+   "ru": "Хантер",
+   "en": "Hunter",
+   "mods": [
+    {
+     "model": "hull_2.3ds",
+     "lightmap": "lightmap_h_2.jpg",
+     "details": "details_h_2.png",
+     "physics": {
+      "mass": 1150.0,
+      "damping": 1000.0,
+      "power": 200000.0,
+      "maxForward": 350.0,
+      "maxBackward": 350.0,
+      "turnInPlace": 2.0,
+      "offsetZ": 0.0,
+      "smallFriction": 50.0,
+      "partsRatio": 1.5,
+      "friction1": 0.05,
+      "friction2": 2.0,
+      "friction3": 2.0,
+      "traction1": 1.0,
+      "traction2": 0.05,
+      "turnFriction": 0.8,
+      "innerTrackForce": 1.0,
+      "outerTrackForce": 1.0,
+      "innerTrackDynamics": 1.0,
+      "outerTrackDynamics": 0.05,
+      "turnFrictionMoving": 2.0,
+      "innerTrackLimit": 0.3,
+      "outerTrackLimit": 1.0
+     }
+    },
+    {
+     "model": "hull_2.3ds",
+     "lightmap": "lightmap_h_2_1_.jpg",
+     "details": "details_h_2_1_.png",
+     "physics": {
+      "mass": 1150.0,
+      "damping": 1000.0,
+      "power": 200000.0,
+      "maxForward": 385.0,
+      "maxBackward": 385.0,
+      "turnInPlace": 2.0,
+      "offsetZ": 0.0,
+      "smallFriction": 50.0,
+      "partsRatio": 1.5,
+      "friction1": 0.05,
+      "friction2": 2.0,
+      "friction3": 2.0,
+      "traction1": 1.0,
+      "traction2": 0.05,
+      "turnFriction": 0.8,
+      "innerTrackForce": 1.0,
+      "outerTrackForce": 1.0,
+      "innerTrackDynamics": 1.0,
+      "outerTrackDynamics": 0.05,
+      "turnFrictionMoving": 2.0,
+      "innerTrackLimit": 0.3,
+      "outerTrackLimit": 1.0
+     }
+    },
+    {
+     "model": "hull_2.3ds",
+     "lightmap": "lightmap_h_2_2_.jpg",
+     "details": "details_h_2_2_.png",
+     "physics": {
+      "mass": 1150.0,
+      "damping": 1000.0,
+      "power": 200000.0,
+      "maxForward": 450.0,
+      "maxBackward": 450.0,
+      "turnInPlace": 2.0,
+      "offsetZ": 0.0,
+      "smallFriction": 50.0,
+      "partsRatio": 1.5,
+      "friction1": 0.05,
+      "friction2": 2.0,
+      "friction3": 2.0,
+      "traction1": 1.0,
+      "traction2": 0.05,
+      "turnFriction": 0.8,
+      "innerTrackForce": 1.0,
+      "outerTrackForce": 1.0,
+      "innerTrackDynamics": 1.0,
+      "outerTrackDynamics": 0.05,
+      "turnFrictionMoving": 2.0,
+      "innerTrackLimit": 0.3,
+      "outerTrackLimit": 1.0
+     }
+    },
+    {
+     "model": "hull_2.3ds",
+     "lightmap": "lightmap_h_2_3_.jpg",
+     "details": "details_h_2_3_.png",
+     "physics": {
+      "mass": 1150.0,
+      "damping": 1000.0,
+      "power": 200000.0,
+      "maxForward": 550.0,
+      "maxBackward": 550.0,
+      "turnInPlace": 2.0,
+      "offsetZ": 0.0,
+      "smallFriction": 50.0,
+      "partsRatio": 1.5,
+      "friction1": 0.05,
+      "friction2": 2.0,
+      "friction3": 2.0,
+      "traction1": 1.0,
+      "traction2": 0.05,
+      "turnFriction": 0.8,
+      "innerTrackForce": 1.0,
+      "outerTrackForce": 1.0,
+      "innerTrackDynamics": 1.0,
+      "outerTrackDynamics": 0.05,
+      "turnFrictionMoving": 2.0,
+      "innerTrackLimit": 0.3,
+      "outerTrackLimit": 1.0
+     }
+    }
+   ]
+  },
+  {
+   "id": "titan",
+   "ru": "Титан",
+   "en": "Titan",
+   "mods": [
+    {
+     "model": "hull_3.3ds",
+     "lightmap": "lightmap_h_3.jpg",
+     "details": "details_h_3.png",
+     "physics": {
+      "mass": 1300.0,
+      "damping": 1000.0,
+      "power": 200000.0,
+      "maxForward": 300.0,
+      "maxBackward": 300.0,
+      "turnInPlace": 2.0,
+      "offsetZ": 0.0,
+      "smallFriction": 50.0,
+      "partsRatio": 1.5,
+      "friction1": 0.05,
+      "friction2": 2.0,
+      "friction3": 2.0,
+      "traction1": 1.0,
+      "traction2": 0.05,
+      "turnFriction": 0.8,
+      "innerTrackForce": 1.0,
+      "outerTrackForce": 1.0,
+      "innerTrackDynamics": 1.0,
+      "outerTrackDynamics": 0.05,
+      "turnFrictionMoving": 2.0,
+      "innerTrackLimit": 0.3,
+      "outerTrackLimit": 1.0
+     }
+    },
+    {
+     "model": "hull_3.3ds",
+     "lightmap": "lightmap_h_3_1_.jpg",
+     "details": "details_h_3_1_.png",
+     "physics": {
+      "mass": 1300.0,
+      "damping": 1000.0,
+      "power": 200000.0,
+      "maxForward": 315.0,
+      "maxBackward": 315.0,
+      "turnInPlace": 2.0,
+      "offsetZ": 0.0,
+      "smallFriction": 50.0,
+      "partsRatio": 1.5,
+      "friction1": 0.05,
+      "friction2": 2.0,
+      "friction3": 2.0,
+      "traction1": 1.0,
+      "traction2": 0.05,
+      "turnFriction": 0.8,
+      "innerTrackForce": 1.0,
+      "outerTrackForce": 1.0,
+      "innerTrackDynamics": 1.0,
+      "outerTrackDynamics": 0.05,
+      "turnFrictionMoving": 2.0,
+      "innerTrackLimit": 0.3,
+      "outerTrackLimit": 1.0
+     }
+    },
+    {
+     "model": "hull_3.3ds",
+     "lightmap": "lightmap_h_3_2_.jpg",
+     "details": "details_h_3_2_.png",
+     "physics": {
+      "mass": 1300.0,
+      "damping": 1000.0,
+      "power": 200000.0,
+      "maxForward": 350.0,
+      "maxBackward": 350.0,
+      "turnInPlace": 2.0,
+      "offsetZ": 0.0,
+      "smallFriction": 50.0,
+      "partsRatio": 1.5,
+      "friction1": 0.05,
+      "friction2": 2.0,
+      "friction3": 2.0,
+      "traction1": 1.0,
+      "traction2": 0.05,
+      "turnFriction": 0.8,
+      "innerTrackForce": 1.0,
+      "outerTrackForce": 1.0,
+      "innerTrackDynamics": 1.0,
+      "outerTrackDynamics": 0.05,
+      "turnFrictionMoving": 2.0,
+      "innerTrackLimit": 0.3,
+      "outerTrackLimit": 1.0
+     }
+    },
+    {
+     "model": "hull_3.3ds",
+     "lightmap": "lightmap_h_3_3_.jpg",
+     "details": "details_h_3_3_.png",
+     "physics": {
+      "mass": 1300.0,
+      "damping": 1000.0,
+      "power": 200000.0,
+      "maxForward": 400.0,
+      "maxBackward": 400.0,
+      "turnInPlace": 2.0,
+      "offsetZ": 0.0,
+      "smallFriction": 50.0,
+      "partsRatio": 1.5,
+      "friction1": 0.05,
+      "friction2": 2.0,
+      "friction3": 2.0,
+      "traction1": 1.0,
+      "traction2": 0.05,
+      "turnFriction": 0.8,
+      "innerTrackForce": 1.0,
+      "outerTrackForce": 1.0,
+      "innerTrackDynamics": 1.0,
+      "outerTrackDynamics": 0.05,
+      "turnFrictionMoving": 2.0,
+      "innerTrackLimit": 0.3,
+      "outerTrackLimit": 1.0
+     }
+    }
+   ]
+  },
+  {
+   "id": "dictator",
+   "ru": "Диктатор",
+   "en": "Dictator",
+   "mods": [
+    {
+     "model": "hull_4.3ds",
+     "lightmap": "lightmap_h_4.jpg",
+     "details": "details_h_4.png",
+     "physics": {
+      "mass": 1200.0,
+      "damping": 1000.0,
+      "power": 200000.0,
+      "maxForward": 500.0,
+      "maxBackward": 500.0,
+      "turnInPlace": 2.0,
+      "offsetZ": 0.0,
+      "smallFriction": 50.0,
+      "partsRatio": 1.5,
+      "friction1": 0.05,
+      "friction2": 2.0,
+      "friction3": 2.0,
+      "traction1": 1.0,
+      "traction2": 0.05,
+      "turnFriction": 0.8,
+      "innerTrackForce": 1.0,
+      "outerTrackForce": 1.0,
+      "innerTrackDynamics": 1.0,
+      "outerTrackDynamics": 0.05,
+      "turnFrictionMoving": 2.0,
+      "innerTrackLimit": 0.3,
+      "outerTrackLimit": 1.0
+     }
+    },
+    {
+     "model": "hull_4.3ds",
+     "lightmap": "lightmap_h_4_1_.jpg",
+     "details": "details_h_4_1_.png",
+     "physics": {
+      "mass": 1200.0,
+      "damping": 1000.0,
+      "power": 200000.0,
+      "maxForward": 550.0,
+      "maxBackward": 550.0,
+      "turnInPlace": 2.0,
+      "offsetZ": 0.0,
+      "smallFriction": 50.0,
+      "partsRatio": 1.5,
+      "friction1": 0.05,
+      "friction2": 2.0,
+      "friction3": 2.0,
+      "traction1": 1.0,
+      "traction2": 0.05,
+      "turnFriction": 0.8,
+      "innerTrackForce": 1.0,
+      "outerTrackForce": 1.0,
+      "innerTrackDynamics": 1.0,
+      "outerTrackDynamics": 0.05,
+      "turnFrictionMoving": 2.0,
+      "innerTrackLimit": 0.3,
+      "outerTrackLimit": 1.0
+     }
+    },
+    {
+     "model": "hull_4.3ds",
+     "lightmap": "lightmap_h_4_2_.jpg",
+     "details": "details_h_4_2_.png",
+     "physics": {
+      "mass": 1200.0,
+      "damping": 1000.0,
+      "power": 200000.0,
+      "maxForward": 650.0,
+      "maxBackward": 650.0,
+      "turnInPlace": 2.0,
+      "offsetZ": 0.0,
+      "smallFriction": 50.0,
+      "partsRatio": 1.5,
+      "friction1": 0.05,
+      "friction2": 2.0,
+      "friction3": 2.0,
+      "traction1": 1.0,
+      "traction2": 0.05,
+      "turnFriction": 0.8,
+      "innerTrackForce": 1.0,
+      "outerTrackForce": 1.0,
+      "innerTrackDynamics": 1.0,
+      "outerTrackDynamics": 0.05,
+      "turnFrictionMoving": 2.0,
+      "innerTrackLimit": 0.3,
+      "outerTrackLimit": 1.0
+     }
+    },
+    {
+     "model": "hull_4.3ds",
+     "lightmap": "lightmap_h_4_3_.jpg",
+     "details": "details_h_4_3_.png",
+     "physics": {
+      "mass": 1200.0,
+      "damping": 1000.0,
+      "power": 200000.0,
+      "maxForward": 800.0,
+      "maxBackward": 800.0,
+      "turnInPlace": 2.0,
+      "offsetZ": 0.0,
+      "smallFriction": 50.0,
+      "partsRatio": 1.5,
+      "friction1": 0.05,
+      "friction2": 2.0,
+      "friction3": 2.0,
+      "traction1": 1.0,
+      "traction2": 0.05,
+      "turnFriction": 0.8,
+      "innerTrackForce": 1.0,
+      "outerTrackForce": 1.0,
+      "innerTrackDynamics": 1.0,
+      "outerTrackDynamics": 0.05,
+      "turnFrictionMoving": 2.0,
+      "innerTrackLimit": 0.3,
+      "outerTrackLimit": 1.0
+     }
+    }
+   ]
+  },
+  {
+   "id": "hornet",
+   "ru": "Хорнет",
+   "en": "Hornet",
+   "mods": [
+    {
+     "model": "hull_5.3ds",
+     "lightmap": "lightmap_5.jpg",
+     "details": "details_5.png",
+     "physics": {
+      "mass": 1000.0,
+      "damping": 1000.0,
+      "power": 200000.0,
+      "maxForward": 700.0,
+      "maxBackward": 700.0,
+      "turnInPlace": 2.0,
+      "offsetZ": 0.0,
+      "smallFriction": 50.0,
+      "partsRatio": 1.5,
+      "friction1": 0.05,
+      "friction2": 2.0,
+      "friction3": 2.0,
+      "traction1": 1.0,
+      "traction2": 0.05,
+      "turnFriction": 0.8,
+      "innerTrackForce": 1.0,
+      "outerTrackForce": 1.0,
+      "innerTrackDynamics": 1.0,
+      "outerTrackDynamics": 0.05,
+      "turnFrictionMoving": 2.0,
+      "innerTrackLimit": 0.3,
+      "outerTrackLimit": 1.0
+     }
+    },
+    {
+     "model": "hull_5.3ds",
+     "lightmap": "lightmap_5_1_.jpg",
+     "details": "details_5_1_.png",
+     "physics": {
+      "mass": 1000.0,
+      "damping": 1000.0,
+      "power": 200000.0,
+      "maxForward": 750.0,
+      "maxBackward": 750.0,
+      "turnInPlace": 2.0,
+      "offsetZ": 0.0,
+      "smallFriction": 50.0,
+      "partsRatio": 1.5,
+      "friction1": 0.05,
+      "friction2": 2.0,
+      "friction3": 2.0,
+      "traction1": 1.0,
+      "traction2": 0.05,
+      "turnFriction": 0.8,
+      "innerTrackForce": 1.0,
+      "outerTrackForce": 1.0,
+      "innerTrackDynamics": 1.0,
+      "outerTrackDynamics": 0.05,
+      "turnFrictionMoving": 2.0,
+      "innerTrackLimit": 0.3,
+      "outerTrackLimit": 1.0
+     }
+    },
+    {
+     "model": "hull_5.3ds",
+     "lightmap": "lightmap_5_2_.jpg",
+     "details": "details_5_2_.png",
+     "physics": {
+      "mass": 1000.0,
+      "damping": 1000.0,
+      "power": 200000.0,
+      "maxForward": 850.0,
+      "maxBackward": 850.0,
+      "turnInPlace": 2.0,
+      "offsetZ": 0.0,
+      "smallFriction": 50.0,
+      "partsRatio": 1.5,
+      "friction1": 0.05,
+      "friction2": 2.0,
+      "friction3": 2.0,
+      "traction1": 1.0,
+      "traction2": 0.05,
+      "turnFriction": 0.8,
+      "innerTrackForce": 1.0,
+      "outerTrackForce": 1.0,
+      "innerTrackDynamics": 1.0,
+      "outerTrackDynamics": 0.05,
+      "turnFrictionMoving": 2.0,
+      "innerTrackLimit": 0.3,
+      "outerTrackLimit": 1.0
+     }
+    },
+    {
+     "model": "hull_5.3ds",
+     "lightmap": "lightmap_5_3_.jpg",
+     "details": "details_5_3_.png",
+     "physics": {
+      "mass": 1000.0,
+      "damping": 1000.0,
+      "power": 200000.0,
+      "maxForward": 1000.0,
+      "maxBackward": 1000.0,
+      "turnInPlace": 2.0,
+      "offsetZ": 0.0,
+      "smallFriction": 50.0,
+      "partsRatio": 1.5,
+      "friction1": 0.05,
+      "friction2": 2.0,
+      "friction3": 2.0,
+      "traction1": 1.0,
+      "traction2": 0.05,
+      "turnFriction": 0.8,
+      "innerTrackForce": 1.0,
+      "outerTrackForce": 1.0,
+      "innerTrackDynamics": 1.0,
+      "outerTrackDynamics": 0.05,
+      "turnFrictionMoving": 2.0,
+      "innerTrackLimit": 0.3,
+      "outerTrackLimit": 1.0
+     }
+    }
+   ]
+  },
+  {
+   "id": "viking",
+   "ru": "Викинг",
+   "en": "Viking",
+   "mods": [
+    {
+     "model": "hull_6.3ds",
+     "lightmap": "lightmap_6.jpg",
+     "details": "details_6.png",
+     "physics": {
+      "mass": 1250.0,
+      "damping": 1000.0,
+      "power": 200000.0,
+      "maxForward": 550.0,
+      "maxBackward": 550.0,
+      "turnInPlace": 2.0,
+      "offsetZ": 0.0,
+      "smallFriction": 50.0,
+      "partsRatio": 1.5,
+      "friction1": 0.05,
+      "friction2": 2.0,
+      "friction3": 2.0,
+      "traction1": 1.0,
+      "traction2": 0.05,
+      "turnFriction": 0.8,
+      "innerTrackForce": 1.0,
+      "outerTrackForce": 1.0,
+      "innerTrackDynamics": 1.0,
+      "outerTrackDynamics": 0.05,
+      "turnFrictionMoving": 2.0,
+      "innerTrackLimit": 0.3,
+      "outerTrackLimit": 1.0
+     }
+    },
+    {
+     "model": "hull_6.3ds",
+     "lightmap": "lightmap_6_1_.jpg",
+     "details": "details_6.png",
+     "physics": {
+      "mass": 1250.0,
+      "damping": 1000.0,
+      "power": 200000.0,
+      "maxForward": 585.0,
+      "maxBackward": 585.0,
+      "turnInPlace": 2.0,
+      "offsetZ": 0.0,
+      "smallFriction": 50.0,
+      "partsRatio": 1.5,
+      "friction1": 0.05,
+      "friction2": 2.0,
+      "friction3": 2.0,
+      "traction1": 1.0,
+      "traction2": 0.05,
+      "turnFriction": 0.8,
+      "innerTrackForce": 1.0,
+      "outerTrackForce": 1.0,
+      "innerTrackDynamics": 1.0,
+      "outerTrackDynamics": 0.05,
+      "turnFrictionMoving": 2.0,
+      "innerTrackLimit": 0.3,
+      "outerTrackLimit": 1.0
+     }
+    },
+    {
+     "model": "hull_6.3ds",
+     "lightmap": "lightmap_6_2_.jpg",
+     "details": "details_6.png",
+     "physics": {
+      "mass": 1250.0,
+      "damping": 1000.0,
+      "power": 200000.0,
+      "maxForward": 650.0,
+      "maxBackward": 650.0,
+      "turnInPlace": 2.0,
+      "offsetZ": 0.0,
+      "smallFriction": 50.0,
+      "partsRatio": 1.5,
+      "friction1": 0.05,
+      "friction2": 2.0,
+      "friction3": 2.0,
+      "traction1": 1.0,
+      "traction2": 0.05,
+      "turnFriction": 0.8,
+      "innerTrackForce": 1.0,
+      "outerTrackForce": 1.0,
+      "innerTrackDynamics": 1.0,
+      "outerTrackDynamics": 0.05,
+      "turnFrictionMoving": 2.0,
+      "innerTrackLimit": 0.3,
+      "outerTrackLimit": 1.0
+     }
+    },
+    {
+     "model": "hull_6.3ds",
+     "lightmap": "lightmap_6_3_.jpg",
+     "details": "details_6_3_.png",
+     "physics": {
+      "mass": 1250.0,
+      "damping": 1000.0,
+      "power": 200000.0,
+      "maxForward": 750.0,
+      "maxBackward": 750.0,
+      "turnInPlace": 2.0,
+      "offsetZ": 0.0,
+      "smallFriction": 50.0,
+      "partsRatio": 1.5,
+      "friction1": 0.05,
+      "friction2": 2.0,
+      "friction3": 2.0,
+      "traction1": 1.0,
+      "traction2": 0.05,
+      "turnFriction": 0.8,
+      "innerTrackForce": 1.0,
+      "outerTrackForce": 1.0,
+      "innerTrackDynamics": 1.0,
+      "outerTrackDynamics": 0.05,
+      "turnFrictionMoving": 2.0,
+      "innerTrackLimit": 0.3,
+      "outerTrackLimit": 1.0
+     }
+    }
+   ]
+  },
+  {
+   "id": "mammoth",
+   "ru": "Мамонт",
+   "en": "Mammoth",
+   "mods": [
+    {
+     "model": "hull_7.3ds",
+     "lightmap": "lightmap_7.jpg",
+     "details": "details_7.png",
+     "physics": {
+      "mass": 1500.0,
+      "damping": 1000.0,
+      "power": 200000.0,
+      "maxForward": 400.0,
+      "maxBackward": 400.0,
+      "turnInPlace": 2.0,
+      "offsetZ": 0.0,
+      "smallFriction": 50.0,
+      "partsRatio": 1.5,
+      "friction1": 0.05,
+      "friction2": 2.0,
+      "friction3": 2.0,
+      "traction1": 1.0,
+      "traction2": 0.05,
+      "turnFriction": 0.8,
+      "innerTrackForce": 1.0,
+      "outerTrackForce": 1.0,
+      "innerTrackDynamics": 1.0,
+      "outerTrackDynamics": 0.05,
+      "turnFrictionMoving": 2.0,
+      "innerTrackLimit": 0.3,
+      "outerTrackLimit": 1.0
+     }
+    },
+    {
+     "model": "hull_7.3ds",
+     "lightmap": "lightmap_7_1_.jpg",
+     "details": "details_7.png",
+     "physics": {
+      "mass": 1500.0,
+      "damping": 1000.0,
+      "power": 200000.0,
+      "maxForward": 415.0,
+      "maxBackward": 415.0,
+      "turnInPlace": 2.0,
+      "offsetZ": 0.0,
+      "smallFriction": 50.0,
+      "partsRatio": 1.5,
+      "friction1": 0.05,
+      "friction2": 2.0,
+      "friction3": 2.0,
+      "traction1": 1.0,
+      "traction2": 0.05,
+      "turnFriction": 0.8,
+      "innerTrackForce": 1.0,
+      "outerTrackForce": 1.0,
+      "innerTrackDynamics": 1.0,
+      "outerTrackDynamics": 0.05,
+      "turnFrictionMoving": 2.0,
+      "innerTrackLimit": 0.3,
+      "outerTrackLimit": 1.0
+     }
+    },
+    {
+     "model": "hull_7.3ds",
+     "lightmap": "lightmap_7_2_.jpg",
+     "details": "details_7_2_.png",
+     "physics": {
+      "mass": 1500.0,
+      "damping": 1000.0,
+      "power": 200000.0,
+      "maxForward": 450.0,
+      "maxBackward": 450.0,
+      "turnInPlace": 2.0,
+      "offsetZ": 0.0,
+      "smallFriction": 50.0,
+      "partsRatio": 1.5,
+      "friction1": 0.05,
+      "friction2": 2.0,
+      "friction3": 2.0,
+      "traction1": 1.0,
+      "traction2": 0.05,
+      "turnFriction": 0.8,
+      "innerTrackForce": 1.0,
+      "outerTrackForce": 1.0,
+      "innerTrackDynamics": 1.0,
+      "outerTrackDynamics": 0.05,
+      "turnFrictionMoving": 2.0,
+      "innerTrackLimit": 0.3,
+      "outerTrackLimit": 1.0
+     }
+    },
+    {
+     "model": "hull_7.3ds",
+     "lightmap": "lightmap_7_3_.jpg",
+     "details": "details_7_3_.png",
+     "physics": {
+      "mass": 1500.0,
+      "damping": 1000.0,
+      "power": 200000.0,
+      "maxForward": 500.0,
+      "maxBackward": 500.0,
+      "turnInPlace": 2.0,
+      "offsetZ": 0.0,
+      "smallFriction": 50.0,
+      "partsRatio": 1.5,
+      "friction1": 0.05,
+      "friction2": 2.0,
+      "friction3": 2.0,
+      "traction1": 1.0,
+      "traction2": 0.05,
+      "turnFriction": 0.8,
+      "innerTrackForce": 1.0,
+      "outerTrackForce": 1.0,
+      "innerTrackDynamics": 1.0,
+      "outerTrackDynamics": 0.05,
+      "turnFrictionMoving": 2.0,
+      "innerTrackLimit": 0.3,
+      "outerTrackLimit": 1.0
+     }
+    }
+   ]
+  }
+ ],
+ "turrets": [
+  {
+   "id": "smoky",
+   "ru": "Смоки",
+   "en": "Smoky",
+   "mods": [
+    {
+     "model": "1_smoky_m0_m1.3ds",
+     "lightmap": "1_smoky_m0_lightmap.jpg",
+     "details": "1_smoky_m0_details.png"
+    },
+    {
+     "model": "1_smoky_m0_m1.3ds",
+     "lightmap": "1_smoky_m1_lightmap.jpg",
+     "details": "1_smoky_m1_details.png"
+    },
+    {
+     "model": "turret_1.3ds",
+     "lightmap": "1_smoky_m2_lightmap.jpg",
+     "details": "1_smoky_m2_details.png"
+    },
+    {
+     "model": "turret_1.3ds",
+     "lightmap": "lightmap_t_1.jpg",
+     "details": "details_t_1.png"
+    }
+   ]
+  },
+  {
+   "id": "firebird",
+   "ru": "Огнемёт",
+   "en": "Firebird",
+   "mods": [
+    {
+     "model": "turret_3.3ds",
+     "lightmap": "lightmap_t_3.jpg",
+     "details": "details_t_3.png"
+    },
+    {
+     "model": "turret_3.3ds",
+     "lightmap": "2_firebird_m1_lightmap.jpg",
+     "details": "2_firebird_m1_details.png"
+    },
+    {
+     "model": "turret_3.3ds",
+     "lightmap": "2_firebird_m2_lightmap.jpg",
+     "details": "2_firebird_m2_details.png"
+    },
+    {
+     "model": "2_firebird_m3.3ds",
+     "lightmap": "2_firebird_m3_lightmap.jpg",
+     "details": "2_firebird_m3_details.png"
+    }
+   ]
+  },
+  {
+   "id": "twins",
+   "ru": "Твинс",
+   "en": "Twins",
+   "mods": [
+    {
+     "model": "turret_2.3ds",
+     "lightmap": "lightmap_t_2.jpg",
+     "details": "details_t_2.png"
+    },
+    {
+     "model": "turret_2.3ds",
+     "lightmap": "3_twins_m1_lightmap.jpg",
+     "details": "3_twins_m1_details.png"
+    },
+    {
+     "model": "3_twins_m3.3ds",
+     "lightmap": "3_twins_m2_lightmap.jpg",
+     "details": "3_twins_m2_details.png"
+    },
+    {
+     "model": "3_twins_m3.3ds",
+     "lightmap": "3_twins_m3_lightmap.jpg",
+     "details": "3_twins_m3_details.png"
+    }
+   ]
+  },
+  {
+   "id": "railgun",
+   "ru": "Рельса",
+   "en": "Railgun",
+   "mods": [
+    {
+     "model": "turret_4.3ds",
+     "lightmap": "lightmap_t_4.jpg",
+     "details": "details_t_4.png"
+    },
+    {
+     "model": "turret_4.3ds",
+     "lightmap": "4_railgun_m1_lightmap.jpg",
+     "details": "4_railgun_m1_details.png"
+    },
+    {
+     "model": "turret_4.3ds",
+     "lightmap": "4_railgun_m2_lightmap.jpg",
+     "details": "4_railgun_m2_details.png"
+    },
+    {
+     "model": "4_railgun_m3.3ds",
+     "lightmap": "4_railgun_m3_lightmap.jpg",
+     "details": "4_railgun_m3_details.png"
+    }
+   ]
+  },
+  {
+   "id": "isida",
+   "ru": "Изида",
+   "en": "Isida",
+   "mods": [
+    {
+     "model": "turret_5.3ds",
+     "lightmap": "lightmap_t_5.jpg",
+     "details": "details_t_5.png"
+    },
+    {
+     "model": "turret_5.3ds",
+     "lightmap": "5_isida_m1_lightmap.jpg",
+     "details": "5_isida_m1_details.png"
+    },
+    {
+     "model": "turret_5.3ds",
+     "lightmap": "5_isida_m2_lightmap.jpg",
+     "details": "5_isida_m2_details.png"
+    },
+    {
+     "model": "5_isida_m3.3ds",
+     "lightmap": "5_isida_m3_lightmap.jpg",
+     "details": "5_isida_m3_details.png"
+    }
+   ]
+  },
+  {
+   "id": "thunder",
+   "ru": "Гром",
+   "en": "Thunder",
+   "mods": [
+    {
+     "model": "6_thunder_m0_m1_m2_m3.3ds",
+     "lightmap": "6_thunder_m0_lightmap.jpg",
+     "details": "6_thunder_m0_details.png"
+    },
+    {
+     "model": "6_thunder_m0_m1_m2_m3.3ds",
+     "lightmap": "6_thunder_m1_lightmap.jpg",
+     "details": "6_thunder_m1_details.png"
+    },
+    {
+     "model": "6_thunder_m0_m1_m2_m3.3ds",
+     "lightmap": "6_thunder_m2_lightmap.jpg",
+     "details": "6_thunder_m2_details.png"
+    },
+    {
+     "model": "turret_6.3ds",
+     "lightmap": "lightmap_t_6.jpg",
+     "details": "details_t_6.png"
+    }
+   ]
+  },
+  {
+   "id": "freeze",
+   "ru": "Фриз",
+   "en": "Freeze",
+   "mods": [
+    {
+     "model": "7_freeze_m0_m1_m2_m3.3ds",
+     "lightmap": "7_freeze_m0_lightmap.jpg",
+     "details": "7_freeze_m0_details.png"
+    },
+    {
+     "model": "7_freeze_m0_m1_m2_m3.3ds",
+     "lightmap": "7_freeze_m1_lightmap.jpg",
+     "details": "7_freeze_m1_details.png"
+    },
+    {
+     "model": "7_freeze_m0_m1_m2_m3.3ds",
+     "lightmap": "7_freeze_m2_lightmap.jpg",
+     "details": "7_freeze_m2_details.png"
+    },
+    {
+     "model": "7_freeze_m0_m1_m2_m3.3ds",
+     "lightmap": "7_freeze_m3_lightmap.jpg",
+     "details": "7_freeze_m3_details.png"
+    }
+   ]
+  },
+  {
+   "id": "ricochet",
+   "ru": "Рикошет",
+   "en": "Ricochet",
+   "mods": [
+    {
+     "model": "8_ricochet_m0_m1_m2_m3.3ds",
+     "lightmap": "8_ricochet_m0_lightmap.jpg",
+     "details": "8_ricochet_m0_details.png"
+    },
+    {
+     "model": "8_ricochet_m0_m1_m2_m3.3ds",
+     "lightmap": "8_ricochet_m1_lightmap.jpg",
+     "details": "8_ricochet_m1_details.png"
+    },
+    {
+     "model": "8_ricochet_m0_m1_m2_m3.3ds",
+     "lightmap": "8_ricochet_m2_lightmap.jpg",
+     "details": "8_ricochet_m2_details.png"
+    },
+    {
+     "model": "8_ricochet_m0_m1_m2_m3.3ds",
+     "lightmap": "8_ricochet_m3_lightmap.jpg",
+     "details": "8_ricochet_m3_details.png"
+    }
+   ]
+  },
+  {
+   "id": "shaft",
+   "ru": "Шафт",
+   "en": "Shaft",
+   "mods": [
+    {
+     "model": "shaft_m0_m1_m2_m3.3ds",
+     "lightmap": "shaft_m0_lightmap.jpg",
+     "details": "shaft_m0_details.png"
+    },
+    {
+     "model": "shaft_m0_m1_m2_m3.3ds",
+     "lightmap": "shaft_m1_lightmap.jpg",
+     "details": "shaft_m1_details.png"
+    },
+    {
+     "model": "shaft_m0_m1_m2_m3.3ds",
+     "lightmap": "shaft_m2_lightmap.jpg",
+     "details": "shaft_m2_details.png"
+    },
+    {
+     "model": "shaft_m0_m1_m2_m3.3ds",
+     "lightmap": "shaft_m3_lightmap.jpg",
+     "details": "shaft_m3_details.png"
+    }
+   ]
+  }
+ ],
+ "specialTurrets": [
+  {
+   "id": "smoky_xt",
+   "ru": "Смоки XT",
+   "en": "Smoky XT",
+   "model": "10_smokyxt.3ds",
+   "lightmap": "10_smokyxt_lightmap.jpg",
+   "details": "10_smokyxt_details.png"
+  },
+  {
+   "id": "pumpkin",
+   "ru": "Тыква",
+   "en": "Pumpkin",
+   "model": "pumpkin.3ds",
+   "lightmap": "pumpkin_lightmap.jpg",
+   "details": "pumpkin_details.jpg"
+  },
+  {
+   "id": "snowman",
+   "ru": "Снеговик",
+   "en": "Snowman",
+   "model": "snowman.3ds",
+   "lightmap": "snowman_lightmap.jpg",
+   "details": "snowman_details.jpg"
+  }
+ ],
+ "paints": [
+  {
+   "id": "colormap",
+   "file": "tanks/paints/colormap.jpg",
+   "name": "Зелёный"
+  },
+  {
+   "id": "colormap_0",
+   "file": "tanks/paints/colormap_0.jpg",
+   "name": "Микросхема"
+  },
+  {
+   "id": "colormap_1",
+   "file": "tanks/paints/colormap_1.jpg",
+   "name": "Краска №6"
+  },
+  {
+   "id": "colormap_2",
+   "file": "tanks/paints/colormap_2.jpg",
+   "name": "Краска №7"
+  },
+  {
+   "id": "colormap_3",
+   "file": "tanks/paints/colormap_3.jpg",
+   "name": "Репортер"
+  },
+  {
+   "id": "colormap_4",
+   "file": "tanks/paints/colormap_4.jpg",
+   "name": "Краска №9"
+  },
+  {
+   "id": "colormap_5",
+   "file": "tanks/paints/colormap_5.jpg",
+   "name": "Краска №10"
+  },
+  {
+   "id": "colormap_6",
+   "file": "tanks/paints/colormap_6.jpg",
+   "name": "Ржавчина"
+  },
+  {
+   "id": "colormap_7",
+   "file": "tanks/paints/colormap_7.jpg",
+   "name": "Пустыня"
+  },
+  {
+   "id": "colormap_8",
+   "file": "tanks/paints/colormap_8.jpg",
+   "name": "Краска №13"
+  },
+  {
+   "id": "colormap_9",
+   "file": "tanks/paints/colormap_9.jpg",
+   "name": "Краска №14"
+  },
+  {
+   "id": "colormap_10",
+   "file": "tanks/paints/colormap_10.jpg",
+   "name": "Краска №15"
+  },
+  {
+   "id": "colormap_11",
+   "file": "tanks/paints/colormap_11.jpg",
+   "name": "Ирбис"
+  },
+  {
+   "id": "colormap_12",
+   "file": "tanks/paints/colormap_12.jpg",
+   "name": "Краска №17"
+  },
+  {
+   "id": "colormap_13",
+   "file": "tanks/paints/colormap_13.jpg",
+   "name": "Краска №18"
+  },
+  {
+   "id": "colormap_14",
+   "file": "tanks/paints/colormap_14.jpg",
+   "name": "Краска №19"
+  },
+  {
+   "id": "colormap_15",
+   "file": "tanks/paints/colormap_15.jpg",
+   "name": "Краска №20"
+  },
+  {
+   "id": "colormap_16",
+   "file": "tanks/paints/colormap_16.jpg",
+   "name": "Механик"
+  },
+  {
+   "id": "colormap_17",
+   "file": "tanks/paints/colormap_17.jpg",
+   "name": "Краска №22"
+  },
+  {
+   "id": "colormap_18",
+   "file": "tanks/paints/colormap_18.jpg",
+   "name": "Краска №23"
+  },
+  {
+   "id": "colormap_19",
+   "file": "tanks/paints/colormap_19.jpg",
+   "name": "Краска №24"
+  },
+  {
+   "id": "colormap_20",
+   "file": "tanks/paints/colormap_20.jpg",
+   "name": "Краска №25"
+  },
+  {
+   "id": "colormap_21",
+   "file": "tanks/paints/colormap_21.jpg",
+   "name": "Питон"
+  },
+  {
+   "id": "colormap_22",
+   "file": "tanks/paints/colormap_22.jpg",
+   "name": "Краска №27"
+  },
+  {
+   "id": "colormap_23",
+   "file": "tanks/paints/colormap_23.jpg",
+   "name": "Краска №28"
+  },
+  {
+   "id": "colormap_24",
+   "file": "tanks/paints/colormap_24.jpg",
+   "name": "Краска №29"
+  },
+  {
+   "id": "colormap_25",
+   "file": "tanks/paints/colormap_25.jpg",
+   "name": "Краска №30"
+  },
+  {
+   "id": "colormap_26",
+   "file": "tanks/paints/colormap_26.jpg",
+   "name": "Хохлома"
+  },
+  {
+   "id": "colormap_27",
+   "file": "tanks/paints/colormap_27.jpg",
+   "name": "Мэри"
+  },
+  {
+   "id": "colormap_28",
+   "file": "tanks/paints/colormap_28.jpg",
+   "name": "Прибой"
+  },
+  {
+   "id": "colormap_29",
+   "file": "tanks/paints/colormap_29.jpg",
+   "name": "Краска №34"
+  },
+  {
+   "id": "colormap_30",
+   "file": "tanks/paints/colormap_30.jpg",
+   "name": "Ягуар"
+  },
+  {
+   "id": "colormap_31",
+   "file": "tanks/paints/colormap_31.jpg",
+   "name": "Диджитал"
+  },
+  {
+   "id": "colormap_32",
+   "file": "tanks/paints/colormap_32.jpg",
+   "name": "Роджер"
+  },
+  {
+   "id": "colormap_33",
+   "file": "tanks/paints/colormap_33.jpg",
+   "name": "Аллигатор"
+  },
+  {
+   "id": "colormap_34",
+   "file": "tanks/paints/colormap_34.jpg",
+   "name": "Краска №39"
+  },
+  {
+   "id": "colormap_35",
+   "file": "tanks/paints/colormap_35.jpg",
+   "name": "Краска №40"
+  },
+  {
+   "id": "colormap_36",
+   "file": "tanks/paints/colormap_36.jpg",
+   "name": "Краска №41"
+  },
+  {
+   "id": "colormap_37",
+   "file": "tanks/paints/colormap_37.jpg",
+   "name": "Урбан"
+  },
+  {
+   "id": "colormap_38",
+   "file": "tanks/paints/colormap_38.jpg",
+   "name": "Краска №43"
+  },
+  {
+   "id": "colormap_39",
+   "file": "tanks/paints/colormap_39.jpg",
+   "name": "Краска №44"
+  },
+  {
+   "id": "colormap_40",
+   "file": "tanks/paints/colormap_40.jpg",
+   "name": "Краска №45"
+  },
+  {
+   "id": "colormap_41",
+   "file": "tanks/paints/colormap_41.jpg",
+   "name": "Краска №46"
+  },
+  {
+   "id": "colormap_42",
+   "file": "tanks/paints/colormap_42.jpg",
+   "name": "Краска №47"
+  },
+  {
+   "id": "colormap_43",
+   "file": "tanks/paints/colormap_43.jpg",
+   "name": "Краска №48"
+  },
+  {
+   "id": "colormap_44",
+   "file": "tanks/paints/colormap_44.jpg",
+   "name": "Краска №49"
+  },
+  {
+   "id": "colormap_45",
+   "file": "tanks/paints/colormap_45.jpg",
+   "name": "Лава"
+  },
+  {
+   "id": "colormap_46",
+   "file": "tanks/paints/colormap_46.jpg",
+   "name": "Краска №51"
+  },
+  {
+   "id": "colormap_47",
+   "file": "tanks/paints/colormap_47.jpg",
+   "name": "Праздник"
+  },
+  {
+   "id": "colormap_48",
+   "file": "tanks/paints/colormap_48.jpg",
+   "name": "С любовью"
+  },
+  {
+   "id": "colormap_49",
+   "file": "tanks/paints/colormap_49.jpg",
+   "name": "Краска №54"
+  },
+  {
+   "id": "colormap_50",
+   "file": "tanks/paints/colormap_50.jpg",
+   "name": "Оранж"
+  },
+  {
+   "id": "colormap_51",
+   "file": "tanks/paints/colormap_51.jpg",
+   "name": "Белый"
+  },
+  {
+   "id": "colormap_52",
+   "file": "tanks/paints/colormap_52.jpg",
+   "name": "Чёрный"
+  },
+  {
+   "id": "colormap_53",
+   "file": "tanks/paints/colormap_53.jpg",
+   "name": "Синий"
+  },
+  {
+   "id": "colormap_54",
+   "file": "tanks/paints/colormap_54.jpg",
+   "name": "Красный"
+  }
+ ],
+ "holidayPaints": [
+  {
+   "id": "h_1_1000000",
+   "file": "tanks/holiday/1_1000000.jpg",
+   "name": "1 000 000 игроков",
+   "order": 1
+  },
+  {
+   "id": "h_2_2000000",
+   "file": "tanks/holiday/2_2000000.jpg",
+   "name": "2 000 000 игроков",
+   "order": 2
+  },
+  {
+   "id": "h_3_halloween10",
+   "file": "tanks/holiday/3_halloween10.jpg",
+   "name": "Хэллоуин 2010",
+   "order": 3
+  },
+  {
+   "id": "h_4_nationalunityday",
+   "file": "tanks/holiday/4_nationalunityday.jpg",
+   "name": "День народного единства",
+   "order": 4
+  },
+  {
+   "id": "h_5_rupremium10",
+   "file": "tanks/holiday/5_rupremium10.jpg",
+   "name": "Премия Рунета 2010",
+   "order": 5
+  },
+  {
+   "id": "h_6_winter",
+   "file": "tanks/holiday/6_winter.jpg",
+   "name": "Зима",
+   "order": 6
+  },
+  {
+   "id": "h_7_newyeareve",
+   "file": "tanks/holiday/7_newyeareve.jpg",
+   "name": "Канун Нового года",
+   "order": 7
+  },
+  {
+   "id": "h_8_newyear",
+   "file": "tanks/holiday/8_newyear.jpg",
+   "name": "Новый год",
+   "order": 8
+  },
+  {
+   "id": "h_9_valentinesday",
+   "file": "tanks/holiday/9_valentinesday.jpg",
+   "name": "День влюблённых",
+   "order": 9
+  },
+  {
+   "id": "h_10_defenderofthefatherlandday",
+   "file": "tanks/holiday/10_defenderofthefatherlandday.jpg",
+   "name": "23 февраля",
+   "order": 10
+  },
+  {
+   "id": "h_11_womensday11",
+   "file": "tanks/holiday/11_womensday11.jpg",
+   "name": "8 Марта 2011",
+   "order": 11
+  },
+  {
+   "id": "h_12_cosmonauticsday",
+   "file": "tanks/holiday/12_cosmonauticsday.jpg",
+   "name": "День космонавтики 2011",
+   "order": 12
+  },
+  {
+   "id": "h_13_victoryday",
+   "file": "tanks/holiday/13_victoryday.jpg",
+   "name": "День Победы",
+   "order": 13
+  },
+  {
+   "id": "h_14_theninthofmay",
+   "file": "tanks/holiday/14_theninthofmay.jpg",
+   "name": "9 Мая",
+   "order": 14
+  },
+  {
+   "id": "h_15_2yearsofto",
+   "file": "tanks/holiday/15_2yearsofto.jpg",
+   "name": "2 года ТО",
+   "order": 15
+  },
+  {
+   "id": "h_16_tankistsday11",
+   "file": "tanks/holiday/16_tankistsday11.jpg",
+   "name": "День танкиста 2011",
+   "order": 16
+  },
+  {
+   "id": "h_17_cnunknown",
+   "file": "tanks/holiday/17_cnunknown.jpg",
+   "name": "Китайская №1",
+   "order": 17
+  },
+  {
+   "id": "h_18_cnnationalday",
+   "file": "tanks/holiday/18_cnnationalday.jpg",
+   "name": "Китайская: Нац. праздник",
+   "order": 18
+  },
+  {
+   "id": "h_19_cnnewyear",
+   "file": "tanks/holiday/19_cnnewyear.jpg",
+   "name": "Китайский Новый год",
+   "order": 19
+  },
+  {
+   "id": "h_19_halloween11",
+   "file": "tanks/holiday/19_halloween11.jpg",
+   "name": "Хэллоуин 2011",
+   "order": 19
+  },
+  {
+   "id": "h_20_rupremium11",
+   "file": "tanks/holiday/20_rupremium11.jpg",
+   "name": "Премия Рунета 2011",
+   "order": 20
+  },
+  {
+   "id": "h_21_cnwinter",
+   "file": "tanks/holiday/21_cnwinter.jpg",
+   "name": "Китайская: Зима",
+   "order": 21
+  },
+  {
+   "id": "h_22_womensday12",
+   "file": "tanks/holiday/22_womensday12.jpg",
+   "name": "8 Марта 2012",
+   "order": 22
+  },
+  {
+   "id": "h_22_tankistsday12",
+   "file": "tanks/holiday/22_tankistsday12.jpg",
+   "name": "День танкиста 2012",
+   "order": 22
+  },
+  {
+   "id": "h_23_aprilfool_sday",
+   "file": "tanks/holiday/23_aprilfool_sday.jpg",
+   "name": "1 апреля",
+   "order": 23
+  },
+  {
+   "id": "h_24_cnvalentinesday",
+   "file": "tanks/holiday/24_cnvalentinesday.jpg",
+   "name": "Китайская: Валентин",
+   "order": 24
+  },
+  {
+   "id": "h_25_cosmonauticsday12",
+   "file": "tanks/holiday/25_cosmonauticsday12.jpg",
+   "name": "День космонавтики 2012",
+   "order": 25
+  },
+  {
+   "id": "h_26_internationalworkers_day",
+   "file": "tanks/holiday/26_internationalworkers_day.jpg",
+   "name": "1 Мая",
+   "order": 26
+  },
+  {
+   "id": "h_27_3yearsofto",
+   "file": "tanks/holiday/27_3yearsofto.jpg",
+   "name": "3 года ТО",
+   "order": 27
+  },
+  {
+   "id": "h_28_euro2012",
+   "file": "tanks/holiday/28_euro2012.jpg",
+   "name": "Евро 2012",
+   "order": 28
+  },
+  {
+   "id": "h_29_kirpichnaya",
+   "file": "tanks/holiday/29_kirpichnaya.jpg",
+   "name": "Кирпичная",
+   "order": 29
+  },
+  {
+   "id": "h_29_salatovaya",
+   "file": "tanks/holiday/29_salatovaya.jpg",
+   "name": "Салатовая",
+   "order": 29
+  },
+  {
+   "id": "h_30_cndragonboat",
+   "file": "tanks/holiday/30_cndragonboat.jpg",
+   "name": "Праздник драконьих лодок",
+   "order": 30
+  }
+ ],
+ "skies": [
+  {
+   "id": "sky0",
+   "name": "Стандартное небо",
+   "file": "sky/sky0.jpg",
+   "thumb": null
+  },
+  {
+   "id": "sky1",
+   "name": "Небо №1",
+   "file": "sky/sky1.jpg",
+   "thumb": "sky/sky1_thumb.png"
+  },
+  {
+   "id": "sky2",
+   "name": "Небо №2",
+   "file": "sky/sky2.jpg",
+   "thumb": "sky/sky2_thumb.png"
+  },
+  {
+   "id": "sky3",
+   "name": "Небо №3",
+   "file": "sky/sky3.jpg",
+   "thumb": "sky/sky3_thumb.png"
+  },
+  {
+   "id": "sky4",
+   "name": "Небо №4",
+   "file": "sky/sky4.jpg",
+   "thumb": "sky/sky4_thumb.png"
+  },
+  {
+   "id": "sky5",
+   "name": "Небо №5",
+   "file": "sky/sky5.jpg",
+   "thumb": "sky/sky5_thumb.png"
+  },
+  {
+   "id": "sky6",
+   "name": "Небо №6",
+   "file": "sky/sky6.jpg",
+   "thumb": "sky/sky6_thumb.png"
+  },
+  {
+   "id": "sky7",
+   "name": "Небо №7",
+   "file": "sky/sky7.jpg",
+   "thumb": "sky/sky7_thumb.png"
+  },
+  {
+   "id": "sky2_1",
+   "name": "Небо №1 (2.0)",
+   "file": "sky/sky2_1.jpg",
+   "thumb": "sky/sky2_1_thumb.png"
+  },
+  {
+   "id": "sky2_2",
+   "name": "Небо №2 (2.0)",
+   "file": "sky/sky2_2.jpg",
+   "thumb": "sky/sky2_2_thumb.png"
+  },
+  {
+   "id": "sky2_3",
+   "name": "Небо №3 (2.0)",
+   "file": "sky/sky2_3.jpg",
+   "thumb": "sky/sky2_3_thumb.png"
+  },
+  {
+   "id": "sky2_4",
+   "name": "Небо №4 (2.0)",
+   "file": "sky/sky2_4.jpg",
+   "thumb": "sky/sky2_4_thumb.png"
+  },
+  {
+   "id": "sky2_5",
+   "name": "Небо №5 (2.0)",
+   "file": "sky/sky2_5.jpg",
+   "thumb": "sky/sky2_5_thumb.png"
+  }
+ ],
+ "fx": {
+  "firebird": {
+   "m0": [
+    "fireball"
+   ],
+   "m1": [
+    "fireball"
+   ],
+   "m2": [
+    "fireball"
+   ],
+   "m3": [
+    "fireball"
+   ]
+  },
+  "freeze": {
+   "m0": [
+    "fireball"
+   ],
+   "m1": [
+    "fireball"
+   ],
+   "m2": [
+    "fireball"
+   ],
+   "m3": [
+    "fireball"
+   ]
+  },
+  "twins": {
+   "m0": [
+    "charge",
+    "explosion",
+    "fade",
+    "shot"
+   ],
+   "m1": [
+    "charge",
+    "explosion",
+    "fade",
+    "shot"
+   ],
+   "m2": [
+    "charge",
+    "explosion",
+    "fade",
+    "shot"
+   ],
+   "m3": [
+    "charge",
+    "explosion",
+    "fade",
+    "shot"
+   ]
+  },
+  "ricochet": {
+   "m0": [
+    "charge",
+    "explosion",
+    "fade",
+    "shot"
+   ],
+   "m1": [
+    "charge",
+    "explosion",
+    "fade",
+    "shot"
+   ],
+   "m2": [
+    "charge",
+    "explosion",
+    "fade",
+    "shot"
+   ],
+   "m3": [
+    "charge",
+    "explosion",
+    "fade",
+    "shot"
+   ]
+  },
+  "shaft": {
+   "m0": [
+    "explosion",
+    "shot"
+   ],
+   "m1": [
+    "explosion",
+    "shot"
+   ],
+   "m2": [
+    "explosion",
+    "shot"
+   ],
+   "m3": [
+    "explosion",
+    "shot"
+   ]
+  },
+  "smoky": {
+   "m0": [
+    "explosion",
+    "shot"
+   ],
+   "m1": [
+    "explosion",
+    "shot"
+   ],
+   "m2": [
+    "explosion",
+    "shot"
+   ],
+   "m3": [
+    "explosion",
+    "shot"
+   ]
+  },
+  "thunder": {
+   "m0": [
+    "explosion",
+    "shot"
+   ],
+   "m1": [
+    "explosion",
+    "shot"
+   ],
+   "m2": [
+    "explosion",
+    "shot"
+   ],
+   "m3": [
+    "explosion",
+    "shot"
+   ]
+  },
+  "base": [
+   "smoky_shot.png",
+   "smoky_explosion.png",
+   "plasma_shot.png",
+   "plasma_charge.png",
+   "plasma_fade.png",
+   "plasma_explosion.png",
+   "flamethrower_fireball.png",
+   "red_flag.png",
+   "blue_flag.png",
+   "red_marker.gif",
+   "blue_marker.gif",
+   "yellow_marker.gif",
+   "green_triangle.gif"
+  ]
+ },
+ "maps": [
+  {
+   "id": "misc_2011_s_novym_godom",
+   "name": "2011 С Новым Годом!",
+   "cat": "misc",
+   "catName": "Прочие",
+   "file": "maps/misc_2011_s_novym_godom.json",
+   "preview": "maps/misc_2011_s_novym_godom.jpg",
+   "previewSpace": null,
+   "ok": true,
+   "props": 410,
+   "resolved": 1.0,
+   "spawns": 11,
+   "modes": [
+    "DM"
+   ],
+   "bonusRegions": 0,
+   "size": [
+    110,
+    110
+   ],
+   "libs": [
+    "Builds Winter",
+    "Landscape Winter",
+    "NY"
+   ],
+   "players": null,
+   "rank": null,
+   "space": false
+  },
+  {
+   "id": "misc_2012_s_novym_godom",
+   "name": "2012 С Новым Годом!",
+   "cat": "misc",
+   "catName": "Прочие",
+   "file": "maps/misc_2012_s_novym_godom.json",
+   "preview": "maps/misc_2012_s_novym_godom.jpg",
+   "previewSpace": null,
+   "ok": true,
+   "props": 567,
+   "resolved": 1.0,
+   "spawns": 17,
+   "modes": [
+    "DM"
+   ],
+   "bonusRegions": 11,
+   "size": [
+    105,
+    105
+   ],
+   "libs": [
+    "Landscape Winter",
+    "NY"
+   ],
+   "players": null,
+   "rank": null,
+   "space": false
+  },
+  {
+   "id": "misc_map_arena_2",
+   "name": "map_arena_2",
+   "cat": "misc",
+   "catName": "Прочие",
+   "file": "maps/misc_map_arena_2.json",
+   "preview": "maps/misc_map_arena_2.jpg",
+   "previewSpace": null,
+   "ok": true,
+   "props": 620,
+   "resolved": 1.0,
+   "spawns": 19,
+   "modes": [
+    "DM",
+    "TDM",
+    "CTF"
+   ],
+   "bonusRegions": 7,
+   "size": [
+    125,
+    65
+   ],
+   "libs": [
+    "Landscape"
+   ],
+   "players": null,
+   "rank": null,
+   "space": false
+  },
+  {
+   "id": "misc_map_new_tribute",
+   "name": "map_new_tribute",
+   "cat": "misc",
+   "catName": "Прочие",
+   "file": "maps/misc_map_new_tribute.json",
+   "preview": "maps/misc_map_new_tribute.jpg",
+   "previewSpace": null,
+   "ok": true,
+   "props": 1369,
+   "resolved": 1.0,
+   "spawns": 54,
+   "modes": [
+    "DM",
+    "TDM",
+    "CTF"
+   ],
+   "bonusRegions": 11,
+   "size": [
+    170,
+    188
+   ],
+   "libs": [
+    "Buildings v1",
+    "Complex Build v1",
+    "Elements v1",
+    "Land v1"
+   ],
+   "players": null,
+   "rank": null,
+   "space": false
+  },
+  {
+   "id": "misc_vokzal_zima",
+   "name": "Вокзал (зима)",
+   "cat": "misc",
+   "catName": "Прочие",
+   "file": "maps/misc_vokzal_zima.json",
+   "preview": "maps/misc_vokzal_zima.jpg",
+   "previewSpace": null,
+   "ok": true,
+   "props": 706,
+   "resolved": 1.0,
+   "spawns": 29,
+   "modes": [
+    "DM",
+    "TDM",
+    "CTF"
+   ],
+   "bonusRegions": 12,
+   "size": [
+    232,
+    105
+   ],
+   "libs": [
+    "Builds Winter",
+    "Landscape Winter"
+   ],
+   "players": null,
+   "rank": null,
+   "space": false
+  },
+  {
+   "id": "misc_vokzal_leto",
+   "name": "Вокзал (лето)",
+   "cat": "misc",
+   "catName": "Прочие",
+   "file": "maps/misc_vokzal_leto.json",
+   "preview": "maps/misc_vokzal_leto.jpg",
+   "previewSpace": null,
+   "ok": true,
+   "props": 706,
+   "resolved": 1.0,
+   "spawns": 29,
+   "modes": [
+    "DM",
+    "TDM",
+    "CTF"
+   ],
+   "bonusRegions": 12,
+   "size": [
+    232,
+    105
+   ],
+   "libs": [
+    "Builds",
+    "Landscape"
+   ],
+   "players": null,
+   "rank": null,
+   "space": false
+  },
+  {
+   "id": "misc_karusel",
+   "name": "Карусель",
+   "cat": "misc",
+   "catName": "Прочие",
+   "file": "maps/misc_karusel.json",
+   "preview": "maps/misc_karusel.jpg",
+   "previewSpace": null,
+   "ok": true,
+   "props": 770,
+   "resolved": 1.0,
+   "spawns": 18,
+   "modes": [
+    "DM",
+    "TDM"
+   ],
+   "bonusRegions": 0,
+   "size": [
+    125,
+    125
+   ],
+   "libs": [
+    "Elements v1",
+    "Land v1"
+   ],
+   "players": null,
+   "rank": null,
+   "space": false
+  },
+  {
+   "id": "winter_2042",
+   "name": "2042",
+   "cat": "winter",
+   "catName": "Зима",
+   "file": "maps/winter_2042.json",
+   "preview": "maps/winter_2042.jpg",
+   "previewSpace": null,
+   "ok": true,
+   "props": 1438,
+   "resolved": 1.0,
+   "spawns": 66,
+   "modes": [
+    "DM",
+    "TDM",
+    "CTF"
+   ],
+   "bonusRegions": 30,
+   "size": [
+    155,
+    200
+   ],
+   "libs": [
+    "Buildings v1 Winter",
+    "Elements v1 Winter",
+    "Land v1 Winter"
+   ],
+   "players": 20,
+   "rank": "Мастер-капрал",
+   "space": false
+  },
+  {
+   "id": "winter_arena",
+   "name": "Арена",
+   "cat": "winter",
+   "catName": "Зима",
+   "file": "maps/winter_arena.json",
+   "preview": "maps/winter_arena.jpg",
+   "previewSpace": null,
+   "ok": true,
+   "props": 250,
+   "resolved": 1.0,
+   "spawns": 38,
+   "modes": [
+    "DM",
+    "TDM"
+   ],
+   "bonusRegions": 10,
+   "size": [
+    80,
+    80
+   ],
+   "libs": [
+    "Elements v1 Winter",
+    "Land v1 Winter"
+   ],
+   "players": 10,
+   "rank": "Уорэнт-офицер 1",
+   "space": false
+  },
+  {
+   "id": "winter_atra_ii",
+   "name": "Атра II",
+   "cat": "winter",
+   "catName": "Зима",
+   "file": "maps/winter_atra_ii.json",
+   "preview": "maps/winter_atra_ii.jpg",
+   "previewSpace": null,
+   "ok": true,
+   "props": 405,
+   "resolved": 1.0,
+   "spawns": 32,
+   "modes": [
+    "DM",
+    "TDM",
+    "CTF"
+   ],
+   "bonusRegions": 5,
+   "size": [
+    132,
+    65
+   ],
+   "libs": [
+    "Elements v1 Winter",
+    "Land v1 Winter"
+   ],
+   "players": 6,
+   "rank": "Мастер-капрал",
+   "space": false
+  },
+  {
+   "id": "winter_atra",
+   "name": "Атра",
+   "cat": "winter",
+   "catName": "Зима",
+   "file": "maps/winter_atra.json",
+   "preview": "maps/winter_atra.jpg",
+   "previewSpace": null,
+   "ok": true,
+   "props": 230,
+   "resolved": 1.0,
+   "spawns": 28,
+   "modes": [
+    "DM",
+    "TDM",
+    "CTF"
+   ],
+   "bonusRegions": 3,
+   "size": [
+    130,
+    45
+   ],
+   "libs": [
+    "Elements v1 Winter",
+    "Land v1 Winter"
+   ],
+   "players": 6,
+   "rank": "Мастер-капрал",
+   "space": false
+  },
+  {
+   "id": "winter_barda",
+   "name": "Барда",
+   "cat": "winter",
+   "catName": "Зима",
+   "file": "maps/winter_barda.json",
+   "preview": "maps/winter_barda.jpg",
+   "previewSpace": null,
+   "ok": true,
+   "props": 1107,
+   "resolved": 1.0,
+   "spawns": 62,
+   "modes": [
+    "DM",
+    "TDM",
+    "CTF"
+   ],
+   "bonusRegions": 19,
+   "size": [
+    188,
+    182
+   ],
+   "libs": [
+    "Builds Winter",
+    "Landscape Winter"
+   ],
+   "players": 16,
+   "rank": "Мастер-капрал",
+   "space": false
+  },
+  {
+   "id": "winter_berlin",
+   "name": "Берлин",
+   "cat": "winter",
+   "catName": "Зима",
+   "file": "maps/winter_berlin.json",
+   "preview": "maps/winter_berlin.jpg",
+   "previewSpace": null,
+   "ok": true,
+   "props": 3119,
+   "resolved": 1.0,
+   "spawns": 73,
+   "modes": [
+    "DM",
+    "TDM",
+    "CTF"
+   ],
+   "bonusRegions": 14,
+   "size": [
+    365,
+    270
+   ],
+   "libs": [
+    "Builds Winter",
+    "Landscape Winter"
+   ],
+   "players": 20,
+   "rank": "Мастер-капрал",
+   "space": false
+  },
+  {
+   "id": "winter_bobruysk",
+   "name": "Бобруйск",
+   "cat": "winter",
+   "catName": "Зима",
+   "file": "maps/winter_bobruysk.json",
+   "preview": "maps/winter_bobruysk.jpg",
+   "previewSpace": null,
+   "ok": true,
+   "props": 811,
+   "resolved": 1.0,
+   "spawns": 36,
+   "modes": [
+    "DM",
+    "TDM",
+    "CTF"
+   ],
+   "bonusRegions": 16,
+   "size": [
+    172,
+    175
+   ],
+   "libs": [
+    "Builds Winter",
+    "Landscape Winter"
+   ],
+   "players": 20,
+   "rank": "Мастер-капрал",
+   "space": false
+  },
+  {
+   "id": "winter_boynya",
+   "name": "Бойня",
+   "cat": "winter",
+   "catName": "Зима",
+   "file": "maps/winter_boynya.json",
+   "preview": "maps/winter_boynya.jpg",
+   "previewSpace": null,
+   "ok": true,
+   "props": 200,
+   "resolved": 1.0,
+   "spawns": 12,
+   "modes": [
+    "DM",
+    "TDM",
+    "CTF"
+   ],
+   "bonusRegions": 17,
+   "size": [
+    140,
+    170
+   ],
+   "libs": [
+    "Elements v1 Winter",
+    "Land v1 Winter"
+   ],
+   "players": 10,
+   "rank": "Младший лейтенант",
+   "space": false
+  },
+  {
+   "id": "winter_brest_ii",
+   "name": "Брест II",
+   "cat": "winter",
+   "catName": "Зима",
+   "file": "maps/winter_brest_ii.json",
+   "preview": "maps/winter_brest_ii.jpg",
+   "previewSpace": null,
+   "ok": true,
+   "props": 1887,
+   "resolved": 1.0,
+   "spawns": 48,
+   "modes": [
+    "DM",
+    "TDM",
+    "CTF"
+   ],
+   "bonusRegions": 23,
+   "size": [
+    200,
+    240
+   ],
+   "libs": [
+    "Builds Winter",
+    "Landscape Winter"
+   ],
+   "players": 20,
+   "rank": "Мастер-капрал",
+   "space": false
+  },
+  {
+   "id": "winter_brest",
+   "name": "Брест",
+   "cat": "winter",
+   "catName": "Зима",
+   "file": "maps/winter_brest.json",
+   "preview": "maps/winter_brest.jpg",
+   "previewSpace": null,
+   "ok": true,
+   "props": 1367,
+   "resolved": 1.0,
+   "spawns": 48,
+   "modes": [
+    "DM",
+    "TDM",
+    "CTF"
+   ],
+   "bonusRegions": 27,
+   "size": [
+    200,
+    250
+   ],
+   "libs": [
+    "Builds Winter",
+    "Landscape Winter"
+   ],
+   "players": 20,
+   "rank": "Мастер-капрал",
+   "space": false
+  },
+  {
+   "id": "winter_bumboks",
+   "name": "Бумбокс",
+   "cat": "winter",
+   "catName": "Зима",
+   "file": "maps/winter_bumboks.json",
+   "preview": "maps/winter_bumboks.jpg",
+   "previewSpace": null,
+   "ok": true,
+   "props": 339,
+   "resolved": 1.0,
+   "spawns": 35,
+   "modes": [
+    "DM",
+    "TDM",
+    "CTF"
+   ],
+   "bonusRegions": 7,
+   "size": [
+    110,
+    110
+   ],
+   "libs": [
+    "Builds Winter",
+    "Landscape Winter"
+   ],
+   "players": 8,
+   "rank": "Новобранец",
+   "space": false
+  },
+  {
+   "id": "winter_volna",
+   "name": "Волна",
+   "cat": "winter",
+   "catName": "Зима",
+   "file": "maps/winter_volna.json",
+   "preview": "maps/winter_volna.jpg",
+   "previewSpace": null,
+   "ok": true,
+   "props": 387,
+   "resolved": 1.0,
+   "spawns": 16,
+   "modes": [
+    "DM",
+    "TDM",
+    "CTF"
+   ],
+   "bonusRegions": 7,
+   "size": [
+    175,
+    55
+   ],
+   "libs": [
+    "Elements v1 Winter",
+    "Land v1 Winter"
+   ],
+   "players": 8,
+   "rank": "Младший лейтенант",
+   "space": false
+  },
+  {
+   "id": "winter_volfenshteyn",
+   "name": "Вольфенштейн",
+   "cat": "winter",
+   "catName": "Зима",
+   "file": "maps/winter_volfenshteyn.json",
+   "preview": "maps/winter_volfenshteyn.jpg",
+   "previewSpace": null,
+   "ok": true,
+   "props": 1286,
+   "resolved": 1.0,
+   "spawns": 48,
+   "modes": [
+    "DM",
+    "TDM",
+    "CTF"
+   ],
+   "bonusRegions": 23,
+   "size": [
+    260,
+    172
+   ],
+   "libs": [
+    "Builds Winter",
+    "Castle Winter",
+    "Landscape Winter"
+   ],
+   "players": null,
+   "rank": null,
+   "space": false
+  },
+  {
+   "id": "winter_garder",
+   "name": "Гардер",
+   "cat": "winter",
+   "catName": "Зима",
+   "file": "maps/winter_garder.json",
+   "preview": "maps/winter_garder.jpg",
+   "previewSpace": null,
+   "ok": true,
+   "props": 674,
+   "resolved": 1.0,
+   "spawns": 24,
+   "modes": [
+    "DM",
+    "TDM",
+    "CTF"
+   ],
+   "bonusRegions": 16,
+   "size": [
+    100,
+    102
+   ],
+   "libs": [
+    "Elements v1 Winter",
+    "Land v1 Winter"
+   ],
+   "players": 12,
+   "rank": "Мастер-капрал",
+   "space": false
+  },
+  {
+   "id": "winter_graviti",
+   "name": "Гравити",
+   "cat": "winter",
+   "catName": "Зима",
+   "file": "maps/winter_graviti.json",
+   "preview": "maps/winter_graviti.jpg",
+   "previewSpace": null,
+   "ok": true,
+   "props": 292,
+   "resolved": 1.0,
+   "spawns": 33,
+   "modes": [
+    "DM",
+    "TDM",
+    "CTF"
+   ],
+   "bonusRegions": 9,
+   "size": [
+    85,
+    98
+   ],
+   "libs": [
+    "Buildings v1 Winter",
+    "Elements v1 Winter"
+   ],
+   "players": 20,
+   "rank": "Мастер-капрал",
+   "space": false
+  },
+  {
+   "id": "winter_gubaha",
+   "name": "Губаха",
+   "cat": "winter",
+   "catName": "Зима",
+   "file": "maps/winter_gubaha.json",
+   "preview": "maps/winter_gubaha.jpg",
+   "previewSpace": null,
+   "ok": true,
+   "props": 1315,
+   "resolved": 1.0,
+   "spawns": 41,
+   "modes": [
+    "DM",
+    "TDM",
+    "CTF"
+   ],
+   "bonusRegions": 17,
+   "size": [
+    190,
+    190
+   ],
+   "libs": [
+    "Builds Winter",
+    "Landscape Winter"
+   ],
+   "players": 20,
+   "rank": "Мастер-капрал",
+   "space": false
+  },
+  {
+   "id": "winter_dolina",
+   "name": "Долина",
+   "cat": "winter",
+   "catName": "Зима",
+   "file": "maps/winter_dolina.json",
+   "preview": "maps/winter_dolina.jpg",
+   "previewSpace": null,
+   "ok": true,
+   "props": 559,
+   "resolved": 1.0,
+   "spawns": 20,
+   "modes": [
+    "DM",
+    "TDM",
+    "CTF"
+   ],
+   "bonusRegions": 12,
+   "size": [
+    70,
+    150
+   ],
+   "libs": [
+    "Elements v1 Winter",
+    "Land v1 Winter"
+   ],
+   "players": 10,
+   "rank": "Уорэнт-офицер 1",
+   "space": false
+  },
+  {
+   "id": "winter_dualiti",
+   "name": "Дуалити",
+   "cat": "winter",
+   "catName": "Зима",
+   "file": "maps/winter_dualiti.json",
+   "preview": "maps/winter_dualiti.jpg",
+   "previewSpace": null,
+   "ok": true,
+   "props": 332,
+   "resolved": 1.0,
+   "spawns": 30,
+   "modes": [
+    "DM",
+    "TDM",
+    "CTF"
+   ],
+   "bonusRegions": 8,
+   "size": [
+    70,
+    95
+   ],
+   "libs": [
+    "Buildings v1 Winter",
+    "Elements v1 Winter",
+    "Land v1 Winter"
+   ],
+   "players": 6,
+   "rank": "Младший лейтенант",
+   "space": false
+  },
+  {
+   "id": "winter_duel",
+   "name": "Дуэль",
+   "cat": "winter",
+   "catName": "Зима",
+   "file": "maps/winter_duel.json",
+   "preview": "maps/winter_duel.jpg",
+   "previewSpace": null,
+   "ok": true,
+   "props": 234,
+   "resolved": 1.0,
+   "spawns": 10,
+   "modes": [
+    "DM",
+    "TDM"
+   ],
+   "bonusRegions": 3,
+   "size": [
+    80,
+    65
+   ],
+   "libs": [
+    "Builds Winter",
+    "Landscape Winter"
+   ],
+   "players": 2,
+   "rank": "Младший лейтенант",
+   "space": false
+  },
+  {
+   "id": "winter_dyusseldorf",
+   "name": "Дюссельдорф",
+   "cat": "winter",
+   "catName": "Зима",
+   "file": "maps/winter_dyusseldorf.json",
+   "preview": "maps/winter_dyusseldorf.jpg",
+   "previewSpace": null,
+   "ok": true,
+   "props": 584,
+   "resolved": 1.0,
+   "spawns": 49,
+   "modes": [
+    "DM",
+    "TDM",
+    "CTF"
+   ],
+   "bonusRegions": 28,
+   "size": [
+    260,
+    320
+   ],
+   "libs": [
+    "Builds Winter",
+    "Landscape Winter"
+   ],
+   "players": 40,
+   "rank": "Мастер-капрал",
+   "space": false
+  },
+  {
+   "id": "winter_zhavoronki",
+   "name": "Жаворонки",
+   "cat": "winter",
+   "catName": "Зима",
+   "file": "maps/winter_zhavoronki.json",
+   "preview": "maps/winter_zhavoronki.jpg",
+   "previewSpace": null,
+   "ok": true,
+   "props": 1326,
+   "resolved": 1.0,
+   "spawns": 33,
+   "modes": [
+    "DM",
+    "TDM",
+    "CTF"
+   ],
+   "bonusRegions": 21,
+   "size": [
+    182,
+    265
+   ],
+   "libs": [
+    "Builds Winter",
+    "Landscape Winter"
+   ],
+   "players": 16,
+   "rank": "Мастер-капрал",
+   "space": false
+  },
+  {
+   "id": "winter_zona",
+   "name": "Зона",
+   "cat": "winter",
+   "catName": "Зима",
+   "file": "maps/winter_zona.json",
+   "preview": "maps/winter_zona.jpg",
+   "previewSpace": null,
+   "ok": true,
+   "props": 494,
+   "resolved": 1.0,
+   "spawns": 22,
+   "modes": [
+    "DM",
+    "TDM",
+    "CTF"
+   ],
+   "bonusRegions": 11,
+   "size": [
+    120,
+    90
+   ],
+   "libs": [
+    "Buildings v1 Winter",
+    "Elements v1 Winter",
+    "Land v1 Winter"
+   ],
+   "players": 12,
+   "rank": "Младший лейтенант",
+   "space": false
+  },
+  {
+   "id": "winter_kanon",
+   "name": "Каньон",
+   "cat": "winter",
+   "catName": "Зима",
+   "file": "maps/winter_kanon.json",
+   "preview": "maps/winter_kanon.jpg",
+   "previewSpace": null,
+   "ok": true,
+   "props": 904,
+   "resolved": 1.0,
+   "spawns": 60,
+   "modes": [
+    "DM",
+    "TDM",
+    "CTF"
+   ],
+   "bonusRegions": 15,
+   "size": [
+    140,
+    120
+   ],
+   "libs": [
+    "Buildings v1 Winter",
+    "Complex Build v1",
+    "Elements v1 Winter",
+    "Land v1 Winter"
+   ],
+   "players": 12,
+   "rank": "Первый сержант",
+   "space": false
+  },
+  {
+   "id": "winter_kolhoz",
+   "name": "Колхоз",
+   "cat": "winter",
+   "catName": "Зима",
+   "file": "maps/winter_kolhoz.json",
+   "preview": "maps/winter_kolhoz.jpg",
+   "previewSpace": null,
+   "ok": true,
+   "props": 720,
+   "resolved": 1.0,
+   "spawns": 55,
+   "modes": [
+    "DM",
+    "TDM",
+    "CTF"
+   ],
+   "bonusRegions": 13,
+   "size": [
+    298,
+    128
+   ],
+   "libs": [
+    "Builds Winter",
+    "Landscape Winter"
+   ],
+   "players": 14,
+   "rank": "Мастер-капрал",
+   "space": false
+  },
+  {
+   "id": "winter_kungur",
+   "name": "Кунгур",
+   "cat": "winter",
+   "catName": "Зима",
+   "file": "maps/winter_kungur.json",
+   "preview": "maps/winter_kungur.jpg",
+   "previewSpace": null,
+   "ok": true,
+   "props": 1870,
+   "resolved": 1.0,
+   "spawns": 66,
+   "modes": [
+    "DM",
+    "TDM",
+    "CTF"
+   ],
+   "bonusRegions": 25,
+   "size": [
+    220,
+    245
+   ],
+   "libs": [
+    "Builds Winter",
+    "Landscape Winter"
+   ],
+   "players": 20,
+   "rank": "Мастер-капрал",
+   "space": false
+  },
+  {
+   "id": "winter_kurazh",
+   "name": "Кураж",
+   "cat": "winter",
+   "catName": "Зима",
+   "file": "maps/winter_kurazh.json",
+   "preview": "maps/winter_kurazh.jpg",
+   "previewSpace": null,
+   "ok": true,
+   "props": 711,
+   "resolved": 1.0,
+   "spawns": 44,
+   "modes": [
+    "DM",
+    "TDM",
+    "CTF"
+   ],
+   "bonusRegions": 14,
+   "size": [
+    125,
+    115
+   ],
+   "libs": [
+    "Buildings v1 Winter",
+    "Elements v1 Winter",
+    "Land v1 Winter"
+   ],
+   "players": 12,
+   "rank": "Мастер-капрал",
+   "space": false
+  },
+  {
+   "id": "winter_lager",
+   "name": "Лагерь",
+   "cat": "winter",
+   "catName": "Зима",
+   "file": "maps/winter_lager.json",
+   "preview": "maps/winter_lager.jpg",
+   "previewSpace": null,
+   "ok": true,
+   "props": 490,
+   "resolved": 1.0,
+   "spawns": 53,
+   "modes": [
+    "DM",
+    "TDM"
+   ],
+   "bonusRegions": 17,
+   "size": [
+    125,
+    82
+   ],
+   "libs": [
+    "Buildings v1 Winter",
+    "Elements v1 Winter",
+    "Land v1 Winter"
+   ],
+   "players": 16,
+   "rank": "Сержант",
+   "space": false
+  },
+  {
+   "id": "winter_magadan",
+   "name": "Магадан",
+   "cat": "winter",
+   "catName": "Зима",
+   "file": "maps/winter_magadan.json",
+   "preview": "maps/winter_magadan.jpg",
+   "previewSpace": null,
+   "ok": true,
+   "props": 300,
+   "resolved": 1.0,
+   "spawns": 31,
+   "modes": [
+    "DM",
+    "TDM",
+    "CTF"
+   ],
+   "bonusRegions": 15,
+   "size": [
+    110,
+    110
+   ],
+   "libs": [
+    "Builds Winter",
+    "Landscape Winter"
+   ],
+   "players": 8,
+   "rank": "Младший лейтенант",
+   "space": false
+  },
+  {
+   "id": "winter_magistral",
+   "name": "Магистраль",
+   "cat": "winter",
+   "catName": "Зима",
+   "file": "maps/winter_magistral.json",
+   "preview": "maps/winter_magistral.jpg",
+   "previewSpace": null,
+   "ok": true,
+   "props": 1514,
+   "resolved": 1.0,
+   "spawns": 54,
+   "modes": [
+    "DM",
+    "TDM",
+    "CTF"
+   ],
+   "bonusRegions": 26,
+   "size": [
+    222,
+    245
+   ],
+   "libs": [
+    "Builds Winter",
+    "Landscape Winter"
+   ],
+   "players": 20,
+   "rank": "Мастер-капрал",
+   "space": false
+  },
+  {
+   "id": "winter_molotov",
+   "name": "Молотов",
+   "cat": "winter",
+   "catName": "Зима",
+   "file": "maps/winter_molotov.json",
+   "preview": "maps/winter_molotov.jpg",
+   "previewSpace": null,
+   "ok": true,
+   "props": 819,
+   "resolved": 1.0,
+   "spawns": 57,
+   "modes": [
+    "DM",
+    "TDM",
+    "CTF"
+   ],
+   "bonusRegions": 15,
+   "size": [
+    165,
+    145
+   ],
+   "libs": [
+    "Builds Winter",
+    "Landscape Winter"
+   ],
+   "players": 10,
+   "rank": "Мастер-капрал",
+   "space": false
+  },
+  {
+   "id": "winter_monte-karlo",
+   "name": "Монте-Карло",
+   "cat": "winter",
+   "catName": "Зима",
+   "file": "maps/winter_monte-karlo.json",
+   "preview": "maps/winter_monte-karlo.jpg",
+   "previewSpace": null,
+   "ok": true,
+   "props": 947,
+   "resolved": 1.0,
+   "spawns": 33,
+   "modes": [
+    "DM",
+    "TDM",
+    "CTF"
+   ],
+   "bonusRegions": 15,
+   "size": [
+    215,
+    150
+   ],
+   "libs": [
+    "Builds Winter",
+    "Landscape Winter"
+   ],
+   "players": 20,
+   "rank": "Мастер-сержант",
+   "space": false
+  },
+  {
+   "id": "winter_mostik",
+   "name": "Мостик",
+   "cat": "winter",
+   "catName": "Зима",
+   "file": "maps/winter_mostik.json",
+   "preview": "maps/winter_mostik.jpg",
+   "previewSpace": null,
+   "ok": true,
+   "props": 477,
+   "resolved": 1.0,
+   "spawns": 20,
+   "modes": [
+    "DM",
+    "TDM",
+    "CTF"
+   ],
+   "bonusRegions": 8,
+   "size": [
+    140,
+    100
+   ],
+   "libs": [
+    "Builds Winter",
+    "Landscape Winter"
+   ],
+   "players": 8,
+   "rank": "Новобранец",
+   "space": false
+  },
+  {
+   "id": "winter_mosty",
+   "name": "Мосты",
+   "cat": "winter",
+   "catName": "Зима",
+   "file": "maps/winter_mosty.json",
+   "preview": "maps/winter_mosty.jpg",
+   "previewSpace": null,
+   "ok": true,
+   "props": 1312,
+   "resolved": 1.0,
+   "spawns": 45,
+   "modes": [
+    "DM",
+    "TDM",
+    "CTF"
+   ],
+   "bonusRegions": 22,
+   "size": [
+    200,
+    200
+   ],
+   "libs": [
+    "Builds Winter",
+    "Landscape Winter"
+   ],
+   "players": 16,
+   "rank": "Мастер-капрал",
+   "space": false
+  },
+  {
+   "id": "winter_novel",
+   "name": "Новэл",
+   "cat": "winter",
+   "catName": "Зима",
+   "file": "maps/winter_novel.json",
+   "preview": "maps/winter_novel.jpg",
+   "previewSpace": null,
+   "ok": true,
+   "props": 1320,
+   "resolved": 1.0,
+   "spawns": 21,
+   "modes": [
+    "DM",
+    "TDM",
+    "CTF"
+   ],
+   "bonusRegions": 8,
+   "size": [
+    160,
+    200
+   ],
+   "libs": [
+    "Buildings v1 Winter",
+    "Complex Build v1 Winter",
+    "Elements v1 Winter",
+    "Land v1 Winter"
+   ],
+   "players": 20,
+   "rank": "Мастер-капрал",
+   "space": false
+  },
+  {
+   "id": "winter_ovrag",
+   "name": "Овраг",
+   "cat": "winter",
+   "catName": "Зима",
+   "file": "maps/winter_ovrag.json",
+   "preview": "maps/winter_ovrag.jpg",
+   "previewSpace": null,
+   "ok": true,
+   "props": 283,
+   "resolved": 1.0,
+   "spawns": 22,
+   "modes": [
+    "DM",
+    "TDM",
+    "CTF"
+   ],
+   "bonusRegions": 7,
+   "size": [
+    115,
+    50
+   ],
+   "libs": [
+    "Buildings v1 Winter",
+    "Elements v1 Winter",
+    "Land v1 Winter"
+   ],
+   "players": 8,
+   "rank": "Младший лейтенант",
+   "space": false
+  },
+  {
+   "id": "winter_osa",
+   "name": "Оса",
+   "cat": "winter",
+   "catName": "Зима",
+   "file": "maps/winter_osa.json",
+   "preview": "maps/winter_osa.jpg",
+   "previewSpace": null,
+   "ok": true,
+   "props": 1524,
+   "resolved": 1.0,
+   "spawns": 72,
+   "modes": [
+    "DM",
+    "TDM",
+    "CTF"
+   ],
+   "bonusRegions": 28,
+   "size": [
+    228,
+    228
+   ],
+   "libs": [
+    "Builds Winter",
+    "Landscape Winter"
+   ],
+   "players": 20,
+   "rank": "Мастер-капрал",
+   "space": false
+  },
+  {
+   "id": "winter_osada",
+   "name": "Осада",
+   "cat": "winter",
+   "catName": "Зима",
+   "file": "maps/winter_osada.json",
+   "preview": "maps/winter_osada.jpg",
+   "previewSpace": null,
+   "ok": true,
+   "props": 1063,
+   "resolved": 1.0,
+   "spawns": 40,
+   "modes": [
+    "DM",
+    "TDM",
+    "CTF"
+   ],
+   "bonusRegions": 19,
+   "size": [
+    245,
+    230
+   ],
+   "libs": [
+    "Builds Winter",
+    "Landscape Winter"
+   ],
+   "players": 20,
+   "rank": "Мастер-капрал",
+   "space": false
+  },
+  {
+   "id": "winter_ostrov",
+   "name": "Остров",
+   "cat": "winter",
+   "catName": "Зима",
+   "file": "maps/winter_ostrov.json",
+   "preview": "maps/winter_ostrov.jpg",
+   "previewSpace": null,
+   "ok": true,
+   "props": 94,
+   "resolved": 1.0,
+   "spawns": 34,
+   "modes": [
+    "DM",
+    "TDM",
+    "CTF"
+   ],
+   "bonusRegions": 5,
+   "size": [
+    50,
+    50
+   ],
+   "libs": [
+    "Buildings v1 Winter",
+    "Land v1 Winter"
+   ],
+   "players": 6,
+   "rank": "Младший лейтенант",
+   "space": false
+  },
+  {
+   "id": "winter_paluba-9",
+   "name": "Палуба-9",
+   "cat": "winter",
+   "catName": "Зима",
+   "file": "maps/winter_paluba-9.json",
+   "preview": "maps/winter_paluba-9.jpg",
+   "previewSpace": null,
+   "ok": true,
+   "props": 416,
+   "resolved": 1.0,
+   "spawns": 49,
+   "modes": [
+    "DM",
+    "TDM",
+    "CTF"
+   ],
+   "bonusRegions": 14,
+   "size": [
+    105,
+    65
+   ],
+   "libs": [
+    "Buildings v1 Winter",
+    "Complex Build v1 Winter",
+    "Elements v1 Winter",
+    "Land v1 Winter"
+   ],
+   "players": 8,
+   "rank": "Младший лейтенант",
+   "space": false
+  },
+  {
+   "id": "winter_parma",
+   "name": "Парма",
+   "cat": "winter",
+   "catName": "Зима",
+   "file": "maps/winter_parma.json",
+   "preview": "maps/winter_parma.jpg",
+   "previewSpace": null,
+   "ok": true,
+   "props": 1004,
+   "resolved": 1.0,
+   "spawns": 61,
+   "modes": [
+    "DM",
+    "TDM",
+    "CTF"
+   ],
+   "bonusRegions": 20,
+   "size": [
+    150,
+    205
+   ],
+   "libs": [
+    "Builds Winter",
+    "Landscape Winter"
+   ],
+   "players": 16,
+   "rank": "Мастер-капрал",
+   "space": false
+  },
+  {
+   "id": "winter_pereval",
+   "name": "Перевал",
+   "cat": "winter",
+   "catName": "Зима",
+   "file": "maps/winter_pereval.json",
+   "preview": "maps/winter_pereval.jpg",
+   "previewSpace": null,
+   "ok": true,
+   "props": 660,
+   "resolved": 1.0,
+   "spawns": 27,
+   "modes": [
+    "DM",
+    "TDM",
+    "CTF"
+   ],
+   "bonusRegions": 14,
+   "size": [
+    100,
+    160
+   ],
+   "libs": [
+    "Buildings v1 Winter",
+    "Elements v1 Winter",
+    "Land v1 Winter"
+   ],
+   "players": 10,
+   "rank": "Мастер-капрал",
+   "space": false
+  },
+  {
+   "id": "winter_perekrestok",
+   "name": "Перекрёсток",
+   "cat": "winter",
+   "catName": "Зима",
+   "file": "maps/winter_perekrestok.json",
+   "preview": "maps/winter_perekrestok.jpg",
+   "previewSpace": null,
+   "ok": true,
+   "props": 652,
+   "resolved": 1.0,
+   "spawns": 22,
+   "modes": [
+    "DM",
+    "TDM",
+    "CTF"
+   ],
+   "bonusRegions": 8,
+   "size": [
+    135,
+    125
+   ],
+   "libs": [
+    "Builds Winter",
+    "Landscape Winter"
+   ],
+   "players": 10,
+   "rank": "Мастер-капрал",
+   "space": false
+  },
+  {
+   "id": "winter_pesochnica",
+   "name": "Песочница",
+   "cat": "winter",
+   "catName": "Зима",
+   "file": "maps/winter_pesochnica.json",
+   "preview": "maps/winter_pesochnica.jpg",
+   "previewSpace": null,
+   "ok": true,
+   "props": 661,
+   "resolved": 1.0,
+   "spawns": 61,
+   "modes": [
+    "DM",
+    "TDM",
+    "CTF"
+   ],
+   "bonusRegions": 19,
+   "size": [
+    125,
+    125
+   ],
+   "libs": [
+    "Builds Winter",
+    "Landscape Winter"
+   ],
+   "players": 8,
+   "rank": "Новобранец",
+   "space": false
+  },
+  {
+   "id": "winter_ping-pong",
+   "name": "Пинг-Понг",
+   "cat": "winter",
+   "catName": "Зима",
+   "file": "maps/winter_ping-pong.json",
+   "preview": "maps/winter_ping-pong.jpg",
+   "previewSpace": null,
+   "ok": true,
+   "props": 151,
+   "resolved": 1.0,
+   "spawns": 12,
+   "modes": [
+    "DM",
+    "TDM",
+    "CTF"
+   ],
+   "bonusRegions": 7,
+   "size": [
+    60,
+    40
+   ],
+   "libs": [
+    "Elements v1 Winter",
+    "Land v1 Winter"
+   ],
+   "players": 6,
+   "rank": "Младший лейтенант",
+   "space": false
+  },
+  {
+   "id": "winter_plato_ii",
+   "name": "Плато II",
+   "cat": "winter",
+   "catName": "Зима",
+   "file": "maps/winter_plato_ii.json",
+   "preview": "maps/winter_plato_ii.jpg",
+   "previewSpace": null,
+   "ok": true,
+   "props": 940,
+   "resolved": 1.0,
+   "spawns": 25,
+   "modes": [
+    "DM",
+    "TDM",
+    "CTF"
+   ],
+   "bonusRegions": 10,
+   "size": [
+    200,
+    140
+   ],
+   "libs": [
+    "Buildings v1 Winter",
+    "Complex Build v1 Winter",
+    "Elements v1 Winter",
+    "Land v1 Winter"
+   ],
+   "players": 14,
+   "rank": "Уорэнт-офицер 2",
+   "space": false
+  },
+  {
+   "id": "winter_plato",
+   "name": "Плато",
+   "cat": "winter",
+   "catName": "Зима",
+   "file": "maps/winter_plato.json",
+   "preview": "maps/winter_plato.jpg",
+   "previewSpace": null,
+   "ok": true,
+   "props": 806,
+   "resolved": 1.0,
+   "spawns": 29,
+   "modes": [
+    "DM",
+    "TDM",
+    "CTF"
+   ],
+   "bonusRegions": 13,
+   "size": [
+    190,
+    135
+   ],
+   "libs": [
+    "Buildings v1 Winter",
+    "Elements v1 Winter",
+    "Land v1 Winter"
+   ],
+   "players": 14,
+   "rank": "Уорэнт-офицер 2",
+   "space": false
+  },
+  {
+   "id": "winter_podzemka",
+   "name": "Подземка",
+   "cat": "winter",
+   "catName": "Зима",
+   "file": "maps/winter_podzemka.json",
+   "preview": "maps/winter_podzemka.jpg",
+   "previewSpace": null,
+   "ok": true,
+   "props": 1969,
+   "resolved": 1.0,
+   "spawns": 46,
+   "modes": [
+    "DM",
+    "TDM",
+    "CTF"
+   ],
+   "bonusRegions": 14,
+   "size": [
+    135,
+    145
+   ],
+   "libs": [
+    "Buildings v1 Winter",
+    "Complex Build v1 Winter",
+    "Elements v1 Winter",
+    "Land v1 Winter"
+   ],
+   "players": 24,
+   "rank": "Уорэнт-офицер 1",
+   "space": false
+  },
+  {
+   "id": "winter_poligon",
+   "name": "Полигон",
+   "cat": "winter",
+   "catName": "Зима",
+   "file": "maps/winter_poligon.json",
+   "preview": "maps/winter_poligon.jpg",
+   "previewSpace": null,
+   "ok": true,
+   "props": 821,
+   "resolved": 1.0,
+   "spawns": 35,
+   "modes": [
+    "DM",
+    "TDM",
+    "CTF"
+   ],
+   "bonusRegions": 13,
+   "size": [
+    168,
+    95
+   ],
+   "libs": [
+    "Buildings v1 Winter",
+    "Complex Build v1 Winter",
+    "Elements v1 Winter",
+    "Land v1 Winter"
+   ],
+   "players": 16,
+   "rank": "Мастер-капрал",
+   "space": false
+  },
+  {
+   "id": "winter_promzona",
+   "name": "Промзона",
+   "cat": "winter",
+   "catName": "Зима",
+   "file": "maps/winter_promzona.json",
+   "preview": "maps/winter_promzona.jpg",
+   "previewSpace": null,
+   "ok": true,
+   "props": 1538,
+   "resolved": 1.0,
+   "spawns": 41,
+   "modes": [
+    "DM",
+    "TDM",
+    "CTF"
+   ],
+   "bonusRegions": 23,
+   "size": [
+    160,
+    175
+   ],
+   "libs": [
+    "Buildings v1 Winter",
+    "Complex Build v1 Winter",
+    "Elements v1 Winter",
+    "Land v1 Winter"
+   ],
+   "players": 20,
+   "rank": "Мастер-капрал",
+   "space": false
+  },
+  {
+   "id": "winter_prostor",
+   "name": "Простор",
+   "cat": "winter",
+   "catName": "Зима",
+   "file": "maps/winter_prostor.json",
+   "preview": "maps/winter_prostor.jpg",
+   "previewSpace": null,
+   "ok": true,
+   "props": 2221,
+   "resolved": 1.0,
+   "spawns": 48,
+   "modes": [
+    "DM",
+    "TDM",
+    "CTF"
+   ],
+   "bonusRegions": 24,
+   "size": [
+    165,
+    255
+   ],
+   "libs": [
+    "Elements v1 Winter",
+    "Land v1 Winter"
+   ],
+   "players": 20,
+   "rank": "Штаб-сержант",
+   "space": false
+  },
+  {
+   "id": "winter_protivostoyanie",
+   "name": "Противостояние",
+   "cat": "winter",
+   "catName": "Зима",
+   "file": "maps/winter_protivostoyanie.json",
+   "preview": "maps/winter_protivostoyanie.jpg",
+   "previewSpace": null,
+   "ok": true,
+   "props": 861,
+   "resolved": 1.0,
+   "spawns": 49,
+   "modes": [
+    "DM",
+    "TDM",
+    "CTF"
+   ],
+   "bonusRegions": 21,
+   "size": [
+    75,
+    170
+   ],
+   "libs": [
+    "Buildings v1 Winter",
+    "Complex Build v1 Winter",
+    "Elements v1 Winter",
+    "Land v1 Winter"
+   ],
+   "players": 24,
+   "rank": "Мастер-сержант",
+   "space": false
+  },
+  {
+   "id": "winter_red_alert",
+   "name": "Ред Алерт",
+   "cat": "winter",
+   "catName": "Зима",
+   "file": "maps/winter_red_alert.json",
+   "preview": "maps/winter_red_alert.jpg",
+   "previewSpace": null,
+   "ok": true,
+   "props": 1068,
+   "resolved": 1.0,
+   "spawns": 53,
+   "modes": [
+    "DM",
+    "TDM",
+    "CTF"
+   ],
+   "bonusRegions": 33,
+   "size": [
+    205,
+    190
+   ],
+   "libs": [
+    "Builds Winter",
+    "Landscape Winter"
+   ],
+   "players": 16,
+   "rank": "Мастер-капрал",
+   "space": false
+  },
+  {
+   "id": "winter_sandal",
+   "name": "Сандал",
+   "cat": "winter",
+   "catName": "Зима",
+   "file": "maps/winter_sandal.json",
+   "preview": "maps/winter_sandal.jpg",
+   "previewSpace": null,
+   "ok": true,
+   "props": 577,
+   "resolved": 1.0,
+   "spawns": 60,
+   "modes": [
+    "DM",
+    "TDM",
+    "CTF"
+   ],
+   "bonusRegions": 17,
+   "size": [
+    135,
+    130
+   ],
+   "libs": [
+    "Builds Winter",
+    "Landscape Winter"
+   ],
+   "players": 10,
+   "rank": "Новобранец",
+   "space": false
+  },
+  {
+   "id": "winter_serpuhov",
+   "name": "Серпухов",
+   "cat": "winter",
+   "catName": "Зима",
+   "file": "maps/winter_serpuhov.json",
+   "preview": "maps/winter_serpuhov.jpg",
+   "previewSpace": null,
+   "ok": true,
+   "props": 1228,
+   "resolved": 1.0,
+   "spawns": 51,
+   "modes": [
+    "DM",
+    "TDM",
+    "CTF"
+   ],
+   "bonusRegions": 16,
+   "size": [
+    182,
+    282
+   ],
+   "libs": [
+    "Builds Winter",
+    "Landscape Winter"
+   ],
+   "players": 20,
+   "rank": "Мастер-капрал",
+   "space": false
+  },
+  {
+   "id": "winter_solikamsk",
+   "name": "Соликамск",
+   "cat": "winter",
+   "catName": "Зима",
+   "file": "maps/winter_solikamsk.json",
+   "preview": "maps/winter_solikamsk.jpg",
+   "previewSpace": null,
+   "ok": true,
+   "props": 1514,
+   "resolved": 1.0,
+   "spawns": 65,
+   "modes": [
+    "DM",
+    "TDM",
+    "CTF"
+   ],
+   "bonusRegions": 24,
+   "size": [
+    228,
+    198
+   ],
+   "libs": [
+    "Builds Winter",
+    "Landscape Winter"
+   ],
+   "players": 16,
+   "rank": "Мастер-капрал",
+   "space": false
+  },
+  {
+   "id": "winter_stadion",
+   "name": "Стадион",
+   "cat": "winter",
+   "catName": "Зима",
+   "file": "maps/winter_stadion.json",
+   "preview": "maps/winter_stadion.jpg",
+   "previewSpace": null,
+   "ok": true,
+   "props": 2519,
+   "resolved": 1.0,
+   "spawns": 46,
+   "modes": [
+    "DM",
+    "TDM",
+    "CTF"
+   ],
+   "bonusRegions": 11,
+   "size": [
+    195,
+    170
+   ],
+   "libs": [
+    "Elements v1 Winter",
+    "Land v1 Winter"
+   ],
+   "players": 20,
+   "rank": "Сержант",
+   "space": false
+  },
+  {
+   "id": "winter_stanciya",
+   "name": "Станция",
+   "cat": "winter",
+   "catName": "Зима",
+   "file": "maps/winter_stanciya.json",
+   "preview": "maps/winter_stanciya.jpg",
+   "previewSpace": null,
+   "ok": true,
+   "props": 564,
+   "resolved": 1.0,
+   "spawns": 55,
+   "modes": [
+    "DM",
+    "TDM",
+    "CTF"
+   ],
+   "bonusRegions": 15,
+   "size": [
+    125,
+    110
+   ],
+   "libs": [
+    "Buildings v1 Winter",
+    "Elements v1 Winter",
+    "Land v1 Winter"
+   ],
+   "players": 16,
+   "rank": "Мастер-капрал",
+   "space": false
+  },
+  {
+   "id": "winter_tishina_ii",
+   "name": "Тишина II",
+   "cat": "winter",
+   "catName": "Зима",
+   "file": "maps/winter_tishina_ii.json",
+   "preview": "maps/winter_tishina_ii.jpg",
+   "previewSpace": null,
+   "ok": true,
+   "props": 845,
+   "resolved": 1.0,
+   "spawns": 24,
+   "modes": [
+    "DM",
+    "TDM",
+    "CTF"
+   ],
+   "bonusRegions": 14,
+   "size": [
+    135,
+    110
+   ],
+   "libs": [
+    "Buildings v1 Winter",
+    "Complex Build v1 Winter",
+    "Elements v1 Winter",
+    "Land v1 Winter"
+   ],
+   "players": 20,
+   "rank": "Мастер-капрал",
+   "space": false
+  },
+  {
+   "id": "winter_tishina",
+   "name": "Тишина",
+   "cat": "winter",
+   "catName": "Зима",
+   "file": "maps/winter_tishina.json",
+   "preview": "maps/winter_tishina.jpg",
+   "previewSpace": null,
+   "ok": true,
+   "props": 762,
+   "resolved": 1.0,
+   "spawns": 23,
+   "modes": [
+    "DM",
+    "TDM",
+    "CTF"
+   ],
+   "bonusRegions": 12,
+   "size": [
+    130,
+    110
+   ],
+   "libs": [
+    "Buildings v1 Winter",
+    "Complex Build v1 Winter",
+    "Elements v1 Winter",
+    "Land v1 Winter"
+   ],
+   "players": 20,
+   "rank": "Мастер-капрал",
+   "space": false
+  },
+  {
+   "id": "winter_trek",
+   "name": "Трек",
+   "cat": "winter",
+   "catName": "Зима",
+   "file": "maps/winter_trek.json",
+   "preview": "maps/winter_trek.jpg",
+   "previewSpace": null,
+   "ok": true,
+   "props": 2235,
+   "resolved": 1.0,
+   "spawns": 58,
+   "modes": [
+    "DM",
+    "TDM",
+    "CTF"
+   ],
+   "bonusRegions": 27,
+   "size": [
+    242,
+    315
+   ],
+   "libs": [
+    "Builds Winter",
+    "Landscape Winter"
+   ],
+   "players": 10,
+   "rank": "Мастер-сержант",
+   "space": false
+  },
+  {
+   "id": "winter_tribyut",
+   "name": "Трибьют",
+   "cat": "winter",
+   "catName": "Зима",
+   "file": "maps/winter_tribyut.json",
+   "preview": "maps/winter_tribyut.jpg",
+   "previewSpace": null,
+   "ok": true,
+   "props": 854,
+   "resolved": 1.0,
+   "spawns": 54,
+   "modes": [
+    "DM",
+    "TDM",
+    "CTF"
+   ],
+   "bonusRegions": 11,
+   "size": [
+    170,
+    188
+   ],
+   "libs": [
+    "Builds Winter",
+    "Landscape Winter"
+   ],
+   "players": 16,
+   "rank": "Мастер-капрал",
+   "space": false
+  },
+  {
+   "id": "winter_templ",
+   "name": "Тэмпл",
+   "cat": "winter",
+   "catName": "Зима",
+   "file": "maps/winter_templ.json",
+   "preview": "maps/winter_templ.jpg",
+   "previewSpace": null,
+   "ok": true,
+   "props": 2388,
+   "resolved": 1.0,
+   "spawns": 58,
+   "modes": [
+    "DM",
+    "TDM",
+    "CTF"
+   ],
+   "bonusRegions": 27,
+   "size": [
+    340,
+    305
+   ],
+   "libs": [
+    "Builds Winter",
+    "Landscape Winter"
+   ],
+   "players": 20,
+   "rank": "Мастер-капрал",
+   "space": false
+  },
+  {
+   "id": "winter_ferma",
+   "name": "Ферма",
+   "cat": "winter",
+   "catName": "Зима",
+   "file": "maps/winter_ferma.json",
+   "preview": "maps/winter_ferma.jpg",
+   "previewSpace": null,
+   "ok": true,
+   "props": 255,
+   "resolved": 1.0,
+   "spawns": 16,
+   "modes": [
+    "DM",
+    "TDM",
+    "CTF"
+   ],
+   "bonusRegions": 9,
+   "size": [
+    80,
+    60
+   ],
+   "libs": [
+    "Buildings v1 Winter",
+    "Elements v1 Winter",
+    "Land v1 Winter"
+   ],
+   "players": 8,
+   "rank": "Младший лейтенант",
+   "space": false
+  },
+  {
+   "id": "winter_forest",
+   "name": "Форест",
+   "cat": "winter",
+   "catName": "Зима",
+   "file": "maps/winter_forest.json",
+   "preview": "maps/winter_forest.jpg",
+   "previewSpace": null,
+   "ok": true,
+   "props": 930,
+   "resolved": 1.0,
+   "spawns": 62,
+   "modes": [
+    "DM",
+    "TDM",
+    "CTF"
+   ],
+   "bonusRegions": 24,
+   "size": [
+    172,
+    135
+   ],
+   "libs": [
+    "Builds Winter",
+    "Landscape Winter"
+   ],
+   "players": 12,
+   "rank": "Мастер-капрал",
+   "space": false
+  },
+  {
+   "id": "winter_fort_noks",
+   "name": "Форт Нокс",
+   "cat": "winter",
+   "catName": "Зима",
+   "file": "maps/winter_fort_noks.json",
+   "preview": "maps/winter_fort_noks.jpg",
+   "previewSpace": null,
+   "ok": true,
+   "props": 429,
+   "resolved": 1.0,
+   "spawns": 31,
+   "modes": [
+    "DM",
+    "TDM",
+    "CTF"
+   ],
+   "bonusRegions": 16,
+   "size": [
+    150,
+    120
+   ],
+   "libs": [
+    "Builds Winter",
+    "Castle Winter",
+    "Landscape Winter"
+   ],
+   "players": 14,
+   "rank": "Мастер-капрал",
+   "space": false
+  },
+  {
+   "id": "winter_chernobyl",
+   "name": "Чернобыль",
+   "cat": "winter",
+   "catName": "Зима",
+   "file": "maps/winter_chernobyl.json",
+   "preview": "maps/winter_chernobyl.jpg",
+   "previewSpace": null,
+   "ok": true,
+   "props": 1700,
+   "resolved": 1.0,
+   "spawns": 48,
+   "modes": [
+    "DM",
+    "TDM",
+    "CTF"
+   ],
+   "bonusRegions": 17,
+   "size": [
+    168,
+    245
+   ],
+   "libs": [
+    "Builds Winter",
+    "Landscape Winter"
+   ],
+   "players": 16,
+   "rank": "Мастер-капрал",
+   "space": false
+  },
+  {
+   "id": "winter_shosse",
+   "name": "Шоссе",
+   "cat": "winter",
+   "catName": "Зима",
+   "file": "maps/winter_shosse.json",
+   "preview": "maps/winter_shosse.jpg",
+   "previewSpace": null,
+   "ok": true,
+   "props": 979,
+   "resolved": 1.0,
+   "spawns": 41,
+   "modes": [
+    "DM",
+    "TDM",
+    "CTF"
+   ],
+   "bonusRegions": 25,
+   "size": [
+    110,
+    300
+   ],
+   "libs": [
+    "Builds Winter",
+    "Landscape Winter"
+   ],
+   "players": 20,
+   "rank": "Мастер-сержант",
+   "space": false
+  },
+  {
+   "id": "winter_shum",
+   "name": "Шум",
+   "cat": "winter",
+   "catName": "Зима",
+   "file": "maps/winter_shum.json",
+   "preview": "maps/winter_shum.jpg",
+   "previewSpace": null,
+   "ok": true,
+   "props": 727,
+   "resolved": 1.0,
+   "spawns": 24,
+   "modes": [
+    "DM",
+    "TDM",
+    "CTF"
+   ],
+   "bonusRegions": 9,
+   "size": [
+    95,
+    75
+   ],
+   "libs": [
+    "Buildings v1 Winter",
+    "Complex Build v1 Winter",
+    "Elements v1 Winter",
+    "Land v1 Winter"
+   ],
+   "players": 12,
+   "rank": "Мастер-капрал",
+   "space": false
+  },
+  {
+   "id": "summer_2042",
+   "name": "2042",
+   "cat": "summer",
+   "catName": "Лето",
+   "file": "maps/summer_2042.json",
+   "preview": "maps/summer_2042.jpg",
+   "previewSpace": null,
+   "ok": true,
+   "props": 1438,
+   "resolved": 1.0,
+   "spawns": 66,
+   "modes": [
+    "DM",
+    "TDM",
+    "CTF"
+   ],
+   "bonusRegions": 30,
+   "size": [
+    155,
+    200
+   ],
+   "libs": [
+    "Buildings v1",
+    "Elements v1",
+    "Land v1"
+   ],
+   "players": 20,
+   "rank": "Мастер-капрал",
+   "space": false
+  },
+  {
+   "id": "summer_arena",
+   "name": "Арена",
+   "cat": "summer",
+   "catName": "Лето",
+   "file": "maps/summer_arena.json",
+   "preview": "maps/summer_arena.jpg",
+   "previewSpace": null,
+   "ok": true,
+   "props": 248,
+   "resolved": 1.0,
+   "spawns": 38,
+   "modes": [
+    "DM",
+    "TDM"
+   ],
+   "bonusRegions": 10,
+   "size": [
+    80,
+    80
+   ],
+   "libs": [
+    "Elements v1",
+    "Land v1"
+   ],
+   "players": 10,
+   "rank": "Уорэнт-офицер 1",
+   "space": false
+  },
+  {
+   "id": "summer_atra_ii",
+   "name": "Атра II",
+   "cat": "summer",
+   "catName": "Лето",
+   "file": "maps/summer_atra_ii.json",
+   "preview": "maps/summer_atra_ii.jpg",
+   "previewSpace": null,
+   "ok": true,
+   "props": 405,
+   "resolved": 1.0,
+   "spawns": 32,
+   "modes": [
+    "DM",
+    "TDM",
+    "CTF"
+   ],
+   "bonusRegions": 5,
+   "size": [
+    132,
+    65
+   ],
+   "libs": [
+    "Elements v1",
+    "Land v1"
+   ],
+   "players": 6,
+   "rank": "Мастер-капрал",
+   "space": false
+  },
+  {
+   "id": "summer_atra",
+   "name": "Атра",
+   "cat": "summer",
+   "catName": "Лето",
+   "file": "maps/summer_atra.json",
+   "preview": "maps/summer_atra.jpg",
+   "previewSpace": null,
+   "ok": true,
+   "props": 230,
+   "resolved": 1.0,
+   "spawns": 28,
+   "modes": [
+    "DM",
+    "TDM",
+    "CTF"
+   ],
+   "bonusRegions": 3,
+   "size": [
+    130,
+    45
+   ],
+   "libs": [
+    "Elements v1",
+    "Land v1"
+   ],
+   "players": 6,
+   "rank": "Мастер-капрал",
+   "space": false
+  },
+  {
+   "id": "summer_barda",
+   "name": "Барда",
+   "cat": "summer",
+   "catName": "Лето",
+   "file": "maps/summer_barda.json",
+   "preview": "maps/summer_barda.jpg",
+   "previewSpace": null,
+   "ok": true,
+   "props": 1107,
+   "resolved": 1.0,
+   "spawns": 62,
+   "modes": [
+    "DM",
+    "TDM",
+    "CTF"
+   ],
+   "bonusRegions": 19,
+   "size": [
+    188,
+    182
+   ],
+   "libs": [
+    "Builds",
+    "Landscape"
+   ],
+   "players": 16,
+   "rank": "Мастер-капрал",
+   "space": false
+  },
+  {
+   "id": "summer_bezdna",
+   "name": "Бездна",
+   "cat": "summer",
+   "catName": "Лето",
+   "file": "maps/summer_bezdna.json",
+   "preview": "maps/summer_bezdna.jpg",
+   "previewSpace": null,
+   "ok": true,
+   "props": 2906,
+   "resolved": 1.0,
+   "spawns": 26,
+   "modes": [
+    "DM",
+    "TDM",
+    "CTF"
+   ],
+   "bonusRegions": 11,
+   "size": [
+    210,
+    155
+   ],
+   "libs": [
+    "Buildings v1",
+    "Elements v1",
+    "Land v1"
+   ],
+   "players": 20,
+   "rank": "Мастер-сержант",
+   "space": false
+  },
+  {
+   "id": "summer_bezumie",
+   "name": "Безумие",
+   "cat": "summer",
+   "catName": "Лето",
+   "file": "maps/summer_bezumie.json",
+   "preview": "maps/summer_bezumie.jpg",
+   "previewSpace": "maps/summer_bezumie_space.jpg",
+   "ok": true,
+   "props": 1370,
+   "resolved": 1.0,
+   "spawns": 119,
+   "modes": [
+    "DM",
+    "TDM",
+    "CTF"
+   ],
+   "bonusRegions": 26,
+   "size": [
+    235,
+    185
+   ],
+   "libs": [
+    "Elements v1"
+   ],
+   "players": 20,
+   "rank": "Мастер-капрал",
+   "space": true
+  },
+  {
+   "id": "summer_berlin",
+   "name": "Берлин",
+   "cat": "summer",
+   "catName": "Лето",
+   "file": "maps/summer_berlin.json",
+   "preview": "maps/summer_berlin.jpg",
+   "previewSpace": null,
+   "ok": true,
+   "props": 3119,
+   "resolved": 1.0,
+   "spawns": 73,
+   "modes": [
+    "DM",
+    "TDM",
+    "CTF"
+   ],
+   "bonusRegions": 14,
+   "size": [
+    365,
+    270
+   ],
+   "libs": [
+    "Builds",
+    "Landscape"
+   ],
+   "players": 20,
+   "rank": "Мастер-капрал",
+   "space": false
+  },
+  {
+   "id": "summer_bobruysk",
+   "name": "Бобруйск",
+   "cat": "summer",
+   "catName": "Лето",
+   "file": "maps/summer_bobruysk.json",
+   "preview": "maps/summer_bobruysk.jpg",
+   "previewSpace": null,
+   "ok": true,
+   "props": 811,
+   "resolved": 1.0,
+   "spawns": 36,
+   "modes": [
+    "DM",
+    "TDM",
+    "CTF"
+   ],
+   "bonusRegions": 16,
+   "size": [
+    172,
+    175
+   ],
+   "libs": [
+    "Builds",
+    "Landscape"
+   ],
+   "players": 20,
+   "rank": "Мастер-капрал",
+   "space": false
+  },
+  {
+   "id": "summer_boynya",
+   "name": "Бойня",
+   "cat": "summer",
+   "catName": "Лето",
+   "file": "maps/summer_boynya.json",
+   "preview": "maps/summer_boynya.jpg",
+   "previewSpace": null,
+   "ok": true,
+   "props": 200,
+   "resolved": 1.0,
+   "spawns": 12,
+   "modes": [
+    "DM",
+    "TDM",
+    "CTF"
+   ],
+   "bonusRegions": 17,
+   "size": [
+    140,
+    170
+   ],
+   "libs": [
+    "Elements v1",
+    "Land v1"
+   ],
+   "players": 10,
+   "rank": "Младший лейтенант",
+   "space": false
+  },
+  {
+   "id": "summer_brest_ii",
+   "name": "Брест II",
+   "cat": "summer",
+   "catName": "Лето",
+   "file": "maps/summer_brest_ii.json",
+   "preview": "maps/summer_brest_ii.jpg",
+   "previewSpace": null,
+   "ok": true,
+   "props": 1887,
+   "resolved": 1.0,
+   "spawns": 48,
+   "modes": [
+    "DM",
+    "TDM",
+    "CTF"
+   ],
+   "bonusRegions": 23,
+   "size": [
+    200,
+    240
+   ],
+   "libs": [
+    "Builds",
+    "Landscape"
+   ],
+   "players": 20,
+   "rank": "Мастер-капрал",
+   "space": false
+  },
+  {
+   "id": "summer_brest",
+   "name": "Брест",
+   "cat": "summer",
+   "catName": "Лето",
+   "file": "maps/summer_brest.json",
+   "preview": "maps/summer_brest.jpg",
+   "previewSpace": null,
+   "ok": true,
+   "props": 1367,
+   "resolved": 1.0,
+   "spawns": 48,
+   "modes": [
+    "DM",
+    "TDM",
+    "CTF"
+   ],
+   "bonusRegions": 27,
+   "size": [
+    200,
+    250
+   ],
+   "libs": [
+    "Builds",
+    "Landscape"
+   ],
+   "players": 20,
+   "rank": "Мастер-капрал",
+   "space": false
+  },
+  {
+   "id": "summer_bumboks",
+   "name": "Бумбокс",
+   "cat": "summer",
+   "catName": "Лето",
+   "file": "maps/summer_bumboks.json",
+   "preview": "maps/summer_bumboks.jpg",
+   "previewSpace": null,
+   "ok": true,
+   "props": 339,
+   "resolved": 1.0,
+   "spawns": 35,
+   "modes": [
+    "DM",
+    "TDM",
+    "CTF"
+   ],
+   "bonusRegions": 7,
+   "size": [
+    110,
+    110
+   ],
+   "libs": [
+    "Builds",
+    "Landscape"
+   ],
+   "players": 8,
+   "rank": "Новобранец",
+   "space": false
+  },
+  {
+   "id": "summer_volna",
+   "name": "Волна",
+   "cat": "summer",
+   "catName": "Лето",
+   "file": "maps/summer_volna.json",
+   "preview": "maps/summer_volna.jpg",
+   "previewSpace": null,
+   "ok": true,
+   "props": 387,
+   "resolved": 1.0,
+   "spawns": 16,
+   "modes": [
+    "DM",
+    "TDM",
+    "CTF"
+   ],
+   "bonusRegions": 7,
+   "size": [
+    175,
+    55
+   ],
+   "libs": [
+    "Elements v1",
+    "Land v1"
+   ],
+   "players": 8,
+   "rank": "Младший лейтенант",
+   "space": false
+  },
+  {
+   "id": "summer_volfenshteyn",
+   "name": "Вольфенштейн",
+   "cat": "summer",
+   "catName": "Лето",
+   "file": "maps/summer_volfenshteyn.json",
+   "preview": "maps/summer_volfenshteyn.jpg",
+   "previewSpace": null,
+   "ok": true,
+   "props": 1286,
+   "resolved": 1.0,
+   "spawns": 48,
+   "modes": [
+    "DM",
+    "TDM",
+    "CTF"
+   ],
+   "bonusRegions": 23,
+   "size": [
+    260,
+    172
+   ],
+   "libs": [
+    "Builds",
+    "Castle",
+    "Landscape"
+   ],
+   "players": null,
+   "rank": null,
+   "space": false
+  },
+  {
+   "id": "summer_garder",
+   "name": "Гардер",
+   "cat": "summer",
+   "catName": "Лето",
+   "file": "maps/summer_garder.json",
+   "preview": "maps/summer_garder.jpg",
+   "previewSpace": null,
+   "ok": true,
+   "props": 674,
+   "resolved": 1.0,
+   "spawns": 24,
+   "modes": [
+    "DM",
+    "TDM",
+    "CTF"
+   ],
+   "bonusRegions": 16,
+   "size": [
+    100,
+    102
+   ],
+   "libs": [
+    "Elements v1",
+    "Land v1"
+   ],
+   "players": 12,
+   "rank": "Мастер-капрал",
+   "space": false
+  },
+  {
+   "id": "summer_graviti",
+   "name": "Гравити",
+   "cat": "summer",
+   "catName": "Лето",
+   "file": "maps/summer_graviti.json",
+   "preview": "maps/summer_graviti.jpg",
+   "previewSpace": null,
+   "ok": true,
+   "props": 292,
+   "resolved": 1.0,
+   "spawns": 33,
+   "modes": [
+    "DM",
+    "TDM",
+    "CTF"
+   ],
+   "bonusRegions": 9,
+   "size": [
+    85,
+    98
+   ],
+   "libs": [
+    "Buildings v1",
+    "Elements v1"
+   ],
+   "players": 20,
+   "rank": "Мастер-капрал",
+   "space": false
+  },
+  {
+   "id": "summer_gubaha",
+   "name": "Губаха",
+   "cat": "summer",
+   "catName": "Лето",
+   "file": "maps/summer_gubaha.json",
+   "preview": "maps/summer_gubaha.jpg",
+   "previewSpace": null,
+   "ok": true,
+   "props": 1315,
+   "resolved": 1.0,
+   "spawns": 41,
+   "modes": [
+    "DM",
+    "TDM",
+    "CTF"
+   ],
+   "bonusRegions": 17,
+   "size": [
+    190,
+    190
+   ],
+   "libs": [
+    "Builds",
+    "Landscape"
+   ],
+   "players": 20,
+   "rank": "Мастер-капрал",
+   "space": false
+  },
+  {
+   "id": "summer_dolina",
+   "name": "Долина",
+   "cat": "summer",
+   "catName": "Лето",
+   "file": "maps/summer_dolina.json",
+   "preview": "maps/summer_dolina.jpg",
+   "previewSpace": null,
+   "ok": true,
+   "props": 560,
+   "resolved": 1.0,
+   "spawns": 20,
+   "modes": [
+    "DM",
+    "TDM",
+    "CTF"
+   ],
+   "bonusRegions": 12,
+   "size": [
+    70,
+    150
+   ],
+   "libs": [
+    "Elements v1",
+    "Land v1"
+   ],
+   "players": 10,
+   "rank": "Уорэнт-офицер 1",
+   "space": false
+  },
+  {
+   "id": "summer_dualiti",
+   "name": "Дуалити",
+   "cat": "summer",
+   "catName": "Лето",
+   "file": "maps/summer_dualiti.json",
+   "preview": "maps/summer_dualiti.jpg",
+   "previewSpace": null,
+   "ok": true,
+   "props": 332,
+   "resolved": 1.0,
+   "spawns": 30,
+   "modes": [
+    "DM",
+    "TDM",
+    "CTF"
+   ],
+   "bonusRegions": 8,
+   "size": [
+    70,
+    95
+   ],
+   "libs": [
+    "Buildings v1",
+    "Elements v1",
+    "Land v1"
+   ],
+   "players": 6,
+   "rank": "Младший лейтенант",
+   "space": false
+  },
+  {
+   "id": "summer_duel",
+   "name": "Дуэль",
+   "cat": "summer",
+   "catName": "Лето",
+   "file": "maps/summer_duel.json",
+   "preview": "maps/summer_duel.jpg",
+   "previewSpace": null,
+   "ok": true,
+   "props": 234,
+   "resolved": 1.0,
+   "spawns": 10,
+   "modes": [
+    "DM",
+    "TDM"
+   ],
+   "bonusRegions": 3,
+   "size": [
+    80,
+    65
+   ],
+   "libs": [
+    "Builds",
+    "Landscape"
+   ],
+   "players": 2,
+   "rank": "Младший лейтенант",
+   "space": false
+  },
+  {
+   "id": "summer_dyusseldorf",
+   "name": "Дюссельдорф",
+   "cat": "summer",
+   "catName": "Лето",
+   "file": "maps/summer_dyusseldorf.json",
+   "preview": "maps/summer_dyusseldorf.jpg",
+   "previewSpace": null,
+   "ok": true,
+   "props": 584,
+   "resolved": 1.0,
+   "spawns": 49,
+   "modes": [
+    "DM",
+    "TDM",
+    "CTF"
+   ],
+   "bonusRegions": 28,
+   "size": [
+    260,
+    320
+   ],
+   "libs": [
+    "Builds",
+    "Landscape"
+   ],
+   "players": 40,
+   "rank": "Мастер-капрал",
+   "space": false
+  },
+  {
+   "id": "summer_zhavoronki",
+   "name": "Жаворонки",
+   "cat": "summer",
+   "catName": "Лето",
+   "file": "maps/summer_zhavoronki.json",
+   "preview": "maps/summer_zhavoronki.jpg",
+   "previewSpace": null,
+   "ok": true,
+   "props": 1326,
+   "resolved": 1.0,
+   "spawns": 33,
+   "modes": [
+    "DM",
+    "TDM",
+    "CTF"
+   ],
+   "bonusRegions": 21,
+   "size": [
+    182,
+    265
+   ],
+   "libs": [
+    "Builds",
+    "Landscape"
+   ],
+   "players": 16,
+   "rank": "Мастер-капрал",
+   "space": false
+  },
+  {
+   "id": "summer_zona",
+   "name": "Зона",
+   "cat": "summer",
+   "catName": "Лето",
+   "file": "maps/summer_zona.json",
+   "preview": "maps/summer_zona.jpg",
+   "previewSpace": null,
+   "ok": true,
+   "props": 494,
+   "resolved": 1.0,
+   "spawns": 22,
+   "modes": [
+    "DM",
+    "TDM",
+    "CTF"
+   ],
+   "bonusRegions": 11,
+   "size": [
+    120,
+    90
+   ],
+   "libs": [
+    "Buildings v1",
+    "Elements v1",
+    "Land v1"
+   ],
+   "players": 12,
+   "rank": "Младший лейтенант",
+   "space": false
+  },
+  {
+   "id": "summer_iran",
+   "name": "Иран",
+   "cat": "summer",
+   "catName": "Лето",
+   "file": "maps/summer_iran.json",
+   "preview": "maps/summer_iran.jpg",
+   "previewSpace": null,
+   "ok": true,
+   "props": 773,
+   "resolved": 1.0,
+   "spawns": 38,
+   "modes": [
+    "DM",
+    "TDM",
+    "CTF"
+   ],
+   "bonusRegions": 18,
+   "size": [
+    130,
+    155
+   ],
+   "libs": [
+    "kahgel",
+    "kariz",
+    "yonje",
+    "zamin"
+   ],
+   "players": 20,
+   "rank": "Мастер-капрал",
+   "space": false
+  },
+  {
+   "id": "summer_kanon",
+   "name": "Каньон",
+   "cat": "summer",
+   "catName": "Лето",
+   "file": "maps/summer_kanon.json",
+   "preview": "maps/summer_kanon.jpg",
+   "previewSpace": null,
+   "ok": true,
+   "props": 904,
+   "resolved": 1.0,
+   "spawns": 60,
+   "modes": [
+    "DM",
+    "TDM",
+    "CTF"
+   ],
+   "bonusRegions": 15,
+   "size": [
+    140,
+    120
+   ],
+   "libs": [
+    "Buildings v1",
+    "Complex Build v1",
+    "Elements v1",
+    "Land v1"
+   ],
+   "players": 12,
+   "rank": "Первый сержант",
+   "space": false
+  },
+  {
+   "id": "summer_kolhoz",
+   "name": "Колхоз",
+   "cat": "summer",
+   "catName": "Лето",
+   "file": "maps/summer_kolhoz.json",
+   "preview": "maps/summer_kolhoz.jpg",
+   "previewSpace": null,
+   "ok": true,
+   "props": 720,
+   "resolved": 1.0,
+   "spawns": 55,
+   "modes": [
+    "DM",
+    "TDM",
+    "CTF"
+   ],
+   "bonusRegions": 13,
+   "size": [
+    298,
+    128
+   ],
+   "libs": [
+    "Builds",
+    "Landscape"
+   ],
+   "players": 14,
+   "rank": "Мастер-капрал",
+   "space": false
+  },
+  {
+   "id": "summer_kungur",
+   "name": "Кунгур",
+   "cat": "summer",
+   "catName": "Лето",
+   "file": "maps/summer_kungur.json",
+   "preview": "maps/summer_kungur.jpg",
+   "previewSpace": null,
+   "ok": true,
+   "props": 1870,
+   "resolved": 1.0,
+   "spawns": 66,
+   "modes": [
+    "DM",
+    "TDM",
+    "CTF"
+   ],
+   "bonusRegions": 25,
+   "size": [
+    220,
+    245
+   ],
+   "libs": [
+    "Builds",
+    "Landscape"
+   ],
+   "players": 20,
+   "rank": "Мастер-капрал",
+   "space": false
+  },
+  {
+   "id": "summer_kurazh",
+   "name": "Кураж",
+   "cat": "summer",
+   "catName": "Лето",
+   "file": "maps/summer_kurazh.json",
+   "preview": "maps/summer_kurazh.jpg",
+   "previewSpace": null,
+   "ok": true,
+   "props": 635,
+   "resolved": 1.0,
+   "spawns": 44,
+   "modes": [
+    "DM",
+    "TDM",
+    "CTF"
+   ],
+   "bonusRegions": 14,
+   "size": [
+    125,
+    115
+   ],
+   "libs": [
+    "Buildings v1",
+    "Elements v1",
+    "Land v1"
+   ],
+   "players": 12,
+   "rank": "Мастер-капрал",
+   "space": false
+  },
+  {
+   "id": "summer_lager",
+   "name": "Лагерь",
+   "cat": "summer",
+   "catName": "Лето",
+   "file": "maps/summer_lager.json",
+   "preview": "maps/summer_lager.jpg",
+   "previewSpace": null,
+   "ok": true,
+   "props": 488,
+   "resolved": 1.0,
+   "spawns": 53,
+   "modes": [
+    "DM",
+    "TDM"
+   ],
+   "bonusRegions": 17,
+   "size": [
+    125,
+    82
+   ],
+   "libs": [
+    "Buildings v1",
+    "Elements v1",
+    "Land v1"
+   ],
+   "players": 16,
+   "rank": "Сержант",
+   "space": false
+  },
+  {
+   "id": "summer_magadan",
+   "name": "Магадан",
+   "cat": "summer",
+   "catName": "Лето",
+   "file": "maps/summer_magadan.json",
+   "preview": "maps/summer_magadan.jpg",
+   "previewSpace": null,
+   "ok": true,
+   "props": 300,
+   "resolved": 1.0,
+   "spawns": 31,
+   "modes": [
+    "DM",
+    "TDM",
+    "CTF"
+   ],
+   "bonusRegions": 15,
+   "size": [
+    110,
+    110
+   ],
+   "libs": [
+    "Builds",
+    "Landscape"
+   ],
+   "players": 8,
+   "rank": "Младший лейтенант",
+   "space": false
+  },
+  {
+   "id": "summer_magistral",
+   "name": "Магистраль",
+   "cat": "summer",
+   "catName": "Лето",
+   "file": "maps/summer_magistral.json",
+   "preview": "maps/summer_magistral.jpg",
+   "previewSpace": null,
+   "ok": true,
+   "props": 1514,
+   "resolved": 1.0,
+   "spawns": 54,
+   "modes": [
+    "DM",
+    "TDM",
+    "CTF"
+   ],
+   "bonusRegions": 26,
+   "size": [
+    222,
+    245
+   ],
+   "libs": [
+    "Builds",
+    "Landscape"
+   ],
+   "players": 20,
+   "rank": "Мастер-капрал",
+   "space": false
+  },
+  {
+   "id": "summer_molotov",
+   "name": "Молотов",
+   "cat": "summer",
+   "catName": "Лето",
+   "file": "maps/summer_molotov.json",
+   "preview": "maps/summer_molotov.jpg",
+   "previewSpace": null,
+   "ok": true,
+   "props": 819,
+   "resolved": 1.0,
+   "spawns": 57,
+   "modes": [
+    "DM",
+    "TDM",
+    "CTF"
+   ],
+   "bonusRegions": 15,
+   "size": [
+    165,
+    145
+   ],
+   "libs": [
+    "Builds",
+    "Landscape"
+   ],
+   "players": 10,
+   "rank": "Мастер-капрал",
+   "space": false
+  },
+  {
+   "id": "summer_monte-karlo",
+   "name": "Монте-Карло",
+   "cat": "summer",
+   "catName": "Лето",
+   "file": "maps/summer_monte-karlo.json",
+   "preview": "maps/summer_monte-karlo.jpg",
+   "previewSpace": null,
+   "ok": true,
+   "props": 947,
+   "resolved": 1.0,
+   "spawns": 33,
+   "modes": [
+    "DM",
+    "TDM",
+    "CTF"
+   ],
+   "bonusRegions": 15,
+   "size": [
+    215,
+    150
+   ],
+   "libs": [
+    "Builds",
+    "Landscape"
+   ],
+   "players": 20,
+   "rank": "Мастер-сержант",
+   "space": false
+  },
+  {
+   "id": "summer_mostik",
+   "name": "Мостик",
+   "cat": "summer",
+   "catName": "Лето",
+   "file": "maps/summer_mostik.json",
+   "preview": "maps/summer_mostik.jpg",
+   "previewSpace": null,
+   "ok": true,
+   "props": 477,
+   "resolved": 1.0,
+   "spawns": 20,
+   "modes": [
+    "DM",
+    "TDM",
+    "CTF"
+   ],
+   "bonusRegions": 8,
+   "size": [
+    140,
+    100
+   ],
+   "libs": [
+    "Builds",
+    "Landscape"
+   ],
+   "players": 8,
+   "rank": "Новобранец",
+   "space": false
+  },
+  {
+   "id": "summer_mosty",
+   "name": "Мосты",
+   "cat": "summer",
+   "catName": "Лето",
+   "file": "maps/summer_mosty.json",
+   "preview": "maps/summer_mosty.jpg",
+   "previewSpace": null,
+   "ok": true,
+   "props": 1312,
+   "resolved": 1.0,
+   "spawns": 45,
+   "modes": [
+    "DM",
+    "TDM",
+    "CTF"
+   ],
+   "bonusRegions": 22,
+   "size": [
+    200,
+    200
+   ],
+   "libs": [
+    "Builds",
+    "Landscape"
+   ],
+   "players": 16,
+   "rank": "Мастер-капрал",
+   "space": false
+  },
+  {
+   "id": "summer_novel",
+   "name": "Новэл",
+   "cat": "summer",
+   "catName": "Лето",
+   "file": "maps/summer_novel.json",
+   "preview": "maps/summer_novel.jpg",
+   "previewSpace": null,
+   "ok": true,
+   "props": 1320,
+   "resolved": 1.0,
+   "spawns": 21,
+   "modes": [
+    "DM",
+    "TDM",
+    "CTF"
+   ],
+   "bonusRegions": 8,
+   "size": [
+    160,
+    200
+   ],
+   "libs": [
+    "Buildings v1",
+    "Complex Build v1",
+    "Elements v1",
+    "Land v1"
+   ],
+   "players": 20,
+   "rank": "Мастер-капрал",
+   "space": false
+  },
+  {
+   "id": "summer_ovrag",
+   "name": "Овраг",
+   "cat": "summer",
+   "catName": "Лето",
+   "file": "maps/summer_ovrag.json",
+   "preview": "maps/summer_ovrag.jpg",
+   "previewSpace": null,
+   "ok": true,
+   "props": 278,
+   "resolved": 1.0,
+   "spawns": 22,
+   "modes": [
+    "DM",
+    "TDM",
+    "CTF"
+   ],
+   "bonusRegions": 7,
+   "size": [
+    115,
+    50
+   ],
+   "libs": [
+    "Buildings v1",
+    "Elements v1",
+    "Land v1"
+   ],
+   "players": 8,
+   "rank": "Младший лейтенант",
+   "space": false
+  },
+  {
+   "id": "summer_osa",
+   "name": "Оса",
+   "cat": "summer",
+   "catName": "Лето",
+   "file": "maps/summer_osa.json",
+   "preview": "maps/summer_osa.jpg",
+   "previewSpace": null,
+   "ok": true,
+   "props": 1524,
+   "resolved": 1.0,
+   "spawns": 72,
+   "modes": [
+    "DM",
+    "TDM",
+    "CTF"
+   ],
+   "bonusRegions": 28,
+   "size": [
+    228,
+    228
+   ],
+   "libs": [
+    "Builds",
+    "Landscape"
+   ],
+   "players": 20,
+   "rank": "Мастер-капрал",
+   "space": false
+  },
+  {
+   "id": "summer_osada",
+   "name": "Осада",
+   "cat": "summer",
+   "catName": "Лето",
+   "file": "maps/summer_osada.json",
+   "preview": "maps/summer_osada.jpg",
+   "previewSpace": null,
+   "ok": true,
+   "props": 1063,
+   "resolved": 1.0,
+   "spawns": 40,
+   "modes": [
+    "DM",
+    "TDM",
+    "CTF"
+   ],
+   "bonusRegions": 19,
+   "size": [
+    245,
+    230
+   ],
+   "libs": [
+    "Builds",
+    "Landscape"
+   ],
+   "players": 20,
+   "rank": "Мастер-капрал",
+   "space": false
+  },
+  {
+   "id": "summer_ostrov",
+   "name": "Остров",
+   "cat": "summer",
+   "catName": "Лето",
+   "file": "maps/summer_ostrov.json",
+   "preview": "maps/summer_ostrov.jpg",
+   "previewSpace": null,
+   "ok": true,
+   "props": 94,
+   "resolved": 1.0,
+   "spawns": 34,
+   "modes": [
+    "DM",
+    "TDM",
+    "CTF"
+   ],
+   "bonusRegions": 5,
+   "size": [
+    50,
+    50
+   ],
+   "libs": [
+    "Buildings v1",
+    "Land v1"
+   ],
+   "players": 6,
+   "rank": "Младший лейтенант",
+   "space": false
+  },
+  {
+   "id": "summer_paluba-9",
+   "name": "Палуба-9",
+   "cat": "summer",
+   "catName": "Лето",
+   "file": "maps/summer_paluba-9.json",
+   "preview": "maps/summer_paluba-9.jpg",
+   "previewSpace": null,
+   "ok": true,
+   "props": 424,
+   "resolved": 1.0,
+   "spawns": 49,
+   "modes": [
+    "DM",
+    "TDM",
+    "CTF"
+   ],
+   "bonusRegions": 13,
+   "size": [
+    105,
+    65
+   ],
+   "libs": [
+    "Buildings v1",
+    "Complex Build v1",
+    "Elements v1",
+    "Land v1"
+   ],
+   "players": 8,
+   "rank": "Младший лейтенант",
+   "space": false
+  },
+  {
+   "id": "summer_parma",
+   "name": "Парма",
+   "cat": "summer",
+   "catName": "Лето",
+   "file": "maps/summer_parma.json",
+   "preview": "maps/summer_parma.jpg",
+   "previewSpace": null,
+   "ok": true,
+   "props": 1004,
+   "resolved": 1.0,
+   "spawns": 61,
+   "modes": [
+    "DM",
+    "TDM",
+    "CTF"
+   ],
+   "bonusRegions": 20,
+   "size": [
+    150,
+    205
+   ],
+   "libs": [
+    "Builds",
+    "Landscape"
+   ],
+   "players": 16,
+   "rank": "Мастер-капрал",
+   "space": false
+  },
+  {
+   "id": "summer_pereval",
+   "name": "Перевал",
+   "cat": "summer",
+   "catName": "Лето",
+   "file": "maps/summer_pereval.json",
+   "preview": "maps/summer_pereval.jpg",
+   "previewSpace": null,
+   "ok": true,
+   "props": 658,
+   "resolved": 1.0,
+   "spawns": 27,
+   "modes": [
+    "DM",
+    "TDM",
+    "CTF"
+   ],
+   "bonusRegions": 14,
+   "size": [
+    100,
+    160
+   ],
+   "libs": [
+    "Buildings v1",
+    "Elements v1",
+    "Land v1"
+   ],
+   "players": 10,
+   "rank": "Мастер-капрал",
+   "space": false
+  },
+  {
+   "id": "summer_perekrestok",
+   "name": "Перекрёсток",
+   "cat": "summer",
+   "catName": "Лето",
+   "file": "maps/summer_perekrestok.json",
+   "preview": "maps/summer_perekrestok.jpg",
+   "previewSpace": null,
+   "ok": true,
+   "props": 652,
+   "resolved": 1.0,
+   "spawns": 22,
+   "modes": [
+    "DM",
+    "TDM",
+    "CTF"
+   ],
+   "bonusRegions": 8,
+   "size": [
+    135,
+    125
+   ],
+   "libs": [
+    "Builds",
+    "Landscape"
+   ],
+   "players": 10,
+   "rank": "Мастер-капрал",
+   "space": false
+  },
+  {
+   "id": "summer_pesochnica",
+   "name": "Песочница",
+   "cat": "summer",
+   "catName": "Лето",
+   "file": "maps/summer_pesochnica.json",
+   "preview": "maps/summer_pesochnica.jpg",
+   "previewSpace": null,
+   "ok": true,
+   "props": 661,
+   "resolved": 1.0,
+   "spawns": 61,
+   "modes": [
+    "DM",
+    "TDM",
+    "CTF"
+   ],
+   "bonusRegions": 15,
+   "size": [
+    125,
+    125
+   ],
+   "libs": [
+    "Builds",
+    "Landscape"
+   ],
+   "players": 8,
+   "rank": "Новобранец",
+   "space": false
+  },
+  {
+   "id": "summer_ping-pong",
+   "name": "Пинг-Понг",
+   "cat": "summer",
+   "catName": "Лето",
+   "file": "maps/summer_ping-pong.json",
+   "preview": "maps/summer_ping-pong.jpg",
+   "previewSpace": null,
+   "ok": true,
+   "props": 151,
+   "resolved": 1.0,
+   "spawns": 12,
+   "modes": [
+    "DM",
+    "TDM",
+    "CTF"
+   ],
+   "bonusRegions": 7,
+   "size": [
+    60,
+    40
+   ],
+   "libs": [
+    "Elements v1",
+    "Land v1"
+   ],
+   "players": 6,
+   "rank": "Младший лейтенант",
+   "space": false
+  },
+  {
+   "id": "summer_plato_ii",
+   "name": "Плато II",
+   "cat": "summer",
+   "catName": "Лето",
+   "file": "maps/summer_plato_ii.json",
+   "preview": "maps/summer_plato_ii.jpg",
+   "previewSpace": null,
+   "ok": true,
+   "props": 940,
+   "resolved": 1.0,
+   "spawns": 25,
+   "modes": [
+    "DM",
+    "TDM",
+    "CTF"
+   ],
+   "bonusRegions": 10,
+   "size": [
+    200,
+    140
+   ],
+   "libs": [
+    "Buildings v1",
+    "Complex Build v1",
+    "Elements v1",
+    "Land v1"
+   ],
+   "players": 14,
+   "rank": "Уорэнт-офицер 2",
+   "space": false
+  },
+  {
+   "id": "summer_plato",
+   "name": "Плато",
+   "cat": "summer",
+   "catName": "Лето",
+   "file": "maps/summer_plato.json",
+   "preview": "maps/summer_plato.jpg",
+   "previewSpace": null,
+   "ok": true,
+   "props": 807,
+   "resolved": 1.0,
+   "spawns": 29,
+   "modes": [
+    "DM",
+    "TDM",
+    "CTF"
+   ],
+   "bonusRegions": 12,
+   "size": [
+    190,
+    135
+   ],
+   "libs": [
+    "Buildings v1",
+    "Complex Build v1",
+    "Elements v1",
+    "Land v1"
+   ],
+   "players": 14,
+   "rank": "Уорэнт-офицер 2",
+   "space": false
+  },
+  {
+   "id": "summer_podzemka",
+   "name": "Подземка",
+   "cat": "summer",
+   "catName": "Лето",
+   "file": "maps/summer_podzemka.json",
+   "preview": "maps/summer_podzemka.jpg",
+   "previewSpace": null,
+   "ok": true,
+   "props": 1969,
+   "resolved": 1.0,
+   "spawns": 46,
+   "modes": [
+    "DM",
+    "TDM",
+    "CTF"
+   ],
+   "bonusRegions": 14,
+   "size": [
+    135,
+    145
+   ],
+   "libs": [
+    "Buildings v1",
+    "Complex Build v1",
+    "Elements v1",
+    "Land v1"
+   ],
+   "players": 24,
+   "rank": "Уорэнт-офицер 1",
+   "space": false
+  },
+  {
+   "id": "summer_poligon",
+   "name": "Полигон",
+   "cat": "summer",
+   "catName": "Лето",
+   "file": "maps/summer_poligon.json",
+   "preview": "maps/summer_poligon.jpg",
+   "previewSpace": null,
+   "ok": true,
+   "props": 822,
+   "resolved": 1.0,
+   "spawns": 35,
+   "modes": [
+    "DM",
+    "TDM",
+    "CTF"
+   ],
+   "bonusRegions": 13,
+   "size": [
+    168,
+    95
+   ],
+   "libs": [
+    "Buildings v1",
+    "Complex Build v1",
+    "Elements v1",
+    "Land v1"
+   ],
+   "players": 16,
+   "rank": "Мастер-капрал",
+   "space": false
+  },
+  {
+   "id": "summer_promzona",
+   "name": "Промзона",
+   "cat": "summer",
+   "catName": "Лето",
+   "file": "maps/summer_promzona.json",
+   "preview": "maps/summer_promzona.jpg",
+   "previewSpace": null,
+   "ok": true,
+   "props": 1538,
+   "resolved": 1.0,
+   "spawns": 41,
+   "modes": [
+    "DM",
+    "TDM",
+    "CTF"
+   ],
+   "bonusRegions": 23,
+   "size": [
+    160,
+    175
+   ],
+   "libs": [
+    "Buildings v1",
+    "Complex Build v1",
+    "Elements v1",
+    "Land v1"
+   ],
+   "players": 20,
+   "rank": "Мастер-капрал",
+   "space": false
+  },
+  {
+   "id": "summer_prostor",
+   "name": "Простор",
+   "cat": "summer",
+   "catName": "Лето",
+   "file": "maps/summer_prostor.json",
+   "preview": "maps/summer_prostor.jpg",
+   "previewSpace": null,
+   "ok": true,
+   "props": 2221,
+   "resolved": 1.0,
+   "spawns": 48,
+   "modes": [
+    "DM",
+    "TDM",
+    "CTF"
+   ],
+   "bonusRegions": 24,
+   "size": [
+    165,
+    255
+   ],
+   "libs": [
+    "Elements v1",
+    "Land v1"
+   ],
+   "players": 20,
+   "rank": "Штаб-сержант",
+   "space": false
+  },
+  {
+   "id": "summer_protivostoyanie",
+   "name": "Противостояние",
+   "cat": "summer",
+   "catName": "Лето",
+   "file": "maps/summer_protivostoyanie.json",
+   "preview": "maps/summer_protivostoyanie.jpg",
+   "previewSpace": null,
+   "ok": true,
+   "props": 859,
+   "resolved": 1.0,
+   "spawns": 49,
+   "modes": [
+    "DM",
+    "TDM",
+    "CTF"
+   ],
+   "bonusRegions": 21,
+   "size": [
+    75,
+    170
+   ],
+   "libs": [
+    "Buildings v1",
+    "Complex Build v1",
+    "Elements v1",
+    "Land v1"
+   ],
+   "players": 24,
+   "rank": "Мастер-сержант",
+   "space": false
+  },
+  {
+   "id": "summer_pustynya",
+   "name": "Пустыня",
+   "cat": "summer",
+   "catName": "Лето",
+   "file": "maps/summer_pustynya.json",
+   "preview": "maps/summer_pustynya.jpg",
+   "previewSpace": null,
+   "ok": true,
+   "props": 1622,
+   "resolved": 1.0,
+   "spawns": 56,
+   "modes": [
+    "DM",
+    "TDM",
+    "CTF"
+   ],
+   "bonusRegions": 16,
+   "size": [
+    255,
+    142
+   ],
+   "libs": [
+    "Buildings v1",
+    "Elements v1",
+    "Land v1"
+   ],
+   "players": 20,
+   "rank": "Мастер-сержант",
+   "space": false
+  },
+  {
+   "id": "summer_red_alert",
+   "name": "Ред Алерт",
+   "cat": "summer",
+   "catName": "Лето",
+   "file": "maps/summer_red_alert.json",
+   "preview": "maps/summer_red_alert.jpg",
+   "previewSpace": null,
+   "ok": true,
+   "props": 1068,
+   "resolved": 1.0,
+   "spawns": 53,
+   "modes": [
+    "DM",
+    "TDM",
+    "CTF"
+   ],
+   "bonusRegions": 33,
+   "size": [
+    205,
+    190
+   ],
+   "libs": [
+    "Builds",
+    "Landscape"
+   ],
+   "players": 16,
+   "rank": "Мастер-капрал",
+   "space": false
+  },
+  {
+   "id": "summer_sandal",
+   "name": "Сандал",
+   "cat": "summer",
+   "catName": "Лето",
+   "file": "maps/summer_sandal.json",
+   "preview": "maps/summer_sandal.jpg",
+   "previewSpace": null,
+   "ok": true,
+   "props": 577,
+   "resolved": 1.0,
+   "spawns": 60,
+   "modes": [
+    "DM",
+    "TDM",
+    "CTF"
+   ],
+   "bonusRegions": 17,
+   "size": [
+    135,
+    130
+   ],
+   "libs": [
+    "Builds",
+    "Landscape"
+   ],
+   "players": 10,
+   "rank": "Новобранец",
+   "space": false
+  },
+  {
+   "id": "summer_serpuhov",
+   "name": "Серпухов",
+   "cat": "summer",
+   "catName": "Лето",
+   "file": "maps/summer_serpuhov.json",
+   "preview": "maps/summer_serpuhov.jpg",
+   "previewSpace": null,
+   "ok": true,
+   "props": 1228,
+   "resolved": 1.0,
+   "spawns": 51,
+   "modes": [
+    "DM",
+    "TDM",
+    "CTF"
+   ],
+   "bonusRegions": 16,
+   "size": [
+    182,
+    282
+   ],
+   "libs": [
+    "Builds",
+    "Landscape"
+   ],
+   "players": 20,
+   "rank": "Мастер-капрал",
+   "space": false
+  },
+  {
+   "id": "summer_solikamsk",
+   "name": "Соликамск",
+   "cat": "summer",
+   "catName": "Лето",
+   "file": "maps/summer_solikamsk.json",
+   "preview": "maps/summer_solikamsk.jpg",
+   "previewSpace": null,
+   "ok": true,
+   "props": 1514,
+   "resolved": 1.0,
+   "spawns": 65,
+   "modes": [
+    "DM",
+    "TDM",
+    "CTF"
+   ],
+   "bonusRegions": 24,
+   "size": [
+    228,
+    198
+   ],
+   "libs": [
+    "Builds",
+    "Landscape"
+   ],
+   "players": 16,
+   "rank": "Мастер-капрал",
+   "space": false
+  },
+  {
+   "id": "summer_stadion",
+   "name": "Стадион",
+   "cat": "summer",
+   "catName": "Лето",
+   "file": "maps/summer_stadion.json",
+   "preview": "maps/summer_stadion.jpg",
+   "previewSpace": null,
+   "ok": true,
+   "props": 2519,
+   "resolved": 1.0,
+   "spawns": 46,
+   "modes": [
+    "DM",
+    "TDM",
+    "CTF"
+   ],
+   "bonusRegions": 11,
+   "size": [
+    195,
+    170
+   ],
+   "libs": [
+    "Elements v1",
+    "Land v1"
+   ],
+   "players": 20,
+   "rank": "Сержант",
+   "space": false
+  },
+  {
+   "id": "summer_stanciya",
+   "name": "Станция",
+   "cat": "summer",
+   "catName": "Лето",
+   "file": "maps/summer_stanciya.json",
+   "preview": "maps/summer_stanciya.jpg",
+   "previewSpace": null,
+   "ok": true,
+   "props": 564,
+   "resolved": 1.0,
+   "spawns": 55,
+   "modes": [
+    "DM",
+    "TDM",
+    "CTF"
+   ],
+   "bonusRegions": 15,
+   "size": [
+    125,
+    110
+   ],
+   "libs": [
+    "Buildings v1",
+    "Elements v1",
+    "Land v1"
+   ],
+   "players": 16,
+   "rank": "Мастер-капрал",
+   "space": false
+  },
+  {
+   "id": "summer_tishina_ii",
+   "name": "Тишина II",
+   "cat": "summer",
+   "catName": "Лето",
+   "file": "maps/summer_tishina_ii.json",
+   "preview": "maps/summer_tishina_ii.jpg",
+   "previewSpace": null,
+   "ok": true,
+   "props": 848,
+   "resolved": 1.0,
+   "spawns": 24,
+   "modes": [
+    "DM",
+    "TDM",
+    "CTF"
+   ],
+   "bonusRegions": 14,
+   "size": [
+    135,
+    110
+   ],
+   "libs": [
+    "Buildings v1",
+    "Complex Build v1",
+    "Elements v1",
+    "Land v1"
+   ],
+   "players": 20,
+   "rank": "Мастер-капрал",
+   "space": false
+  },
+  {
+   "id": "summer_tishina",
+   "name": "Тишина",
+   "cat": "summer",
+   "catName": "Лето",
+   "file": "maps/summer_tishina.json",
+   "preview": "maps/summer_tishina.jpg",
+   "previewSpace": null,
+   "ok": true,
+   "props": 768,
+   "resolved": 1.0,
+   "spawns": 23,
+   "modes": [
+    "DM",
+    "TDM",
+    "CTF"
+   ],
+   "bonusRegions": 12,
+   "size": [
+    132,
+    110
+   ],
+   "libs": [
+    "Buildings v1",
+    "Complex Build v1",
+    "Elements v1",
+    "Land v1"
+   ],
+   "players": 20,
+   "rank": "Мастер-капрал",
+   "space": false
+  },
+  {
+   "id": "summer_trek",
+   "name": "Трек",
+   "cat": "summer",
+   "catName": "Лето",
+   "file": "maps/summer_trek.json",
+   "preview": "maps/summer_trek.jpg",
+   "previewSpace": null,
+   "ok": true,
+   "props": 2235,
+   "resolved": 1.0,
+   "spawns": 58,
+   "modes": [
+    "DM",
+    "TDM",
+    "CTF"
+   ],
+   "bonusRegions": 27,
+   "size": [
+    242,
+    315
+   ],
+   "libs": [
+    "Builds",
+    "Landscape"
+   ],
+   "players": 10,
+   "rank": "Мастер-сержант",
+   "space": false
+  },
+  {
+   "id": "summer_tribyut",
+   "name": "Трибьют",
+   "cat": "summer",
+   "catName": "Лето",
+   "file": "maps/summer_tribyut.json",
+   "preview": "maps/summer_tribyut.jpg",
+   "previewSpace": null,
+   "ok": true,
+   "props": 854,
+   "resolved": 1.0,
+   "spawns": 54,
+   "modes": [
+    "DM",
+    "TDM",
+    "CTF"
+   ],
+   "bonusRegions": 11,
+   "size": [
+    170,
+    188
+   ],
+   "libs": [
+    "Builds",
+    "Landscape"
+   ],
+   "players": 16,
+   "rank": "Мастер-капрал",
+   "space": false
+  },
+  {
+   "id": "summer_templ",
+   "name": "Тэмпл",
+   "cat": "summer",
+   "catName": "Лето",
+   "file": "maps/summer_templ.json",
+   "preview": "maps/summer_templ.jpg",
+   "previewSpace": null,
+   "ok": true,
+   "props": 2388,
+   "resolved": 1.0,
+   "spawns": 58,
+   "modes": [
+    "DM",
+    "TDM",
+    "CTF"
+   ],
+   "bonusRegions": 27,
+   "size": [
+    340,
+    305
+   ],
+   "libs": [
+    "Builds",
+    "Landscape"
+   ],
+   "players": 20,
+   "rank": "Мастер-капрал",
+   "space": false
+  },
+  {
+   "id": "summer_uschele",
+   "name": "Ущелье",
+   "cat": "summer",
+   "catName": "Лето",
+   "file": "maps/summer_uschele.json",
+   "preview": "maps/summer_uschele.jpg",
+   "previewSpace": null,
+   "ok": true,
+   "props": 818,
+   "resolved": 1.0,
+   "spawns": 39,
+   "modes": [
+    "DM",
+    "TDM",
+    "CTF"
+   ],
+   "bonusRegions": 9,
+   "size": [
+    100,
+    115
+   ],
+   "libs": [
+    "Elements v1",
+    "Land v1"
+   ],
+   "players": 12,
+   "rank": "Мастер-капрал",
+   "space": false
+  },
+  {
+   "id": "summer_ferma",
+   "name": "Ферма",
+   "cat": "summer",
+   "catName": "Лето",
+   "file": "maps/summer_ferma.json",
+   "preview": "maps/summer_ferma.jpg",
+   "previewSpace": null,
+   "ok": true,
+   "props": 253,
+   "resolved": 1.0,
+   "spawns": 16,
+   "modes": [
+    "DM",
+    "TDM",
+    "CTF"
+   ],
+   "bonusRegions": 8,
+   "size": [
+    80,
+    60
+   ],
+   "libs": [
+    "Buildings v1",
+    "Elements v1",
+    "Land v1"
+   ],
+   "players": 8,
+   "rank": "Младший лейтенант",
+   "space": false
+  },
+  {
+   "id": "summer_forest",
+   "name": "Форест",
+   "cat": "summer",
+   "catName": "Лето",
+   "file": "maps/summer_forest.json",
+   "preview": "maps/summer_forest.jpg",
+   "previewSpace": null,
+   "ok": true,
+   "props": 930,
+   "resolved": 1.0,
+   "spawns": 62,
+   "modes": [
+    "DM",
+    "TDM",
+    "CTF"
+   ],
+   "bonusRegions": 24,
+   "size": [
+    172,
+    135
+   ],
+   "libs": [
+    "Builds",
+    "Landscape"
+   ],
+   "players": 12,
+   "rank": "Мастер-капрал",
+   "space": false
+  },
+  {
+   "id": "summer_fort_noks_ii",
+   "name": "Форт Нокс II",
+   "cat": "summer",
+   "catName": "Лето",
+   "file": "maps/summer_fort_noks_ii.json",
+   "preview": "maps/summer_fort_noks_ii.jpg",
+   "previewSpace": null,
+   "ok": true,
+   "props": 473,
+   "resolved": 1.0,
+   "spawns": 31,
+   "modes": [
+    "DM",
+    "TDM",
+    "CTF"
+   ],
+   "bonusRegions": 22,
+   "size": [
+    150,
+    130
+   ],
+   "libs": [
+    "Builds",
+    "Castle",
+    "Landscape"
+   ],
+   "players": 14,
+   "rank": "Мастер-капрал",
+   "space": false
+  },
+  {
+   "id": "summer_fort_noks_iii",
+   "name": "Форт Нокс III",
+   "cat": "summer",
+   "catName": "Лето",
+   "file": "maps/summer_fort_noks_iii.json",
+   "preview": "maps/summer_fort_noks_iii.jpg",
+   "previewSpace": null,
+   "ok": true,
+   "props": 476,
+   "resolved": 1.0,
+   "spawns": 24,
+   "modes": [
+    "DM",
+    "TDM",
+    "CTF"
+   ],
+   "bonusRegions": 12,
+   "size": [
+    170,
+    80
+   ],
+   "libs": [
+    "Builds",
+    "Castle",
+    "Landscape"
+   ],
+   "players": 14,
+   "rank": "Мастер-капрал",
+   "space": false
+  },
+  {
+   "id": "summer_fort_noks",
+   "name": "Форт Нокс",
+   "cat": "summer",
+   "catName": "Лето",
+   "file": "maps/summer_fort_noks.json",
+   "preview": "maps/summer_fort_noks.jpg",
+   "previewSpace": null,
+   "ok": true,
+   "props": 429,
+   "resolved": 1.0,
+   "spawns": 31,
+   "modes": [
+    "DM",
+    "TDM",
+    "CTF"
+   ],
+   "bonusRegions": 16,
+   "size": [
+    150,
+    120
+   ],
+   "libs": [
+    "Builds",
+    "Castle",
+    "Landscape"
+   ],
+   "players": 14,
+   "rank": "Мастер-капрал",
+   "space": false
+  },
+  {
+   "id": "summer_holm",
+   "name": "Холм",
+   "cat": "summer",
+   "catName": "Лето",
+   "file": "maps/summer_holm.json",
+   "preview": "maps/summer_holm.jpg",
+   "previewSpace": null,
+   "ok": true,
+   "props": 154,
+   "resolved": 1.0,
+   "spawns": 18,
+   "modes": [
+    "DM",
+    "TDM",
+    "CTF"
+   ],
+   "bonusRegions": 9,
+   "size": [
+    80,
+    45
+   ],
+   "libs": [
+    "Elements v1",
+    "Land v1"
+   ],
+   "players": 8,
+   "rank": "Младший лейтенант",
+   "space": false
+  },
+  {
+   "id": "summer_chernobyl",
+   "name": "Чернобыль",
+   "cat": "summer",
+   "catName": "Лето",
+   "file": "maps/summer_chernobyl.json",
+   "preview": "maps/summer_chernobyl.jpg",
+   "previewSpace": null,
+   "ok": true,
+   "props": 1700,
+   "resolved": 1.0,
+   "spawns": 48,
+   "modes": [
+    "DM",
+    "TDM",
+    "CTF"
+   ],
+   "bonusRegions": 17,
+   "size": [
+    168,
+    245
+   ],
+   "libs": [
+    "Builds",
+    "Landscape"
+   ],
+   "players": 16,
+   "rank": "Мастер-капрал",
+   "space": false
+  },
+  {
+   "id": "summer_shosse",
+   "name": "Шоссе",
+   "cat": "summer",
+   "catName": "Лето",
+   "file": "maps/summer_shosse.json",
+   "preview": "maps/summer_shosse.jpg",
+   "previewSpace": null,
+   "ok": true,
+   "props": 979,
+   "resolved": 1.0,
+   "spawns": 41,
+   "modes": [
+    "DM",
+    "TDM",
+    "CTF"
+   ],
+   "bonusRegions": 25,
+   "size": [
+    110,
+    300
+   ],
+   "libs": [
+    "Builds",
+    "Landscape"
+   ],
+   "players": 20,
+   "rank": "Мастер-сержант",
+   "space": false
+  },
+  {
+   "id": "summer_shum",
+   "name": "Шум",
+   "cat": "summer",
+   "catName": "Лето",
+   "file": "maps/summer_shum.json",
+   "preview": "maps/summer_shum.jpg",
+   "previewSpace": null,
+   "ok": true,
+   "props": 727,
+   "resolved": 1.0,
+   "spawns": 24,
+   "modes": [
+    "DM",
+    "TDM",
+    "CTF"
+   ],
+   "bonusRegions": 9,
+   "size": [
+    95,
+    75
+   ],
+   "libs": [
+    "Buildings v1",
+    "Complex Build v1",
+    "Elements v1",
+    "Land v1"
+   ],
+   "players": 12,
+   "rank": "Мастер-капрал",
+   "space": false
+  },
+  {
+   "id": "summer_espalanda",
+   "name": "Эспаланда",
+   "cat": "summer",
+   "catName": "Лето",
+   "file": "maps/summer_espalanda.json",
+   "preview": "maps/summer_espalanda.jpg",
+   "previewSpace": null,
+   "ok": true,
+   "props": 1841,
+   "resolved": 1.0,
+   "spawns": 42,
+   "modes": [
+    "DM",
+    "TDM",
+    "CTF"
+   ],
+   "bonusRegions": 15,
+   "size": [
+    210,
+    125
+   ],
+   "libs": [
+    "Buildings v1",
+    "Complex Build v1",
+    "Elements v1",
+    "Land v1"
+   ],
+   "players": null,
+   "rank": null,
+   "space": false
+  },
+  {
+   "id": "test_ruins",
+   "name": "Ruins",
+   "cat": "test",
+   "catName": "Тестовый сервер",
+   "file": "maps/test_ruins.json",
+   "preview": "maps/test_ruins.jpg",
+   "previewSpace": null,
+   "ok": true,
+   "props": 219,
+   "resolved": 1.0,
+   "spawns": 31,
+   "modes": [
+    "DM",
+    "TDM",
+    "CTF"
+   ],
+   "bonusRegions": 10,
+   "size": [
+    45,
+    130
+   ],
+   "libs": [
+    "Builds",
+    "Landscape"
+   ],
+   "players": null,
+   "rank": null,
+   "space": false
+  },
+  {
+   "id": "test_test",
+   "name": "Test",
+   "cat": "test",
+   "catName": "Тестовый сервер",
+   "file": "maps/test_test.json",
+   "preview": "maps/test_test.jpg",
+   "previewSpace": null,
+   "ok": true,
+   "props": 20,
+   "resolved": 1.0,
+   "spawns": 22,
+   "modes": [
+    "DM",
+    "TDM",
+    "CTF"
+   ],
+   "bonusRegions": 0,
+   "size": [
+    63,
+    75
+   ],
+   "libs": [
+    "Landscape",
+    "Test"
+   ],
+   "players": null,
+   "rank": null,
+   "space": false
+  },
+  {
+   "id": "test_testing_ground1",
+   "name": "Testing Ground1",
+   "cat": "test",
+   "catName": "Тестовый сервер",
+   "file": "maps/test_testing_ground1.json",
+   "preview": "maps/test_testing_ground1.jpg",
+   "previewSpace": null,
+   "ok": true,
+   "props": 100,
+   "resolved": 1.0,
+   "spawns": 8,
+   "modes": [
+    "DM",
+    "TDM",
+    "CTF"
+   ],
+   "bonusRegions": 0,
+   "size": [
+    95,
+    92
+   ],
+   "libs": [
+    "Builds",
+    "Elements v1",
+    "Landscape"
+   ],
+   "players": null,
+   "rank": null,
+   "space": false
+  },
+  {
+   "id": "test_testing_ground2",
+   "name": "Testing Ground2",
+   "cat": "test",
+   "catName": "Тестовый сервер",
+   "file": "maps/test_testing_ground2.json",
+   "preview": "maps/test_testing_ground2.jpg",
+   "previewSpace": null,
+   "ok": true,
+   "props": 1,
+   "resolved": 1.0,
+   "spawns": 1,
+   "modes": [
+    "DM"
+   ],
+   "bonusRegions": 0,
+   "size": [
+    0,
+    0
+   ],
+   "libs": [
+    "Landscape"
+   ],
+   "players": null,
+   "rank": null,
+   "space": false
+  },
+  {
+   "id": "test_angary",
+   "name": "Ангары",
+   "cat": "test",
+   "catName": "Тестовый сервер",
+   "file": "maps/test_angary.json",
+   "preview": "maps/test_angary.jpg",
+   "previewSpace": null,
+   "ok": true,
+   "props": 1340,
+   "resolved": 1.0,
+   "spawns": 23,
+   "modes": [
+    "DM",
+    "TDM",
+    "CTF"
+   ],
+   "bonusRegions": 9,
+   "size": [
+    542,
+    8648
+   ],
+   "libs": [
+    "Buildings v1",
+    "Elements v1",
+    "Land v1"
+   ],
+   "players": null,
+   "rank": null,
+   "space": false
+  },
+  {
+   "id": "test_astrella",
+   "name": "Астрелла",
+   "cat": "test",
+   "catName": "Тестовый сервер",
+   "file": "maps/test_astrella.json",
+   "preview": "maps/test_astrella.jpg",
+   "previewSpace": null,
+   "ok": true,
+   "props": 904,
+   "resolved": 1.0,
+   "spawns": 57,
+   "modes": [
+    "DM",
+    "TDM"
+   ],
+   "bonusRegions": 9,
+   "size": [
+    120,
+    135
+   ],
+   "libs": [
+    "Buildings v1",
+    "Elements v1",
+    "Land v1"
+   ],
+   "players": null,
+   "rank": null,
+   "space": false
+  },
+  {
+   "id": "test_vokzal",
+   "name": "Вокзал",
+   "cat": "test",
+   "catName": "Тестовый сервер",
+   "file": "maps/test_vokzal.json",
+   "preview": "maps/test_vokzal.jpg",
+   "previewSpace": null,
+   "ok": true,
+   "props": 712,
+   "resolved": 1.0,
+   "spawns": 29,
+   "modes": [
+    "DM",
+    "TDM",
+    "CTF"
+   ],
+   "bonusRegions": 10,
+   "size": [
+    218,
+    105
+   ],
+   "libs": [
+    "Builds",
+    "Landscape"
+   ],
+   "players": null,
+   "rank": null,
+   "space": false
+  },
+  {
+   "id": "test_gladiator",
+   "name": "Гладиатор",
+   "cat": "test",
+   "catName": "Тестовый сервер",
+   "file": "maps/test_gladiator.json",
+   "preview": "maps/test_gladiator.jpg",
+   "previewSpace": null,
+   "ok": true,
+   "props": 708,
+   "resolved": 1.0,
+   "spawns": 30,
+   "modes": [
+    "DM",
+    "TDM",
+    "CTF"
+   ],
+   "bonusRegions": 10,
+   "size": [
+    100,
+    100
+   ],
+   "libs": [
+    "Builds",
+    "Landscape"
+   ],
+   "players": null,
+   "rank": null,
+   "space": false
+  },
+  {
+   "id": "test_korolevstvo",
+   "name": "Королевство",
+   "cat": "test",
+   "catName": "Тестовый сервер",
+   "file": "maps/test_korolevstvo.json",
+   "preview": "maps/test_korolevstvo.jpg",
+   "previewSpace": null,
+   "ok": true,
+   "props": 1167,
+   "resolved": 1.0,
+   "spawns": 125,
+   "modes": [
+    "DM",
+    "TDM",
+    "CTF"
+   ],
+   "bonusRegions": 14,
+   "size": [
+    210,
+    220
+   ],
+   "libs": [
+    "Builds",
+    "Castle",
+    "Landscape"
+   ],
+   "players": null,
+   "rank": null,
+   "space": false
+  },
+  {
+   "id": "test_krushenie",
+   "name": "Крушение",
+   "cat": "test",
+   "catName": "Тестовый сервер",
+   "file": "maps/test_krushenie.json",
+   "preview": "maps/test_krushenie.jpg",
+   "previewSpace": null,
+   "ok": false,
+   "props": 22,
+   "resolved": 0.0,
+   "spawns": 39,
+   "modes": [
+    "DM",
+    "TDM",
+    "CTF"
+   ],
+   "bonusRegions": 11,
+   "size": [
+    170,
+    250
+   ],
+   "libs": [
+    "Crash"
+   ],
+   "players": null,
+   "rank": null,
+   "space": false
+  },
+  {
+   "id": "test_labirint",
+   "name": "Лабиринт",
+   "cat": "test",
+   "catName": "Тестовый сервер",
+   "file": "maps/test_labirint.json",
+   "preview": "maps/test_labirint.jpg",
+   "previewSpace": null,
+   "ok": true,
+   "props": 782,
+   "resolved": 1.0,
+   "spawns": 29,
+   "modes": [
+    "DM",
+    "TDM",
+    "CTF"
+   ],
+   "bonusRegions": 16,
+   "size": [
+    130,
+    125
+   ],
+   "libs": [
+    "Builds",
+    "Landscape"
+   ],
+   "players": null,
+   "rank": null,
+   "space": false
+  },
+  {
+   "id": "test_megaprops1",
+   "name": "Мегапропс1",
+   "cat": "test",
+   "catName": "Тестовый сервер",
+   "file": "maps/test_megaprops1.json",
+   "preview": "maps/test_megaprops1.jpg",
+   "previewSpace": null,
+   "ok": false,
+   "props": 1006,
+   "resolved": 0.0,
+   "spawns": 33,
+   "modes": [
+    "DM",
+    "TDM",
+    "CTF"
+   ],
+   "bonusRegions": 0,
+   "size": [
+    285,
+    168
+   ],
+   "libs": [
+    "MegaProps"
+   ],
+   "players": null,
+   "rank": null,
+   "space": false
+  },
+  {
+   "id": "test_megaprops2",
+   "name": "Мегапропс2",
+   "cat": "test",
+   "catName": "Тестовый сервер",
+   "file": "maps/test_megaprops2.json",
+   "preview": "maps/test_megaprops2.jpg",
+   "previewSpace": null,
+   "ok": false,
+   "props": 672,
+   "resolved": 0.0,
+   "spawns": 20,
+   "modes": [
+    "DM",
+    "TDM"
+   ],
+   "bonusRegions": 0,
+   "size": [
+    185,
+    300
+   ],
+   "libs": [
+    "MegaProps"
+   ],
+   "players": null,
+   "rank": null,
+   "space": false
+  },
+  {
+   "id": "test_mini_brest",
+   "name": "Мини Брест",
+   "cat": "test",
+   "catName": "Тестовый сервер",
+   "file": "maps/test_mini_brest.json",
+   "preview": "maps/test_mini_brest.jpg",
+   "previewSpace": null,
+   "ok": true,
+   "props": 326,
+   "resolved": 1.0,
+   "spawns": 26,
+   "modes": [
+    "DM",
+    "TDM",
+    "CTF"
+   ],
+   "bonusRegions": 12,
+   "size": [
+    175,
+    70
+   ],
+   "libs": [
+    "Builds",
+    "Landscape"
+   ],
+   "players": null,
+   "rank": null,
+   "space": false
+  },
+  {
+   "id": "test_novye_propy",
+   "name": "Новые пропы",
+   "cat": "test",
+   "catName": "Тестовый сервер",
+   "file": "maps/test_novye_propy.json",
+   "preview": "maps/test_novye_propy.jpg",
+   "previewSpace": null,
+   "ok": false,
+   "props": 1762,
+   "resolved": 0.0,
+   "spawns": 26,
+   "modes": [
+    "DM",
+    "TDM"
+   ],
+   "bonusRegions": 9,
+   "size": [
+    202,
+    265
+   ],
+   "libs": [
+    "MegaProps",
+    "Rocks",
+    "megaLand"
+   ],
+   "players": null,
+   "rank": null,
+   "space": false
+  },
+  {
+   "id": "test_novyy_kungur",
+   "name": "Новый Кунгур",
+   "cat": "test",
+   "catName": "Тестовый сервер",
+   "file": "maps/test_novyy_kungur.json",
+   "preview": "maps/test_novyy_kungur.jpg",
+   "previewSpace": null,
+   "ok": false,
+   "props": 2619,
+   "resolved": 0.0,
+   "spawns": 65,
+   "modes": [
+    "DM",
+    "TDM",
+    "CTF"
+   ],
+   "bonusRegions": 25,
+   "size": [
+    250,
+    245
+   ],
+   "libs": [
+    "MegaProps",
+    "Rocks",
+    "megaLand"
+   ],
+   "players": null,
+   "rank": null,
+   "space": false
+  },
+  {
+   "id": "test_persiya",
+   "name": "Персия",
+   "cat": "test",
+   "catName": "Тестовый сервер",
+   "file": "maps/test_persiya.json",
+   "preview": "maps/test_persiya.jpg",
+   "previewSpace": null,
+   "ok": true,
+   "props": 965,
+   "resolved": 1.0,
+   "spawns": 40,
+   "modes": [
+    "DM",
+    "TDM",
+    "CTF"
+   ],
+   "bonusRegions": 14,
+   "size": [
+    155,
+    155
+   ],
+   "libs": [
+    "kahgel",
+    "kariz",
+    "yonje",
+    "zamin"
+   ],
+   "players": null,
+   "rank": null,
+   "space": false
+  },
+  {
+   "id": "test_peschery",
+   "name": "Пещеры",
+   "cat": "test",
+   "catName": "Тестовый сервер",
+   "file": "maps/test_peschery.json",
+   "preview": "maps/test_peschery.jpg",
+   "previewSpace": null,
+   "ok": true,
+   "props": 602,
+   "resolved": 1.0,
+   "spawns": 40,
+   "modes": [
+    "DM",
+    "TDM",
+    "CTF"
+   ],
+   "bonusRegions": 10,
+   "size": [
+    135,
+    140
+   ],
+   "libs": [
+    "Landscape",
+    "Test"
+   ],
+   "players": null,
+   "rank": null,
+   "space": false
+  },
+  {
+   "id": "test_poziciya",
+   "name": "Позиция",
+   "cat": "test",
+   "catName": "Тестовый сервер",
+   "file": "maps/test_poziciya.json",
+   "preview": "maps/test_poziciya.jpg",
+   "previewSpace": null,
+   "ok": true,
+   "props": 629,
+   "resolved": 1.0,
+   "spawns": 40,
+   "modes": [
+    "DM",
+    "TDM",
+    "CTF"
+   ],
+   "bonusRegions": 17,
+   "size": [
+    70,
+    160
+   ],
+   "libs": [
+    "Buildings v1",
+    "Elements v1",
+    "Land v1"
+   ],
+   "players": null,
+   "rank": null,
+   "space": false
+  },
+  {
+   "id": "test_port",
+   "name": "Порт",
+   "cat": "test",
+   "catName": "Тестовый сервер",
+   "file": "maps/test_port.json",
+   "preview": "maps/test_port.jpg",
+   "previewSpace": null,
+   "ok": true,
+   "props": 1181,
+   "resolved": 1.0,
+   "spawns": 26,
+   "modes": [
+    "DM",
+    "TDM",
+    "CTF"
+   ],
+   "bonusRegions": 18,
+   "size": [
+    175,
+    155
+   ],
+   "libs": [
+    "Buildings v1",
+    "Elements v1",
+    "Land v1"
+   ],
+   "players": null,
+   "rank": null,
+   "space": false
+  },
+  {
+   "id": "test_pedestal",
+   "name": "Пьедестал",
+   "cat": "test",
+   "catName": "Тестовый сервер",
+   "file": "maps/test_pedestal.json",
+   "preview": "maps/test_pedestal.jpg",
+   "previewSpace": null,
+   "ok": true,
+   "props": 376,
+   "resolved": 1.0,
+   "spawns": 12,
+   "modes": [
+    "DM",
+    "TDM",
+    "CTF"
+   ],
+   "bonusRegions": 11,
+   "size": [
+    75,
+    100
+   ],
+   "libs": [
+    "Buildings v1",
+    "Elements v1",
+    "Land v1"
+   ],
+   "players": null,
+   "rank": null,
+   "space": false
+  },
+  {
+   "id": "test_testovaya_karta",
+   "name": "Тестовая карта",
+   "cat": "test",
+   "catName": "Тестовый сервер",
+   "file": "maps/test_testovaya_karta.json",
+   "preview": "maps/test_testovaya_karta.jpg",
+   "previewSpace": null,
+   "ok": true,
+   "props": 772,
+   "resolved": 1.0,
+   "spawns": 5,
+   "modes": [
+    "DM",
+    "TDM"
+   ],
+   "bonusRegions": 0,
+   "size": [
+    168,
+    120
+   ],
+   "libs": [
+    "Elements v1",
+    "Land v1"
+   ],
+   "players": null,
+   "rank": null,
+   "space": false
+  },
+  {
+   "id": "test_fort_noks_ii_zima",
+   "name": "Форт Нокс II (зима)",
+   "cat": "test",
+   "catName": "Тестовый сервер",
+   "file": "maps/test_fort_noks_ii_zima.json",
+   "preview": "maps/test_fort_noks_ii_zima.jpg",
+   "previewSpace": null,
+   "ok": true,
+   "props": 473,
+   "resolved": 1.0,
+   "spawns": 31,
+   "modes": [
+    "DM",
+    "TDM",
+    "CTF"
+   ],
+   "bonusRegions": 22,
+   "size": [
+    150,
+    130
+   ],
+   "libs": [
+    "Builds Winter",
+    "Castle Winter",
+    "Landscape Winter"
+   ],
+   "players": null,
+   "rank": null,
+   "space": false
+  }
+ ],
+ "libs": [
+  "Buildings v1",
+  "Buildings v1 Winter",
+  "Builds",
+  "Builds Winter",
+  "Castle",
+  "Castle Winter",
+  "Complex Build v1",
+  "Complex Build v1 Winter",
+  "Elements v1",
+  "Elements v1 Winter",
+  "Functional",
+  "Land v1",
+  "Land v1 Winter",
+  "Landscape",
+  "Landscape Winter",
+  "NY",
+  "Test",
+  "bonus",
+  "kahgel",
+  "kariz",
+  "water",
+  "yonje",
+  "zamin"
+ ],
+ "ui": {
+  "logo": "ui/logo.png",
+  "art": "ui/art.jpg",
+  "shots": [
+   "ui/shots/01.jpg",
+   "ui/shots/02.jpg",
+   "ui/shots/03.jpg",
+   "ui/shots/04.jpg",
+   "ui/shots/05.jpg",
+   "ui/shots/06.jpg",
+   "ui/shots/07.jpg",
+   "ui/shots/08.jpg",
+   "ui/shots/09.jpg",
+   "ui/shots/10.jpg",
+   "ui/shots/11.jpg",
+   "ui/shots/12.jpg",
+   "ui/shots/13.jpg",
+   "ui/shots/14.jpg",
+   "ui/shots/15.jpg",
+   "ui/shots/16.jpg",
+   "ui/shots/17.jpg",
+   "ui/shots/18.jpg",
+   "ui/shots/19.jpg",
+   "ui/shots/20.jpg",
+   "ui/shots/21.jpg"
+  ]
+ },
+ "texts": "texts.json"
+}

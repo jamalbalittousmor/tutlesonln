@@ -1,0 +1,506 @@
+{
+ "out": "game/assets/fx",
+ "maxTexture": 2048,
+ "fx": {
+  "_readme": "Описание спрайтовых эффектов. src = пак:путь. Раскладка кадров: grid [cols,rows] | frameWidth/frameHeight | авто (лента квадратных кадров). strip:false = одиночная картинка. rotate:90 = вертикальный луч → горизонтальный. frames = сколько кадров использовать. fps/blend/size/life — подсказки для игры. В frame_info.json части папок 06 ошибки — тут они перекрыты явно.",
+  "flame/fire": {
+   "src": "to_nostalgia:06_effects_2014_converted/turrets/flame_thrower/m0/fire/1/spritesheet.png",
+   "grid": [
+    8,
+    8
+   ],
+   "frames": 51,
+   "fps": 30,
+   "blend": "add"
+  },
+  "flame/muzzle": {
+   "src": "to_nostalgia:06_effects_2014_converted/turrets/flame_thrower/m0/muzzle_plane/1/spritesheet.png",
+   "frameWidth": 256,
+   "frameHeight": 51,
+   "frames": 5,
+   "fps": 20,
+   "blend": "add"
+  },
+  "freeze/particle": {
+   "src": "to_nostalgia:06_effects_2014_converted/turrets/freeze/m0/particle/1/spritesheet.png",
+   "grid": [
+    4,
+    4
+   ],
+   "frames": 13,
+   "fps": 20,
+   "blend": "add"
+  },
+  "freeze/plane": {
+   "src": "to_nostalgia:06_effects_2014_converted/turrets/freeze/m0/plane/1/spritesheet.png",
+   "frameWidth": 256,
+   "frameHeight": 150,
+   "frames": 11,
+   "fps": 20,
+   "blend": "add"
+  },
+  "tank/explosion": {
+   "src": "to_nostalgia:06_effects_2014_converted/tank_explosion/explosion/1/spritesheet.png",
+   "grid": [
+    6,
+    6
+   ],
+   "frames": 32,
+   "fps": 30,
+   "blend": "add",
+   "size": 10
+  },
+  "tank/shockwave": {
+   "src": "to_nostalgia:06_effects_2014_converted/tank_explosion/shock_wave/1/spritesheet.png",
+   "grid": [
+    4,
+    4
+   ],
+   "frames": 16,
+   "fps": 30,
+   "blend": "add",
+   "size": 12
+  },
+  "tank/smoke": {
+   "src": "to_nostalgia:06_effects_2014_converted/tank_explosion/smoke/1/spritesheet.png",
+   "frameWidth": 32,
+   "frameHeight": 32,
+   "frames": 17,
+   "fps": 15,
+   "blend": "normal"
+  },
+  "dust": {
+   "src": "to_nostalgia:06_effects_2014_converted/dust/1/spritesheet.png",
+   "frameWidth": 32,
+   "frameHeight": 32,
+   "frames": 17,
+   "fps": 15,
+   "blend": "normal"
+  },
+  "mine/main": {
+   "src": "to_nostalgia:06_effects_2014_converted/mine/main_explosion/1/spritesheet.png",
+   "grid": [
+    5,
+    5
+   ],
+   "frames": 25,
+   "fps": 30,
+   "blend": "add",
+   "size": 7
+  },
+  "mine/idle": {
+   "src": "to_nostalgia:06_effects_2014_converted/mine/idle_explosion/1/spritesheet.png",
+   "grid": [
+    3,
+    3
+   ],
+   "frames": 9,
+   "fps": 20,
+   "blend": "add",
+   "size": 3
+  },
+  "smoky/explosion": {
+   "src": "to_nostalgia:06_effects_2014_converted/turrets/smoky/m0/explosion/1/spritesheet.png",
+   "grid": [
+    5,
+    5
+   ],
+   "frames": 24,
+   "fps": 30,
+   "blend": "add"
+  },
+  "smoky/critical": {
+   "src": "to_nostalgia:06_effects_2014_converted/turrets/smoky/m0/critical_hit/1/spritesheet.png",
+   "frameWidth": 576,
+   "frameHeight": 476,
+   "frames": 8,
+   "fps": 25,
+   "blend": "add",
+   "scale": 0.5
+  },
+  "smoky/mark": {
+   "src": "to_nostalgia:06_effects_2014_converted/turrets/smoky/m0/explosion_mark/1/effect.png",
+   "strip": false,
+   "blend": "normal"
+  },
+  "smoky/shot": {
+   "src": "to_nostalgia:06_effects_2014_converted/turrets/smoky/m0/shot/1/effect.png",
+   "strip": false,
+   "blend": "add"
+  },
+  "shaft/explosion": {
+   "src": "to_nostalgia:06_effects_2014_converted/turrets/shaft/m0/explosion/1/spritesheet.png",
+   "frameWidth": 78,
+   "frameHeight": 256,
+   "frames": 13,
+   "fps": 30,
+   "blend": "add"
+  },
+  "shaft/muzzle": {
+   "src": "to_nostalgia:06_effects_2014_converted/turrets/shaft/m0/muzzle_flash/1/spritesheet.png",
+   "grid": [
+    5,
+    1
+   ],
+   "frames": 5,
+   "fps": 30,
+   "blend": "add"
+  },
+  "shaft/trail/m0": {
+   "src": "to_nostalgia:06_effects_2014_converted/turrets/shaft/m0/trail/1/effect.png",
+   "rotate": 90,
+   "strip": false,
+   "blend": "add",
+   "note": "u=0 у ствола, к концу затухает"
+  },
+  "shaft/mark/m0": {
+   "src": "to_nostalgia:06_effects_2014_converted/turrets/shaft/m0/explosion_mark/1/effect.png",
+   "strip": false,
+   "blend": "normal"
+  },
+  "shaft/reticle/m0": {
+   "src": "to_nostalgia:06_effects_2014_converted/turrets/shaft/m0/reticle/1/effect.png",
+   "strip": false,
+   "blend": "normal"
+  },
+  "rail/beam/m0": {
+   "src": "to_nostalgia:01_effects_old_collection/Turrets/railgun/old/m0/railgun.png",
+   "rotate": 90,
+   "strip": false,
+   "blend": "add",
+   "wrap": true
+  },
+  "rail/charge1/m0": {
+   "src": "to_nostalgia:01_effects_old_collection/Turrets/railgun/old/m0/charge_part1.png",
+   "strip": false,
+   "blend": "add"
+  },
+  "rail/charge2/m0": {
+   "src": "to_nostalgia:01_effects_old_collection/Turrets/railgun/old/m0/charge_part2.png",
+   "strip": false,
+   "blend": "add"
+  },
+  "rail/charge3/m0": {
+   "src": "to_nostalgia:01_effects_old_collection/Turrets/railgun/old/m0/charge_part3.png",
+   "strip": false,
+   "blend": "add"
+  },
+  "isida/heal_shaft/m0": {
+   "src": "to_nostalgia:01_effects_old_collection/Turrets/isida/old/m0/heal_shaft.png",
+   "strip": false,
+   "blend": "add",
+   "wrap": true,
+   "scale": 0.5
+  },
+  "isida/damage_shaft/m0": {
+   "src": "to_nostalgia:01_effects_old_collection/Turrets/isida/old/m0/damage_shaft.png",
+   "strip": false,
+   "blend": "add",
+   "wrap": true,
+   "scale": 0.5
+  },
+  "isida/heal_start/m0": {
+   "src": "to_nostalgia:01_effects_old_collection/Turrets/isida/old/m0/heal_start.png",
+   "fps": 30,
+   "blend": "add"
+  },
+  "isida/damage_start/m0": {
+   "src": "to_nostalgia:01_effects_old_collection/Turrets/isida/old/m0/damage_start.png",
+   "fps": 30,
+   "blend": "add"
+  },
+  "isida/heal_end/m0": {
+   "src": "to_nostalgia:01_effects_old_collection/Turrets/isida/old/m0/heal_end.png",
+   "fps": 30,
+   "blend": "add"
+  },
+  "isida/damage_end/m0": {
+   "src": "to_nostalgia:01_effects_old_collection/Turrets/isida/old/m0/damage_end.png",
+   "fps": 30,
+   "blend": "add"
+  },
+  "isida/idle_spark/m0": {
+   "src": "to_nostalgia:01_effects_old_collection/Turrets/isida/old/m0/idle_spark.png",
+   "fps": 30,
+   "blend": "add"
+  },
+  "ricochet/flash/m0": {
+   "src": "to_nostalgia:01_effects_old_collection/Turrets/ricochet/old/m0/ricochet_shot_flash.png",
+   "strip": false,
+   "blend": "add"
+  },
+  "freeze/breeze/m0": {
+   "src": "to_nostalgia:01_effects_old_collection/Turrets/frezee/old/m0/snow_breeze.png",
+   "frameWidth": 150,
+   "fps": 25,
+   "blend": "add"
+  },
+  "shaft/trail/m1": {
+   "src": "to_nostalgia:06_effects_2014_converted/turrets/shaft/m1/trail/1/effect.png",
+   "rotate": 90,
+   "strip": false,
+   "blend": "add",
+   "note": "u=0 у ствола, к концу затухает"
+  },
+  "shaft/mark/m1": {
+   "src": "to_nostalgia:06_effects_2014_converted/turrets/shaft/m1/explosion_mark/1/effect.png",
+   "strip": false,
+   "blend": "normal"
+  },
+  "shaft/reticle/m1": {
+   "src": "to_nostalgia:06_effects_2014_converted/turrets/shaft/m1/reticle/1/effect.png",
+   "strip": false,
+   "blend": "normal"
+  },
+  "rail/beam/m1": {
+   "src": "to_nostalgia:01_effects_old_collection/Turrets/railgun/old/m1/railgun.png",
+   "rotate": 90,
+   "strip": false,
+   "blend": "add",
+   "wrap": true
+  },
+  "rail/charge1/m1": {
+   "src": "to_nostalgia:01_effects_old_collection/Turrets/railgun/old/m1/charge_part1.png",
+   "strip": false,
+   "blend": "add"
+  },
+  "rail/charge2/m1": {
+   "src": "to_nostalgia:01_effects_old_collection/Turrets/railgun/old/m1/charge_part2.png",
+   "strip": false,
+   "blend": "add"
+  },
+  "rail/charge3/m1": {
+   "src": "to_nostalgia:01_effects_old_collection/Turrets/railgun/old/m1/charge_part3.png",
+   "strip": false,
+   "blend": "add"
+  },
+  "isida/heal_shaft/m1": {
+   "src": "to_nostalgia:01_effects_old_collection/Turrets/isida/old/m1/heal_shaft.png",
+   "strip": false,
+   "blend": "add",
+   "wrap": true,
+   "scale": 0.5
+  },
+  "isida/damage_shaft/m1": {
+   "src": "to_nostalgia:01_effects_old_collection/Turrets/isida/old/m1/damage_shaft.png",
+   "strip": false,
+   "blend": "add",
+   "wrap": true,
+   "scale": 0.5
+  },
+  "isida/heal_start/m1": {
+   "src": "to_nostalgia:01_effects_old_collection/Turrets/isida/old/m1/heal_start.png",
+   "fps": 30,
+   "blend": "add"
+  },
+  "isida/damage_start/m1": {
+   "src": "to_nostalgia:01_effects_old_collection/Turrets/isida/old/m1/damage_start.png",
+   "fps": 30,
+   "blend": "add"
+  },
+  "isida/heal_end/m1": {
+   "src": "to_nostalgia:01_effects_old_collection/Turrets/isida/old/m1/heal_end.png",
+   "fps": 30,
+   "blend": "add"
+  },
+  "isida/damage_end/m1": {
+   "src": "to_nostalgia:01_effects_old_collection/Turrets/isida/old/m1/damage_end.png",
+   "fps": 30,
+   "blend": "add"
+  },
+  "isida/idle_spark/m1": {
+   "src": "to_nostalgia:01_effects_old_collection/Turrets/isida/old/m1/idle_spark.png",
+   "fps": 30,
+   "blend": "add"
+  },
+  "ricochet/flash/m1": {
+   "src": "to_nostalgia:01_effects_old_collection/Turrets/ricochet/old/m1/ricochet_shot_flash.png",
+   "strip": false,
+   "blend": "add"
+  },
+  "freeze/breeze/m1": {
+   "src": "to_nostalgia:01_effects_old_collection/Turrets/frezee/old/m1/snow_breeze.png",
+   "frameWidth": 150,
+   "fps": 25,
+   "blend": "add"
+  },
+  "shaft/trail/m2": {
+   "src": "to_nostalgia:06_effects_2014_converted/turrets/shaft/m2/trail/1/effect.png",
+   "rotate": 90,
+   "strip": false,
+   "blend": "add",
+   "note": "u=0 у ствола, к концу затухает"
+  },
+  "shaft/mark/m2": {
+   "src": "to_nostalgia:06_effects_2014_converted/turrets/shaft/m2/explosion_mark/1/effect.png",
+   "strip": false,
+   "blend": "normal"
+  },
+  "shaft/reticle/m2": {
+   "src": "to_nostalgia:06_effects_2014_converted/turrets/shaft/m2/reticle/1/effect.png",
+   "strip": false,
+   "blend": "normal"
+  },
+  "rail/beam/m2": {
+   "src": "to_nostalgia:01_effects_old_collection/Turrets/railgun/old/m2/railgun.png",
+   "rotate": 90,
+   "strip": false,
+   "blend": "add",
+   "wrap": true
+  },
+  "rail/charge1/m2": {
+   "src": "to_nostalgia:01_effects_old_collection/Turrets/railgun/old/m2/charge_part1.png",
+   "strip": false,
+   "blend": "add"
+  },
+  "rail/charge2/m2": {
+   "src": "to_nostalgia:01_effects_old_collection/Turrets/railgun/old/m2/charge_part2.png",
+   "strip": false,
+   "blend": "add"
+  },
+  "rail/charge3/m2": {
+   "src": "to_nostalgia:01_effects_old_collection/Turrets/railgun/old/m2/charge_part3.png",
+   "strip": false,
+   "blend": "add"
+  },
+  "isida/heal_shaft/m2": {
+   "src": "to_nostalgia:01_effects_old_collection/Turrets/isida/old/m2/heal_shaft.png",
+   "strip": false,
+   "blend": "add",
+   "wrap": true,
+   "scale": 0.5
+  },
+  "isida/damage_shaft/m2": {
+   "src": "to_nostalgia:01_effects_old_collection/Turrets/isida/old/m2/damage_shaft.png",
+   "strip": false,
+   "blend": "add",
+   "wrap": true,
+   "scale": 0.5
+  },
+  "isida/heal_start/m2": {
+   "src": "to_nostalgia:01_effects_old_collection/Turrets/isida/old/m2/heal_start.png",
+   "fps": 30,
+   "blend": "add"
+  },
+  "isida/damage_start/m2": {
+   "src": "to_nostalgia:01_effects_old_collection/Turrets/isida/old/m2/damage_start.png",
+   "fps": 30,
+   "blend": "add"
+  },
+  "isida/heal_end/m2": {
+   "src": "to_nostalgia:01_effects_old_collection/Turrets/isida/old/m2/heal_end.png",
+   "fps": 30,
+   "blend": "add"
+  },
+  "isida/damage_end/m2": {
+   "src": "to_nostalgia:01_effects_old_collection/Turrets/isida/old/m2/damage_end.png",
+   "fps": 30,
+   "blend": "add"
+  },
+  "isida/idle_spark/m2": {
+   "src": "to_nostalgia:01_effects_old_collection/Turrets/isida/old/m2/idle_spark.png",
+   "fps": 30,
+   "blend": "add"
+  },
+  "ricochet/flash/m2": {
+   "src": "to_nostalgia:01_effects_old_collection/Turrets/ricochet/old/m2/ricochet_shot_flash.png",
+   "strip": false,
+   "blend": "add"
+  },
+  "freeze/breeze/m2": {
+   "src": "to_nostalgia:01_effects_old_collection/Turrets/frezee/old/m2/snow_breeze.png",
+   "frameWidth": 150,
+   "fps": 25,
+   "blend": "add"
+  },
+  "shaft/trail/m3": {
+   "src": "to_nostalgia:06_effects_2014_converted/turrets/shaft/m3/trail/1/effect.png",
+   "rotate": 90,
+   "strip": false,
+   "blend": "add",
+   "note": "u=0 у ствола, к концу затухает"
+  },
+  "shaft/mark/m3": {
+   "src": "to_nostalgia:06_effects_2014_converted/turrets/shaft/m3/explosion_mark/1/effect.png",
+   "strip": false,
+   "blend": "normal"
+  },
+  "shaft/reticle/m3": {
+   "src": "to_nostalgia:06_effects_2014_converted/turrets/shaft/m3/reticle/1/effect.png",
+   "strip": false,
+   "blend": "normal"
+  },
+  "rail/beam/m3": {
+   "src": "to_nostalgia:01_effects_old_collection/Turrets/railgun/old/m3/railgun.png",
+   "rotate": 90,
+   "strip": false,
+   "blend": "add",
+   "wrap": true
+  },
+  "rail/charge1/m3": {
+   "src": "to_nostalgia:01_effects_old_collection/Turrets/railgun/old/m3/charge_part1.png",
+   "strip": false,
+   "blend": "add"
+  },
+  "rail/charge2/m3": {
+   "src": "to_nostalgia:01_effects_old_collection/Turrets/railgun/old/m3/charge_part2.png",
+   "strip": false,
+   "blend": "add"
+  },
+  "rail/charge3/m3": {
+   "src": "to_nostalgia:01_effects_old_collection/Turrets/railgun/old/m3/charge_part3.png",
+   "strip": false,
+   "blend": "add"
+  },
+  "isida/heal_shaft/m3": {
+   "src": "to_nostalgia:01_effects_old_collection/Turrets/isida/old/m3/heal_shaft.png",
+   "strip": false,
+   "blend": "add",
+   "wrap": true,
+   "scale": 0.5
+  },
+  "isida/damage_shaft/m3": {
+   "src": "to_nostalgia:01_effects_old_collection/Turrets/isida/old/m3/damage_shaft.png",
+   "strip": false,
+   "blend": "add",
+   "wrap": true,
+   "scale": 0.5
+  },
+  "isida/heal_start/m3": {
+   "src": "to_nostalgia:01_effects_old_collection/Turrets/isida/old/m3/heal_start.png",
+   "fps": 30,
+   "blend": "add"
+  },
+  "isida/damage_start/m3": {
+   "src": "to_nostalgia:01_effects_old_collection/Turrets/isida/old/m3/damage_start.png",
+   "fps": 30,
+   "blend": "add"
+  },
+  "isida/heal_end/m3": {
+   "src": "to_nostalgia:01_effects_old_collection/Turrets/isida/old/m3/heal_end.png",
+   "fps": 30,
+   "blend": "add"
+  },
+  "isida/damage_end/m3": {
+   "src": "to_nostalgia:01_effects_old_collection/Turrets/isida/old/m3/damage_end.png",
+   "fps": 30,
+   "blend": "add"
+  },
+  "isida/idle_spark/m3": {
+   "src": "to_nostalgia:01_effects_old_collection/Turrets/isida/old/m3/idle_spark.png",
+   "fps": 30,
+   "blend": "add"
+  },
+  "ricochet/flash/m3": {
+   "src": "to_nostalgia:01_effects_old_collection/Turrets/ricochet/old/m3/ricochet_shot_flash.png",
+   "strip": false,
+   "blend": "add"
+  },
+  "freeze/breeze/m3": {
+   "src": "to_nostalgia:01_effects_old_collection/Turrets/frezee/old/m3/snow_breeze.png",
+   "frameWidth": 150,
+   "fps": 25,
+   "blend": "add"
+  }
+ }
+}

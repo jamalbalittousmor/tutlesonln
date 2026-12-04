@@ -1,0 +1,391 @@
+// Tank entity: original hull/turret models + skins, raycast-suspension physics on a Rapier body.
+import * as THREE from 'three';
+import { loadTankPart } from '../gfx/models.js';
+import { composeSkin, tankMaterial } from '../gfx/tankskin.js';
+import { clamp, approach, wrapAngle, DEG, lerp } from '../core/util.js';
+import { RAPIER } from './physics.js';
+import { loadTuning } from '../core/content.js';
+
+const _v = new THREE.Vector3(), _v2 = new THREE.Vector3(), _v3 = new THREE.Vector3(), _q = new THREE.Quaternion();
+const _pv = new THREE.Vector3(), _pw = new THREE.Vector3(), _pd = new THREE.Vector3(), _pf = new THREE.Vector3(), _pr = new THREE.Vector3(), _pp = new THREE.Vector3();
+const _pe = new THREE.Vector3(), _pq = new THREE.Vector3(), _pl = new THREE.Vector3(), _pt = new THREE.Vector3();
+// chassis profiles from TanksTestingTool config.xml (2010): Wasp has its own, all other hulls share one (here tuned a bit:
+// in-place drive 1 → 1.5, inner-track drag 1 → 0.6, lateral grip on the move 2 → 1.2 — the TTT generic profile made heavy
+// hulls turn very sluggishly); drive = ½·Двигатель per ray (N)
+export const CHASSIS = {
+  wasp: { drive: 1000, f1: 0.05, f2: 2, f3: 2, t1: 1.9, t2: 0.05, turnFr: 1, inner: 0.39, outer: 1.17, dynIn: 0.5, dynOut: 0.05, turnFrMove: 1, limIn: 0.39, limOut: 1.17, small: 0.5 },
+  base: { drive: 1000, f1: 0.05, f2: 2, f3: 2, t1: 1.5, t2: 0.05, turnFr: 0.8, inner: 1, outer: 1, dynIn: 0.6, dynOut: 0.05, turnFrMove: 1.2, limIn: 0.3, limOut: 1, small: 0.5 },
+};
+const UP = new THREE.Vector3(0, 1, 0);
+// v9: physics tuning (content/tuning/physics.json → game/assets/tuning/physics.json). 1 = the 2011 values.
+export const PHYS = { recoilScale: 1, recoilLift: 1, hitImpulseScale: 1, hitImpulseLift: 1, kickRecover: 6, maxAngularKick: 4, chassis: {} };
+const CHASSIS0 = JSON.parse(JSON.stringify(CHASSIS));
+export async function applyPhysicsTuning() {
+  const t = await loadTuning('physics', PHYS);
+  Object.assign(PHYS, t);
+  for (const k of Object.keys(CHASSIS0)) CHASSIS[k] = { ...CHASSIS0[k], ...((t.chassis && t.chassis[k]) || {}) };
+  return PHYS;
+}
+let _id = 1;
+
+export class Tank {
+  constructor(battle, opts) {
+    this.battle = battle;
+    this.id = _id++;
+    this.name = opts.name || 'Танк';
+    this.team = opts.team || null; // 'red' | 'blue' | null (DM)
+    this.isPlayer = !!opts.isPlayer;
+    this.bot = null;
+    this.loadout = { ...opts.loadout };
+    this.root = new THREE.Group(); this.root.name = 'tank:' + this.name;
+    this.turretPivot = new THREE.Group();
+    this.barrel = new THREE.Group(); // pitch pivot for aiming helpers (shaft)
+    this.input = { throttle: 0, steer: 0, turret: 0, center: false, fire: false, pitch: 0 };
+    this.alive = false; this.ghost = 0; this.hp = 1; this.maxHp = 1;
+    this.effects = { dd: 0, da: 0, nitro: 0 };
+    this.freeze = 0; this.burn = 0; this.burnSrc = null;
+    this.temp = 0; this.tempSrc = null; this.tempHold = 0; this.burnDps = 0; // >0 burning (Firebird), <0 frozen (Freeze)
+    this.kick = 0; this.supplyCd = {}; this.flagLock = 0; this.lastDamageTime = -99;
+    this.turretYaw = 0; this.turretVel = 0; this.pitch = 0; this.gunPitch = 0;
+    this.stats = { kills: 0, deaths: 0, score: 0, flags: 0, returns: 0, damage: 0 };
+    this.flag = null;
+    this.deadTime = 0; this.respawnAt = 0;
+    this.prevPos = new THREE.Vector3(); this.curPos = new THREE.Vector3();
+    this.prevQuat = new THREE.Quaternion(); this.curQuat = new THREE.Quaternion();
+    this.grounded = 0; this.contacts = [];
+    this.lastHitBy = null; this.lastHitTime = -99;
+    this.selfDestructAt = 0;
+    this.speedFactor = 1;
+    this.velocity = new THREE.Vector3();
+    this.activeTime = 0;
+  }
+
+  get pos() { return this.root.position; }
+
+  async build(man, quality) {
+    const L = this.loadout;
+    const hm = man.hulls.find(h => h.id === L.hull).mods[L.hullMod];
+    const special = L.skin ? man.specialTurrets.find(s => s.id === L.skin) : null;
+    const tm = special || man.turrets.find(t => t.id === L.turret).mods[L.turretMod];
+    this.hullMeta = hm; this.turretMeta = tm;
+    const [hp, tp] = await Promise.all([loadTankPart(hm.model, 'hull'), loadTankPart(tm.model, 'turret')]);
+    const paint = (man.paints.find(p => p.id === L.paint) || man.holidayPaints.find(p => p.id === L.paint) || man.paints[0]).file;
+    const [hs, ts] = await Promise.all([composeSkin(hm.lightmap, hm.details, paint), composeSkin(tm.lightmap, tm.details, paint)]);
+    this.hullPart = hp; this.turretPart = tp;
+    this.hullMat = tankMaterial(hs, quality); this.turretMat = tankMaterial(ts, quality);
+    this.hullMesh = new THREE.Mesh(hp.geometry, this.hullMat);
+    this.turretMesh = new THREE.Mesh(tp.geometry, this.turretMat);
+    for (const m of [this.hullMesh, this.turretMesh]) { m.castShadow = true; m.receiveShadow = true; m.userData.tank = this; }
+    this.turretPivot.position.copy(hp.mount);
+    this.turretPivot.add(this.turretMesh);
+    this.turretPivot.add(this.barrel);
+    this.root.add(this.hullMesh, this.turretPivot);
+    // physics shape from the hull's collision boxes (BoxXX helpers), lifted so the suspension carries the hull
+    const boxes = (hp.boxes.length ? hp.boxes : [hp.body].filter(Boolean)).map(b => {
+      const c = b.center.clone(); const h = b.half.clone();
+      // the suspension carries the hull at ~ground level (root), so the boxes start 30 cm up: small bumps and slope
+      // changes are taken by the rays instead of the hull scraping the ground (bots used to get stuck on it)
+      const CLR = 0.3, top = c.y + h.y;
+      if (c.y - h.y < CLR) { const t2 = Math.max(top, CLR + 0.1); h.y = (t2 - CLR) / 2; c.y = CLR + h.y; }
+      return { center: c, half: h, quat: b.quat };
+    });
+    const bb = hp.bbox;
+    this.halfSize = new THREE.Vector3((bb.max.x - bb.min.x) / 2, (bb.max.y - bb.min.y) / 2, (bb.max.z - bb.min.z) / 2);
+    this.shape = { boxes, half: this.halfSize, mass: this.hs.mass, comY: 0.45 };
+    this.radius = Math.hypot(this.halfSize.x, this.halfSize.z);
+    this.chassis = CHASSIS[L.hull] || CHASSIS.base;
+    // rank of every suspension ray from the front of its track (the original indexes spL0..4 / spR0..4 front to back)
+    for (const side of [hp.suspension.left, hp.suspension.right]) {
+      const order = side.map((s, i) => [s.origin.z, i]).sort((a, b) => a[0] - b[0]);
+      order.forEach(([, i], r) => { side[i].rank = r; });
+    }
+    this.height = bb.max.y + (tp.bbox.max.y - tp.bbox.min.y);
+  }
+
+  get hs() { return this.battle.stats.hull(this.loadout.hull, this.loadout.hullMod); }
+  get ts() { return this.battle.stats.turret(this.loadout.skin || this.loadout.turret, this.loadout.turretMod); }
+
+  spawn(pos, yaw) {
+    const ph = this.battle.physics;
+    if (this.body) { ph.removeBody(this.body, this.colliders); this.body = null; }
+    _q.setFromAxisAngle(UP, yaw);
+    const p = pos.clone(); p.y += 0.3;
+    const { body, colliders } = ph.createTankBody(this, p, _q, this.shape);
+    this.body = body; this.colliders = colliders;
+    this.maxHp = this.hs.hp; this.hp = this.maxHp;
+    this.alive = true; this.ghost = 3.0; ph.setTankGhost(colliders, true);
+    this.effects.dd = this.effects.da = this.effects.nitro = 0;
+    this.freeze = 0; this.burn = 0; this.temp = 0; this.tempHold = 0; this.tempSrc = null; this.kick = 0; this.turretYaw = 0; this.turretVel = 0; this.pitch = 0; this.gunPitch = 0;
+    this.prevPos.copy(p); this.curPos.copy(p); this.prevQuat.copy(_q); this.curQuat.copy(_q);
+    this.root.position.copy(p); this.root.quaternion.copy(_q);
+    this.turretPivot.rotation.set(0, 0, 0);
+    this.turretPivot.position.copy(this.hullPart.mount);
+    this.setBurnt(false);
+    this.root.visible = true;
+    this.selfDestructAt = 0;
+    this.activeTime = 0;
+    this.spawnTime = this.battle.time;
+    this.weapon && this.weapon.reset();
+  }
+
+  canActivate() {
+    for (const o of this.battle.tanks) {
+      if (o === this || !o.alive || !o.body || o.ghost > 0) continue;
+      if (o.curPos.distanceTo(this.curPos) < (o.radius + this.radius) * 0.7) return false;
+    }
+    return true;
+  }
+  activate() {
+    if (this.ghost > 0) { this.ghost = 0; this.battle.physics.setTankGhost(this.colliders, false); this.setOpacity(1); }
+  }
+
+  setOpacity(a) {
+    for (const m of [this.hullMat, this.turretMat]) {
+      const t = a < 0.999;
+      if (m.transparent !== t) { m.transparent = t; m.depthWrite = !t; m.needsUpdate = true; }
+      m.opacity = a;
+    }
+  }
+  setBurnt(b) {
+    const c = b ? 0.18 : 1;
+    this.hullMat.color.setScalar(c); this.turretMat.color.setScalar(c);
+    if (this.hullMat.emissive) { this.hullMat.emissive.setScalar(0); this.turretMat.emissive.setScalar(0); }
+  }
+
+  // ---------------------------------------------------------------- physics (fixed step)
+  // Chassis = port of the 2010 Alternativa track model (TanksTestingTool, decompiled): 5 suspension rays per track; every
+  // ray in contact pushes the hull with a spring force N and, in the contact plane, with Coulomb friction (lateral μ3·N,
+  // longitudinal μ1/μ2·N, linear below 0.5 m/s) and the track's drive force. Turning = the tracks pull in opposite
+  // directions (in place) or the inner track is held back (on the move); a drive force is cut to 10 % above the speed /
+  // yaw-rate limit. On slopes below 45° the tangential part of gravity is cancelled (tanks do not slide down).
+  physicsStep(dt) {
+    if (!this.body) return;
+    const b = this.body, ph = this.battle.physics;
+    const t = b.translation(), r = b.rotation();
+    const pos = _v.set(t.x, t.y, t.z); const q = _q.set(r.x, r.y, r.z, r.w);
+    const up = _v2.set(0, 1, 0).applyQuaternion(q);
+    const hs = this.hs; const mass = hs.mass;
+    const S = this.hullPart.suspension;
+    const lv = b.linvel(), av = b.angvel();
+    const vel = _pv.set(lv.x, lv.y, lv.z), angv = _pw.set(av.x, av.y, av.z);
+    this.velocity.copy(vel);
+    const down = _pd.copy(up).negate();
+    const fwdB = _pf.set(0, 0, -1).applyQuaternion(q);
+    const rays = S.left.length + S.right.length;
+    const restC = 0.35;
+    const g = this.battle.gravity; // magnitude (m/s²)
+    const k = mass * g / (rays * restC) * 1.0;
+    const cd = 2 * 0.55 * Math.sqrt(k * mass / rays);
+    // ---- driver input → per-track drive factors (the original works with -1/0/1; analog bot input scales them)
+    const inp = this.input;
+    let throttle = this.alive ? clamp(inp.throttle, -1, 1) : 0, steer = this.alive ? clamp(inp.steer, -1, 1) : 0;
+    if (this.weapon && this.weapon.locksMovement && this.weapon.locksMovement()) { throttle = 0; steer = 0; }
+    if (Math.abs(throttle) < 0.02) throttle = 0;
+    if (Math.abs(steer) < 0.02) steer = 0;
+    const P = this.chassis;
+    const slow = 1 - 0.65 * this.freeze;
+    const nitro = this.effects.nitro > 0;
+    const vmax = hs.speed * (nitro ? 1.3 : 1) * slow;
+    const yawCap = hs.turn * DEG * 0.91 * slow * (nitro ? 1.1 : 1) * Math.max(0.25, Math.abs(steer));
+    const F0 = P.drive * (g / 10) * (nitro ? 1.25 : 1) * (0.55 + 0.45 * slow);
+    const wn = angv.dot(up); // yaw rate (+ = to the left)
+    let nL = 0, nR = 0;
+    // Average upward-facing support normals; used for slope holding and body-side grip.
+    const support = new THREE.Vector3(); let supportCount = 0;
+    this.contacts.length = 0;
+    const doSide = (list, side) => {
+      const n = list.length, half = 0.5 * (n - 1);
+      // the side we turn towards is the inner track (steer > 0 = left)
+      const inner = (steer > 0 && side === 0) || (steer < 0 && side === 1);
+      for (let i = 0; i < n; i++) {
+        const s = list[i];
+        const o = s.origin.clone().applyQuaternion(q).add(pos);
+        const L = s.length;
+        const hit = ph.cast(o, down, L, { exclude: b });
+        this.contacts.push({ o, hit, L });
+        if (!hit) { s._c = 0; continue; }
+        if (side === 0) nL++; else nR++;
+        const c = L - hit.dist; s._c = c;
+        // velocity of the contact point
+        const rel = _pr.subVectors(hit.point, pos);
+        const pv = _pp.crossVectors(angv, rel).add(vel);
+        const vUp = _pe.crossVectors(angv, _pq.subVectors(o, pos)).add(vel).dot(up);
+        let N = k * c - cd * vUp;
+        if (N < 0) N = 0;
+        N = Math.min(N, mass * 60 / rays);
+        const nrm = hit.normal;
+        if (nrm.y > 0.45) { support.add(nrm); supportCount++; }
+        // contact frame: lateral (right) and track direction (forward) in the ground plane
+        const lat = _pl.crossVectors(fwdB, nrm); const ll = lat.lengthSq();
+        if (ll < 1e-8) lat.set(1, 0, 0).applyQuaternion(q); else lat.multiplyScalar(1 / Math.sqrt(ll));
+        const trk = _pt.crossVectors(nrm, lat);
+        const vf = pv.dot(trk), vl = pv.dot(lat), vm = pv.length();
+        // per-ray coefficients (original "profile" logic)
+        const iF = s.rank, iB = n - 1 - s.rank;
+        let drive = 0, mu3 = P.f3, mu1 = P.f1, lim = 1;
+        if (throttle === 0) {
+          if (steer !== 0) {
+            drive = (inner ? -1 : 1) * P.t1 * Math.abs(steer);
+            mu3 = P.turnFr * (iF <= half ? iF / half : iB / half);
+            mu1 = P.t2;
+          }
+        } else if (steer === 0) {
+          drive = Math.sign(throttle);
+        } else {
+          const st = Math.abs(steer);
+          drive = Math.sign(throttle) * lerp(1, inner ? P.inner : P.outer, st);
+          mu1 = inner ? lerp(P.f1, P.dynIn, st) : lerp(P.f1, P.dynOut, st);
+          lim = inner ? lerp(1, P.limIn, st) : lerp(1, P.limOut, st);
+          const lead = throttle > 0 ? iF : iB;
+          mu3 = lerp(P.f3, P.turnFrMove * (lead <= half ? lead / half : 1), st);
+        }
+        drive *= F0;
+        if (throttle !== 0) drive *= Math.abs(throttle);
+        // limits: speed along the track (on the move) or yaw rate (in place) — above them only 10 % of the force remains
+        if (throttle === 0 && steer !== 0) {
+          if ((steer > 0 && wn > yawCap) || (steer < 0 && wn < -yawCap)) drive *= 0.1;
+        } else if (throttle !== 0) {
+          const vl2 = lim * vmax * Math.abs(throttle);
+          const over = drive > 0 ? vf - vl2 : -vf - vl2 * (hs.speedBack || 1);
+          if (over > 0) drive *= Math.max(0, 0.1 - over / (0.04 * vmax + 0.05) * 0.1);
+        }
+        let fx = up.x * N, fy = up.y * N, fz = up.z * N;
+        if (vm > 0.001) {
+          const VS = P.small;
+          let f = mu3 * N * vl / vm; if (vl > -VS && vl < VS) f *= Math.abs(vl) / VS;
+          fx -= f * lat.x; fy -= f * lat.y; fz -= f * lat.z;
+          const mu = ((vf <= 0 && drive >= 0) || (vf >= 0 && drive <= 0)) ? P.f2 : mu1;
+          f = mu * N * vf / vm; if (vf > -VS && vf < VS) f *= Math.abs(vf) / VS;
+          fx -= f * trk.x; fy -= f * trk.y; fz -= f * trk.z;
+        }
+        if (N > 0) { fx += drive * trk.x; fy += drive * trk.y; fz += drive * trk.z; }
+        b.applyImpulseAtPoint({ x: fx * dt, y: fy * dt, z: fz * dt }, { x: o.x, y: o.y, z: o.z }, true);
+      }
+    };
+    doSide(S.left, 0); doSide(S.right, 1);
+    const contacts = nL + nR;
+    this.grounded = contacts / rays;
+    // Hold on the actual supporting plane rather than assuming the hull has already aligned to it.
+    // Only apply while enough rays touch a driveable surface; never hold on a wall or in mid-air.
+    if (supportCount >= Math.ceil(rays / 2) && support.lengthSq() > 1e-6) {
+      support.normalize();
+      if (support.y > Math.SQRT1_2) {
+        b.applyImpulse({ x: -g * support.x * support.y * mass * dt,
+          y: g * (1 - support.y * support.y) * mass * dt,
+          z: -g * support.z * support.y * mass * dt }, true);
+      }
+      // Suppress sideways drift of the body, without directly damping yaw. The per-ray
+      // track friction still governs turning; this limited impulse is only lateral grip.
+      const side = new THREE.Vector3().crossVectors(fwdB, support);
+      if (side.lengthSq() > 1e-6) {
+        side.normalize();
+        const sideways = vel.dot(side);
+        const dv = Math.min(Math.abs(sideways), Math.min(Math.abs(sideways) * 3.2, 5 * g / 10) * dt * this.grounded);
+        b.applyImpulse({ x: -Math.sign(sideways) * side.x * dv * mass,
+          y: -Math.sign(sideways) * side.y * dv * mass,
+          z: -Math.sign(sideways) * side.z * dv * mass }, true);
+      }
+    }
+    // ---------- turret: constant angular speed, no acceleration (as in the original)
+    const ts = this.ts;
+    const rot = ts.rot * DEG * (1 - 0.5 * this.freeze) * (this.weapon && this.weapon.scoping ? 0.45 : 1);
+    let tIn = this.alive ? clamp(inp.turret, -1, 1) : 0;
+    if (inp.turretTo != null && this.alive && Math.abs(tIn) < 0.01 && !inp.center) {
+      // mouse control: turn towards a world-space yaw at full speed, stop exactly on it
+      const hy = Math.atan2(-fwdB.x, -fwdB.z);
+      const d = wrapAngle(inp.turretTo - hy - this.turretYaw);
+      const st = rot * dt;
+      this.turretVel = clamp(d, -st, st) / dt;
+    } else {
+      if (inp.center && Math.abs(tIn) < 0.01) {
+        const d = wrapAngle(-this.turretYaw);
+        tIn = Math.abs(d) < 1e-4 ? 0 : clamp(d / (rot * dt), -1, 1);
+        if (tIn === 0) inp.center = false;
+      }
+      this.turretVel = tIn * rot;
+    }
+    this.turretYaw = wrapAngle(this.turretYaw + this.turretVel * dt);
+    // gun elevation (mouse control only; the 2011 guns had none — the auto-aim did the job)
+    const pt = inp.gunPitch != null && this.alive ? inp.gunPitch : 0;
+    this.gunPitch = approach(this.gunPitch || 0, pt, 40 * DEG * dt);
+    // physics state history for interpolation
+    this.prevPos.copy(this.curPos); this.prevQuat.copy(this.curQuat);
+    this.curPos.set(t.x, t.y, t.z); this.curQuat.set(r.x, r.y, r.z, r.w);
+  }
+
+  // after world.step: refresh current state for interpolation
+  postStep() {
+    if (!this.body) return;
+    const t = this.body.translation(), r = this.body.rotation();
+    this.curPos.set(t.x, t.y, t.z); this.curQuat.set(r.x, r.y, r.z, r.w);
+  }
+
+  // ---------------------------------------------------------------- per frame
+  update(dt, alpha) {
+    if (!this.body) return;
+    this.root.position.lerpVectors(this.prevPos, this.curPos, alpha);
+    this.root.quaternion.slerpQuaternions(this.prevQuat, this.curQuat, alpha);
+    this.turretPivot.rotation.y = this.turretYaw;
+    for (const k in this.effects) if (this.effects[k] > 0) this.effects[k] = Math.max(0, this.effects[k] - dt);
+    if (this.kick > 0) { this.kick = Math.max(0, this.kick - dt * PHYS.kickRecover); this.turretMesh.position.z = this.kick * this.kick * 0.14; }
+    if (this.ghost > 0 && this.alive) {
+      // spawn protection: translucent and non-colliding until the player moves/fires or 3 s pass;
+      // stays translucent while still overlapping another tank (avoids physics pops)
+      const left = this.ghost - dt;
+      const moved = Math.abs(this.input.throttle) > 0.01 || Math.abs(this.input.steer) > 0.01 || this.input.fire;
+      const want = left <= 0 || (moved && this.battle.time - this.spawnTime > 0.4);
+      if (want && this.canActivate()) this.activate();
+      else { this.ghost = want ? 0.05 : left; this.setOpacity(0.45 + 0.2 * Math.sin(this.battle.time * 12)); }
+    }
+    if (this.alive) this.activeTime += dt;
+    // visual effects: hit flash (white-hot blink when a shell lands), freeze tint, burn glow
+    if (this.hitFlash > 0) this.hitFlash = Math.max(0, this.hitFlash - dt * 7);
+    if (this.hullMat.emissive && this.alive) {
+      const fr = this.freeze, br = this.burn > 0 ? 0.25 + 0.15 * Math.sin(this.battle.time * 25) : 0, hf = (this.hitFlash || 0) * 0.4;
+      this.hullMat.emissive.setRGB(br * 1.0 + fr * 0.15 + hf, br * 0.35 + fr * 0.45 + hf * 0.8, fr * 0.75 + hf * 0.6);
+      this.turretMat.emissive.copy(this.hullMat.emissive);
+    }
+  }
+
+  // v9 physics: shot recoil and hit impulse go through one place (scaled by PHYS). dir = shot / hit direction.
+  _impulse(dir, s, lift, at) {
+    const b = this.body; if (!b || !s) return;
+    const y = dir.y * (dir.y < 0 ? 1 : lift); // pushing down keeps full strength, lifting is softened (no flips from one hit)
+    if (at) b.applyImpulseAtPoint({ x: dir.x * s, y: y * s, z: dir.z * s }, { x: at.x, y: at.y, z: at.z }, true);
+    else b.applyImpulse({ x: dir.x * s, y: y * s, z: dir.z * s }, true);
+    const w = b.angvel(), m = PHYS.maxAngularKick, l = Math.hypot(w.x, w.y, w.z);
+    if (m > 0 && l > m) b.setAngvel({ x: w.x * m / l, y: w.y * m / l, z: w.z * m / l }, true);
+  }
+  applyRecoil(dir, k, at) {
+    const s = -k * 1000 * (this.hs.mass / 1000) * PHYS.recoilScale;
+    this._impulse(dir, s, PHYS.recoilLift, at); this.kick = 1;
+  }
+  applyHitImpulse(dir, k, at) { this._impulse(dir, k * PHYS.hitImpulseScale, PHYS.hitImpulseLift, at); }
+  worldMuzzle(i = 0, out = new THREE.Vector3()) {
+    const m = this.turretPart.muzzles[i % this.turretPart.muzzles.length];
+    this.turretPivot.updateWorldMatrix(true, false);
+    return out.copy(m).applyMatrix4(this.turretPivot.matrixWorld);
+  }
+  turretDir(out = new THREE.Vector3()) {
+    this.turretPivot.updateWorldMatrix(true, false);
+    return out.set(0, 0, -1).transformDirection(this.turretPivot.matrixWorld);
+  }
+  // barrel's local X axis in world space (the auto-aim fan rotates around it)
+  turretRight(out = new THREE.Vector3()) {
+    this.turretPivot.updateWorldMatrix(true, false);
+    return out.set(1, 0, 0).transformDirection(this.turretPivot.matrixWorld);
+  }
+  // horizontal aim direction (turret yaw in world, flattened)
+  aimYaw() {
+    const d = this.turretDir(_v3); return Math.atan2(-d.x, -d.z);
+  }
+  centerWorld(out = new THREE.Vector3()) {
+    return out.set(0, this.halfSize.y, 0).applyQuaternion(this.root.quaternion).add(this.root.position);
+  }
+  forward(out = new THREE.Vector3()) { return out.set(0, 0, -1).applyQuaternion(this.root.quaternion); }
+
+  heal(amount) {
+    if (!this.alive) return 0;
+    const h = Math.min(this.maxHp - this.hp, amount); this.hp += h; return h;
+  }
+}

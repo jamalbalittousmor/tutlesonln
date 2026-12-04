@@ -1,0 +1,703 @@
+{
+ "version": 1,
+ "fx": {
+  "flame/fire": {
+   "file": "flame__fire.png",
+   "cols": 8,
+   "rows": 7,
+   "frames": 51,
+   "aspect": 1.0,
+   "fps": 30,
+   "blend": "add"
+  },
+  "flame/muzzle": {
+   "file": "flame__muzzle.png",
+   "cols": 1,
+   "rows": 5,
+   "frames": 5,
+   "aspect": 5.0196,
+   "fps": 20,
+   "blend": "add"
+  },
+  "freeze/particle": {
+   "file": "freeze__particle.png",
+   "cols": 4,
+   "rows": 4,
+   "frames": 13,
+   "aspect": 1.0,
+   "fps": 20,
+   "blend": "add"
+  },
+  "freeze/plane": {
+   "file": "freeze__plane.png",
+   "cols": 3,
+   "rows": 4,
+   "frames": 11,
+   "aspect": 1.7067,
+   "fps": 20,
+   "blend": "add"
+  },
+  "tank/explosion": {
+   "file": "tank__explosion.png",
+   "cols": 6,
+   "rows": 6,
+   "frames": 32,
+   "aspect": 1.0,
+   "fps": 30,
+   "blend": "add",
+   "size": 10
+  },
+  "tank/shockwave": {
+   "file": "tank__shockwave.png",
+   "cols": 4,
+   "rows": 4,
+   "frames": 16,
+   "aspect": 1.0,
+   "fps": 30,
+   "blend": "add",
+   "size": 12
+  },
+  "tank/smoke": {
+   "file": "tank__smoke.png",
+   "cols": 5,
+   "rows": 4,
+   "frames": 17,
+   "aspect": 1.0,
+   "fps": 15,
+   "blend": "normal"
+  },
+  "dust": {
+   "file": "dust.png",
+   "cols": 5,
+   "rows": 4,
+   "frames": 17,
+   "aspect": 1.0,
+   "fps": 15,
+   "blend": "normal"
+  },
+  "mine/main": {
+   "file": "mine__main.png",
+   "cols": 5,
+   "rows": 5,
+   "frames": 25,
+   "aspect": 1.0,
+   "fps": 30,
+   "blend": "add",
+   "size": 7
+  },
+  "mine/idle": {
+   "file": "mine__idle.png",
+   "cols": 3,
+   "rows": 3,
+   "frames": 9,
+   "aspect": 1.0,
+   "fps": 20,
+   "blend": "add",
+   "size": 3
+  },
+  "smoky/explosion": {
+   "file": "smoky__explosion.png",
+   "cols": 5,
+   "rows": 5,
+   "frames": 24,
+   "aspect": 1.0,
+   "fps": 30,
+   "blend": "add"
+  },
+  "smoky/critical": {
+   "file": "smoky__critical.png",
+   "cols": 3,
+   "rows": 3,
+   "frames": 8,
+   "aspect": 1.2101,
+   "fps": 25,
+   "blend": "add"
+  },
+  "smoky/mark": {
+   "file": "smoky__mark.png",
+   "cols": 1,
+   "rows": 1,
+   "frames": 1,
+   "aspect": 1.0,
+   "blend": "normal"
+  },
+  "smoky/shot": {
+   "file": "smoky__shot.png",
+   "cols": 1,
+   "rows": 1,
+   "frames": 1,
+   "aspect": 4.0,
+   "blend": "add"
+  },
+  "shaft/explosion": {
+   "file": "shaft__explosion.png",
+   "cols": 7,
+   "rows": 2,
+   "frames": 13,
+   "aspect": 0.3047,
+   "fps": 30,
+   "blend": "add"
+  },
+  "shaft/muzzle": {
+   "file": "shaft__muzzle.png",
+   "cols": 3,
+   "rows": 2,
+   "frames": 5,
+   "aspect": 0.7969,
+   "fps": 30,
+   "blend": "add"
+  },
+  "shaft/trail/m0": {
+   "file": "shaft__trail__m0.png",
+   "cols": 1,
+   "rows": 1,
+   "frames": 1,
+   "aspect": 8.0,
+   "blend": "add",
+   "note": "u=0 у ствола, к концу затухает"
+  },
+  "shaft/mark/m0": {
+   "file": "shaft__mark__m0.png",
+   "cols": 1,
+   "rows": 1,
+   "frames": 1,
+   "aspect": 1.0,
+   "blend": "normal"
+  },
+  "shaft/reticle/m0": {
+   "file": "shaft__reticle__m0.png",
+   "cols": 1,
+   "rows": 1,
+   "frames": 1,
+   "aspect": 1.0,
+   "blend": "normal"
+  },
+  "rail/beam/m0": {
+   "file": "rail__beam__m0.png",
+   "cols": 1,
+   "rows": 1,
+   "frames": 1,
+   "aspect": 21.7391,
+   "blend": "add",
+   "wrap": true
+  },
+  "rail/charge1/m0": {
+   "file": "rail__charge1__m0.png",
+   "cols": 1,
+   "rows": 1,
+   "frames": 1,
+   "aspect": 1.0,
+   "blend": "add"
+  },
+  "rail/charge2/m0": {
+   "file": "rail__charge2__m0.png",
+   "cols": 1,
+   "rows": 1,
+   "frames": 1,
+   "aspect": 1.0,
+   "blend": "add"
+  },
+  "rail/charge3/m0": {
+   "file": "rail__charge3__m0.png",
+   "cols": 1,
+   "rows": 1,
+   "frames": 1,
+   "aspect": 1.0,
+   "blend": "add"
+  },
+  "isida/heal_shaft/m0": {
+   "file": "isida__heal_shaft__m0.png",
+   "cols": 1,
+   "rows": 1,
+   "frames": 1,
+   "aspect": 1.0,
+   "blend": "add",
+   "wrap": true
+  },
+  "isida/damage_shaft/m0": {
+   "file": "isida__damage_shaft__m0.png",
+   "cols": 1,
+   "rows": 1,
+   "frames": 1,
+   "aspect": 1.0,
+   "blend": "add",
+   "wrap": true
+  },
+  "isida/heal_start/m0": {
+   "file": "isida__heal_start__m0.png",
+   "cols": 4,
+   "rows": 3,
+   "frames": 10,
+   "aspect": 1.0,
+   "fps": 30,
+   "blend": "add"
+  },
+  "isida/damage_start/m0": {
+   "file": "isida__damage_start__m0.png",
+   "cols": 4,
+   "rows": 3,
+   "frames": 10,
+   "aspect": 1.0,
+   "fps": 30,
+   "blend": "add"
+  },
+  "isida/heal_end/m0": {
+   "file": "isida__heal_end__m0.png",
+   "cols": 4,
+   "rows": 3,
+   "frames": 11,
+   "aspect": 1.0,
+   "fps": 30,
+   "blend": "add"
+  },
+  "isida/damage_end/m0": {
+   "file": "isida__damage_end__m0.png",
+   "cols": 4,
+   "rows": 3,
+   "frames": 11,
+   "aspect": 1.0,
+   "fps": 30,
+   "blend": "add"
+  },
+  "isida/idle_spark/m0": {
+   "file": "isida__idle_spark__m0.png",
+   "cols": 4,
+   "rows": 3,
+   "frames": 10,
+   "aspect": 1.0,
+   "fps": 30,
+   "blend": "add"
+  },
+  "ricochet/flash/m0": {
+   "file": "ricochet__flash__m0.png",
+   "cols": 1,
+   "rows": 1,
+   "frames": 1,
+   "aspect": 1.0,
+   "blend": "add"
+  },
+  "freeze/breeze/m0": {
+   "file": "freeze__breeze__m0.png",
+   "cols": 5,
+   "rows": 4,
+   "frames": 18,
+   "aspect": 1.0,
+   "fps": 25,
+   "blend": "add"
+  },
+  "shaft/trail/m1": {
+   "file": "shaft__trail__m1.png",
+   "cols": 1,
+   "rows": 1,
+   "frames": 1,
+   "aspect": 8.0,
+   "blend": "add",
+   "note": "u=0 у ствола, к концу затухает"
+  },
+  "shaft/mark/m1": {
+   "file": "shaft__mark__m1.png",
+   "cols": 1,
+   "rows": 1,
+   "frames": 1,
+   "aspect": 1.0,
+   "blend": "normal"
+  },
+  "shaft/reticle/m1": {
+   "file": "shaft__reticle__m1.png",
+   "cols": 1,
+   "rows": 1,
+   "frames": 1,
+   "aspect": 1.0,
+   "blend": "normal"
+  },
+  "rail/beam/m1": {
+   "file": "rail__beam__m1.png",
+   "cols": 1,
+   "rows": 1,
+   "frames": 1,
+   "aspect": 21.7391,
+   "blend": "add",
+   "wrap": true
+  },
+  "rail/charge1/m1": {
+   "file": "rail__charge1__m1.png",
+   "cols": 1,
+   "rows": 1,
+   "frames": 1,
+   "aspect": 1.0,
+   "blend": "add"
+  },
+  "rail/charge2/m1": {
+   "file": "rail__charge2__m1.png",
+   "cols": 1,
+   "rows": 1,
+   "frames": 1,
+   "aspect": 1.0,
+   "blend": "add"
+  },
+  "rail/charge3/m1": {
+   "file": "rail__charge3__m1.png",
+   "cols": 1,
+   "rows": 1,
+   "frames": 1,
+   "aspect": 1.0,
+   "blend": "add"
+  },
+  "isida/heal_shaft/m1": {
+   "file": "isida__heal_shaft__m1.png",
+   "cols": 1,
+   "rows": 1,
+   "frames": 1,
+   "aspect": 1.0,
+   "blend": "add",
+   "wrap": true
+  },
+  "isida/damage_shaft/m1": {
+   "file": "isida__damage_shaft__m1.png",
+   "cols": 1,
+   "rows": 1,
+   "frames": 1,
+   "aspect": 1.0,
+   "blend": "add",
+   "wrap": true
+  },
+  "isida/heal_start/m1": {
+   "file": "isida__heal_start__m1.png",
+   "cols": 4,
+   "rows": 3,
+   "frames": 10,
+   "aspect": 1.0,
+   "fps": 30,
+   "blend": "add"
+  },
+  "isida/damage_start/m1": {
+   "file": "isida__damage_start__m1.png",
+   "cols": 4,
+   "rows": 3,
+   "frames": 10,
+   "aspect": 1.0,
+   "fps": 30,
+   "blend": "add"
+  },
+  "isida/heal_end/m1": {
+   "file": "isida__heal_end__m1.png",
+   "cols": 4,
+   "rows": 3,
+   "frames": 11,
+   "aspect": 1.0,
+   "fps": 30,
+   "blend": "add"
+  },
+  "isida/damage_end/m1": {
+   "file": "isida__damage_end__m1.png",
+   "cols": 4,
+   "rows": 3,
+   "frames": 11,
+   "aspect": 1.0,
+   "fps": 30,
+   "blend": "add"
+  },
+  "isida/idle_spark/m1": {
+   "file": "isida__idle_spark__m1.png",
+   "cols": 4,
+   "rows": 3,
+   "frames": 10,
+   "aspect": 1.0,
+   "fps": 30,
+   "blend": "add"
+  },
+  "ricochet/flash/m1": {
+   "file": "ricochet__flash__m1.png",
+   "cols": 1,
+   "rows": 1,
+   "frames": 1,
+   "aspect": 1.0,
+   "blend": "add"
+  },
+  "freeze/breeze/m1": {
+   "file": "freeze__breeze__m1.png",
+   "cols": 5,
+   "rows": 4,
+   "frames": 18,
+   "aspect": 1.0,
+   "fps": 25,
+   "blend": "add"
+  },
+  "shaft/trail/m2": {
+   "file": "shaft__trail__m2.png",
+   "cols": 1,
+   "rows": 1,
+   "frames": 1,
+   "aspect": 8.0,
+   "blend": "add",
+   "note": "u=0 у ствола, к концу затухает"
+  },
+  "shaft/mark/m2": {
+   "file": "shaft__mark__m2.png",
+   "cols": 1,
+   "rows": 1,
+   "frames": 1,
+   "aspect": 1.0,
+   "blend": "normal"
+  },
+  "shaft/reticle/m2": {
+   "file": "shaft__reticle__m2.png",
+   "cols": 1,
+   "rows": 1,
+   "frames": 1,
+   "aspect": 1.0,
+   "blend": "normal"
+  },
+  "rail/beam/m2": {
+   "file": "rail__beam__m2.png",
+   "cols": 1,
+   "rows": 1,
+   "frames": 1,
+   "aspect": 21.7391,
+   "blend": "add",
+   "wrap": true
+  },
+  "rail/charge1/m2": {
+   "file": "rail__charge1__m2.png",
+   "cols": 1,
+   "rows": 1,
+   "frames": 1,
+   "aspect": 1.0,
+   "blend": "add"
+  },
+  "rail/charge2/m2": {
+   "file": "rail__charge2__m2.png",
+   "cols": 1,
+   "rows": 1,
+   "frames": 1,
+   "aspect": 1.0,
+   "blend": "add"
+  },
+  "rail/charge3/m2": {
+   "file": "rail__charge3__m2.png",
+   "cols": 1,
+   "rows": 1,
+   "frames": 1,
+   "aspect": 1.0,
+   "blend": "add"
+  },
+  "isida/heal_shaft/m2": {
+   "file": "isida__heal_shaft__m2.png",
+   "cols": 1,
+   "rows": 1,
+   "frames": 1,
+   "aspect": 1.0,
+   "blend": "add",
+   "wrap": true
+  },
+  "isida/damage_shaft/m2": {
+   "file": "isida__damage_shaft__m2.png",
+   "cols": 1,
+   "rows": 1,
+   "frames": 1,
+   "aspect": 1.0,
+   "blend": "add",
+   "wrap": true
+  },
+  "isida/heal_start/m2": {
+   "file": "isida__heal_start__m2.png",
+   "cols": 4,
+   "rows": 3,
+   "frames": 10,
+   "aspect": 1.0,
+   "fps": 30,
+   "blend": "add"
+  },
+  "isida/damage_start/m2": {
+   "file": "isida__damage_start__m2.png",
+   "cols": 4,
+   "rows": 3,
+   "frames": 10,
+   "aspect": 1.0,
+   "fps": 30,
+   "blend": "add"
+  },
+  "isida/heal_end/m2": {
+   "file": "isida__heal_end__m2.png",
+   "cols": 4,
+   "rows": 3,
+   "frames": 11,
+   "aspect": 1.0,
+   "fps": 30,
+   "blend": "add"
+  },
+  "isida/damage_end/m2": {
+   "file": "isida__damage_end__m2.png",
+   "cols": 4,
+   "rows": 3,
+   "frames": 11,
+   "aspect": 1.0,
+   "fps": 30,
+   "blend": "add"
+  },
+  "isida/idle_spark/m2": {
+   "file": "isida__idle_spark__m2.png",
+   "cols": 4,
+   "rows": 3,
+   "frames": 10,
+   "aspect": 1.0,
+   "fps": 30,
+   "blend": "add"
+  },
+  "ricochet/flash/m2": {
+   "file": "ricochet__flash__m2.png",
+   "cols": 1,
+   "rows": 1,
+   "frames": 1,
+   "aspect": 1.0,
+   "blend": "add"
+  },
+  "freeze/breeze/m2": {
+   "file": "freeze__breeze__m2.png",
+   "cols": 5,
+   "rows": 4,
+   "frames": 18,
+   "aspect": 1.0,
+   "fps": 25,
+   "blend": "add"
+  },
+  "shaft/trail/m3": {
+   "file": "shaft__trail__m3.png",
+   "cols": 1,
+   "rows": 1,
+   "frames": 1,
+   "aspect": 8.0,
+   "blend": "add",
+   "note": "u=0 у ствола, к концу затухает"
+  },
+  "shaft/mark/m3": {
+   "file": "shaft__mark__m3.png",
+   "cols": 1,
+   "rows": 1,
+   "frames": 1,
+   "aspect": 1.0,
+   "blend": "normal"
+  },
+  "shaft/reticle/m3": {
+   "file": "shaft__reticle__m3.png",
+   "cols": 1,
+   "rows": 1,
+   "frames": 1,
+   "aspect": 1.0,
+   "blend": "normal"
+  },
+  "rail/beam/m3": {
+   "file": "rail__beam__m3.png",
+   "cols": 1,
+   "rows": 1,
+   "frames": 1,
+   "aspect": 21.7391,
+   "blend": "add",
+   "wrap": true
+  },
+  "rail/charge1/m3": {
+   "file": "rail__charge1__m3.png",
+   "cols": 1,
+   "rows": 1,
+   "frames": 1,
+   "aspect": 1.0,
+   "blend": "add"
+  },
+  "rail/charge2/m3": {
+   "file": "rail__charge2__m3.png",
+   "cols": 1,
+   "rows": 1,
+   "frames": 1,
+   "aspect": 1.0,
+   "blend": "add"
+  },
+  "rail/charge3/m3": {
+   "file": "rail__charge3__m3.png",
+   "cols": 1,
+   "rows": 1,
+   "frames": 1,
+   "aspect": 1.0,
+   "blend": "add"
+  },
+  "isida/heal_shaft/m3": {
+   "file": "isida__heal_shaft__m3.png",
+   "cols": 1,
+   "rows": 1,
+   "frames": 1,
+   "aspect": 1.0,
+   "blend": "add",
+   "wrap": true
+  },
+  "isida/damage_shaft/m3": {
+   "file": "isida__damage_shaft__m3.png",
+   "cols": 1,
+   "rows": 1,
+   "frames": 1,
+   "aspect": 1.0,
+   "blend": "add",
+   "wrap": true
+  },
+  "isida/heal_start/m3": {
+   "file": "isida__heal_start__m3.png",
+   "cols": 4,
+   "rows": 3,
+   "frames": 10,
+   "aspect": 1.0,
+   "fps": 30,
+   "blend": "add"
+  },
+  "isida/damage_start/m3": {
+   "file": "isida__damage_start__m3.png",
+   "cols": 4,
+   "rows": 3,
+   "frames": 10,
+   "aspect": 1.0,
+   "fps": 30,
+   "blend": "add"
+  },
+  "isida/heal_end/m3": {
+   "file": "isida__heal_end__m3.png",
+   "cols": 4,
+   "rows": 3,
+   "frames": 11,
+   "aspect": 1.0,
+   "fps": 30,
+   "blend": "add"
+  },
+  "isida/damage_end/m3": {
+   "file": "isida__damage_end__m3.png",
+   "cols": 4,
+   "rows": 3,
+   "frames": 11,
+   "aspect": 1.0,
+   "fps": 30,
+   "blend": "add"
+  },
+  "isida/idle_spark/m3": {
+   "file": "isida__idle_spark__m3.png",
+   "cols": 4,
+   "rows": 3,
+   "frames": 10,
+   "aspect": 1.0,
+   "fps": 30,
+   "blend": "add"
+  },
+  "ricochet/flash/m3": {
+   "file": "ricochet__flash__m3.png",
+   "cols": 1,
+   "rows": 1,
+   "frames": 1,
+   "aspect": 1.0,
+   "blend": "add"
+  },
+  "freeze/breeze/m3": {
+   "file": "freeze__breeze__m3.png",
+   "cols": 5,
+   "rows": 4,
+   "frames": 18,
+   "aspect": 1.0,
+   "fps": 25,
+   "blend": "add"
+  }
+ }
+}

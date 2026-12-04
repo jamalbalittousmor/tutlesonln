@@ -1,0 +1,1 @@
+{"types":[{"lib":"Landscape","group":"Grass&dirt Tiles","name":"Grass 3x3","tex":"Grass 3x3 var1","ok":true}],"props":[[0,500.0,0.0,0.0,0.0,0.0,0.0]],"planes":[[1500.0,1500.0,250.0,-250.0,0.0,0.0,0.0,-1.570796]],"boxes":[],"tris":[],"spawns":[["dm",250.0,-228.822,0.0,0.0]],"bonuses":[],"flags":null,"dom":[],"bounds":[500.0,0.0,0.0,500.0,0.0,0.0]}

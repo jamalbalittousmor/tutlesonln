@@ -1,0 +1,10 @@
+{
+  "_doc": "Тюнинг физики ТО (v9). Множители к значениям 2011 г.: 1 = как в оригинале. chassis — переопределение полей CHASSIS из game/js/game/tank.js. После правки: python3 tools/build_content.py tuning (или all). recoilLift/hitImpulseLift — доля вертикальной составляющей вверх (<1 — меньше подбрасывания); maxAngularKick — предел угловой скорости сразу после толчка, рад/с (0 = выкл).",
+  "recoilScale": 1.0,
+  "recoilLift": 1.0,
+  "hitImpulseScale": 1.0,
+  "hitImpulseLift": 1.0,
+  "kickRecover": 6,
+  "maxAngularKick": 4.0,
+  "chassis": {}
+}

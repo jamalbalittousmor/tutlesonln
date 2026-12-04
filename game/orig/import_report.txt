@@ -1,0 +1,17 @@
+Импорт 2026-11-06 01:57:13
+источник: C:\Users\makot\Desktop\tanki2011_remake_v2\ы.zip
+TTT: 04_TanksTestingTool/TTT_Old_1.0.8.3
+
+корпусов 7, пушек 9 (+3 особых), красок 56 (+33 праздничных), небес 13, карт 175 (годных 170), библиотек 23, мешей 572
+
+нет текстуры ROCKGRAS.JPG (Land v1 Winter / Land10)
+нет текстуры ROCKGRAS.JPG (Land v1 Winter / Land11)
+нет текстуры ROCKGRAS.JPG (Land v1 Winter / rise r1)
+нет текстуры ROCKGRAS.JPG (Land v1 / Land10)
+нет текстуры ROCKGRAS.JPG (Land v1 / Land11)
+нет текстуры ROCKGRAS.JPG (Land v1 / rise r1)
+карта test/Крушение: 0.0% пропов найдено; нет: Crash / Crash / Part20×1, Crash / Crash / Part18×1, Crash / Crash / Part11×1, Crash / Crash / Part19×1, Crash / Crash / Part08×1
+карта test/Мегапропс1: 0.0% пропов найдено; нет: MegaProps / Tiles / white 1x1×349, MegaProps / Tiles / WTile 1×211, MegaProps / Tiles / white 2x2×98, MegaProps / Outer Walls / Outer Wall 2×84, MegaProps / Tiles / white 3x3×23
+карта test/Мегапропс2: 0.0% пропов найдено; нет: MegaProps / Tiles / white 1x1×120, MegaProps / Outer Walls / Outer Wall 2×88, MegaProps / House parts / roof part×38, MegaProps / Tiles / white 3x3×37, MegaProps / Landscape / Land05×34
+карта test/Новые пропы: 0.0% пропов найдено; нет: megaLand / Tiles / Tile 1x1×851, MegaProps / Tiles / WTile 1×248, MegaProps / Outer Walls / Outer Wall 2×107, MegaProps / Builds / Container×34, MegaProps / Walls / Wall 1×31
+карта test/Новый Кунгур: 0.0% пропов найдено; нет: megaLand / Tiles / Tile 1x1×1671, MegaProps / Tiles / WTile 2×122, MegaProps / Sprites / Bush 1×75, Rocks / Rocks / Big Rck×63, MegaProps / House parts / Hs_corn1×56

@@ -1,0 +1,157 @@
+{
+ "version": 2,
+ "sounds": {
+  "smoky": [
+   "smoky_1.ogg",
+   "smoky_2.ogg"
+  ],
+  "smokyHit": [
+   "smokyHit_1.ogg",
+   "smokyHit_2.ogg"
+  ],
+  "thunder": [
+   "thunder.ogg"
+  ],
+  "thunderHit": [
+   "thunderHit.ogg"
+  ],
+  "boom": [
+   "boom_1.ogg",
+   "boom_2.ogg"
+  ],
+  "rail": [
+   "rail.ogg"
+  ],
+  "twins": [
+   "twins.ogg"
+  ],
+  "twinsHit": [
+   "twinsHit.ogg"
+  ],
+  "ricochet": [
+   "ricochet.ogg"
+  ],
+  "bounce": [
+   "bounce.ogg"
+  ],
+  "ricochetHit": [
+   "ricochetHit.ogg"
+  ],
+  "shaftShot": [
+   "shaftShot.ogg"
+  ],
+  "shaftHit": [
+   "shaftHit.ogg"
+  ],
+  "shaftAim": [
+   "shaftAim.ogg"
+  ],
+  "shaftZoom": [
+   "shaftZoom.ogg"
+  ],
+  "flame": [
+   "flame.ogg"
+  ],
+  "frost": [
+   "frost.ogg"
+  ],
+  "isida": [
+   "isida.ogg"
+  ],
+  "engineIdle": [
+   "engineIdle.ogg"
+  ],
+  "engine": [
+   "engine.ogg"
+  ],
+  "engineStart": [
+   "engineStart.ogg"
+  ],
+  "engineAccel": [
+   "engineAccel.ogg"
+  ],
+  "engineStop": [
+   "engineStop.ogg"
+  ],
+  "turret": [
+   "turret.ogg"
+  ],
+  "tankBoom": [
+   "tankBoom.ogg"
+  ],
+  "pickup": [
+   "pickup.ogg"
+  ],
+  "mineBoom": [
+   "mineBoom.ogg"
+  ],
+  "mineSet": [
+   "mineSet.ogg"
+  ],
+  "mineOff": [
+   "mineOff.ogg"
+  ],
+  "goldDrop": [
+   "goldDrop.ogg"
+  ],
+  "battleEnd": [
+   "battleEnd.ogg"
+  ],
+  "rankUp": [
+   "rankUp.ogg"
+  ],
+  "ambient": [
+   "ambient.ogg"
+  ]
+ },
+ "vol": {
+  "smoky": 0.9,
+  "smokyHit": 0.75,
+  "twins": 0.85,
+  "twinsHit": 0.6,
+  "ricochetHit": 0.8,
+  "goldDrop": 0.8
+ },
+ "loops": [
+  "shaftAim",
+  "flame",
+  "frost",
+  "isida",
+  "engineIdle",
+  "engine",
+  "turret",
+  "ambient"
+ ],
+ "loopStart": {
+  "frost": 0.78
+ },
+ "at": {
+  "rail": 0.95
+ },
+ "music": [
+  {
+   "id": "menu",
+   "title": "Танки Онлайн — гараж",
+   "file": "music/menu.ogg",
+   "use": "menu"
+  },
+  {
+   "id": "theme",
+   "title": "Tankionline",
+   "file": "music/theme.ogg",
+   "use": "menu"
+  },
+  {
+   "id": "theme2",
+   "title": "Tankionline 2",
+   "file": "music/theme2.ogg",
+   "use": "battle"
+  },
+  {
+   "id": "ost",
+   "title": "Tanki Online Soundtrack",
+   "file": "music/ost.ogg",
+   "use": "battle"
+  }
+ ]
+}

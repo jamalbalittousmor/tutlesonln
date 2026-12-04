@@ -1,0 +1,197 @@
+// Builds a battle map from the converted original map JSON: merged static geometry per texture,
+// billboard sprites (trees, bushes), physics collision data, spawns, bonus regions, flags.
+import * as THREE from 'three';
+import { getJSON, getTexture, getImage } from '../core/assets.js';
+import { loadPropMesh } from './models.js';
+import { toMatrix, toVec, toQuat } from '../core/util.js';
+import { TQ, tuneMaterial, withDetail } from './texquality.js';
+
+let _sharedSpriteGeo = null;
+
+export function billboardMaterial(tex, lit) {
+  const m = new THREE.MeshBasicMaterial({ map: tex, alphaTest: 0.5, side: THREE.DoubleSide });
+  m.onBeforeCompile = (sh) => {
+    sh.uniforms.uTint = { value: lit ? 1.0 : 1.0 };
+    sh.vertexShader = sh.vertexShader.replace('#include <project_vertex>', `
+      vec4 wp0 = modelMatrix * instanceMatrix * vec4(0.0, 0.0, 0.0, 1.0);
+      float sx = length(instanceMatrix[0].xyz);
+      float sy = length(instanceMatrix[1].xyz);
+      vec3 camR = vec3(viewMatrix[0][0], viewMatrix[1][0], viewMatrix[2][0]);
+      camR = normalize(vec3(camR.x, 0.0, camR.z) + vec3(1e-5, 0.0, 0.0));
+      vec3 wpos = wp0.xyz + camR * transformed.x * sx + vec3(0.0, 1.0, 0.0) * transformed.y * sy;
+      vec4 mvPosition = viewMatrix * vec4(wpos, 1.0);
+      vBbDepth = -mvPosition.z;
+      gl_Position = projectionMatrix * mvPosition;`);
+    sh.vertexShader = 'varying float vBbDepth;\n' + sh.vertexShader;
+    sh.fragmentShader = 'varying float vBbDepth;\n' + sh.fragmentShader.replace('#include <alphatest_fragment>', `
+      // screen-door fade 2.5–7 m from the camera (no sorting needed, works with alpha test)
+      float bbFade = smoothstep(2.5, 7.0, vBbDepth);
+      float bbNoise = fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715))));
+      if (bbFade < 0.999 && bbFade <= bbNoise) discard;
+      #include <alphatest_fragment>`);
+  };
+  m.customProgramCacheKey = () => 'billboard';
+  m.userData.billboard = true;
+  return m;
+}
+
+export function propMaterial(texPath, color, quality, opts = {}) {
+  const lit = quality !== 'classic';
+  const params = {};
+  let tex = null, cutout = false;
+  if (texPath) {
+    tex = getTexture(texPath);
+    params.map = tex;
+    if (/\.png$/i.test(texPath)) {
+      cutout = true; params.alphaTest = 0.5; params.side = THREE.DoubleSide;
+      // PNG props are mostly overlays (road marks, fences, cracks, grass edges) lying on other surfaces:
+      // pull them towards the camera in depth so they never flicker against what they lie on
+      params.polygonOffset = true; params.polygonOffsetFactor = -1; params.polygonOffsetUnits = -2;
+      if (TQ.alphaToCoverage) params.alphaToCoverage = true;
+    }
+  } else params.color = color ? new THREE.Color(color[0], color[1], color[2]) : new THREE.Color(0.6, 0.6, 0.6);
+  if (opts.transparent) { params.transparent = true; params.opacity = opts.opacity; params.depthWrite = false; params.polygonOffset = true; params.polygonOffsetFactor = -1; params.polygonOffsetUnits = -2; }
+  const m = lit ? new THREE.MeshStandardMaterial({ ...params, roughness: 0.92, metalness: 0.0, envMapIntensity: 0.6 }) : new THREE.MeshBasicMaterial(params);
+  m.userData.cutout = cutout;
+  if (lit && tex) withDetail(m);
+  return tuneMaterial(m);
+}
+
+export async function buildMap(meta, { quality = 'high', onProgress = () => {} } = {}) {
+  const [data, libs] = await Promise.all([getJSON(meta.file), getJSON('lib/libs.json')]);
+  onProgress(0.1);
+  const types = data.types.map(t => {
+    if (!t.ok || t.lib === 'Functional') return null;
+    const L = libs[t.lib]; const e = L && L.groups[t.group] && L.groups[t.group][t.name];
+    if (!e) return null;
+    return { ...e, dir: L.dir, texName: t.tex, lib: t.lib };
+  });
+  const meshes = new Map();
+  const jobs = [];
+  types.forEach(t => {
+    if (t && t.mesh) {
+      const k = t.dir + '/' + t.mesh;
+      if (!meshes.has(k)) { meshes.set(k, null); jobs.push(loadPropMesh(t.dir, t.mesh, t.mats).then(p => meshes.set(k, p)).catch(e => { console.warn('prop', k, e); meshes.set(k, []); })); }
+    }
+  });
+  let done = 0;
+  jobs.forEach(j => j.then(() => onProgress(0.1 + 0.6 * (++done / jobs.length))));
+  await Promise.all(jobs);
+
+  // ---- bucket static props by texture
+  const buckets = new Map();
+  const sprites = new Map();
+  const M = new THREE.Matrix4();
+  const bounds = new THREE.Box3();
+  const seen = new Set(); let dupes = 0;
+  for (const p of data.props) {
+    const t = types[p[0]];
+    if (!t) continue;
+    // the original maps contain exact duplicates (same prop placed twice) — they z-fight; keep one
+    const dk = p[0] + ':' + [p[1], p[2], p[3]].map(v => Math.round(v)).join(',') + ':' + [p[4], p[5], p[6]].map(v => Math.round((v || 0) * 1000)).join(',');
+    if (seen.has(dk)) { dupes++; continue; }
+    seen.add(dk);
+    toMatrix(p[1], p[2], p[3], p[4], p[5], p[6], M);
+    if (t.sprite) {
+      const path = 'lib/' + t.dir + '/' + t.sprite;
+      if (!sprites.has(path)) sprites.set(path, { t, list: [] });
+      sprites.get(path).list.push(toVec(p[1], p[2], p[3]));
+      continue;
+    }
+    const parts = meshes.get(t.dir + '/' + t.mesh);
+    if (!parts) continue;
+    const override = t.tex && t.texName && t.tex[t.texName] ? 'lib/' + t.dir + '/' + t.tex[t.texName] : null;
+    for (const part of parts) {
+      const tex = part.tex ? (override || part.tex) : null;
+      const transparent = part.transparency > 0.05;
+      const key = (tex || ('c:' + (part.color || [0.6, 0.6, 0.6]).map(v => v.toFixed(2)).join(','))) + (transparent ? '|t' + part.transparency.toFixed(2) : '');
+      let b = buckets.get(key);
+      if (!b) { b = { tex, color: part.color, transparency: part.transparency, n: 0, items: [] }; buckets.set(key, b); }
+      b.items.push([part, M.clone()]); b.n += part.pos.length;
+    }
+  }
+  if (dupes) console.info('map: skipped ' + dupes + ' duplicate props');
+  onProgress(0.75);
+  const group = new THREE.Group(); group.name = 'map';
+  const v = new THREE.Vector3(), nm = new THREE.Matrix3();
+  for (const [key, b] of buckets) {
+    const pos = new Float32Array(b.n), nrm = new Float32Array(b.n), uv = new Float32Array(b.n / 3 * 2);
+    let o = 0, ou = 0;
+    for (const [part, m] of b.items) {
+      const e = m.elements;
+      nm.setFromMatrix4(m);
+      const ne = nm.elements;
+      const P = part.pos, N = part.nrm;
+      for (let i = 0; i < P.length; i += 3) {
+        const x = P[i], y = P[i + 1], z = P[i + 2];
+        pos[o + i] = e[0] * x + e[4] * y + e[8] * z + e[12];
+        pos[o + i + 1] = e[1] * x + e[5] * y + e[9] * z + e[13];
+        pos[o + i + 2] = e[2] * x + e[6] * y + e[10] * z + e[14];
+        const a = N[i], bb = N[i + 1], c = N[i + 2];
+        let nx = ne[0] * a + ne[3] * bb + ne[6] * c, ny = ne[1] * a + ne[4] * bb + ne[7] * c, nz = ne[2] * a + ne[5] * bb + ne[8] * c;
+        const l = Math.hypot(nx, ny, nz) || 1;
+        nrm[o + i] = nx / l; nrm[o + i + 1] = ny / l; nrm[o + i + 2] = nz / l;
+      }
+      uv.set(part.uv, ou);
+      o += P.length; ou += part.uv.length;
+    }
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    g.setAttribute('normal', new THREE.BufferAttribute(nrm, 3));
+    g.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
+    g.computeBoundingBox(); g.computeBoundingSphere();
+    bounds.union(g.boundingBox);
+    const mat = propMaterial(b.tex, b.color, quality, b.transparency > 0.05 ? { transparent: true, opacity: 1 - b.transparency } : {});
+    const mesh = new THREE.Mesh(g, mat);
+    mesh.name = key;
+    mesh.castShadow = quality !== 'classic' && !(b.transparency > 0.05);
+    mesh.receiveShadow = quality !== 'classic';
+    mesh.matrixAutoUpdate = false;
+    group.add(mesh);
+  }
+  // ---- sprites (billboards)
+  if (!_sharedSpriteGeo) _sharedSpriteGeo = new THREE.PlaneGeometry(1, 1);
+  for (const [path, s] of sprites) {
+    let im = null;
+    try { im = await getImage(path); } catch (e) { continue; }
+    const tex = getTexture(path, { repeat: false });
+    const w = im.width * s.t.scale * 0.01, h = im.height * s.t.scale * 0.01;
+    const geo = new THREE.PlaneGeometry(1, 1);
+    geo.translate(0.5 - s.t.ox, s.t.oy - 0.5, 0);
+    const mat = tuneMaterial(billboardMaterial(tex, quality !== 'classic'));
+    if (TQ.alphaToCoverage) mat.alphaToCoverage = true;
+    const im3 = new THREE.InstancedMesh(geo, mat, s.list.length);
+    const mm = new THREE.Matrix4();
+    s.list.forEach((p, i) => { mm.makeScale(w, h, 1); mm.setPosition(p); im3.setMatrixAt(i, mm); });
+    im3.frustumCulled = false;
+    im3.name = 'sprites:' + path;
+    group.add(im3);
+  }
+  onProgress(0.9);
+
+  // ---- collision
+  const triList = [];
+  const corner = new THREE.Vector3();
+  for (const pl of data.planes) {
+    const [w, l, x, y, z, rx, ry, rz] = pl;
+    toMatrix(x, y, z, rx, ry, rz, M);
+    const c = [[-w / 2, -l / 2], [w / 2, -l / 2], [w / 2, l / 2], [-w / 2, l / 2]].map(([a, b]) => corner.set(a, b, 0).applyMatrix4(M).toArray());
+    triList.push(...c[0], ...c[1], ...c[2], ...c[0], ...c[2], ...c[3]);
+  }
+  for (const t of data.tris) {
+    toMatrix(t[9], t[10], t[11], t[12], t[13], t[14], M);
+    for (let k = 0; k < 3; k++) triList.push(...corner.set(t[k * 3], t[k * 3 + 1], t[k * 3 + 2]).applyMatrix4(M).toArray());
+  }
+  const boxes = data.boxes.map(b => ({
+    center: toVec(b[3], b[4], b[5]), half: new THREE.Vector3(Math.abs(b[0]) / 200, Math.abs(b[2]) / 200, Math.abs(b[1]) / 200), quat: toQuat(b[6], b[7], b[8]),
+  }));
+  const spawns = data.spawns.map(s => ({ type: s[0], pos: toVec(s[1], s[2], s[3]), yaw: s[4] }));
+  const bonusRegions = data.bonuses.map(b => {
+    const a = toVec(b.min[0], b.min[1], b.min[2]), c = toVec(b.max[0], b.max[1], b.max[2]);
+    return { types: b.t, box: new THREE.Box3(a.clone().min(c), a.clone().max(c)) };
+  });
+  const flags = data.flags ? { red: toVec(...data.flags.red), blue: toVec(...data.flags.blue) } : null;
+  if (bounds.isEmpty()) bounds.set(new THREE.Vector3(-50, -5, -50), new THREE.Vector3(50, 20, 50));
+  onProgress(1);
+  return { group, colliders: { tris: new Float32Array(triList), boxes }, spawns, bonusRegions, flags, bounds, meta };
+}

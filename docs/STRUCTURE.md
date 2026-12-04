@@ -1,0 +1,30 @@
+# Структура проекта ТО2011
+
+```
+launcher.py, run.sh, Запуск (Windows).bat   запуск (локальный сервер + браузер)
+game/                    сама игра (статический сайт, открывать через сервер)
+  index.html             importmap: three → lib/three
+  js/main.js             App: режимы menu/hangar/battle/loading, настройки, опыт (bindXp)
+  js/core/               assets, audio, content (loadTuning), input, profile (опыт/звания), settings, util
+  js/data/               stats.js (характеристики, звания RANKS + rankOf), stats2012.js
+  js/game/               battle (бой, счёт, загрузка + loadTimes), tank (физика корпуса, applyRecoil/applyHitImpulse, PHYS),
+                         weapons, bonuses, ctf, ai, nav, camera, physics (Rapier)
+  js/gfx/                renderer (композер/постобработка), effects (частицы, пул света 12), tankskin (материалы, PBR-режимы),
+                         mapbuild, models, parser3ds, sky, tod, ssao, outline, hangar, texquality, thumbs
+  js/ui/                 hud, hangar, play, settings, shell, windows, icons
+  assets/                готовый контент: fx/, sounds/ (pack.json), tuning/ (JSON-тюнинг)
+  orig/                  оригинальные ресурсы 2011 (manifest.json)
+content/                 исходники и описания контента (см. content/README.md)
+  manifest/              sounds.json, fx.json
+  tuning/                physics.json (→ game/assets/tuning)
+tools/
+  build_content.py       сборка контента: sounds | fx | tuning | validate | --check
+  import_assets.py       импорт ресурсов из архивов
+  qa/smoke.mjs           автоматический прогон (headless Chromium)
+docs/STRUCTURE.md        этот файл
+```
+
+## Правила
+- Числа для баланса и тюнинга храните в `content/tuning/*.json` и читайте через `loadTuning(name, defaults)`, а не в коде.
+- После правки content/ запускайте `python3 tools/build_content.py <раздел>`, затем `validate`.
+- После любой правки кода запускайте `node tools/qa/smoke.mjs --root . --quick`. Должно быть 0 ошибок.

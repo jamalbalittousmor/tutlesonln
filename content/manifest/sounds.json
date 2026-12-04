@@ -1,0 +1,72 @@
+{
+  "_doc": "Звуки игры. Ключ = имя звука в игре (см. game/sounds/README.txt). Каждый элемент списка — вариант (игра выбирает случайно). src = пак:путь внутри content/packs/<пак>. Опции: start/end (с), fadeIn/fadeOut (с), loop (бесшовная склейка, с), loopFrom (с: вступление перед петлёй), normalize (пик дБFS) или gain (фикс. усиление дБ), at (с: момент события в файле), vol (множитель громкости в игре). Звуки без записи тут синтезируются. Пересборка: python tools/build_content.py sounds",
+  "out": "game/assets/sounds",
+  "sounds": {
+    "smoky":        [{"src": "to_nostalgia:02_sound_collection/Turrets/smoky/smoky_shot.mp3", "normalize": -1, "vol": 0.9},
+                  {"src": "to_nostalgia:07_sounds_2014_extracted/turrets/smoky/m0/shot/1/sound.mp3", "normalize": -1, "vol": 0.9}],
+    "smokyHit":     [{"src": "to_nostalgia:02_sound_collection/Turrets/smoky/smoky_exp.mp3", "start": 0.08, "normalize": -2, "vol": 0.75},
+                  {"src": "to_nostalgia:07_sounds_2014_extracted/turrets/smoky/m0/explosion/1/sound.mp3", "start": 0.08, "normalize": -2, "vol": 0.75}],
+    "thunder":      [{"src": "to_nostalgia:02_sound_collection/Turrets/thunder/thunder_shot.mp3", "start": 0.045, "normalize": -1}],
+    "thunderHit":   [{"src": "to_nostalgia:02_sound_collection/Turrets/thunder/thunder_fire.mp3", "normalize": -1}],
+    "boom":         [{"src": "to_nostalgia:02_sound_collection/Turrets/smoky/smoky_exp.mp3", "start": 0.08, "normalize": -1},
+                  {"src": "to_nostalgia:07_sounds_2014_extracted/turrets/smoky/m0/explosion/1/sound.mp3", "start": 0.08, "normalize": -1}],
+    "rail":         [{"src": "to_nostalgia:02_sound_collection/Turrets/railgun/railgun.mp3", "start": 0.03, "fadeOut": 0.5, "normalize": -1, "at": 0.95}],
+    "twins":        [{"src": "to_nostalgia:02_sound_collection/Turrets/twins/plazma_shot.mp3", "normalize": -2, "vol": 0.85}],
+    "twinsHit":     [{"src": "to_nostalgia:02_sound_collection/Turrets/ricochet/ricochet_explosion.mp3", "end": 1.2, "fadeOut": 0.4, "normalize": -3, "vol": 0.6}],
+    "ricochet":     [{"src": "to_nostalgia:02_sound_collection/Turrets/ricochet/ricochet_shot.mp3", "normalize": -2}],
+    "bounce":       [{"src": "to_nostalgia:02_sound_collection/Turrets/ricochet/ricochet_ricochet.mp3", "normalize": -3}],
+    "ricochetHit":  [{"src": "to_nostalgia:02_sound_collection/Turrets/ricochet/ricochet_explosion.mp3", "normalize": -2, "vol": 0.8}],
+    "shaftShot":    [{"src": "to_nostalgia:02_sound_collection/Turrets/shaft/shot.wav", "normalize": -1}],
+    "shaftHit":     [{"src": "to_nostalgia:07_sounds_2014_extracted/turrets/shaft/m0/explosion/1/sound.mp3", "normalize": -1.5}],
+    "shaftAim":     [{"src": "to_nostalgia:02_sound_collection/Turrets/shaft/targetingSound.wav", "start": 0.3, "end": 11.5, "loop": 0.25, "normalize": -6}],
+    "shaftZoom":    [{"src": "to_nostalgia:02_sound_collection/Turrets/shaft/zoomMode.wav", "start": 0.05, "fadeOut": 0.6, "normalize": -5}],
+    "flame":        [{"src": "to_nostalgia:02_sound_collection/Turrets/firebird/flamethrower.mp3", "start": 0.05, "end": 4.85, "loop": 0.3, "normalize": -2}],
+    "frost":        [{"src": "to_nostalgia:02_sound_collection/Turrets/frezee/freeze.mp3", "start": 0.12, "end": 8.2, "loop": 0.35, "loopFrom": 0.78, "fadeIn": 0.01, "normalize": -2}],
+    "isida":        [{"src": "to_nostalgia:02_sound_collection/Turrets/isida/idle.mp3", "start": 0.65, "end": 1.95, "loop": 0.25, "normalize": -3}],
+    "engineIdle":   [{"src": "to_nostalgia:07_sounds_2014_extracted/tank/engine_idle/1/sound.mp3", "start": 0.05, "end": 2.55, "loop": 0.3, "gain": 17.5}],
+    "engine":       [{"src": "to_nostalgia:07_sounds_2014_extracted/tank/engine_moving/1/sound.mp3", "start": 0.1, "end": 9.4, "loop": 0.4, "gain": 11.5}],
+    "engineStart":  [{"src": "to_nostalgia:07_sounds_2014_extracted/tank/engine_start/1/sound.mp3", "gain": 14.5}],
+    "engineAccel":  [{"src": "to_nostalgia:07_sounds_2014_extracted/tank/engine_start_moving/1/sound.mp3", "fadeOut": 0.05, "gain": 11.5}],
+    "engineStop":   [{"src": "to_nostalgia:07_sounds_2014_extracted/tank/engine_stop_moving/1/sound.mp3", "fadeOut": 0.15, "gain": 11.5}],
+    "turret":       [{"src": "to_nostalgia:07_sounds_2014_extracted/tank/turret_rotation/1/sound.mp3", "start": 0.4, "end": 6.4, "loop": 0.3, "normalize": -6}],
+    "tankBoom":     [{"src": "to_nostalgia:02_sound_collection/Battle/Death/explosion-tnk.mp3", "normalize": -0.5}],
+    "pickup":       [{"src": "to_nostalgia:07_sounds_2014_extracted/bonus_take/1/sound.mp3", "normalize": -2}],
+    "mineBoom":     [{"src": "to_nostalgia:07_sounds_2014_extracted/mine/explosion/1/sound.mp3", "normalize": -0.5}],
+    "mineSet":      [{"src": "to_nostalgia:07_sounds_2014_extracted/mine/activate/1/sound.mp3", "normalize": -3}],
+    "mineOff":      [{"src": "to_nostalgia:07_sounds_2014_extracted/mine/deactivate/1/sound.mp3", "normalize": -3}],
+    "goldDrop":     [{"src": "to_nostalgia:07_sounds_2014_extracted/gold/1/sound.mp3", "start": 0.3, "end": 12.6, "fadeIn": 0.3, "fadeOut": 1.5, "normalize": -3, "vol": 0.8}],
+    "battleEnd":    [{"src": "to_nostalgia:07_sounds_2014_extracted/battle_field/battle_end/1/sound.mp3", "normalize": -2}],
+    "rankUp":       [{"src": "to_nostalgia:07_sounds_2014_extracted/tank/rank_up_sound/1/sound.mp3", "start": 0.15, "normalize": -2}],
+    "ambient":      [{"src": "to_nostalgia:07_sounds_2014_extracted/environment/default/1/sound.mp3", "start": 0.2, "end": 36.2, "loop": 1.0, "normalize": -8}]
+  },
+  "music": {
+    "_doc": "Музыка гаража и боя (включается в Настройки → Звук). Кодируется в ogg с битрейтом bitrate.",
+    "bitrate": "112k",
+    "tracks": [
+      {
+        "id": "menu",
+        "title": "Танки Онлайн — гараж",
+        "src": "to_nostalgia:03_music/Archives/background_music.mp3",
+        "use": "menu"
+      },
+      {
+        "id": "theme",
+        "title": "Tankionline",
+        "src": "to_nostalgia:03_music/official_2013_page/Tankionline.mp3",
+        "use": "menu"
+      },
+      {
+        "id": "theme2",
+        "title": "Tankionline 2",
+        "src": "to_nostalgia:03_music/official_2013_page/Tankionline2.mp3",
+        "use": "battle"
+      },
+      {
+        "id": "ost",
+        "title": "Tanki Online Soundtrack",
+        "src": "to_nostalgia:03_music/official_2013_page/Tanki_Online-Soundtrack.mp3",
+        "use": "battle"
+      }
+    ]
+  }
+}

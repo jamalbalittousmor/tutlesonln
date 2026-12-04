@@ -1,0 +1,904 @@
+// One battle on an original 2011 map: world, tanks + bots, DM / TDM / CTF rules, damage, score,
+// respawn with ghost mode, delayed self-destruct, end of round with results and automatic restart (as on the 2011 servers).
+// v3 sandbox: no crystals / experience / battle fund; bot equipment comes from the battle setup (botTier).
+import * as THREE from 'three';
+import { Emitter, clamp, rand, pick, shuffle, DEG, lerp, wrapAngle, approach } from '../core/util.js';
+import { getManifest, releaseMapTextures } from '../core/assets.js';
+import { clearSkins } from '../gfx/tankskin.js';
+import { buildMap } from '../gfx/mapbuild.js';
+import { makeSky, makeProcSky, skyInfo, SkyBox } from '../gfx/sky.js';
+import { todLight } from '../gfx/tod.js';
+import { FX } from '../gfx/effects.js';
+import { Physics, initPhysics } from './physics.js';
+import { Tank, applyPhysicsTuning } from './tank.js';
+import { createWeapon, Projectiles } from './weapons.js';
+import { Bonuses, parachuteMaterials } from './bonuses.js';
+import { Flags, OTHER } from './ctf.js';
+import { NavGrid } from './nav.js';
+import { Bot, BOT_NAMES } from './ai.js';
+import { TankCamera, ZOOMS } from './camera.js';
+import * as S from '../data/stats.js';
+import { audio } from '../core/audio.js';
+import { input } from '../core/input.js';
+import { settings } from '../core/settings.js';
+import { tuneScene } from '../gfx/texquality.js';
+import { Outlines } from '../gfx/outline.js';
+
+const STEP = 1 / 60;
+// WoT-style control: the gun elevates/depresses towards the reticle within these limits (rad)
+export const GUN_UP = 20 * Math.PI / 180, GUN_DOWN = 10 * Math.PI / 180;
+const WRECK_TIME = 3, RESPAWN_TIME = 4.2, SELF_DESTRUCT = 3, RESTART_TIME = 10;
+const IMPULSE_K = 0.42;
+export const CAM_NEAR = 0.45, CAM_FAR = 2600, SKY_SIZE = 2400; // near/far tuned against z-fighting (was 0.1 / 6000)
+const _v = new THREE.Vector3(), _v2 = new THREE.Vector3(), _v3 = new THREE.Vector3(), _q2v = new THREE.Vector3(), _w = new THREE.Vector3(), _q = new THREE.Quaternion();
+const UP = new THREE.Vector3(0, 1, 0);
+
+export const DEFAULT_CFG = {
+  mapId: 'summer_sandal', mode: 'DM', theme: null, sky: null, timeLimit: 15, scoreLimit: 0, maxPlayers: 8, bots: 7,
+  botLevel: 'normal', botTier: 'mine', ff: false, autobalance: true, supplies: 'all', playerTeam: null, name: '',
+};
+export const MODE_RU = { DM: 'Каждый за себя', TDM: 'Командный бой', CTF: 'Захват флага' };
+export const TEAM_RU = { red: 'Красные', blue: 'Синие' };
+
+export function themeOf(meta, cfg = {}) {
+  if (cfg.theme) return cfg.theme;
+  if (/^winter/.test(meta.id)) return 'winter';
+  return 'summer';
+}
+export function defaultSky(meta, theme) {
+  if (theme === 'space') return 'sky5';
+  if (/нов(ым|ый) год/i.test(meta.name)) return 'sky7';
+  if (theme === 'winter') return 'sky4';
+  if (/пустын|иран/i.test(meta.name)) return 'sky3';
+  return 'sky0';
+}
+
+// ------------------------------------------------------------------ bot equipment by tier (M0–M3) chosen in the battle setup
+const TURRET_W = { smoky: 1, firebird: 1.15, twins: 1, railgun: 1.35, isida: 0.8, thunder: 1.1, freeze: 1, ricochet: 0.9, shaft: 0.75 };
+const HULL_W = { wasp: 1, hunter: 1.3, titan: 1.1, dictator: 0.9, hornet: 1.15, viking: 1.1, mammoth: 0.8 };
+const TIER_RANKS = [[0, 6], [5, 12], [11, 19], [18, 26]];
+function weighted(items, w) { let sum = 0; for (const x of items) sum += w(x); let r = Math.random() * sum; for (const x of items) { r -= w(x); if (r <= 0) return x; } return items[items.length - 1]; }
+// tier: 0..3 (fixed modification), 'mixed' (random per bot) or 'mine' (the player's average modification ±1)
+export function botLoadout(tier, man, playerTier = 1) {
+  let hm, tm;
+  if (tier === 'mixed') { hm = Math.floor(Math.random() * 4); tm = Math.floor(Math.random() * 4); }
+  else if (tier === 'mine') { const base = playerTier; hm = clamp(base + (Math.random() < 0.25 ? -1 : Math.random() < 0.2 ? 1 : 0), 0, 3); tm = clamp(base + (Math.random() < 0.25 ? -1 : Math.random() < 0.2 ? 1 : 0), 0, 3); }
+  else { hm = tm = clamp(tier | 0, 0, 3); }
+  const h = weighted(S.HULLS, id => HULL_W[id] || 1);
+  const tt = weighted(S.TURRETS, id => TURRET_W[id] || 1);
+  const paints = man.paints.length ? man.paints : [{ id: 'colormap' }];
+  const paint = paints[Math.floor(Math.random() * paints.length)];
+  let skin = null;
+  if (tt === 'smoky' && Math.random() < 0.1) skin = 'smoky_xt';
+  const tierAvg = Math.round((hm + tm) / 2);
+  const [r0, r1] = TIER_RANKS[tierAvg];
+  return { loadout: { hull: h, hullMod: hm, turret: tt, turretMod: tm, paint: paint.id, skin }, rank: Math.floor(rand(r0, r1 + 0.999)) };
+}
+
+export class Battle extends Emitter {
+  constructor(app, cfg) {
+    super();
+    this.app = app;
+    this.cfg = { ...DEFAULT_CFG, ...cfg };
+    this.mode = this.cfg.mode;
+    this.teamMode = this.mode !== 'DM';
+    this.stats = { hull: S.hull, turret: S.turret };
+    this.time = 0; this.roundStart = 0; this.state = 'loading'; this.paused = false;
+    this.tanks = []; this.bots = []; this.player = null;
+    this.score = { red: 0, blue: 0 };
+    this.acc = 0; this.frameNo = 0;
+    this.engines = new Map();
+    this.mouseYaw = null;
+    this.chatOpen = false;
+    this.disposed = false;
+    this.roundNo = 1;
+  }
+  get quality() { return this.app.R.qName; }
+  get elapsed() { return this.time - this.roundStart; }
+  get timeLeft() { return this.cfg.timeLimit > 0 ? Math.max(0, this.cfg.timeLimit * 60 - this.elapsed) : null; }
+
+  // ================================================================== loading
+  async load(onProgress = () => {}) {
+    // v9: load-time marks per stage (battle.loadTimes, printed as [load] in the console)
+    const T0 = performance.now(), lm = this.loadTimes = {}; let lastL = null, lastT = T0;
+    const op0 = onProgress; onProgress = (p, label) => { if (label && label !== lastL) { const n = performance.now(); if (lastL) lm[lastL] = Math.round((lm[lastL] || 0) + n - lastT); lastL = label; lastT = n; } op0(p, label); };
+    await applyPhysicsTuning();
+    const man = getManifest();
+    const meta = man.maps.find(m => m.id === this.cfg.mapId) || man.maps.find(m => m.ok);
+    this.meta = meta; this.man = man;
+    this.theme = themeOf(meta, this.cfg);
+    if (!this.cfg.name) this.cfg.name = meta.name + ' ' + this.mode;
+    if (this.mode === 'CTF' && !meta.modes.includes('CTF')) { this.mode = this.cfg.mode = 'TDM'; }
+    const P = (a, b, label) => (p) => onProgress(a + (b - a) * clamp(p, 0, 1), label);
+    await initPhysics();
+    const scene = this.scene = new THREE.Scene();
+    // ---- map geometry (original props / textures / collision primitives)
+    const map = this.map = await buildMap(meta, { quality: this.quality, onProgress: P(0.02, 0.55, 'Загрузка карты') });
+    scene.add(map.group);
+    // ---- sky + lighting
+    onProgress(0.56, 'Небо и освещение');
+    await this.setupSky();
+    // ---- physics + navigation graph for bots
+    this.gravity = this.theme === 'space' ? 4 : 10;
+    this.physics = new Physics(this.gravity);
+    this.physics.addMap(map.colliders);
+    this.killY = map.bounds.min.y - 40;
+    this.nav = new NavGrid();
+    await this.nav.build(this.physics, map.bounds, map.spawns, P(0.6, 0.8, 'Подготовка ботов'));
+    // ---- effects, bonuses, flags
+    this.fx = new FX(scene, man, this.quality);
+    this.fx.configure(this.app.R.g);
+    const fxp = []; for (const w of ['smoky', 'thunder', 'shaft']) fxp.push('fx/' + w + '/m0/explosion.png', 'fx/' + w + '/m0/shot.png');
+    await this.fx.preload(fxp).catch(() => {});
+    this.projectiles = new Projectiles(this);
+    this.bonuses = new Bonuses(this);
+    await this.bonuses.init();
+    if (this.mode === 'CTF') {
+      if (!map.flags) { this.mode = this.cfg.mode = 'TDM'; }
+      else { this.flags = new Flags(this); await this.flags.init(); }
+    }
+    // ---- camera
+    this.cam = new THREE.PerspectiveCamera(settings.get('fov'), 16 / 9, CAM_NEAR, CAM_FAR);
+    this.tcam = new TankCamera(this, this.cam);
+    // ---- tanks
+    onProgress(0.82, 'Танки');
+    await this.createTanks((p) => onProgress(0.82 + 0.14 * p, 'Танки'));
+    // sprite strips of every weapon present in this battle
+    onProgress(0.97, 'Эффекты');
+    const wfx = new Set(); for (const t of this.tanks) for (const f of t.weapon.fxFiles()) if (f) wfx.add(f);
+    await this.fx.packReady;
+    for (const id of ['tank/explosion', 'tank/shockwave', 'tank/smoke', 'smoky/explosion', 'shaft/explosion', 'mine/main', 'dust']) if (this.fx.has(id)) wfx.add('pack:' + id);
+    await this.fx.preload([...wfx]).catch(() => {});
+    this.on('scope', (v) => { if (this.tcam.mode === 'scope' || this.tcam.mode === 'follow' || this.tcam.mode === 'swoop') this.tcam.mode = v ? 'scope' : 'follow'; });
+    // initial spawn
+    for (const t of this.tanks) this.respawn(t, true);
+    this.tcam.snap(this.player);
+    this.outlines = new Outlines(this);
+    onProgress(0.99, 'Шейдеры');
+    await this.warmShaders();
+    this.state = 'play';
+    this.roundStart = this.time;
+    onProgress(1, 'Готово');
+    lm.total = Math.round(performance.now() - T0); console.info('[load] ' + JSON.stringify(lm));
+  }
+
+  async setupSky() {
+    const scene = this.scene, man = this.man;
+    const g = this.app.R.g, lit = this.quality !== 'classic';
+    const proc = this.cfg.sky === 'proc';
+    const skyId = !proc && this.cfg.sky ? this.cfg.sky : defaultSky(this.meta, this.theme);
+    const skyMeta = man.skies.find(s => s.id === skyId) || man.skies[0];
+    this.skyId = proc ? 'proc' : skyMeta.id;
+    // v4: time of day (cfg.tod) → sun / ambient / sky / haze; the sun keeps the azimuth of the map's own skybox
+    let info = null, sky = null;
+    try {
+      if (proc) info = await skyInfo(skyMeta.file);
+      else { sky = await makeSky(skyMeta.file, SKY_SIZE); info = sky; }
+    } catch (e) { console.warn('sky', e); }
+    const L = this.light = todLight(this.cfg.tod, info, { theme: this.theme, proc });
+    this.skyInfo = info;
+    const envOn = lit && g.gEnv !== false;
+    try {
+      if (proc) sky = makeProcSky(SKY_SIZE, L);
+      if (sky) this.skyBox = new SkyBox(this.app.R.r, sky, { env: envOn }).attach(scene, { show: g.gSky !== false || proc, envIntensity: L.envI, tint: proc ? null : L.skyTint, sat: proc ? 1 : L.skySat });
+      else scene.background = L.horizon.clone();
+    } catch (e) { console.warn('sky', e); scene.background = new THREE.Color(0x9fb8c8); }
+    this.sunDir = L.dir.clone();
+    const sun = this.sun = new THREE.DirectionalLight(lit ? L.sunColor : 0xfff3e2, lit ? L.sunI : 1.6);
+    this.setupShadows(g);
+    scene.add(sun, sun.target);
+    const env = lit && !!(this.skyBox && this.skyBox.envRT);
+    this.hemi = new THREE.HemisphereLight(L.hemiSky, L.hemiGround, lit ? (env ? L.hemiEnv : L.hemiNoEnv) : 1.25);
+    scene.add(this.hemi);
+    scene.userData.exposure = lit ? L.exposure : 1;
+    if (lit) this.map.group.traverse(o => { const m = o.material; if (m && m.userData && m.userData.billboard) m.color.copy(L.spriteColor); });
+    this.setupFog(g);
+    if (this.theme === 'space') this.spaceSpin = true;
+  }
+
+  setupShadows(g) {
+    const sun = this.sun; if (!sun) return;
+    const lit = this.quality !== 'classic';
+    const res = this.app.R.q.shadows | 0;
+    if (!(lit && res > 0)) { sun.castShadow = false; return; }
+    sun.castShadow = true;
+    if (sun.shadow.mapSize.x !== res) { sun.shadow.mapSize.set(res, res); if (sun.shadow.map) { sun.shadow.map.dispose(); sun.shadow.map = null; } }
+    const E = this.shadowExtent = Math.max(20, g.gShadowDist || 60);
+    Object.assign(sun.shadow.camera, { left: -E, right: E, top: E, bottom: -E, near: 1, far: 700 });
+    const texel = (2 * E) / res;
+    // v7: small normal bias keeps contact shadows under tanks/props (0.065 detached them -> 'no shadows')
+    sun.shadow.bias = -0.00015; sun.shadow.normalBias = Math.max(0.01, Math.min(0.04, texel * 0.4));
+    const L = this.light || {};
+    sun.shadow.intensity = L.shadowI ?? 1; sun.shadow.radius = 1; sun.shadow.blurSamples = 8;
+    const soft = (g.gShadowSoftness ?? 1) * (L.shadowSoft || 1);
+    if (g.gShadowSoft === 'vsm') { sun.shadow.radius = 2 + 4 * soft; sun.shadow.blurSamples = 16; sun.shadow.bias = -0.00025; }
+    else if (g.gShadowSoft !== 'hard') sun.shadow.radius = Math.min(6, 1.2 + 1.6 * soft);
+    sun.shadow.camera.updateProjectionMatrix();
+  }
+  // distance haze in the colour of the horizon (the 2011 client had none)
+  setupFog(g) {
+    const scene = this.scene, lit = this.quality !== 'classic';
+    const L = this.light;
+    const size = this.map.bounds.getSize(_v); const diag = Math.hypot(size.x, size.z);
+    scene.fog = null;
+    const k = L ? L.fogMul : 1;
+    if (!lit || g.gFog === 'off' || k < 0.02) return;
+    const fogCol = L ? L.fogColor.clone() : new THREE.Color(0xb0c0d0);
+    if (g.gFog === 'light') scene.fog = new THREE.Fog(fogCol, Math.max(160, diag * 1.1) / k, Math.max(900, diag * 4.5) / k);
+    else scene.fog = new THREE.Fog(fogCol, Math.max(110, diag * 0.6) / k, Math.max(650, diag * 2.8) / k);
+  }
+  // graphics settings changed during the battle: everything that can change live does
+  applyGfx(g) {
+    const scene = this.scene; if (!scene || this.disposed) return;
+    const lit = this.quality !== 'classic';
+    tuneScene(scene);
+    if (this.skyBox) {
+      this.skyBox.setVisible(g.gSky !== false || this.skyId === 'proc');
+      if (lit) {
+        if (g.gEnv && !this.skyBox.envRT) { this.skyBox.wantEnv = true; this.skyBox.bakeEnv(); }
+        scene.environment = g.gEnv && this.skyBox.envRT ? this.skyBox.envRT.texture : null;
+      }
+    }
+    if (this.hemi && lit && this.light) this.hemi.intensity = scene.environment ? this.light.hemiEnv : this.light.hemiNoEnv;
+    const fogBefore = !!scene.fog;
+    this.setupFog(g);
+    this.setupShadows(g);
+    if (this.fx) this.fx.configure(g);
+    if (fogBefore !== !!scene.fog) this.app.R.invalidate(scene);
+  }
+
+  async createTanks(onProgress) {
+    const prof = this.app.profile, man = this.man;
+    const cfg = this.cfg;
+    const pRank = prof.rank;
+    const pl = new Tank(this, { name: prof.name, isPlayer: true, loadout: cfg.playerLoadout || prof.loadout() });
+    pl.rankIdx = pRank;
+    this.player = pl;
+    const list = [pl];
+    const names = shuffle(BOT_NAMES.slice().filter(n => n !== prof.name));
+    const roster = Array.isArray(cfg.roster) && cfg.roster.length ? cfg.roster.slice(0, Math.max(1, (cfg.maxPlayers || 32) - 1)) : null;
+    const pL = pl.loadout, pTier = Math.round(((pL.hullMod | 0) + (pL.turretMod | 0)) / 2);
+    const mk = (name, team) => {
+      const g = botLoadout(cfg.botTier, man, pTier);
+      const t = new Tank(this, { name, loadout: g.loadout });
+      t.rankIdx = g.rank; t.team = team || null;
+      list.push(t);
+    };
+    if (roster) for (const p of roster) mk(p.name || names.pop() || 'Танкист', p.team);
+    else {
+      const nBots = clamp(cfg.bots | 0, 0, 31);
+      for (let i = 0; i < nBots; i++) mk(names[i % names.length] + (i >= names.length ? '_' + (i + 1) : ''));
+    }
+    // teams
+    if (this.teamMode) {
+      const others = list.slice(1);
+      if (roster && others.every(t => t.team === 'red' || t.team === 'blue')) {
+        const nr = others.filter(t => t.team === 'red').length, nb = others.length - nr;
+        pl.team = cfg.playerTeam || (nr < nb ? 'red' : nb < nr ? 'blue' : (Math.random() < 0.5 ? 'red' : 'blue'));
+        // autobalance: move one bot if the player's side became 2+ larger
+        if (cfg.autobalance) {
+          const cnt = (tm) => list.filter(t => t.team === tm).length;
+          while (Math.abs(cnt('red') - cnt('blue')) > 1) {
+            const big = cnt('red') > cnt('blue') ? 'red' : 'blue';
+            const mv = others.filter(t => t.team === big).pop(); if (!mv) break;
+            mv.team = OTHER[big];
+          }
+        }
+      } else {
+        const pt = cfg.playerTeam || (Math.random() < 0.5 ? 'red' : 'blue');
+        pl.team = pt;
+        const nRed = Math.floor(list.length / 2) + (list.length % 2 && pt === 'red' ? 1 : 0);
+        let red = pt === 'red' ? 1 : 0;
+        for (const t of shuffle(others)) { if (red < nRed) { t.team = 'red'; red++; } else t.team = 'blue'; }
+      }
+    } else for (const t of list) t.team = null;
+    let done = 0;
+    await Promise.all(list.map(async (t) => {
+      await t.build(man, this.quality);
+      t.paintName = (man.paints.find(p => p.id === t.loadout.paint) || man.holidayPaints.find(p => p.id === t.loadout.paint) || { name: '' }).name;
+      t.weapon = createWeapon(t, this);
+      this.scene.add(t.root);
+      onProgress(++done / list.length);
+    }));
+    this.tanks = list;
+    for (const t of list) if (!t.isPlayer) { t.bot = new Bot(this, t, cfg.botLevel); this.bots.push(t.bot); }
+    this.assignRoles();
+  }
+  assignRoles() {
+    if (this.mode !== 'CTF') return;
+    for (const team of ['red', 'blue']) {
+      const mates = this.bots.filter(b => b.t.team === team);
+      mates.forEach((b, i) => { b.role = i % 3 === 0 ? 'defend' : i % 3 === 1 ? 'attack' : 'hunt'; });
+      if (mates.length === 1) mates[0].role = 'attack';
+    }
+  }
+
+  // ================================================================== rules helpers
+  canDamage(a, b) {
+    if (!a || !b || a === b) return false;
+    if (!this.teamMode) return true;
+    return a.team !== b.team || !!this.cfg.ff;
+  }
+  isAlly(a, b) { return this.teamMode && a !== b && a.team === b.team; }
+  enemiesOf(t) { return this.tanks.filter(o => o !== t && o.alive && this.canDamage(t, o)); }
+
+  pickSpawn(t) {
+    const sp = this.map.spawns;
+    let list = this.teamMode ? sp.filter(s => s.type === t.team) : sp.filter(s => s.type === 'dm');
+    if (!list.length) list = sp.filter(s => s.type === 'dm');
+    if (!list.length) list = sp;
+    let best = list[0], bs = -Infinity;
+    for (const s of list) {
+      let dmin = 1e9, occupied = false;
+      for (const o of this.tanks) {
+        if (o === t || !o.alive || !o.body) continue;
+        const d = o.curPos.distanceTo(s.pos);
+        if (d < 4.5) occupied = true;
+        if (this.canDamage(t, o)) dmin = Math.min(dmin, d);
+      }
+      const score = Math.min(dmin, 120) + rand(0, 35) - (occupied ? 1000 : 0);
+      if (score > bs) { bs = score; best = s; }
+    }
+    return best;
+  }
+
+  respawn(t, initial = false) {
+    const s = this.pickSpawn(t);
+    t.spawn(s.pos, s.yaw);
+    if (!initial) t.ghost = 3.0;
+    t.deadTime = 0; t.left = false;
+    if (t.bot) t.bot.reset();
+    if (t.isPlayer) {
+      this.mouseYaw = null;
+      if (!initial) { this.tcam.mode = 'swoop'; this.tcam.startSwoop(t); }
+      else this.tcam.mode = 'follow';
+      this.emit('respawn', t);
+      audio.play('spawn', { ui: true, vol: 0.5 });
+      if (audio.has('engineStart')) audio.play('engineStart', { vol: 0.8, vary: 0, bus: 'eng' });
+    }
+  }
+
+  addScore(t, n) {
+    if (!n) return;
+    t.stats.score = Math.max(0, t.stats.score + n);
+    this.emit('score', t, n);
+  }
+
+  // ================================================================== damage pipeline
+  damage(target, amount, attacker, weaponId, o = {}) {
+    if (!target || !target.alive || target.ghost > 0 || this.state !== 'play') return 0;
+    const self = attacker === target;
+    if (attacker && !self && !this.canDamage(attacker, target)) return 0;
+    let d = amount;
+    if (attacker && attacker.effects.dd > 0) d *= 2;
+    if (target.effects.da > 0) d *= 0.5;
+    const prot = S.paintProtection(target.paintName, weaponId);
+    if (prot) d *= 1 - prot;
+    if (target.isPlayer && settings.get('dGod')) d = 0;
+    else if (attacker && attacker.isPlayer && !self && settings.get('dOneShot')) d = Math.max(d, target.hp + 1);
+    if (!(d > 0)) return 0;
+    target.hp -= d; target.lastDamageTime = this.time;
+    if (attacker && !self) { target.lastHitBy = attacker; target.lastHitTime = this.time; attacker.stats.damage += d; }
+    if (o.impulse && o.dir && target.body) {
+      const k = o.impulse * 1000 * IMPULSE_K;
+      const p = o.point || target.centerWorld(_w);
+      const dir = _v.copy(o.dir); dir.y = dir.y * 0.5 + 0.08; dir.normalize();
+      target.applyHitImpulse(dir, k, p); // v9: tank.js (PHYS.hitImpulseScale)
+    }
+    if (target.isPlayer && !o.dot) { this.tcam.shake = Math.max(this.tcam.shake, Math.min(0.9, d / 35)); }
+    if (!o.dot) { target.hitFlash = Math.min(1, 0.55 + d / Math.max(1, target.maxHp) * 2); if (o.point && !o.splash) this.fx.tankHit(o.point, o.dir, d / Math.max(1, target.maxHp)); }
+    if (!o.dot && weaponId !== 'mine') {
+      if (target.isPlayer) audio.play('hitTaken', { vol: clamp(0.45 + d / Math.max(1, target.maxHp) * 1.4, 0.45, 1) });
+      else if (o.point) audio.play('hit', { pos: o.point, vol: attacker && attacker.isPlayer ? 0.75 : 0.45 });
+    }
+    this.emit('damage', target, d, attacker, weaponId, o);
+    if (target.hp <= 0.001) this.kill(target, attacker, weaponId);
+    return d;
+  }
+  healBy(target, amount, healer) {
+    if (!target.alive) return 0;
+    const h = target.heal(amount);
+    if (h > 0 && healer) {
+      healer.healAcc = (healer.healAcc || 0) + h;
+      while (healer.healAcc >= 10) { healer.healAcc -= 10; this.addScore(healer, 1); }
+    }
+    return h;
+  }
+  splash(point, base, spec, attacker, weaponId, directTarget, impulse) {
+    if (!spec) return;
+    const [r1, r2, minF] = spec;
+    for (const t of this.tanks) {
+      if (!t.alive || t.ghost > 0 || t === directTarget) continue;
+      if (t !== attacker && !this.canDamage(attacker, t)) continue;
+      const c = t.centerWorld(new THREE.Vector3());
+      let d = c.distanceTo(point) - t.radius * 0.55; if (d < 0) d = 0;
+      if (d >= r2) continue;
+      const dir = c.clone().sub(point); const L = dir.length() || 1; dir.divideScalar(L);
+      const from = point.clone().addScaledVector(dir, 0.25);
+      if (!this.physics.visible(from, c)) continue;
+      const f = d <= r1 ? 1 : lerp(1, minF, (d - r1) / (r2 - r1));
+      this.damage(t, base * f, attacker, weaponId, { point: c, dir, impulse: impulse * f, splash: true });
+    }
+  }
+  impact(point, normal, kind, weapon) {
+    const fx = this.fx, mod = weapon ? weapon.fxMod : 0;
+    const p = point.clone().addScaledVector(normal, 0.3);
+    if (kind === 'smoky') {
+      if (fx.has('smoky/explosion')) fx.spawn('pack:smoky/explosion', { pos: p, size: 3.6, life: 0.5, fade: false, rot: rand(0, 6.28) });
+      else fx.spawn('fx/smoky/m' + mod + '/explosion.png', { pos: p, size: 3.4, life: 0.5, fade: false });
+      this.sparks(point, normal, 6, [3, 1.8, 0.7]);
+      fx.scorch(point, normal, 1.6, fx.has('smoky/mark') ? 'smoky/mark' : null); fx.flash(p, 0xffaa55, 58, 0.16, 14);
+      audio.play('smokyHit', { pos: point, vol: 0.7 });
+    } else if (kind === 'thunder') {
+      fx.spawn('fx/thunder/m' + mod + '/explosion.png', { pos: p.clone().addScaledVector(UP, 0.6), size: 7.5, life: 0.9, fade: false });
+      for (let i = 0; i < 6; i++) fx.spawn('proc:smoke', { pos: p.clone().add(new THREE.Vector3(rand(-0.8, 0.8), rand(0, 0.8), rand(-0.8, 0.8))), vel: new THREE.Vector3(rand(-1, 1), rand(0.8, 2.2), rand(-1, 1)), size: rand(2, 3.2), grow: 1.4, life: rand(1.4, 2.4), rot: rand(0, 6), spin: rand(-0.5, 0.5), color: [0.16, 0.15, 0.14], alpha: 0.7, drag: 0.9, fadeStart: 0.2 }, false);
+      this.sparks(point, normal, 12, [3, 1.6, 0.6]);
+      fx.scorch(point, normal, 3.4, fx.has('smoky/mark') ? 'smoky/mark' : null); fx.flash(p, 0xff9944, 144, 0.32, 29);
+      audio.play('thunderHit', { pos: point, vol: 1 });
+    } else if (kind === 'rail') {
+      fx.spawn('proc:glow', { pos: p, size: 1.6, life: 0.35, color: [1.2, 1.4, 2.4] });
+      this.sparks(point, normal, 8, [1.6, 2.2, 3.2]);
+      fx.scorch(point, normal, 0.9);
+    } else if (kind === 'shaft') {
+      if (fx.has('shaft/explosion')) fx.spawn('pack:shaft/explosion', { pos: p, size: 4.2, life: 13 / 30, fade: false });
+      else fx.spawn('fx/shaft/m' + mod + '/explosion.png', { pos: p, size: 3.8, life: 0.45, fade: false });
+      this.sparks(point, normal, 8, [3, 1.2, 0.5]);
+      const sm = fx.has('shaft/mark/m' + Math.min(3, mod)) ? 'shaft/mark/m' + Math.min(3, mod) : null;
+      fx.scorch(point, normal, 1.4, sm); fx.flash(p, 0xff7744, 68, 0.18, 16);
+      audio.play('shaftHit', { pos: point, vol: 0.75 });
+    }
+  }
+  sparks(point, normal, n, color) {
+    for (let i = 0; i < n; i++) {
+      const v = new THREE.Vector3(rand(-1, 1), rand(-1, 1), rand(-1, 1)).normalize().addScaledVector(normal, 1.4).normalize().multiplyScalar(rand(5, 13));
+      this.fx.spawn('proc:spark', { pos: point.clone().addScaledVector(normal, 0.05), vel: v, size: 0.07, axis: v.clone().multiplyScalar(0.04), grav: 14, life: rand(0.25, 0.6), color, update: (p) => p.axis.copy(p.vel).multiplyScalar(0.04) });
+    }
+  }
+
+  kill(victim, killer, weaponId) {
+    if (!victim.alive) return;
+    victim.alive = false; victim.hp = 0;
+    victim.deadTime = this.time; victim.respawnAt = this.time + RESPAWN_TIME;
+    victim.stats.deaths++;
+    victim.selfDestructAt = 0;
+    const selfKill = !killer || killer === victim;
+    if (!selfKill) {
+      killer.stats.kills++;
+      this.addScore(killer, 10);
+      if (this.mode === 'TDM' && killer.team !== victim.team) this.score[killer.team]++;
+      if (this.teamMode && killer.team === victim.team) this.addScore(killer, -10);
+      this.feed({ who: killer, text: 'уничтожил', target: victim, kind: 'kill', weapon: weaponId });
+    } else {
+      this.feed({ who: victim, text: 'самоуничтожился' });
+    }
+    if (this.flags) { const f = this.flags.carriedBy(victim); if (f) this.flags.drop(f, victim.curPos.clone()); }
+    this.bonuses.removeMinesOf(victim);
+    victim.effects.dd = victim.effects.da = victim.effects.nitro = 0;
+    victim.temp = 0; victim.freeze = 0; victim.burn = 0;
+    victim.input.fire = false; victim.input.throttle = 0; victim.input.steer = 0; victim.input.turret = 0;
+    victim.weapon && victim.weapon.reset();
+    victim.setOpacity(1); victim.setBurnt(true);
+    if (victim.body) {
+      this.physics.setTankWreck(victim.colliders);
+      const m = victim.hs.mass; const k = m * 3.2;
+      victim.body.applyImpulse({ x: rand(-0.3, 0.3) * k, y: k, z: rand(-0.3, 0.3) * k }, true);
+      victim.body.applyTorqueImpulse({ x: rand(-1, 1) * m * 0.8, y: rand(-1, 1) * m * 0.4, z: rand(-1, 1) * m * 0.8 }, true);
+    }
+    const c = victim.centerWorld(new THREE.Vector3());
+    this.fx.bigExplosion(c);
+    victim.smoke = 2.6;
+    audio.play('tankBoom', { pos: c, vol: 1 });
+    if (this.player && this.player.alive && this.player.curPos.distanceTo(c) < 25) this.tcam.shake = Math.max(this.tcam.shake, 0.6 * (1 - this.player.curPos.distanceTo(c) / 25));
+    if (victim.isPlayer) { this.tcam.mode = 'dead'; this.emit('death', victim, killer); }
+    if (victim.bot) victim.bot.reset();
+    this.emit('kill', victim, killer, weaponId);
+    this.checkLimits();
+  }
+
+  selfDestruct(t) {
+    if (!t.alive || t.selfDestructAt || this.state !== 'play') return;
+    t.selfDestructAt = this.time + SELF_DESTRUCT;
+    if (t.isPlayer) this.centerMessage('Самоуничтожение через ' + SELF_DESTRUCT + ' сек', '#ff9c3a', SELF_DESTRUCT);
+  }
+
+  // ================================================================== CTF events (from ctf.js)
+  flagEvent(kind, flagTeam, t) {
+    const pt = this.player ? this.player.team : null;
+    const ours = flagTeam === pt;
+    const f = this.flags.flagOf(flagTeam);
+    if (kind === 'take') {
+      t.flag = f;
+      this.feed({ who: t, text: ours ? 'взял наш флаг' : 'взял флаг противника' });
+      if (ours || t.isPlayer) this.centerMessage(t.isPlayer ? 'Вы взяли флаг! Везите его на свою базу' : t.name + ' взял наш флаг', ours ? '#ff7b5a' : '#d8f06a');
+      audio.play('flagTake', { ui: true, vol: 0.8 });
+    } else if (kind === 'lose') {
+      if (t) { t.flag = null; this.feed({ who: t, text: ours ? 'потерял наш флаг' : 'потерял флаг' }); }
+      audio.play('flagLost', { ui: true, vol: 0.7 });
+    } else if (kind === 'return') {
+      if (t) { this.feed({ who: t, text: 'вернул флаг' }); this.addScore(t, 5); t.stats.returns++; }
+      else this.feed({ text: 'Флаг ' + (flagTeam === 'red' ? 'красных' : 'синих') + ' возвращён на базу', color: '#cfd6c0' });
+      audio.play('flagReturn', { ui: true, vol: 0.8 });
+    } else if (kind === 'capture') {
+      t.flag = null;
+      this.score[t.team]++;
+      t.stats.flags++;
+      const enemies = this.tanks.filter(o => o.team && o.team !== t.team && !o.left).length;
+      this.addScore(t, clamp(10 * enemies, 10, 100));
+      this.feed({ who: t, text: ours ? 'захватил наш флаг' : 'захватил флаг' });
+      this.centerMessage(t.name + (ours ? ' захватил наш флаг' : ' захватил флаг'), ours ? '#ff7b5a' : '#d8f06a');
+      audio.play('flagCapture', { ui: true, vol: 0.9 });
+      this.checkLimits();
+    }
+    this.emit('flag', kind, flagTeam, t);
+  }
+
+  // ================================================================== messages
+  feed(item) { item.time = performance.now(); this.emit('feed', item); }
+  centerMessage(text, color = '#d8f06a', dur = 3) { this.emit('center', { text, color, dur }); }
+  botChat(t, text) { if (settings.get('pBotChat')) this.emit('chat', { who: t, text, team: false }); }
+  say(text, team) {
+    this.emit('chat', { who: this.player, text, team: !!team });
+    // bots sometimes answer
+    if (settings.get('pBotChat') && Math.random() < 0.35 && this.bots.length) {
+      const b = pick(this.bots); setTimeout(() => !this.disposed && this.botChat(b.t, pick([')', '+', 'ага', 'го', 'ок', 'лол', 'ну давай', 'не мешай', '++'])), rand(1200, 3500));
+    }
+  }
+  // ================================================================== round end / restart
+  checkLimits() {
+    if (this.state !== 'play') return;
+    const L = this.cfg.scoreLimit | 0;
+    if (L > 0) {
+      if (this.mode === 'DM') { if (this.tanks.some(t => t.stats.kills >= L)) this.endRound('score'); }
+      else if (this.score.red >= L || this.score.blue >= L) this.endRound('score');
+    }
+  }
+  results() {
+    const rows = this.tanks.filter(t => !t.left).map(t => ({ t, name: t.name, rank: t.rankIdx, team: t.team, score: t.stats.score, kills: t.stats.kills, deaths: t.stats.deaths, flags: t.stats.flags, damage: Math.round(t.stats.damage || 0), isPlayer: t.isPlayer }));
+    rows.sort((a, b) => b.score - a.score || b.kills - a.kills || a.deaths - b.deaths);
+    let winner = null;
+    if (!this.teamMode) winner = rows[0] ? rows[0].t : null;
+    else { const R = this.score.red, B = this.score.blue; winner = R > B ? 'red' : B > R ? 'blue' : null; }
+    return { mode: this.mode, rows, winner, score: { ...this.score }, map: this.meta.name };
+  }
+  endRound(reason) {
+    if (this.state !== 'play') return;
+    this.state = 'end';
+    this.restartAt = this.time + RESTART_TIME;
+    for (const t of this.tanks) { t.input.fire = false; t.input.throttle = 0; t.input.steer = 0; t.input.turret = 0; t.weapon && t.weapon.reset(); t.selfDestructAt = 0; }
+    const res = this.results();
+    res.reason = reason;
+    const me = res.rows.find(r => r.isPlayer);
+    const prof = this.app.profile;
+    if (me) {
+      const win = this.teamMode ? res.winner === this.player.team : res.winner === this.player;
+      prof.recordBattle({ win, kills: me.kills, deaths: me.deaths, time: this.elapsed, score: me.score });
+      res.win = win; res.me = me;
+    }
+    this.lastResults = res;
+    audio.play(audio.has('battleEnd') ? 'battleEnd' : (res.win ? 'flagCapture' : 'flagLost'), { ui: true, vol: 0.75 });
+    this.emit('end', res);
+  }
+  restartRound() {
+    this.state = 'play'; this.roundNo++;
+    this.roundStart = this.time;
+    this.score.red = this.score.blue = 0;
+    this.projectiles.clear(); this.bonuses.clear(); this.fx.clear();
+    if (this.flags) { this.flags.reset(); for (const t of this.tanks) t.flag = null; }
+    for (const t of this.tanks) { t.stats = { kills: 0, deaths: 0, score: 0, flags: 0, returns: 0, damage: 0 }; t.supplyCd = {}; this.respawn(t, true); t.ghost = 3; }
+    this.tcam.snap(this.player); this.tcam.mode = 'follow';
+    this.centerMessage('Новый раунд!', '#d8f06a', 2.5);
+    this.emit('restart');
+  }
+
+  // ================================================================== per-frame
+  frame(rdt) {
+    if (this.state === 'loading' || this.disposed) return;
+    const dt = Math.min(rdt, 0.1);
+    this.frameNo++;
+    this.handleKeys(dt);
+    if (this.paused) { this.updateCamera(0); return; }
+    this.readPlayerInput(dt);
+    this.acc += dt;
+    let n = 0;
+    while (this.acc >= STEP && n < 6) { this.step(STEP); this.acc -= STEP; n++; }
+    if (n >= 6) this.acc = 0;
+    const alpha = this.acc / STEP;
+    for (const t of this.tanks) {
+      t.update(dt, alpha);
+      if (t.weapon) t.weapon.frame(dt);
+      if (!t.alive && t.smoke > 0 && t.root.visible) {
+        t.smoke -= dt;
+        if (Math.random() < dt * 14) this.fx.spawn('proc:smoke', { pos: t.centerWorld(_v).clone().add(new THREE.Vector3(rand(-0.6, 0.6), 0.4, rand(-0.6, 0.6))), vel: new THREE.Vector3(rand(-0.4, 0.4), rand(1.5, 2.6), rand(-0.4, 0.4)), size: rand(1.4, 2.4), grow: 1.6, life: rand(1.6, 2.6), rot: rand(0, 6), spin: rand(-0.4, 0.4), color: [0.1, 0.09, 0.08], alpha: 0.75, drag: 0.6, fadeStart: 0.2 }, false);
+      }
+    }
+    this.bonuses.update(dt);
+    if (this.flags) this.flags.update(dt);
+    this.fx.update(dt);
+    if (this.spaceSpin && this.skyBox) { this.skySpin = (this.skySpin || 0) + dt * 0.01; this.skyBox.spin(this.skySpin); }
+    this.updateCamera(dt);
+    this.updateAim();
+    this.outlines.update(dt);
+    if (this.skyBox) this.skyBox.follow(this.cam);
+    this.updateAudio(dt);
+    if (this.state === 'play') {
+      const tl = this.timeLeft; if (tl !== null && tl <= 0) this.endRound('time');
+    } else if (this.state === 'end' && this.time >= this.restartAt) this.restartRound();
+    if (this.state === 'end') this.time += dt; // results countdown runs while the simulation idles
+  }
+
+  step(h) {
+    this.time += h;
+    const playing = this.state === 'play';
+    if (playing) for (const b of this.bots) if (b.t.alive) b.step(h);
+    for (const t of this.tanks) if (t.body) t.physicsStep(h);
+    for (const t of this.tanks) if (t.weapon) t.weapon.step(h, playing && t.alive && !!t.input.fire);
+    if (this.player && this.player.weapon && settings.get('dNoReload')) this.player.weapon.noReload();
+    this.projectiles.step(h);
+    this.physics.step(h);
+    for (const t of this.tanks) t.postStep();
+    this.stepStatus(h);
+  }
+
+  stepStatus(h) {
+    for (const t of this.tanks) {
+      if (t.alive) {
+        if (t.temp !== 0) {
+          if (t.tempHold > 0) t.tempHold -= h;
+          else if (t.temp > 0) {
+            this.damage(t, t.burnDps * t.temp * h, t.tempSrc && t.tempSrc !== t ? t.tempSrc : null, 'firebird', { dot: true, burn: true });
+            t.temp = Math.max(0, t.temp - h / 3);
+          } else t.temp = Math.min(0, t.temp + h / 3.5);
+        }
+        t.burn = Math.max(0, t.temp); t.freeze = Math.max(0, -t.temp);
+        if (t.curPos.y < this.killY) this.kill(t, null, 'fall');
+        else if (t.selfDestructAt && this.time >= t.selfDestructAt) { t.selfDestructAt = 0; this.kill(t, t, 'self'); }
+      } else if (t.deadTime) {
+        const since = this.time - t.deadTime;
+        if (since > WRECK_TIME && t.root.visible) {
+          t.root.visible = false;
+          if (t.body) { this.physics.removeBody(t.body, t.colliders); t.body = null; }
+        }
+        if (this.time >= t.respawnAt && this.state === 'play') this.respawn(t);
+      }
+    }
+  }
+
+  // ---------------------------------------------------------------- keys that work even when dead / paused
+  handleKeys(dt) {
+    if (this.chatOpen) return;
+    const t = this.player;
+    if (input.hit('pause')) this.setPaused(!this.paused);
+    if (input.hit('freeCam')) {
+      if (this.tcam.mode === 'free') { this.tcam.mode = t.alive ? 'follow' : 'dead'; }
+      else { this.tcam.mode = 'free'; this.tcam.free.pos.copy(this.cam.position); const d = this.cam.getWorldDirection(_v); this.tcam.free.yaw = Math.atan2(-d.x, -d.z); this.tcam.free.pitch = Math.asin(clamp(d.y, -1, 1)); }
+    }
+    if (input.hit('bigger')) this.app.setViewport(Math.min(1, settings.get('viewport') + 0.1));
+    if (input.hit('smaller')) this.app.setViewport(Math.max(0.4, settings.get('viewport') - 0.1));
+    if (this.paused || this.state !== 'play') return;
+    if (input.hit('selfDestruct')) this.selfDestruct(t);
+    if (t.alive) {
+      const ids = ['medkit', 'da', 'dd', 'nitro', 'mine'];
+      for (let i = 0; i < 5; i++) if (input.hit('sup' + (i + 1))) { if (!this.bonuses.useSupply(t, ids[i])) audio.play('dry', { ui: true, vol: 0.4 }); }
+      if (input.hit('dropFlag') && this.flags) this.flags.dropBy(t);
+    }
+    const cu = input.is('camUp'), cd = input.is('camDown');
+    if (cu || cd) { if (this.tcam.mouseStyle) this.tcam.oPitch = clamp(this.tcam.oPitch - (cu ? 1 : -1) * dt * 0.9, -1.2, 0.5); else this.tcam.changeHeight((cu ? 1 : -1) * dt * 1.1); }
+    if (input.mouse.wheel && !this.tcam.mouseStyle) this.tcam.changeHeight(-input.mouse.wheel * 0.06);
+  }
+  setPaused(p) {
+    this.paused = p;
+    if (p) { for (const t of this.tanks) t.input.fire = false; }
+    this.emit('pause', p);
+  }
+
+  readPlayerInput(dt) {
+    const t = this.player, inp = t.input, tc = this.tcam;
+    if (!t.alive || this.state !== 'play' || this.chatOpen || tc.mode === 'free') {
+      inp.throttle = 0; inp.steer = 0; inp.turret = 0; inp.fire = false; inp.aimPitch = null; inp.turretTo = null; inp.gunPitch = null;
+      if (tc.mode === 'free') this.freeCamInput(dt);
+      else if (!t.alive && tc.mouseStyle) this.orbitInput(dt);
+      return;
+    }
+    let thr = (input.is('forward') ? 1 : 0) - (input.is('back') ? 1 : 0);
+    let st = (input.is('left') ? 1 : 0) - (input.is('right') ? 1 : 0);
+    if (settings.get('invertReverse') && thr < 0) st = -st;
+    let tur = (input.is('turretLeft') ? 1 : 0) - (input.is('turretRight') ? 1 : 0);
+    const mouse = input.mouse;
+    const mouseStyle = tc.mouseStyle;
+    const sens = settings.get('cSens') || 1;
+    let fire = input.is('fire') || (mouse.locked && (mouse.buttons & 1) !== 0);
+    const scoping = !!t.weapon.scoping;
+    if (input.hit('center')) inp.center = true;
+    inp.turretTo = null; inp.gunPitch = null;
+    if (scoping) {
+      // Shaft sniper mode: left/right (or mouse X) aim horizontally, forward/back (or mouse Y) vertically; the hull is locked
+      if (mouse.locked) {
+        if (tur === 0) tur = clamp(-mouse.dx * 0.06 * sens / Math.max(dt * 14, 0.2), -1, 1);
+        thr = clamp(thr + -mouse.dy * 0.05 * sens * (settings.get('cInvertY') ? -1 : 1) / Math.max(dt * 14, 0.2), -1, 1);
+      }
+      inp.aimPitch = clamp(thr, -1, 1);
+      tur = clamp(tur + st, -1, 1); thr = 0; st = 0;
+      tc.oYaw = t.aimYaw(); // the orbit camera continues from the scope direction
+    } else {
+      inp.aimPitch = null;
+      if (mouseStyle) {
+        this.orbitInput(dt);
+        // the turret turns at full speed towards the point under the reticle (Z/X override); right button = free look
+        const freeLook = mouse.locked && (mouse.buttons & 2) !== 0;
+        if (!freeLook || !this.aimLock) this.aimLock = (this.aimLock || new THREE.Vector3()).copy(this.aimPoint || t.root.position);
+        if (tur !== 0) inp.center = false;
+        if (tur === 0 && !inp.center && this.aimPoint) {
+          const piv = t.turretPivot.getWorldPosition(_v);
+          const dx = this.aimLock.x - piv.x, dz = this.aimLock.z - piv.z;
+          if (dx * dx + dz * dz > 0.36) inp.turretTo = Math.atan2(-dx, -dz);
+          inp.gunPitch = clamp(this.aimPrefer || 0, -GUN_DOWN, GUN_UP);
+        }
+      }
+    }
+    // hull steering ramps up/down a little (setting cSteerSmooth: 0 = instant, as the original keys)
+    const sm = settings.get('cSteerSmooth') ?? 0.5;
+    if (sm > 0 && st !== 0 && Math.sign(st) !== Math.sign(this.steerS || 0)) this.steerS = 0;
+    const tUp = 0.02 + 0.3 * sm, tDown = 0.02 + 0.16 * sm;
+    this.steerS = approach(this.steerS || 0, st, dt / (Math.abs(st) > Math.abs(this.steerS || 0) ? tUp : tDown));
+    inp.throttle = thr; inp.steer = sm > 0 ? this.steerS : st; inp.turret = tur; inp.fire = fire;
+  }
+  // mouse style: orbit + zoom (also while dead)
+  orbitInput(dt) {
+    const tc = this.tcam, mouse = input.mouse;
+    if (mouse.locked) {
+      const sens = settings.get('cSens') || 1, inv = settings.get('cInvertY') ? -1 : 1;
+      const k = 0.0021 * sens * (tc.sniper ? 0.5 / ZOOMS[tc.zoomI] : 1);
+      tc.oYaw = wrapAngle(tc.oYaw - mouse.dx * k);
+      tc.oPitch = clamp(tc.oPitch - mouse.dy * k * inv, -1.2, tc.sniper ? 0.35 : 0.5);
+    }
+    if (mouse.wheel) tc.zoomStep(-mouse.wheel);
+    if (input.hit('zoom') && this.player.alive) tc.toggleSniper();
+  }
+  // after the camera moved: the world point under the crosshair, the gun's preferred elevation, the gun marker
+  updateAim() {
+    const t = this.player, tc = this.tcam;
+    if (!t || !t.alive || !t.body) { this.gunMarker = null; return; }
+    const V = tc.view, from = tc.focus;
+    const h = this.physics.cast(from, V, 1500, { exclude: t.body });
+    this.aimPoint = (this.aimPoint || new THREE.Vector3());
+    if (h) this.aimPoint.copy(h.point); else this.aimPoint.copy(from).addScaledVector(V, 1500);
+    this.aimTarget = h && h.owner && h.owner.tank && h.owner.tank !== t ? h.owner.tank : null;
+    // preferred barrel elevation (mouse style): angle to the aim point in the barrel's vertical plane
+    if (tc.mouseStyle && !t.weapon.scoping) {
+      const m = t.worldMuzzle(0, _w), fwd = t.turretDir(_v), right = t.turretRight(_v2);
+      const up = _q2v.crossVectors(right, fwd).normalize();
+      const d = _v3.subVectors(this.aimLock || this.aimPoint, m).normalize();
+      this.aimPrefer = Math.atan2(d.dot(up), d.dot(fwd));
+    } else this.aimPrefer = 0;
+    // gun marker: where the shot would go right now (with the auto-aim), refreshed every 2nd frame
+    if ((this.frameNo & 1) === 0 || !this.gunMarker) this.gunMarker = t.weapon.predict ? t.weapon.predict() : null;
+  }
+  freeCamInput(dt) {
+    const f = this.tcam.free, sp = (input.down.has('ShiftLeft') ? 60 : 18) * dt;
+    if (input.mouse.locked) { f.yaw -= input.mouse.dx * 0.0025; f.pitch = clamp(f.pitch - input.mouse.dy * 0.0025, -1.5, 1.5); }
+    const fw = new THREE.Vector3(-Math.sin(f.yaw) * Math.cos(f.pitch), Math.sin(f.pitch), -Math.cos(f.yaw) * Math.cos(f.pitch));
+    const rt = new THREE.Vector3(Math.cos(f.yaw), 0, -Math.sin(f.yaw));
+    if (input.is('forward')) f.pos.addScaledVector(fw, sp);
+    if (input.is('back')) f.pos.addScaledVector(fw, -sp);
+    if (input.is('right')) f.pos.addScaledVector(rt, sp);
+    if (input.is('left')) f.pos.addScaledVector(rt, -sp);
+    if (input.is('camUp')) f.pos.y += sp; if (input.is('camDown')) f.pos.y -= sp;
+    if (input.is('turretLeft')) f.yaw += dt * 1.5; if (input.is('turretRight')) f.yaw -= dt * 1.5;
+  }
+
+  updateCamera(dt) {
+    const t = this.player, tc = this.tcam;
+    if (t.alive && tc.mode === 'dead') tc.mode = 'follow';
+    if (tc.mode === 'scope' && !(t.weapon && t.weapon.scoping)) tc.mode = 'follow';
+    tc.fovBase = settings.get('fov');
+    tc.update(dt, t, false);
+    // shadow frustum follows the camera focus; snapped to whole shadow-map texels in light space (no shimmering)
+    if (this.sun) {
+      const focus = _w.copy(tc.mode === 'free' ? this.cam.position : t.root.position);
+      const E = this.shadowExtent || 40;
+      if (tc.mode !== 'scope') focus.addScaledVector(this.cam.getWorldDirection(_v).setY(0).normalize(), E * 0.4);
+      if (this.sun.castShadow) {
+        const texel = (E * 2) / this.sun.shadow.mapSize.x;
+        const m = this._lightM || (this._lightM = new THREE.Matrix4()), mi = this._lightMI || (this._lightMI = new THREE.Matrix4());
+        m.lookAt(_v.set(0, 0, 0), _v2.copy(this.sunDir).negate(), UP); mi.copy(m).invert();
+        focus.applyMatrix4(mi);
+        focus.x = Math.round(focus.x / texel) * texel; focus.y = Math.round(focus.y / texel) * texel;
+        focus.applyMatrix4(m);
+      }
+      this.sun.target.position.copy(focus);
+      this.sun.position.copy(focus).addScaledVector(this.sunDir, 300);
+    }
+  }
+  updateAudio(dt) {
+    const cam = this.cam;
+    audio.setListener(cam.position, cam.getWorldDirection(_v).clone(), UP);
+    if (!audio.ready) return;
+    // engines: player + the 5 nearest tanks
+    const near = this.tanks.filter(t => t.alive && t.body).map(t => ({ t, d: t.isPlayer ? -1 : t.curPos.distanceTo(cam.position) })).sort((a, b) => a.d - b.d).slice(0, 6).map(x => x.t);
+    for (const [t, e] of this.engines) if (!near.includes(t)) { e.stop(); this.engines.delete(t); }
+    for (const t of near) {
+      let e = this.engines.get(t);
+      if (!e) { e = audio.engine(t.isPlayer ? null : t.curPos); if (!e) continue; this.engines.set(t, e); }
+      const v = t.velocity.length(); const rpm = clamp(0.15 + v / Math.max(4, t.hs.speed) * 0.75 + Math.abs(t.input.steer) * 0.15 + Math.abs(t.input.throttle) * 0.1, 0, 1.2);
+      const drive = Math.abs(t.input.throttle || 0) > 0.1 || Math.abs(t.input.steer || 0) > 0.1;
+      e.set(rpm, this.paused ? 0 : (t.isPlayer ? 0.6 : 0.45), t.curPos, v / Math.max(4, t.hs.speed), drive);
+    }
+    // player: turret drive whine
+    const P = this.player;
+    if (P && P.alive && !this.paused && audio.has('turret') && settings.get('sTurret') !== false) {
+      if (!this.turretSnd) this.turretSnd = audio.loop('turret', { vol: 0, bus: 'eng' });
+      const w = Math.abs(P.input.turret || 0);
+      this._turretVol = (this._turretVol || 0) + (w * 0.32 - (this._turretVol || 0)) * Math.min(1, dt * 12);
+      this.turretSnd && this.turretSnd.setVol(this._turretVol);
+    } else if (this.turretSnd) { this.turretSnd.setVol(0); }
+  }
+
+  // ================================================================== info for HUD
+  // is the tank visible from the camera (static world only)? cached, refreshed every few frames per tank
+  camSees(t) {
+    const c = t._seen || (t._seen = { v: true, at: -99 });
+    if (this.frameNo - c.at >= 10 + (t.id % 4)) {
+      c.at = this.frameNo;
+      const cp = this.cam.position, y0 = t.root.position.y, hgt = t.height || 2;
+      c.v = this.physics.visible(cp, _v3.copy(t.root.position).setY(y0 + hgt * 0.95)) || this.physics.visible(cp, t.centerWorld(_v3).setY(y0 + hgt * 0.45));
+    }
+    return c.v;
+  }
+  playerPlace() {
+    const rows = this.tanks.filter(t => !t.left).slice().sort((a, b) => b.stats.score - a.stats.score);
+    return rows.indexOf(this.player) + 1;
+  }
+
+  // v4: compile the shaders now, not in the middle of the fight (first enemy leaving spawn protection, the first bonus
+  // box or decal used to hitch for 50–300 ms): the scene as it is + the second opacity variant of every tank material +
+  // materials that only appear later (bonus boxes, mines, decals)
+  async warmShaders() {
+    const R = this.app.R; if (!R || !R.r || !this.scene || !this.cam) return;
+    const t0 = performance.now();
+    // materials that are not in the scene yet hang on tiny meshes of a temporary group
+    const tmp = new THREE.Group(); const plane = new THREE.PlaneGeometry(0.02, 0.02);
+    const extra = [];
+    if (this.bonuses) { if (this.bonuses.mats) extra.push(...this.bonuses.mats.values()); if (this.bonuses.mineMat) extra.push(this.bonuses.mineMat); }
+    const decal = this.fx.decalMaterial(); extra.push(decal);
+    const [chute, lines] = parachuteMaterials(this.quality !== 'classic'); extra.push(chute);
+    // both opacity variants of every tank material stay referenced for the whole battle (spawn protection makes the
+    // hull translucent, then opaque again — an unreferenced program is deleted and would be compiled again)
+    this._warmKeep = [];
+    for (const t of this.tanks) for (const m of [t.hullMat, t.turretMat]) if (m) for (const tr of [false, true]) {
+      const c = m.clone(); c.onBeforeCompile = m.onBeforeCompile; c.customProgramCacheKey = m.customProgramCacheKey;
+      c.transparent = tr; c.depthWrite = !tr; c.opacity = tr ? 0.5 : 1; this._warmKeep.push(c); extra.push(c);
+    }
+    for (const m of extra) if (m) { const me = new THREE.Mesh(plane, m); me.castShadow = me.receiveShadow = true; me.frustumCulled = false; tmp.add(me); }
+    if (lines) { const ln = new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), new THREE.Vector3(0, 0.01, 0)]), lines); ln.frustumCulled = false; tmp.add(ln); this._warmLine = ln.geometry; }
+    tmp.position.set(0, -1e4, 0);
+    this.scene.add(tmp);
+    const r = R.r, prev = r.getRenderTarget();
+    // with post-processing the scene is drawn into a render target: linear output, no tone mapping
+    const rt = R.usePost ? new THREE.WebGLRenderTarget(1, 1) : null;
+    try {
+      r.setRenderTarget(rt);
+      const mats = r.compile(this.scene, this.cam);
+      // first use = wait for the driver to finish compiling/linking — here, behind the loading screen
+      for (const m of mats) { const pp = r.properties.get(m); if (pp && pp.currentProgram) pp.currentProgram.getUniforms(); }
+    } catch (e) { console.warn('shader warm-up:', e && e.message); }
+    r.setRenderTarget(prev); rt && rt.dispose();
+    this.scene.remove(tmp); this._warmKeep.push(decal); this._warmPlane = plane;
+    this.warmMs = Math.round(performance.now() - t0);
+  }
+
+  dispose() {
+    this.disposed = true;
+    for (const e of this.engines.values()) e.stop(); this.engines.clear();
+    if (this.turretSnd) { this.turretSnd.stop(); this.turretSnd = null; }
+    for (const t of this.tanks) t.weapon && t.weapon.dispose();
+    this.outlines && this.outlines.dispose();
+    if (this.fx) this.fx.dispose();
+    if (this.physics) this.physics.dispose();
+    if (this.scene) this.scene.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.material) { for (const m of [].concat(o.material)) { m.dispose(); } } });
+    if (this.skyBox) { this.skyBox.dispose(); this.skyBox = null; }
+    if (this._warmKeep) { for (const m of this._warmKeep) m.dispose(); this._warmKeep = null; this._warmPlane && this._warmPlane.dispose(); this._warmLine && this._warmLine.dispose(); }
+    releaseMapTextures(); clearSkins();
+    this._h = {};
+  }
+}
+export { OTHER };

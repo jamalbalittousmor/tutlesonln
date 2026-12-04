@@ -10,7 +10,7 @@ function fresh(name) {
     name: name || 'Танкист',
     rank: 12,
     xp: (RANKS[12] && RANKS[12].xp) || 0,
-    equip: { hull: 'wasp', hullMod: 0, turret: 'smoky', turretMod: 0, paint: 'colormap', skin: null },
+    equip: { hull: 'viking', hullMod: 3, turret: 'thunder', turretMod: 3, paint: 'colormap', skin: null },
     stats: { battles: 0, wins: 0, kills: 0, deaths: 0, playTime: 0, best: 0 },
     created: Date.now(),
   };

@@ -34,12 +34,17 @@ export const GFX_PRESETS = {
 };
 
 export const DEFAULTS = {
-  // graphics
-  gPreset: 'auto',        // auto | classic | low | medium | high | ultra | custom
-  ...GFX_PRESETS.high.v,
+  // graphics: the owner's tuned set («custom»), not a preset — a fresh install starts exactly like this
+  gPreset: 'custom',      // auto | classic | low | medium | high | ultra | custom
+  gLit: true, gScale: 1, gMSAA: 2, gPostAA: 'off', gAniso: 16, gMipBias: -0.35, gTexUp: 2,
+  gShadows: 1024, gShadowDist: 120, gShadowSoft: 'hard', gShadowSoftness: 1,
+  gAO: 'gtao', gAOStrength: 0.5, gBloom: false, gBloomStrength: 0, gTone: 'off',
+  gExposure: 1, gSaturation: 0.95, gContrast: 1.05, gSharpen: 0.55, gVignette: 0.12,
+  gEnv: false, gFog: 'normal', gDynLights: true, gTankStyle: 'modern', gFx: 'high',
+  gDecals: true, gSky: true, gDetail: 1,
   gFpsLimit: 0,           // 0 = by monitor (vsync)
-  fov: 70,
-  showFps: false,
+  fov: 90,
+  showFps: true,
   // controls
   cMode: 'mouse',         // mouse (camera follows the mouse, turret follows the camera — like WoT) | keyboard (2011: Z/X turret)
   cSens: 1,
@@ -60,16 +65,20 @@ export const DEFAULTS = {
   pBotChat: false,
   pKillFeed: true,
   pRanks: true,           // v9: cosmetic experience / rank-ups from battle score (nothing is locked)
-  gPBR: 'auto',           // v9: auto (by preset) | classic | limited | full — material model of tanks / props
+  gPBR: 'full',           // v9: auto (by preset) | classic | limited | full — material model of tanks / props
   shaftLaser: true,
-  pCamShake: 1,
+  pCamShake: 1.5,
   // sound
-  volume: 0.7, vSfx: 1, vEngine: 0.7, vUi: 0.8, bgShots: true, sHitSound: true, sReverb: true,
-  music: true, vMusic: 0.35, sAmbient: true, sTurret: true,
+  volume: 0.42, vSfx: 1, vEngine: 0.7, vUi: 0.8, bgShots: true, sHitSound: true, sReverb: false,
+  music: true, vMusic: 0.24, sAmbient: true, sTurret: true,
   // debug
   dGod: false, dOneShot: false, dNoReload: false, dShowDebug: false,
-  // battle defaults (last used)
-  lastBattle: null,
+  // battle setup shown on a fresh install (the owner's tuned setup; «Сброс» restores it)
+  lastBattle: {
+    name: '2042', variant: 'summer', mode: 'TDM', bots: 3, botLevel: 'easy', botTier: 'mixed',
+    team: 'auto', time: 15, limit: 0, supplies: 'all', sky: 'auto', space: false, ff: false,
+    tod: { preset: 'map', elev: 36, az: 0, sun: 1, amb: 1, fog: 1, tint: 0, sky: 'auto' },
+  },
   viewport: 1,
 };
 

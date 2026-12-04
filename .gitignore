@@ -1,0 +1,12 @@
+# Локальный профиль лаунчера (Chromium storage: localStorage, кэш, история). У посетителей Pages профиль живёт в браузере.
+userdata/
+
+# Прогоны и скриншоты стендов
+qa/out/
+shots/
+*.log
+*.tmp
+
+# Node-хвосты, если кто-то запускал стенд из этой папки
+node_modules/
+package-lock.json

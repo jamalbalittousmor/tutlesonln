@@ -55,7 +55,18 @@ class Input {
   hit(action) { if (!this.enabled) return false; const b = BIND[action]; for (const k of b) if (this.pressed.has(k)) return true; return false; }
   // call once per frame after game logic consumed edges
   endFrame() { this.pressed.clear(); this.released.clear(); this.mouse.dx = 0; this.mouse.dy = 0; this.mouse.wheel = 0; }
-  requestLock(el) { try { const p = el.requestPointerLock({ unadjustedMovement: true }); if (p && p.catch) p.catch(() => { try { el.requestPointerLock(); } catch (e) { /* ignore */ } }); } catch (e) { /* ignore */ } }
+  // Запрос захвата курсора. Оба вызова возвращают промис, который ОТКЛОНЯЕТСЯ, когда нет user gesture
+  // (первый вход в бой по горячей клавише, автофокус после респауна): без отлова это необработанный reject
+  // и ошибка в консоли у игрока. Поэтому гасим оба, а не только первый.
+  requestLock(el) {
+    const plain = () => {
+      try { const p = el.requestPointerLock(); if (p && p.catch) p.catch(() => { /* нет жеста — не страшно */ }); } catch (e) { /* старый браузер кидает синхронно */ }
+    };
+    try {
+      const p = el.requestPointerLock({ unadjustedMovement: true });
+      if (p && p.catch) p.catch(plain);
+    } catch (e) { plain(); }
+  }
   exitLock() { if (document.pointerLockElement) document.exitPointerLock(); }
   clear() { this.down.clear(); this.pressed.clear(); this.released.clear(); }
 }

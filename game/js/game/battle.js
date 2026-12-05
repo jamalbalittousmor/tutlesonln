@@ -79,20 +79,23 @@ export function botLoadout(tier, man, playerTier = 1) {
 // одного боя протекли бы в следующий. Числа перемножаются, массивы вида dmg:[a,b] — поэлементно.
 const TUNE_FIELDS = ['hp', 'speed', 'turn', 'mass', 'rot', 'reload', 'dmg', 'dps', 'fuel', 'heal', 'freeze', 'shots', 'tankReload', 'charge', 'fullCharge', 'aimDmg', 'damage'];
 function tuneStats(base, tuning) {
-  if (!tuning || (!Object.keys(tuning.hull || {}).length && !Object.keys(tuning.turret || {}).length)) return base;
+  if (!tuning) return base;
+  // формат: tuning.hull[id][mod] = { hp, speed, turn, mass }, tuning.turret[id][mod] = { reload, dmg:[a,b], rot, dps } —
+  // это АБСОЛЮТНЫЕ значения из лобби, а не множители; данные общие не мутируем — возвращаем копию с кэшем.
   const cache = new Map();
   const wrap = (fn, kind) => (id, mod) => {
-    const mul = (tuning[kind] || {})[id];
-    if (!mul) return fn(id, mod);
+    const perId = (tuning[kind] || {})[id];
+    if (!perId) return fn(id, mod);
+    const over = perId[mod] || perId[String(mod)];
+    if (!over || !Object.keys(over).length) return fn(id, mod);
     const key = kind + ':' + id + ':' + mod;
     if (cache.has(key)) return cache.get(key);
     const src = fn(id, mod);
     const out = { ...src };
-    for (const [k, m] of Object.entries(mul)) {
-      if (!TUNE_FIELDS.includes(k) || !(m > 0) || Math.abs(m - 1) < 0.001) continue;
-      const v = out[k];
-      if (Array.isArray(v)) out[k] = v.map(x => (typeof x === 'number' ? x * m : x));
-      else if (typeof v === 'number') out[k] = v * m;
+    for (const [k, v] of Object.entries(over)) {
+      if (!TUNE_FIELDS.includes(k)) continue;
+      if (Array.isArray(out[k]) && Array.isArray(v)) out[k] = v.map((x, i) => (typeof x === 'number' ? x : out[k][i]));
+      else if (typeof v === 'number' && isFinite(v) && v >= 0) out[k] = v;
     }
     cache.set(key, out);
     return out;
@@ -600,6 +603,7 @@ export class Battle extends Emitter {
   botChat(t, text) { if (settings.get('pBotChat')) this.emit('chat', { who: t, text, team: false }); }
   say(text, team) {
     this.emit('chat', { who: this.player, text, team: !!team });
+    if (this.netSession && this.netSession.role) this.netSession.chat(text, team);
     // bots sometimes answer
     if (settings.get('pBotChat') && Math.random() < 0.35 && this.bots.length) {
       const b = pick(this.bots); setTimeout(() => !this.disposed && this.botChat(b.t, pick([')', '+', 'ага', 'го', 'ок', 'лол', 'ну давай', 'не мешай', '++'])), rand(1200, 3500));

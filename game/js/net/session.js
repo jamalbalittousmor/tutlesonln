@@ -210,11 +210,17 @@ export class NetSession extends Emitter {
     switch (m.t) {
       case MSG.HELLO: {
         if (!this.isHost) return;
+        // повторный стук от уже принятого игрока: отвечаем только свежим состоянием, но НЕ заводим
+        // его заново — иначе клиент получает WELCOME со cfg на каждый HELLO и пересоздаёт бой (был баг: 8 стартов подряд)
+        if (this.players.has(peerId)) {
+          this._send(peerId, MSG.CARD, { peerId, name: this.players.get(peerId).name, ready: !!this.players.get(peerId).ready, admin: false });
+          return;
+        }
         const name = this.uniqueName(m.name, peerId);
         const card = { peerId, name, ready: false, admin: false, team: null, loadout: m.loadout || null, rank: m.rank | 0, lastSeen: now(), rtt: 0 };
         this.players.set(peerId, card);
         this._send(peerId, MSG.WELCOME, {
-          name, host: this.me.name, peerId,
+          name, host: this.me.name, hostId: this.me.peerId, peerId,
           lobby: this.lobby,
           started: this.started,
           cfg: this.started ? this.cfg : null,
@@ -229,7 +235,8 @@ export class NetSession extends Emitter {
         if (this.isHost) return;
         if (this._helloRetry) { clearInterval(this._helloRetry); this._helloRetry = null; }
         this.me.name = m.name || this.me.name;
-        this.hostPeer = m.host;
+        this.hostPeer = m.hostId || m.host; // peerId хоста (раньше здесь было имя — ввод гостя терялся)
+        this.hostName = m.host;
         if (this._helloRetry) { clearInterval(this._helloRetry); this._helloRetry = null; }
         this.lobby = { ...DEFAULT_LOBBY, ...(m.lobby || {}) };
         this.players.set(peerId, { peerId, name: m.host, ready: true, admin: true, team: null, lastSeen: now(), rtt: 0 });
@@ -237,7 +244,7 @@ export class NetSession extends Emitter {
         this.hostLastSeen = now();
         this.emit('joined', this.me.name);
         this.emit('lobby');
-        if (m.started && m.cfg) { this.cfg = m.cfg; this.started = true; this.emit('start', m.cfg); }
+        if (m.started && m.cfg && !this.started) { this.cfg = m.cfg; this.started = true; this.emit('start', m.cfg); }
         return;
       }
       case MSG.CARD: {
@@ -253,7 +260,7 @@ export class NetSession extends Emitter {
         return;
       }
       case MSG.START: {
-        if (this.isHost) return;
+        if (this.isHost || this.started) return; // идемпотентно: второй START не пересоздаёт бой
         this.cfg = m.cfg; this.started = true;
         this.emit('start', m.cfg);
         return;
@@ -314,8 +321,10 @@ export class NetSession extends Emitter {
         return;
       }
       case MSG.PING: { this._send(peerId, MSG.PONG, { t0: m.t0 }); return; }
-      case MSG.PONG: { 
-        if (p) p.rtt = now() - (m.t0 || now());
+      case MSG.PONG: {
+        const rtt = now() - (m.t0 || now());
+        this.myRtt = rtt;
+        if (p) p.rtt = rtt; else if (peerId === this.hostPeer) this.players.set(peerId, { ...(this.players.get(peerId) || { peerId, name: this.hostName || 'хост', admin: true }), rtt });
         return;
       }
       case MSG.BYE: { this._dropPeer(peerId); return; }
@@ -328,6 +337,7 @@ export class NetSession extends Emitter {
   _onPeerJoin(peerId) {
     // Хост представляется; клиент сразу стучится именно этому пиру — ждать таймера незачем.
     if (this.isHost) { this._send(peerId, MSG.CARD, { peerId: this.me.peerId, name: this.me.name, ready: true, admin: true }); return; }
+    if (this.hostPeer) return; // уже вошли — повторный стук не нужен
     this._hello(peerId);
   }
 
@@ -346,7 +356,8 @@ export class NetSession extends Emitter {
   // Не полагаемся на onPeerLeave библиотеки: свой пинг раз в секунду и таймаут 5 с.
   _startHeartbeat() {
     this._hb = setInterval(() => {
-      this._send(null, MSG.PING, { t0: now() });
+      if (this.isHost) this._send(null, MSG.PING, { t0: now() });
+      else if (this.hostPeer) this._send(this.hostPeer, MSG.PING, { t0: now() });
       const t = now();
       for (const [peerId, p] of [...this.players]) {
         if (peerId === this.transport.selfId) continue;

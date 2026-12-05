@@ -164,6 +164,18 @@ export class Bonuses {
     g.position.copy(pos); b.scene.add(g);
     this.boxes.push({ type, region, pos, ground, group: g, chute, speed: 2.6, t: 0, landed: false, phase: rand(0, 6), taken: false });
   }
+  // сеть: клиент строит те же ящики, что у хоста (позиция известна, рандома нет)
+  addAt(type, pos) {
+    const b = this.b;
+    const g = new THREE.Group();
+    const box = new THREE.Mesh(boxGeo, this.mats.get(type) || this.mats.get('medkit'));
+    box.castShadow = true; box.receiveShadow = true;
+    g.add(box); g.position.copy(pos); b.scene.add(g);
+    const x = { type, region: null, pos: pos.clone(), ground: pos.y, group: g, chute: null, speed: 0, t: 0, landed: true, landT: 99, phase: 0, taken: false };
+    this.boxes.push(x);
+    return x;
+  }
+  clearRemote() { for (const x of this.boxes) this.b.scene.remove(x.group); this.boxes.length = 0; }
   pickup(t, x) {
     const b = this.b; x.taken = true;
     const type = x.type;

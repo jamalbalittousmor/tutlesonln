@@ -227,11 +227,18 @@ export class Hud {
   statsTable(rows, final) {
     const b = this.b, flags = b.mode === 'CTF';
     const th = (t, c) => el('th', { class: c || 'num' }, t);
-    const head = el('tr', {}, th('#'), th('Игрок', 'nm-c'), th('Убийства'), th('Смерти'), flags ? th('Флаги') : null, th('У/С'), th('Урон'), th('Очки'));
+    const pingOf = (t) => {
+      if (!net.role) return '';
+      if (t.isPlayer) return net.isHost ? 'хост' : (net.myRtt ? net.myRtt + ' мс' : '…');
+      const p = t.netPeer ? net.players.get(t.netPeer) : null;
+      return p && p.rtt ? p.rtt + ' мс' : (t.netPeer ? '…' : 'бот');
+    };
+    const head = el('tr', {}, th('#'), th('Игрок', 'nm-c'), th('Пинг'), th('Убийства'), th('Смерти'), flags ? th('Флаги') : null, th('У/С'), th('Урон'), th('Очки'));
     const tr = rows.map((r, i) => {
       const t = r.t || r, st = t.stats || r;
       return el('tr', { class: (t.isPlayer ? 'me ' : '') + (t.team || '') }, el('td', { class: 'num' }, String(i + 1)),
         el('td', { class: 'nm-c' }, el('span', { class: 'rank', html: rankIcon(t.rankIdx || 0, 16) }), ' ', t.name),
+        el('td', { class: 'num' }, pingOf(t)),
         el('td', { class: 'num' }, String(st.kills)), el('td', { class: 'num' }, String(st.deaths)), flags ? el('td', { class: 'num' }, String(st.flags || 0)) : null,
         el('td', { class: 'num' }, (st.deaths ? st.kills / st.deaths : st.kills).toFixed(2)), el('td', { class: 'num' }, fmtNum(st.damage || 0)), el('td', { class: 'num b' }, String(st.score)));
     });

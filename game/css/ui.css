@@ -484,3 +484,22 @@ table.grid tr.me td.nm-c { color: var(--acc); font-weight: 700; }
 #netlobby .nl-log { max-height: 120px; overflow-y: auto; font-size: 13px; opacity: .85; }
 #netlobby .nl-line.self b { color: #9fd45a; }
 #netlobby .btn.sm { padding: 3px 8px; font-size: 12px; }
+/* ---------- сеть: лобби v2 ---------- */
+#netlobby .nl-wide { max-width: 1180px; }
+#netlobby .nl-code { letter-spacing: 3px; font-size: 18px; }
+#netlobby .nl-cols { display: grid; grid-template-columns: 320px 1fr; gap: 18px; align-items: start; }
+#netlobby .nl-scroll { max-height: 64vh; overflow-y: auto; padding-right: 8px; }
+#netlobby .nl-sec { border-top: 1px solid rgba(255,255,255,.08); padding: 12px 0; }
+#netlobby .nl-sec:first-child { border-top: 0; padding-top: 0; }
+#netlobby .nl-sec h3 { margin: 0 0 10px; font-size: 15px; letter-spacing: .5px; }
+#netlobby .nl-left { display: flex; flex-direction: column; gap: 10px; }
+#netlobby .nl-ttx { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+#netlobby .nl-ttx .nl-col { background: rgba(255,255,255,.03); border-radius: 8px; padding: 10px; }
+#netlobby .nl-col-reset { display: flex; align-items: flex-end; }
+#netlobby .nl-pick { display: flex; gap: 8px; margin-bottom: 8px; }
+#netlobby .nl-tfields { display: flex; flex-direction: column; gap: 6px; }
+#netlobby .nl-tf { display: flex; align-items: center; gap: 6px; font-size: 13px; }
+#netlobby .nl-tf span { width: 86px; opacity: .75; }
+#netlobby .nl-tf input { width: 84px; }
+#netlobby .btn.xs { padding: 1px 6px; font-size: 11px; }
+#netlobby .nl-hint-tight { margin: 0 0 8px 0; }

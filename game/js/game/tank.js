@@ -359,6 +359,10 @@ export class Tank {
   applyRecoil(dir, k, at) {
     const s = -k * 1000 * (this.hs.mass / 1000) * PHYS.recoilScale;
     this._impulse(dir, s, PHYS.recoilLift, at); this.kick = 1;
+    // выстрел = отдача; одно место, чтобы сеть могла разослать вспышку и звук всем
+    if (this.battle && this.battle.emit) {
+      try { this.battle.emit('shot', this, this.worldMuzzle(new THREE.Vector3()), this.turretDir(new THREE.Vector3()), this.loadout && this.loadout.turret); } catch (e) { /* ignore */ }
+    }
   }
   applyHitImpulse(dir, k, at) { this._impulse(dir, k * PHYS.hitImpulseScale, PHYS.hitImpulseLift, at); }
   worldMuzzle(i = 0, out = new THREE.Vector3()) {

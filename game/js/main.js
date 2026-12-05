@@ -63,6 +63,7 @@ class App {
     this.last = performance.now();
     window.__app = this;
 window.__net = net;
+window.__input = input; // отладка: состояние ввода (тесты, разбор «не едет»)
   }
 
   async start() {
@@ -259,6 +260,10 @@ window.__net = net;
 
   // вызывается у всех по сообщению START (хост — сразу после нажатия, клиент — по сети)
   async startNetBattle(cfg) {
+    // сетевой бой не должен стартовать «под модалкой»: пока окно открыто, ввод выключен (input.enabled=false)
+    // и игрок не может ни ехать, ни стрелять. Закрываем всё, что осталось от меню/первого запуска.
+    for (let i = 0; i < 8 && closeTopWindow(); i++) { /* закрыть все окна */ }
+    document.querySelectorAll('.modal-back').forEach(e => e.remove());
     const bcfg = { ...cfg };
     bcfg.net = { ...(bcfg.net || {}), myPeerId: (net.transport && net.transport.selfId) || '' };
     bcfg.playerLoadout = (bcfg.net && bcfg.net.players ? (bcfg.net.players.find(p => p.peerId === bcfg.net.myPeerId) || {}).loadout : null) || profile.loadout();
@@ -275,6 +280,8 @@ window.__net = net;
     net.attachBattle(b);
     // опоздавший: хост догружает танк и выдаёт ему полный конфиг
     net.on('peer', (peerId) => this.admitLateJoiner(peerId));
+    // чат из сети → в фид боя (своё сообщение уже показано локально из battle.say)
+    net.on('chat', (m) => { if (m && !m.self && this.battle) this.battle.emit('chat', { who: { name: m.from }, text: m.text }); });
   }
   // v9: cosmetic experience — the player's battle score is added to the profile XP; rank-up = sound + message
   bindXp(b) {
@@ -357,7 +364,10 @@ window.__net = net;
       const b = this.battle;
       if (b && this.mode === 'battle') {
         // windows (menu / results / settings) do not stop the battle — like the online original; P pauses
-        input.enabled = !this.hud.chatOpen && !anyWindowOpen();
+        // В сетевом бою управление не должно зависеть от остатков окон меню: закрываем их на старте,
+        // но страховка нужна — иначе клиент «не едет», хотя бой идёт. Чат по-прежнему глушит ввод.
+        const netBattle = !!(b.netSession && b.netSession.role);
+        input.enabled = !this.hud.chatOpen && (netBattle || !anyWindowOpen());
         b.frame(dt);
         this.R.render(b.scene, b.cam);
         this.hud.update(dt);

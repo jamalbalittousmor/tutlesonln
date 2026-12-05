@@ -124,6 +124,7 @@ export function installClient(battle, session) {
   battle.state = 'play';
   session.attachBattle(battle);
   const tmp = new THREE.Vector3(), tq = new THREE.Quaternion(), tn = new THREE.Vector3();
+  const _pv = new THREE.Vector3();
   const rebuildQueue = [];
   const boxSeen = new Map();
   const api = {
@@ -138,12 +139,13 @@ export function installClient(battle, session) {
       if (battle.score && snap.sc) { battle.score.red = snap.sc[0]; battle.score.blue = snap.sc[1]; }
       if (snap.tl !== null && snap.tl !== undefined) battle.netTimeLeft = snap.tl;
 
-      const kTurn = 1 - Math.exp(-dt * 18);   // башня: плавно, но заметно быстрее снапшота
+      const kTurn = 1 - Math.exp(-dt * 18);   // чужие: плавно, но быстрее снапшота
       const kMove = 1 - Math.exp(-dt * 16);
       const list = snap.k || [];
       for (let i = 0; i < battle.tanks.length; i++) {
         const t = battle.tanks[i], s = list[i];
         if (!s) continue;
+        if (t.isPlayer) { this.predictOwn(t, s, dt); continue; }
         const target = tmp.set(s[0], s[1], s[2]);
         const jump = t.root.position.distanceToSquared(target) > 64;
         if (jump) t.root.position.copy(target); else t.root.position.lerp(target, kMove);
@@ -183,7 +185,43 @@ export function installClient(battle, session) {
         });
       }
     },
-    event(e) {
+    // Свой танк считаем локально: иначе «тугой» отклик (RTT + 66 мс). Хост остаётся авторитетом:
+    // расхождение больше 2.5 м — мгновенная коррекция, меньше — плавное подтягивание.
+    predictOwn(t, s, dt) {
+      if (!t.predPos) { t.predPos = new THREE.Vector3().copy(t.root.position); t.predYaw = 0; }
+      const snapPos = _pv.set(s[0], s[1], s[2]);
+      const err = t.predPos.distanceTo(snapPos);
+      if (err > 2.5) { t.predPos.copy(snapPos); }
+      else if (err > 0.02) { t.predPos.lerp(snapPos, Math.min(1, dt * 3.5)); }
+      // интегрируем ввод: скорость и поворот из ТТХ корпуса
+      const h = t.hs || {};
+      const maxSpeed = (h.speed || 6) * 1.0;
+      const turnRate = ((h.turn || 110) * Math.PI / 180);
+      const thr = (t.input && t.input.throttle) || 0;
+      const steer = (t.input && t.input.steer) || 0;
+      t.predYaw = ((t.predYaw || 0) + steer * turnRate * dt);
+      const fwdX = -Math.sin(t.predYaw), fwdZ = -Math.cos(t.predYaw);
+      const step = maxSpeed * thr * dt;
+      if (Math.abs(step) > 1e-4) { t.predPos.x += fwdX * step; t.predPos.z += fwdZ * step; }
+      t.root.position.copy(t.predPos);
+      t.root.quaternion.setFromAxisAngle(new THREE.Vector3(0, 1, 0), t.predYaw);
+      t.curPos.copy(t.predPos); t.prevPos.copy(t.predPos);
+      t.curQuat.copy(t.root.quaternion); t.prevQuat.copy(t.root.quaternion);
+      // башня: доворачиваем локально к точке прицела, снапшот только поправляет явные расхождения
+      const ts = t.ts || {};
+      const turRate = ((ts.rot || 90) * Math.PI / 180);
+      if (t.input && t.input.turretTo != null) {
+        t.turretYaw = lerpAngle(t.turretYaw || 0, t.input.turretTo, Math.min(1, dt * Math.max(2, turRate)));
+      } else if (Math.abs(lerpAngle(t.turretYaw || 0, s[7], 1)) > 0.35) {
+        t.turretYaw = s[7];
+      }
+      if (t.turretPivot) t.turretPivot.rotation.y = t.turretYaw;
+      t.gunPitch = (t.gunPitch || 0) + ((s[8] || 0) - (t.gunPitch || 0)) * Math.min(1, dt * 10);
+      t.hp = s[9]; t.maxHp = s[10] || t.maxHp;
+      const alive = !!s[11];
+      if (t.alive !== alive) { t.alive = alive; t.setBurnt(!alive); if (!alive) t.predPos = null; }
+      t.ghost = s[12] ? 1 : 0;
+    },    event(e) {
       if (!e) return;
       if (e.k === 'imp') {
         tn.set(e.n[0], e.n[1], e.n[2]);

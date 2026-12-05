@@ -4,6 +4,7 @@
 import * as THREE from 'three';
 import { el, clamp, fmtTime, fmtNum, lerp } from '../core/util.js';
 import { rankIcon, icon } from './icons.js';
+import { net } from '../net/session.js';
 import { openWindow, openHelp } from './windows.js';
 import { input } from '../core/input.js';
 import { settings } from '../core/settings.js';

@@ -503,3 +503,4 @@ table.grid tr.me td.nm-c { color: var(--acc); font-weight: 700; }
 #netlobby .nl-tf input { width: 84px; }
 #netlobby .btn.xs { padding: 1px 6px; font-size: 11px; }
 #netlobby .nl-hint-tight { margin: 0 0 8px 0; }
+#net-host-warn { position: fixed; top: 10px; left: 50%; transform: translateX(-50%); background: #7a3d00; color: #ffd9a0; padding: 6px 12px; border-radius: 6px; z-index: 9999; font: 13px system-ui; }

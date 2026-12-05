@@ -120,14 +120,15 @@ export class TrysteroTransport extends ITransport {
   async _open(code) {
     const mod = await this._load();
     this.me = mod.selfId || 'self';
-    // Свой список релеев: дефолтный набор trystero содержит мёртвые адреса (404/таймауты), из-за них
-    // рукопожатие занимает десятки секунд. Здесь только те, что реально отвечают.
-    this.room = mod.joinRoom({ appId: this.appId + ':' + this.strategy, relayUrls: RELAYS }, code);
+    // Свой список релеев. ВАЖНО: в этой версии trystero он читается из relayConfig.urls
+    // (старый ключ relayUrls молча игнорируется — из-за этого играли дефолтные мёртвые релеи).
+    this.room = mod.joinRoom({ appId: this.appId + ':' + this.strategy, relayConfig: { urls: RELAYS, warnOnRelayFailure: false } }, code);
     // API trystero 0.26: makeAction отдаёт объект действия, а не пару функций
     const act = this.room.makeAction('m');
     this.action = act;
     act.onMessage = (data, meta) => { if (globalThis.__netDebug) console.log('[net] recv', data && data.t); if (this.msgCb) this.msgCb(meta && meta.peerId, data); };
     // В этой версии trystero onPeerJoin/onPeerLeave — свойства-сеттеры, а не методы: присваиваем.
+    this._relayStatus = mod.getRelaySockets ? () => { try { const s = mod.getRelaySockets(); return Object.keys(s || {}).filter((u) => s[u] && s[u].readyState === 1).length; } catch (e) { return 0; } } : null;
     this.room.onPeerJoin = (id) => { if (this.joinCb) this.joinCb(id); };
     this.room.onPeerLeave = (id) => { if (this.leaveCb) this.leaveCb(id); };
   }
@@ -139,6 +140,7 @@ export class TrysteroTransport extends ITransport {
   onPeerJoin(cb) { this.joinCb = cb; }
   onPeerLeave(cb) { this.leaveCb = cb; }
   getPeers() { try { return Object.keys(this.room ? this.room.getPeers() : {}); } catch (e) { return []; } }
+  get relaysOpen() { return this._relayStatus ? this._relayStatus() : -1; }
   leave() { try { this.room && this.room.leave(); } catch (e) { /* ignore */ } this.room = null; this.action = null; }
 }
 

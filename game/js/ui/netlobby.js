@@ -22,7 +22,7 @@ export class NetLobby {
     this.ttx = { hull: 'viking', hullMod: 3, turret: 'thunder', turretMod: 3 };
     const q = new URLSearchParams(location.search).get('room');
     this.pendingRoom = q ? q.toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 12) : null;
-    for (const ev of ['lobby', 'peer', 'peerLeft']) net.on(ev, () => this.render());
+    for (const ev of ['lobby', 'peer', 'peerLeft', 'state']) net.on(ev, () => this.render());
     net.on('start', (cfg) => { this.status('Бой начинается…'); this.app.startNetBattle(cfg); });
     net.on('kick', (reason) => { this.status('Вас исключили: ' + reason, true); net.leave(); this.render(); });
     net.on('chat', (m) => this.addChat(m));
@@ -41,7 +41,26 @@ export class NetLobby {
     this.msg.className = 'nl-msg' + (bad ? ' bad' : '');
   }
 
-  render() { return net.role ? this.renderLobby() : this.renderEntry(); }
+  render() {
+    if (net.state === 'connecting') return this.renderConnecting();
+    if (net.state === 'lobby' || net.state === 'battle') return this.renderLobby();
+    return this.renderEntry();
+  }
+
+  renderConnecting() {
+    this.msg = this.msg || el('div', { class: 'nl-msg' });
+    const relays = net.transport && net.transport.relaysOpen >= 0 ? net.transport.relaysOpen : null;
+    const cancel = el('button', { class: 'btn ghost', onclick: () => { net.leave(); this.render(); } }, 'Отменить');
+    this.root.replaceChildren(el('div', { class: 'nl-wrap' }, el('div', { class: 'card nl-card' },
+      el('h2', {}, net.isHost ? 'Создаём лобби…' : 'Подключаемся…'),
+      el('p', { class: 'nl-p' }, net.isHost
+        ? 'Держим канал через релеи. Обычно 3–10 секунд.'
+        : 'Ищем хоста по коду ' + net.code + '. Обычно 3–15 секунд.'),
+      relays === null ? null : el('p', { class: 'nl-hint' }, 'Открытых релеев: ' + relays),
+      net.connectError ? el('p', { class: 'nl-msg bad' }, net.connectError + '. Проверьте код; для одного браузера выберите «Локально».') : null,
+      this.msg,
+      el('div', { class: 'nl-btns' }, cancel))));
+  }
 
   // ---------------------------------------------------------------- вход
   renderEntry() {
@@ -130,7 +149,7 @@ export class NetLobby {
     };
     return el('div', { class: 'nl-roster' }, ...players.map((p) => el('div', { class: 'nl-pl' + (p.admin ? ' host' : '') },
       el('span', { class: 'nm' }, (p.admin ? '★ ' : '') + p.name),
-      el('span', { class: 'tg' }, p.ready || p.admin ? 'готов' : 'не готов'),
+      el('span', { class: 'tg' }, p.admin ? 'хост' : 'в лобби'),
       el('span', { class: 'rt' }, pingOf(p)),
       net.isHost && !p.admin ? el('button', { class: 'btn ghost sm', onclick: () => net.kick(p.peerId) }, 'Кикнуть') : null)));
   }
@@ -138,7 +157,7 @@ export class NetLobby {
   actionsBlock(isHost) {
     const startBtn = isHost
       ? el('button', { class: 'btn primary', onclick: () => this.app.startNetBattleFromLobby() }, 'Начать бой')
-      : el('button', { class: 'btn primary', onclick: () => { net.setReady(!net.me.ready); this.render(); } }, net.me.ready ? 'Не готов' : 'Готов');
+      : el('div', { class: 'nl-wait' }, 'Ждём, когда хост начнёт бой');
     return el('div', { class: 'nl-btns' }, startBtn);
   }
 
@@ -160,8 +179,15 @@ export class NetLobby {
   // ---------------------------------------------------------------- настройки
   battleBlock(isHost) {
     const set = (patch) => { if (isHost) net.setLobby(patch); };
+    const opts = this.mapOptions();
+    // если текущий mapId не из списка — берём первый и поправляем лобби (иначе в списке одна карта, а спавнит на другой)
+    if (!opts.some(o => o.id === net.lobby.mapId)) {
+      const fallback = opts[0];
+      if (isHost && fallback) set({ mapId: fallback.id });
+      else if (fallback) net.lobby.mapId = fallback.id;
+    }
     const mapSel = el('select', { class: 'inp', onchange: (e) => set({ mapId: e.target.value }) },
-      ...this.mapOptions().map(o => el('option', { value: o.id, selected: o.id === net.lobby.mapId }, o.name)));
+      ...opts.map(o => el('option', { value: o.id, selected: o.id === net.lobby.mapId }, o.name + (o.name !== o.id ? '' : ''))));
     const modeSel = el('select', { class: 'inp', onchange: (e) => set({ mode: e.target.value }) },
       ...MODES.map(([v, t]) => el('option', { value: v, selected: v === net.lobby.mode }, t)));
     const num = (key, min, max, step = 1) => el('input', {

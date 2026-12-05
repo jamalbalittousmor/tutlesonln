@@ -223,6 +223,50 @@ window.__input = input; // отладка: состояние ввода (тес
       net.resendStart(peerId, net.cfg);
     }
   }
+  // ---- сеть: тикер для хоста. В фоновой вкладке requestAnimationFrame задушен, и мир «замирает»,
+  // поэтому хост-симуляцию дополнительно тянет Worker: его таймеры браузер душит намного позже.
+  startNetTicker() {
+    if (this._netTicker) return;
+    try {
+      const src = "let id=null;onmessage=e=>{if(e.data==='start'){if(id)clearInterval(id);id=setInterval(()=>postMessage(1),10)}else if(e.data==='stop'){clearInterval(id);id=null}}";
+      const w = new Worker(URL.createObjectURL(new Blob([src], { type: 'application/javascript' })));
+      w.onmessage = () => this.netHiddenTick();
+      w.postMessage('start');
+      this._netTicker = w;
+      this._netTickerEl = document.createElement('div');
+      this._netTickerEl.id = 'net-host-warn';
+      this._netTickerEl.className = 'hidden';
+      this._netTickerEl.textContent = 'Вы хост: вкладка в фоне — бой идёт медленнее. Вернитесь на неё.';
+      document.body.append(this._netTickerEl);
+      document.addEventListener('visibilitychange', () => this.updateHostBanner());
+      this.updateHostBanner();
+    } catch (e) { console.warn('[net] worker ticker:', e && e.message); }
+  }
+
+  stopNetTicker() {
+    if (this._netTicker) { try { this._netTicker.postMessage('stop'); this._netTicker.terminate(); } catch (e) { /* ignore */ } }
+    this._netTicker = null;
+    if (this._netTickerEl) { this._netTickerEl.remove(); this._netTickerEl = null; }
+  }
+
+  updateHostBanner() {
+    const el2 = this._netTickerEl; if (!el2) return;
+    const on = document.hidden && net.isHost && this.mode === 'battle' && this.battle;
+    el2.classList.toggle('hidden', !on);
+  }
+
+  // один шаг симуляции вне requestAnimationFrame (вызывается воркером)
+  netHiddenTick() {
+    if (!document.hidden) return;
+    if (!net.isHost || !this.battle || this.mode !== 'battle') return;
+    const now = performance.now();
+    const last = this._netTickAt || now;
+    const dt = Math.min(0.1, Math.max(0, (now - last) / 1000));
+    this._netTickAt = now;
+    if (dt <= 0) return;
+    this.updateHostBanner();
+    try { this.battle.frame(dt); input.endFrame(); } catch (e) { console.error(e); }
+  }
   // ---- сеть: сборка конфига боя из настроек лобби (только хост) и запуск боя у всех
   startNetBattleFromLobby() {
     if (!net.isHost) return;
@@ -278,6 +322,7 @@ window.__input = input; // отладка: состояние ввода (тес
       installClient(b, net);
     }
     net.attachBattle(b);
+    this.startNetTicker();
     // опоздавший: хост догружает танк и выдаёт ему полный конфиг
     net.on('peer', (peerId) => this.admitLateJoiner(peerId));
     // чат из сети → в фид боя (своё сообщение уже показано локально из battle.say)

@@ -55,6 +55,7 @@ export class NetSession extends Emitter {
   constructor() {
     super();
     this.role = null;           // 'host' | 'client'
+    this.state = 'idle';        // idle | connecting | lobby | battle
     this.code = '';
     this.transport = null;
     this.me = { peerId: '', name: 'Танкист', ready: false };
@@ -77,6 +78,7 @@ export class NetSession extends Emitter {
   }
 
   get isHost() { return this.role === 'host'; }
+  _setState(s) { if (this.state === s) return; this.state = s; this.emit('state', s); }
   get myName() { return this.me.name; }
 
   // ------------------------------------------------------------------ вход
@@ -88,10 +90,21 @@ export class NetSession extends Emitter {
     this.transport = createTransport(lobbyPatch.transport || DEFAULT_LOBBY.transport);
     this.lobby = { ...DEFAULT_LOBBY, ...lobbyPatch };
     this._wire();
-    await this.transport.createRoom(this.code);
+    this._setState('connecting');
+    try {
+      await Promise.race([
+        this.transport.createRoom(this.code),
+        new Promise((_, rej) => setTimeout(() => rej(new Error('релеи не ответили за 15 с — попробуйте «Локально» или ещё раз')), 15000)),
+      ]);
+    } catch (e) {
+      try { this.transport.leave(); } catch (e2) { /* ignore */ }
+      this.transport = null; this.role = null; this._setState('idle');
+      throw e;
+    }
     this.players.set(this.transport.selfId, { peerId: this.transport.selfId, name: this.me.name, ready: true, admin: true, team: null, loadout: this.me.loadout, rank: this.me.rank | 0, lastSeen: now(), rtt: 0 });
     this.me.peerId = this.transport.selfId;
     this._startHeartbeat();
+    this._setState('lobby');
     this.emit('lobby');
     return this.code;
   }
@@ -102,7 +115,10 @@ export class NetSession extends Emitter {
     this.code = normalizeCode(code);
     this.transport = createTransport(transportKind || this.lobby.transport);
     this._wire();
+    this._setState('connecting');
     await this.transport.joinRoom(this.code);
+    // если хост не ответил за 45 с — говорим прямо, а не висим вечно
+    setTimeout(() => { if (this.role === 'client' && this.state === 'connecting') { this.connectError = 'хост не ответил за 45 с'; this.emit('state', 'connecting'); } }, 45000);
     this.me.peerId = this.transport.selfId;
     this._startHeartbeat();
     // стучимся, пока не позовут: хост мог ещё не подняться
@@ -121,6 +137,7 @@ export class NetSession extends Emitter {
     this.transport = null;
     this.players.clear();
     this.role = null; this.started = false; this.battle = null; this.snap = null;
+    this._setState('idle');
     this.emit('lobby');
   }
 
@@ -181,7 +198,8 @@ export class NetSession extends Emitter {
   }
 
   // ------------------------------------------------------------------ клиент-действия
-  setReady(v) {
+  setReady(v) { // v1.1: готовность убрана как лишний шаг; оставлено для совместимости
+    return;
     if (this.isHost) return;
     this.me.ready = !!v;
     this._send(null, MSG.CARD, { name: this.me.name, ready: this.me.ready });
@@ -242,6 +260,8 @@ export class NetSession extends Emitter {
         this.players.set(peerId, { peerId, name: m.host, ready: true, admin: true, team: null, lastSeen: now(), rtt: 0 });
         for (const x of m.players || []) if (!this.players.has(x.peerId)) this.players.set(x.peerId, { ...x, lastSeen: now(), rtt: 0 });
         this.hostLastSeen = now();
+        this.connectError = null;
+        this._setState('lobby');
         this.emit('joined', this.me.name);
         this.emit('lobby');
         if (m.started && m.cfg && !this.started) { this.cfg = m.cfg; this.started = true; this.emit('start', m.cfg); }
@@ -262,6 +282,7 @@ export class NetSession extends Emitter {
       case MSG.START: {
         if (this.isHost || this.started) return; // идемпотентно: второй START не пересоздаёт бой
         this.cfg = m.cfg; this.started = true;
+        this._setState('battle');
         this.emit('start', m.cfg);
         return;
       }

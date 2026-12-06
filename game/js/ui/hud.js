@@ -5,6 +5,7 @@ import * as THREE from 'three';
 import { el, clamp, fmtTime, fmtNum, lerp } from '../core/util.js';
 import { rankIcon, icon } from './icons.js';
 import { net } from '../net/session.js';
+import { openNetGarage } from './netgarage.js';
 import { openWindow, openHelp } from './windows.js';
 import { input } from '../core/input.js';
 import { settings } from '../core/settings.js';
@@ -230,9 +231,9 @@ export class Hud {
     const th = (t, c) => el('th', { class: c || 'num' }, t);
     const pingOf = (t) => {
       if (!net.role) return '';
-      if (t.isPlayer) return net.isHost ? 'хост' : (net.myRtt ? net.myRtt + ' мс' : '…');
-      const p = t.netPeer ? net.players.get(t.netPeer) : null;
-      return p && p.rtt ? p.rtt + ' мс' : (t.netPeer ? '…' : 'бот');
+      if (t.netPeer === net.hostId) return 'хост';
+      const ping = net.pingOf(t.netPeer);
+      return t.netPeer ? (ping == null ? '…' : ping + ' мс') : 'бот';
     };
     const head = el('tr', {}, th('#'), th('Игрок', 'nm-c'), th('Пинг'), th('Убийства'), th('Смерти'), flags ? th('Флаги') : null, th('У/С'), th('Урон'), th('Очки'));
     const tr = rows.map((r, i) => {
@@ -285,8 +286,8 @@ export class Hud {
         btn('Продолжить', 'primary', () => this.app.focusGame && this.app.focusGame()),
         btn('Настройки', '', () => this.app.openSettings()),
         btn('Управление', '', () => openHelp()),
-        btn(b.paused ? 'Снять паузу' : 'Пауза', '', () => b.setPaused(!b.paused)),
-        btn('Начать раунд заново', '', () => { b.restartRound(); this.app.focusGame && this.app.focusGame(); }),
+        b.cfg.net ? btn('Техника (B)', '', () => openNetGarage(this.app)) : btn(b.paused ? 'Снять паузу' : 'Пауза', '', () => b.setPaused(!b.paused)),
+        b.cfg.net ? btn('Открыть лобби', '', () => this.app.network.returnLobby()) : btn('Начать раунд заново', '', () => { b.restartRound(); this.app.focusGame && this.app.focusGame(); }),
         btn('Покинуть бой', 'danger', () => this.app.leaveBattle(true))) });
   }
 

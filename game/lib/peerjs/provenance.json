@@ -1,0 +1,31 @@
+{
+  "name": "peerjs",
+  "version": "1.5.5",
+  "license": "MIT",
+  "repository": "https://github.com/peers/peerjs",
+  "gitHead": "2d4605470188777e15be4ea47354cf9732b5c394",
+  "registry": "https://registry.npmjs.org/peerjs",
+  "metadata": "https://registry.npmjs.org/peerjs/1.5.5",
+  "selection": "npm dist-tags.latest = 1.5.5; stable, not beta or release candidate",
+  "tarball": "https://registry.npmjs.org/peerjs/-/peerjs-1.5.5.tgz",
+  "integrity": "sha512-viMUCPDL6CSfOu0ZqVcFqbWRXNHIbv2lPqNbrBIjbFYrflebOjItJ4hPfhjnuUCstqciHVu9vVJ7jFqqKi/EuQ==",
+  "tarballSha1": "71095595151961566688b9b79eafcb0ab93bcfc2",
+  "tarballSha256": "6fa731967a78df79e6f6a94b5e4339765e2eebadd911b3d981c9606d0a8903d0",
+  "integrityVerified": true,
+  "modified": false,
+  "files": [
+    {
+      "path": "peerjs.min.js",
+      "sourcePath": "package/dist/peerjs.min.js",
+      "bytes": 86948,
+      "sha256": "7604d8c31bec4f134b0d15c2d80b1d095ea18af005354f439f14291fcd7b4168"
+    },
+    {
+      "path": "LICENSE",
+      "sourcePath": "package/LICENSE",
+      "bytes": 1108,
+      "sha256": "9407807dba7f47a79bfb3ac55759d63d77c9371ebd0616d5a093e97d3e810397"
+    }
+  ],
+  "runtime": "Lazy same-origin script load from game/lib/peerjs/peerjs.min.js; no runtime CDN. Default PeerJS cloud PeerServer is external signaling."
+}

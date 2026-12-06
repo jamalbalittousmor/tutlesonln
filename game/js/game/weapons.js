@@ -74,7 +74,7 @@ class Weapon {
     this.b.fx.spawn(this.fx(name), { pos: muzzle, axis: dir.clone().multiplyScalar(len), size: width, life, fade: false, frame: 0 });
   }
   // WoT control mode for the player: the shot goes exactly along the barrel plus the gun's own elevation, no assistance
-  get manualAim() { return this.t.isPlayer && this.b.tcam && this.b.tcam.mouseStyle; }
+  get manualAim() { return this.b.cfg.net && this.t.netPeer ? this.t.input.manualAim : this.t.isPlayer && this.b.tcam && this.b.tcam.mouseStyle; }
   barrelDir(fwd) {
     const p = this.manualAim ? (this.t.gunPitch || 0) : 0;
     return p ? fwd.clone().applyAxisAngle(this.t.turretRight(_ax2), p) : fwd.clone();
@@ -84,7 +84,7 @@ class Weapon {
     const s = this.s, t = this.t;
     this.lock = null;
     if (this.manualAim) return this.barrelDir(fwd);
-    const assist = t.isPlayer ? (settings.get('pAutoAim') || 'orig') : 'orig';
+    const assist = this.b.cfg.net && t.netPeer ? t.input.autoAim : t.isPlayer ? (settings.get('pAutoAim') || 'orig') : 'orig';
     if (assist !== 'off') {
       const a = autoAim(this, origin, fwd, maxDist, s.aimUp || 0, s.aimDown || 0, wantAlly);
       if (a) { this.lock = a.t; return a.dir; }
@@ -123,6 +123,10 @@ class Weapon {
     if (this.t.isPlayer && k >= 1) this.b.tcam.addShake(Math.min(0.3, k * 0.07));
   }
   impactFx(point, normal, kind) { this.b.impact(point, normal, kind, this); }
+  networkShot(muzzle, dir, end = null) {
+    if (this.b.netSync?.host) this.b.emit('netEffect', { kind: 'shot', id: this.t.netId, weapon: this.id,
+      p: muzzle.toArray(), d: dir.toArray(), end: (end || muzzle.clone().addScaledVector(dir, 120)).toArray() });
+  }
 }
 
 // ------------------------------------------------------------------ Smoky / Thunder (hitscan shells)
@@ -146,6 +150,7 @@ class Cannon extends Weapon {
     b.fx.spawn('proc:glow', { pos: muzzle.clone().addScaledVector(dir, 0.4), size: this.thunder ? 2.6 : 1.8, life: 0.07, color: [2.2, 1.6, 0.9] });
     audio.play(this.thunder ? 'thunder' : 'smoky', { pos: muzzle, vol: t.isPlayer ? 0.9 : (settings.get('bgShots') ? 0.8 : 0) });
     this.recoil(dir, s.recoil);
+    this.networkShot(muzzle, dir, hit?.point);
     if (!hit) return;
     const base = randIn(s.dmg) * falloff(s.range, hit.dist);
     const target = hit.owner && hit.owner.tank;
@@ -215,6 +220,7 @@ class Railgun extends Weapon {
       else if (b.isAlly(t, v.t)) { /* passes through allies */ }
     }
     this.recoil(dir, s.recoil);
+    this.networkShot(muzzle, dir, end);
     if (!audio.has('rail')) audio.play('railShot', { pos: muzzle, vol: settings.get('bgShots') || t.isPlayer ? 1 : 0 });
     b.fx.flash(muzzle, 0x99ccff, 30, 0.15, 14);
     // beam + spiral trail
@@ -291,10 +297,12 @@ class Twins extends Weapon {
     audio.play('twins', { pos: muzzle, vol: settings.get('bgShots') || t.isPlayer ? 0.7 : 0 });
     b.fx.flash(muzzle, 0x88aaff, 14, 0.07, 9, this); // v9: plasma muzzle light
     this.recoil(dir, s.recoil);
+    this.networkShot(muzzle, dir);
     const p = { pos: origin.clone(), dir: dir.clone(), speed: s.speed, dist: 0, maxDist: s.range[1], radius: s.radius, ownerBody: t.body, owner: t };
     const vis = b.fx.spawn(this.fx('shot'), { pos: p.pos, size: 0.95, life: 99, fade: false, frame: 0, update: (q) => q.pos.copy(p.pos) });
     p.vis = [vis];
     p.onHit = (p, h, tank) => {
+      if (b.netSync?.host) b.emit('netEffect', { kind: 'impact', p: h.point.toArray(), n: h.normal.toArray(), weapon: 'smoky', mod: 0 });
       if (tank) b.damage(tank, randIn(s.dmg) * falloff(s.range, p.dist), t, 'twins', { point: h.point, dir: p.dir, impulse: s.impulse });
       b.fx.spawn(self.fx('explosion'), { pos: h.point.clone().addScaledVector(h.normal, 0.3), size: 2.6, life: 0.4, fade: false });
       b.fx.flash(h.point, 0x88aaff, 10, 0.12, 8);
@@ -328,15 +336,18 @@ class Ricochet extends Weapon {
     b.fx.flash(muzzle, 0xffaa44, 10, 0.08, 8);
     audio.play('ricochet', { pos: muzzle, vol: settings.get('bgShots') || t.isPlayer ? 0.8 : 0 });
     this.recoil(dir, s.recoil);
+    this.networkShot(muzzle, dir);
     const p = { pos: origin.clone(), dir: dir.clone(), speed: s.speed, dist: 0, maxDist: s.range[1], radius: s.radius, ownerBody: t.body, owner: t, bounces: s.bounces, bounce: 0 };
     const vis = b.fx.spawn(this.fx('shot'), { pos: p.pos, size: 1.0, life: 99, fade: false, frame: 0, update: (q) => q.pos.copy(p.pos) });
     const trail = b.fx.spawn(this.fx('fade'), { pos: p.pos, axis: p.dir.clone().multiplyScalar(-2.4), size: 0.5, life: 99, fade: false, frame: 0, update: (q) => { q.pos.copy(p.pos); q.axis.copy(p.dir).multiplyScalar(-Math.min(2.4, p.dist + 0.01)); } });
     p.vis = [vis, trail];
     p.onBounce = (p, h) => {
+      if (b.netSync?.host) b.emit('netEffect', { kind: 'impact', p: h.point.toArray(), n: h.normal.toArray(), weapon: 'smoky', mod: 0 });
       b.fx.spawn(self.fx('explosion'), { pos: h.point.clone().addScaledVector(h.normal, 0.2), size: 1.1, life: 0.25, fade: false });
       audio.play('bounce', { pos: h.point, vol: 0.6 });
     };
     p.onHit = (p, h, tank) => {
+      if (b.netSync?.host) b.emit('netEffect', { kind: 'impact', p: h.point.toArray(), n: h.normal.toArray(), weapon: 'smoky', mod: 0 });
       if (tank && (tank !== t || p.bounce > 0)) {
         if (tank !== t) b.damage(tank, randIn(s.dmg) * falloff(s.range, p.dist), t, 'ricochet', { point: h.point, dir: p.dir, impulse: s.impulse });
       }
@@ -595,6 +606,7 @@ class Shaft extends Weapon {
     b.fx.muzzleSmoke(muzzle, dir, aimed ? 1.2 : 0.8);
     audio.play('shaftShot', { pos: muzzle, vol: (settings.get('bgShots') || t.isPlayer ? 1 : 0) * (aimed ? 1 : 0.85), rate: aimed ? 0.97 : 1.03 });
     this.recoil(dir, s.recoil * (aimed ? 1.5 : 1));
+    this.networkShot(muzzle, dir, end);
   }
   frame(dt) {
     if (this.state !== 'scope') return;

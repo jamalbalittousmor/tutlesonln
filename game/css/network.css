@@ -1,0 +1,148 @@
+/* Сетевая игра v2. Стили изолированы от прежнего nl-* UI и остальных экранов. */
+#netlobby {
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+  background: radial-gradient(800px 480px at 90% 0, rgba(90, 130, 55, .08), transparent 70%), var(--bg);
+}
+#netlobby .net-wrap { max-width: 1280px; margin: 0 auto; padding: 20px; }
+#netlobby .net-card { padding: 18px; min-width: 0; }
+#netlobby .net-entry { max-width: 780px; margin: 12px auto; }
+#netlobby h2 { font-size: 21px; }
+#netlobby h3, .net-garage h3 { font-size: 15px; margin-bottom: 12px; }
+#netlobby h4 { margin: 12px 0 8px; color: var(--dim); font-size: 12px; }
+#netlobby .net-lead, .net-garage .net-lead { color: #bac5b7; margin: 10px 0 16px; line-height: 1.55; }
+#netlobby .net-hint, .net-garage .net-hint { color: #a4b09f; font-size: 12px; line-height: 1.5; margin: 8px 0; }
+#netlobby .net-message, .net-garage .net-message {
+  margin: 0 0 12px; padding: 10px 12px; border: 1px solid var(--line-2); border-radius: var(--r-s);
+  background: #18221a; color: #cce3be; overflow-wrap: anywhere;
+}
+.net-garage .net-message:empty { display: none; }
+#netlobby .bad, .net-garage .bad { color: #ffab9f; }
+#netlobby .net-message.bad, .net-garage .net-message.bad { background: #2b1c19; border-color: #785147; }
+#netlobby .net-grid, .net-garage .net-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+#netlobby .net-field, .net-garage .net-field { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+#netlobby .net-field > span, .net-garage .net-field > span { color: #bdc7b8; font-size: 12px; }
+#netlobby .net-field > small, .net-garage .net-field > small { color: var(--dim); font-size: 11px; overflow-wrap: anywhere; }
+#netlobby .inp, .net-garage .inp { width: 100%; }
+#netlobby input, #netlobby textarea, #netlobby code, .net-garage input { user-select: text; -webkit-user-select: text; }
+#netlobby .inp:disabled, .net-garage .inp:disabled { color: #bac4b5; opacity: .8; cursor: default; }
+#netlobby input:disabled, .net-garage input:disabled { cursor: default; }
+#netlobby .btn:focus-visible, #netlobby summary:focus-visible, .net-garage .btn:focus-visible {
+  outline: 2px solid var(--acc); outline-offset: 3px;
+}
+#netlobby .net-actions, #netlobby .net-room-tools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+#netlobby .net-entry-actions { display: flex; align-items: flex-end; flex-wrap: wrap; gap: 12px; margin: 18px 0 12px; }
+#netlobby .net-entry-actions .net-field { flex: 1; min-width: 160px; }
+#netlobby .net-code-input { font-family: var(--mono); letter-spacing: .12em; text-transform: uppercase; }
+#netlobby .net-details { margin-top: 14px; border-top: 1px solid var(--line); padding-top: 10px; }
+#netlobby .net-details summary { color: #ccddbf; cursor: pointer; padding: 3px 0 6px; }
+#netlobby .net-details > .net-field { margin-top: 12px; }
+#netlobby .net-json { height: auto; min-height: 84px; max-height: 260px; resize: vertical; padding: 9px; font: 12px/1.5 var(--mono); }
+#netlobby .net-check, .net-garage .net-check { display: inline-flex; gap: 8px; align-items: center; min-height: 28px; }
+#netlobby .net-check input, .net-garage .net-check input { flex: none; }
+#netlobby .net-heading { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+#netlobby .net-heading h2 { display: flex; gap: 12px; align-items: center; }
+#netlobby .net-code { color: #d0ecb4; font-size: 18px; letter-spacing: .06em; white-space: nowrap; }
+#netlobby .net-badge { display: inline-block; color: var(--dim); font-size: 12px; font-weight: 400; }
+#netlobby .net-room-tools { margin-left: auto; }
+#netlobby .net-match-row { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-top: 14px; }
+#netlobby .net-match-row > div:first-child { min-width: 0; }
+#netlobby .net-match-row .net-actions { flex: none; }
+#netlobby .net-match-summary { margin: 0 0 3px; overflow-wrap: anywhere; }
+#netlobby .net-match-row .net-hint { margin: 4px 0 0; }
+#netlobby .net-score { color: #cad9b7; font-variant-numeric: tabular-nums; margin: 0; }
+#netlobby .net-tabs { display: flex; gap: 6px; margin: 14px 0; border-bottom: 1px solid var(--line-2); padding-bottom: 8px; }
+#netlobby .net-tabs .btn { border-color: transparent; background: transparent; color: var(--dim); }
+#netlobby .net-tabs .btn.on { color: var(--acc); border-color: #4b6730; background: #202e1b; }
+#netlobby .net-rule-source { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin: 0 0 14px; }
+#netlobby .net-rule-source .net-field { min-width: 260px; }
+#netlobby .net-rule-source .net-hint { flex: 1; min-width: 180px; }
+#netlobby .net-people { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 14px; align-items: start; }
+#netlobby .net-roster { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
+#netlobby .net-player { display: flex; align-items: center; gap: 10px; min-width: 0; padding: 10px; background: #1b231e; border: 1px solid var(--line); border-radius: 7px; }
+#netlobby .net-player.net-host { border-color: #40592b; background: #1e2a1c; }
+#netlobby .net-player-info { min-width: 0; flex: 1; }
+#netlobby .net-player-name { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; overflow-wrap: anywhere; }
+#netlobby .net-player-state, #netlobby .net-player-loadout { color: #a7b39e; font-size: 11px; }
+#netlobby .net-player-loadout { display: block; overflow-wrap: anywhere; margin-top: 3px; }
+#netlobby .net-team, #netlobby .net-ping { font-size: 11px; white-space: nowrap; }
+#netlobby .net-ping { min-width: 44px; text-align: right; color: #b2c0aa; font-variant-numeric: tabular-nums; }
+#netlobby .net-team[data-team="red"] { color: #ffa495; }
+#netlobby .net-team[data-team="blue"] { color: #9bceff; }
+#netlobby .net-chat { grid-column: 1 / -1; }
+#netlobby .net-chat-log {
+  height: 144px; overflow: auto; overscroll-behavior: contain; overflow-anchor: none;
+  padding: 8px 10px; margin-bottom: 10px; border: 1px solid var(--line); border-radius: 7px;
+  background: #0e140f; user-select: text; -webkit-user-select: text;
+}
+#netlobby .net-chat-line { overflow-wrap: anywhere; padding: 2px 0; }
+#netlobby .net-chat-line.self b { color: #b3db86; }
+#netlobby .net-chat-compose { display: flex; gap: 8px; }
+#netlobby .net-chat-compose .inp { flex: 1; min-width: 0; }
+#netlobby .net-chat > .net-check { margin-top: 6px; }
+#netlobby .net-rule-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; align-items: start; }
+#netlobby .net-checks, #netlobby .net-pool { display: flex; gap: 6px 18px; flex-wrap: wrap; }
+#netlobby .net-pool .net-check { min-width: 100px; }
+#netlobby .net-stat-editors { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 14px; margin-bottom: 14px; }
+#netlobby .net-stat-fields { margin: 10px 0; }
+#netlobby .net-stat-row { padding: 10px 0; border-top: 1px solid var(--line); }
+#netlobby .net-stat-title { display: flex; flex-wrap: wrap; gap: 3px 10px; margin-bottom: 7px; }
+#netlobby .net-stat-title b { font-size: 12px; font-weight: 500; }
+#netlobby .net-stat-title small { color: var(--dim); font: 11px/1.5 var(--mono); overflow-wrap: anywhere; }
+#netlobby .net-stat-inputs { display: flex; flex-wrap: wrap; gap: 8px; }
+#netlobby .net-stat-inputs .net-field { flex: 1; min-width: 90px; }
+#netlobby .net-stat-inputs .net-field:last-child { max-width: 125px; }
+#netlobby .net-stat-result { display: block; color: #b7d49d; font: 12px/1.6 var(--mono); margin-top: 5px; overflow-wrap: anywhere; }
+#netlobby .net-copy { display: block; margin-top: 8px; }
+.net-garage .w-head, .net-garage .w-foot { flex: none; }
+.net-garage .w-body { overscroll-behavior: contain; }
+.net-garage .net-message { margin: 12px 0 0; }
+
+@media (max-width: 960px) {
+  #netlobby .net-people, #netlobby .net-rule-cards, #netlobby .net-stat-editors { grid-template-columns: minmax(0, 1fr); }
+  #netlobby .net-heading { gap: 8px; }
+  #netlobby .net-match-row { align-items: flex-start; }
+  #netlobby .net-heading > .net-badge { max-width: 220px; }
+}
+@media (max-width: 700px), (max-height: 500px) {
+  body[data-mode="net"] #shell { gap: 4px; padding: 0 8px; }
+  body[data-mode="net"] #shell .logo { display: none; }
+  body[data-mode="net"] #shell .nav-tab { padding: 0 10px; gap: 6px; font-size: 13px; }
+  body[data-mode="net"] #shell .me { padding-right: 8px; margin-right: 0; }
+  body[data-mode="net"] #shell .me .nm { max-width: 80px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  body[data-mode="net"] #shell > .icon-btn { width: 30px; }
+  #netlobby .net-wrap { padding: 10px; }
+  #netlobby .net-card { padding: 12px; }
+  #netlobby .net-entry { margin: 0 auto; }
+  #netlobby h2 { font-size: 18px; }
+  #netlobby .net-heading h2 { gap: 8px; }
+  #netlobby .net-heading > .net-badge { display: none; }
+  #netlobby .net-code { font-size: 15px; }
+  #netlobby .net-room-tools { gap: 4px; }
+  #netlobby .net-room-tools .btn { padding: 0 8px; }
+  #netlobby .net-match-row { margin-top: 10px; gap: 8px; }
+  #netlobby .net-match-row .net-hint { font-size: 11px; }
+  #netlobby .net-match-row .net-actions { max-width: 180px; justify-content: flex-end; }
+  #netlobby .net-tabs { margin: 10px 0; }
+  #netlobby .net-tabs .btn { flex: 1; padding: 0 8px; }
+  #netlobby .net-grid, .net-garage .net-grid { gap: 9px 12px; }
+  #netlobby .net-entry-actions { gap: 10px; }
+  #netlobby .net-chat-log { height: 104px; }
+  #netlobby .net-player { padding: 8px; gap: 8px; }
+  #netlobby .net-player .btn { padding: 0 8px; }
+  .net-garage { max-height: calc(100dvh - 12px); }
+  .net-garage .w-head { padding: 8px 12px; }
+  .net-garage .w-body { padding: 10px 14px; }
+  .net-garage .w-foot { padding: 8px 14px; }
+  .net-garage .net-lead { margin-top: 0; margin-bottom: 10px; }
+}
+@media (max-width: 460px) {
+  #netlobby .net-grid { grid-template-columns: minmax(0, 1fr); }
+  #netlobby .net-room-tools { width: 100%; margin-left: 0; }
+  #netlobby .net-match-row { flex-direction: column; }
+  #netlobby .net-match-row .net-actions { max-width: none; width: 100%; }
+  #netlobby .net-match-row .net-actions .btn { flex: 1; }
+  #netlobby .net-player { flex-wrap: wrap; }
+  #netlobby .net-player-info { flex-basis: 100%; }
+}

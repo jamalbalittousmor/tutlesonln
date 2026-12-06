@@ -1,246 +1,273 @@
-// Связка «сеть ↔ бой».
-//
-// Модель: хост считает мир и рассылает снапшоты 20 Гц; клиент мир НЕ считает — только применяет.
-// Цена — задержка своего танка ≈ RTT + период снапшота; зато расхождений с хостом нет.
+// One adapter owns the lifecycle of a network battle. Protocol never imports this module.
 import * as THREE from 'three';
-import { MSG } from './session.js';
+import { Tank } from '../game/tank.js';
+import { createWeapon } from '../game/weapons.js';
+import { RAPIER } from '../game/physics.js';
+import { audio } from '../core/audio.js';
+import { input } from '../core/input.js';
+import { settings } from '../core/settings.js';
+import { STEP, INPUT_HZ, SNAP_HZ, SUPPLIES, emptyInput, clone } from './protocol.js';
+import { xyz, xyzw, num, validSnapshot, InputHistory, SnapshotBuffer } from './snapshot.js';
 
-export const SNAP_HZ = 20;
-const SNAP_PERIOD = 1 / SNAP_HZ;
+const UP = new THREE.Vector3(0, 1, 0);
+const vec = a => new THREE.Vector3().fromArray(a);
+const assignVec = (target, a) => target.set(a[0], a[1], a[2]);
+const rotation = a => ({ x: a[0], y: a[1], z: a[2], w: a[3] });
+const loadoutKey = l => [l.hull, l.hullMod, l.turret, l.turretMod, l.paint, l.skin].join(':');
+function cardOf(t) { return { netId: t.netId, peerId: t.netPeer || null, name: t.name, team: t.team, rank: t.rankIdx || 0, loadout: clone(t.loadout) }; }
+function weaponState(w) { const out = {}; for (const key of ['reload', 'ammo', 'fuel', 'charge', 'active', 'state', 'pressT', 'scopeT', 'aimPitch', 'reach', 'healMode']) if (['number', 'string', 'boolean'].includes(typeof w[key])) out[key] = w[key]; out.target = w.target?.netId || null; return out; }
 
-const q2 = (v) => Math.round(v * 100) / 100;
-const q3 = (v) => Math.round(v * 1000) / 1000;
-const lerpAngle = (a, b, k) => {
-  let d = (b - a) % (Math.PI * 2);
-  if (d > Math.PI) d -= Math.PI * 2;
-  if (d < -Math.PI) d += Math.PI * 2;
-  return a + d * k;
-};
-
-export function netIdOf(battle, tank) { return tank && tank.netId != null ? tank.netId : -1; }
-
-// ------------------------------------------------------------------ снапшот
-export function makeSnapshot(battle) {
-  const tanks = battle.tanks.map((t) => {
-    const p = t.curPos || t.root.position, q = t.curQuat || t.root.quaternion;
-    return [
-      q2(p.x), q2(p.y), q2(p.z),
-      q3(q.x), q3(q.y), q3(q.z), q3(q.w),
-      q3(t.turretYaw || 0), q3(t.gunPitch || 0),
-      Math.max(0, Math.round(t.hp || 0)), Math.round(t.maxHp || 0),
-      t.alive ? 1 : 0, t.ghost > 0 ? 1 : 0,
-    ];
-  });
-  // CTF: положение флагов и кто несёт
-  let fl = null;
-  if (battle.flags) {
-    fl = ['red', 'blue'].map((team) => {
-      const f = battle.flags.f[team];
-      return [team, f.state, q2(f.pos.x), q2(f.pos.y), q2(f.pos.z), f.carrier ? netIdOf(battle, f.carrier) : -1];
-    });
+export function makeSnapshot(b, session, seq) {
+  const tanks = b.tanks.filter(t => !t.left).map(t => ({ id: t.netId, card: cardOf(t),
+    p: xyz(t.curPos), q: xyzw(t.curQuat), v: xyz(t.body?.linvel() || t.velocity), av: xyz(t.body?.angvel() || { x: 0, y: 0, z: 0 }),
+    ty: num(t.turretYaw), gp: num(t.gunPitch), hp: num(Math.max(0, t.hp)), maxHp: t.maxHp, alive: t.alive, ghost: num(t.ghost), visible: t.root.visible,
+    spawnTime: t.spawnTime, deadTime: t.deadTime, respawnAt: t.respawnAt, selfDestructAt: t.selfDestructAt,
+    stats: { ...t.stats }, effects: { ...t.effects }, supplyCd: { ...t.supplyCd }, freeze: t.freeze, burn: t.burn,
+    w: weaponState(t.weapon), input: { ...t.input }, ack: t.netAppliedSeq || 0 }));
+  const bonuses = b.bonuses.boxes.map(x => ({ id: x.netId ||= 'box:' + ++b.netBoxNo, type: x.type, p: xyz(x.pos), landed: x.landed }));
+  const mines = b.bonuses.mines.map(m => ({ id: m.netId ||= 'mine:' + ++b.netMineNo, owner: m.owner.netId, team: m.team, p: xyz(m.pos), q: xyzw(m.group.quaternion), t: m.t, armT: m.armT }));
+  const flags = b.flags ? Object.values(b.flags.f).map(f => ({ team: f.team, state: f.state, p: xyz(f.pos), carrier: f.carrier?.netId || null })) : [];
+  const projectiles = (b.projectiles?.list || []).map(p => ({ id: p.netId ||= 'projectile:' + ++b.netProjectileNo,
+    p: xyz(p.pos), d: xyz(p.dir), speed: p.speed, weapon: p.owner?.loadout?.turret || 'smoky', mod: p.owner?.loadout?.turretMod | 0 || 0 }));
+  return { seq, tick: b.netTick || 0, time: num(b.time), roundStart: b.roundStart, roundNo: b.roundNo, restartAt: b.restartAt || 0,
+    state: b.state, paused: b.paused, timeLeft: b.timeLeft, score: { ...b.score }, tanks, bonuses, mines, flags, projectiles };
+}
+export class BattleSync {
+  constructor(battle, session) {
+    this.b = battle; this.session = session; this.host = session.isHost; this.disposed = false;
+    this.off = []; this.builds = new Map(); this.replacements = []; this.history = new InputHistory(); this.buffer = new SnapshotBuffer();
+    this.acc = 0; this.sendAcc = 1; this.snapAcc = 0; this.seq = 0; this.latest = null; this.ownSeq = 0;
+    this.correction = new THREE.Vector3(); this.boxes = new Map(); this.mines = new Map();
+    this.projectiles = new Map(); this.streamSounds = new Map();
+    battle.netSync = this; battle.netClient = !this.host; battle.netSession = session; battle.netBoxNo = 0; battle.netMineNo = 0; battle.netProjectileNo = 0;
+    const on = (source, ev, fn) => this.off.push(source.on(ev, fn));
+    if (this.host) {
+      session.onRequest = (peer, kind, payload) => this.request(peer, kind, payload);
+      session.onEnterPlayer = p => this.addPlayer(p);
+      on(session, 'playerLeft', peer => this.remove(peer));
+      on(battle, 'netEffect', event => session.sendEvent(event));
+      on(battle, 'damage', (t, d, src, wid, o) => session.sendEvent({ kind: 'damage', id: t.netId, src: src?.netId, d: num(d), wid, dot: !!o.dot, p: o.point ? xyz(o.point) : null }));
+      on(battle, 'kill', (v, k, w) => session.sendEvent({ kind: 'kill', id: v.netId, src: k?.netId, wid: w }));
+      on(battle, 'flag', (action, team, t) => session.sendEvent({ kind: 'flag', action, team, id: t?.netId }));
+      on(battle, 'pickup', (t, type) => session.sendEvent({ kind: 'pickup', id: t.netId, bonus: type }));
+    } else {
+      for (const t of battle.tanks) this.prepareBody(t);
+      on(session, 'snapshot', s => this.receive(s));
+      on(session, 'event', e => this.effect(e));
+      if (session.activeSnapshot) this.receive(session.activeSnapshot);
+    }
   }
-  // бонусы: тип + позиция; клиент по этому списку строит те же ящики
-  let bx = null;
-  if (battle.bonuses) bx = battle.bonuses.boxes.map((x) => [x.type, q2(x.pos.x), q2(x.pos.y), q2(x.pos.z), x.landed ? 1 : 0]);
-  return {
-    k: tanks,   // внимательно: поле `t` в сообщении занято типом, танки идут под `k`
-    s: battle.state,
-    sc: [battle.score ? battle.score.red | 0 : 0, battle.score ? battle.score.blue | 0 : 0],
-    tl: battle.timeLeft == null ? null : Math.round(battle.timeLeft * 10) / 10,
-    fl, bx,
-  };
-}
-
-// ------------------------------------------------------------------ пересборка танка (смена техники в бою)
-export async function rebuildTank(battle, tank, loadout) {
-  const { createWeapon } = await import('../game/weapons.js');
-  const pos = tank.root.position.clone();
-  const yaw = tank.turretYaw || 0;
-  for (const child of [...tank.root.children]) if (child !== tank.turretPivot) tank.root.remove(child);
-  for (const child of [...tank.turretPivot.children]) tank.turretPivot.remove(child);
-  tank.loadout = { ...tank.loadout, ...loadout };
-  await tank.build(battle.man, battle.quality);
-  tank.paintName = (battle.man.paints.find(p => p.id === tank.loadout.paint) || battle.man.holidayPaints.find(p => p.id === tank.loadout.paint) || { name: '' }).name;
-  tank.weapon = createWeapon(tank, battle);
-  // клиент мир не считает: тело не пересоздаём, иначе пересборка ломает кадр
-  if (battle.netClient) tank.root.position.copy(pos); else tank.spawn(pos, 0);
-  tank.turretYaw = yaw;
-  tank.netLoadout = { ...tank.loadout };
-  return tank;
-}
-
-// ------------------------------------------------------------------ хост
-export function installHost(battle, session) {
-  battle.netClient = false;
-  battle.netSession = session;
-  session.attachBattle(battle);
-  let acc = 0;
-  // эффекты попаданий — клиентам, иначе у них тихо
-  const origImpact = battle.impact.bind(battle);
-  battle.impact = (point, normal, kind, weapon) => {
-    origImpact(point, normal, kind, weapon);
-    session.sendEvent({ k: 'imp', p: [q2(point.x), q2(point.y), q2(point.z)], n: [q3(normal.x), q3(normal.y), q3(normal.z)], w: kind, m: weapon && weapon.fxMod != null ? weapon.fxMod : null });
-  };
-  // выстрел: звук и вспышка у всех (weapons сами событий не дают, поэтому ловим через recoil-точку)
-  battle.on('shot', (tank, from, dir, weaponId) => session.sendEvent({ k: 'shot', id: netIdOf(battle, tank), p: [q2(from.x), q2(from.y), q2(from.z)], d: [q3(dir.x), q3(dir.y), q3(dir.z)], w: weaponId || null }));
-  battle.on('kill', (victim, killer, weaponId) => session.sendEvent({ k: 'kill', v: netIdOf(battle, victim), n: netIdOf(battle, killer), w: weaponId || null }));
-  battle.on('end', () => session.sendEvent({ k: 'end' }));
-  const api = {
-    tick(rdt) {
-      session.applyRemoteInputs(battle);
-      acc += rdt;
-      if (acc < SNAP_PERIOD || !session.started) return;
-      acc = 0;
-      session.sendSnapshot(makeSnapshot(battle));
-    },
-  };
-  session.hostTick = (b, dt) => api.tick(dt);
-  return api;
-}
-
-// Догрузка игрока, который зашёл уже после старта.
-export async function addPlayerTank(battle, session, player) {
-  const { Tank } = await import('../game/tank.js');
-  const { createWeapon } = await import('../game/weapons.js');
-  const loadout = player.loadout || { hull: 'viking', hullMod: 3, turret: 'thunder', turretMod: 3, paint: 'colormap', skin: null };
-  const tank = new Tank(battle, { name: player.name, loadout, team: player.team || null });
-  tank.netPeer = player.peerId;
-  tank.netId = battle.nextNetId++;
-  tank.netLoadout = { ...loadout };
-  await tank.build(battle.man, battle.quality);
-  tank.weapon = createWeapon(tank, battle);
-  battle.scene.add(tank.root);
-  battle.tanks.push(tank);
-  const spawn = battle.pickSpawn(tank);
-  tank.spawn(spawn.pos, spawn.yaw);
-  session.sendEvent({ k: 'joined', id: tank.netId, name: player.name, loadout: tank.loadout, team: tank.team });
-  return tank;
-}
-
-// ------------------------------------------------------------------ клиент
-export function installClient(battle, session) {
-  battle.netClient = true;
-  battle.netSession = session;
-  battle.state = 'play';
-  session.attachBattle(battle);
-  const tmp = new THREE.Vector3(), tq = new THREE.Quaternion(), tn = new THREE.Vector3();
-  const _pv = new THREE.Vector3();
-  const rebuildQueue = [];
-  const boxSeen = new Map();
-  const api = {
-    apply(snap, dt) {
-      while (rebuildQueue.length) {
-        const job = rebuildQueue.shift();
-        const t = battle.tanks[job.id];
-        if (t && job.lo) rebuildTank(battle, t, job.lo).catch((e) => console.warn('[net] rebuild:', e && e.message));
-      }
-      if (!snap) return;
-      battle.state = snap.s || battle.state;
-      if (battle.score && snap.sc) { battle.score.red = snap.sc[0]; battle.score.blue = snap.sc[1]; }
-      if (snap.tl !== null && snap.tl !== undefined) battle.netTimeLeft = snap.tl;
-
-      const kTurn = 1 - Math.exp(-dt * 18);   // чужие: плавно, но быстрее снапшота
-      const kMove = 1 - Math.exp(-dt * 16);
-      const list = snap.k || [];
-      for (let i = 0; i < battle.tanks.length; i++) {
-        const t = battle.tanks[i], s = list[i];
-        if (!s) continue;
-        if (t.isPlayer) { this.predictOwn(t, s, dt); continue; }
-        const target = tmp.set(s[0], s[1], s[2]);
-        const jump = t.root.position.distanceToSquared(target) > 64;
-        if (jump) t.root.position.copy(target); else t.root.position.lerp(target, kMove);
-        tq.set(s[3], s[4], s[5], s[6]);
-        if (jump) t.root.quaternion.copy(tq); else t.root.quaternion.slerp(tq, kMove);
-        t.curPos.copy(t.root.position); t.prevPos.copy(t.root.position);
-        t.curQuat.copy(t.root.quaternion); t.prevQuat.copy(t.root.quaternion);
-        // интерполяция башни и пушки: без неё чужие орудия дёргаются на 20 Гц
-        if (jump) t.turretYaw = s[7]; else t.turretYaw = lerpAngle(t.turretYaw || 0, s[7], kTurn);
-        if (t.turretPivot) t.turretPivot.rotation.y = t.turretYaw;
-        t.gunPitch = (t.gunPitch || 0) + ((s[8] || 0) - (t.gunPitch || 0)) * kTurn;
-        t.hp = s[9]; t.maxHp = s[10] || t.maxHp;
-        const alive = !!s[11];
-        if (t.alive !== alive) { t.alive = alive; t.setBurnt(!alive); }
-        t.ghost = s[12] ? 1 : 0;
-      }
-      // CTF: флаги
-      if (snap.fl && battle.flags) {
-        for (const [team, state, x, y, z, carrier] of snap.fl) {
-          const f = battle.flags.f[team]; if (!f) continue;
-          f.state = state;
-          f.pos.set(x, y, z);
-          if (f.mesh) f.mesh.position.copy(f.pos);
-          f.carrier = carrier >= 0 ? battle.tanks[carrier] || null : null;
+  prepareBody(t) { if (!this.host && t.body && !t.isPlayer) t.body.setBodyType(RAPIER.RigidBodyType.KinematicPositionBased, true); }
+  async build(card) {
+    const b = this.b, t = new Tank(b, { name: card.name, team: card.team, loadout: card.loadout, isPlayer: card.peerId === this.session.selfId });
+    t.netId = card.netId || card.peerId; t.netPeer = card.peerId; t.rankIdx = card.rank || 0;
+    await t.build(b.man, b.quality); t.paintName = [...b.man.paints, ...b.man.holidayPaints].find(p => p.id === t.loadout.paint)?.name || '';
+    t.weapon = createWeapon(t, b); await b.fx.preload(t.weapon.fxFiles().filter(Boolean));
+    if (this.disposed || b.disposed) { t.weapon.dispose(); t.hullMat.dispose(); t.turretMat.dispose(); return null; }
+    return t;
+  }
+  async addPlayer(p) {
+    const id = p.netId || p.peerId; if (this.find(id)) return;
+    if (this.builds.has(id)) return this.builds.get(id);
+    const promise = this.build({ ...p, netId: id }).then(t => {
+      if (!t || !this.session.players.get(p.peerId)?.inGame) return;
+      // Commit a complete entity between frames, never a half-built tank.
+      this.b.tanks.push(t); this.b.scene.add(t.root); this.b.respawn(t, true); this.prepareBody(t);
+    }).finally(() => this.builds.delete(id)); this.builds.set(id, promise); return promise;
+  }
+  find(id) { return this.b.tanks.find(t => t.netId === id); }
+  remove(peer) {
+    const t = this.b.tanks.find(t => t.netPeer === peer); if (!t) return;
+    if (this.b.flags) this.b.flags.dropBy(t); this.b.bonuses.removeMinesOf(t); this.destroy(t);
+  }
+  destroy(t) {
+    const b = this.b; if (t.body) b.physics.removeBody(t.body, t.colliders); t.body = null; t.weapon?.dispose();
+    b.scene.remove(t.root); t.hullMat?.dispose(); t.turretMat?.dispose(); b.tanks = b.tanks.filter(x => x !== t);
+    b.engines.get(t)?.stop(); b.engines.delete(t); t.left = true;
+  }
+  async request(peer, kind, payload) {
+    const b = this.b, t = b.playerByPeer(peer);
+    if (!t || this.disposed || b.state !== 'play') return { ok: false, reason: 'Танк ещё не готов' };
+    if (kind === 'supply') return { ok: b.bonuses.useSupply(t, payload), reason: 'Припас ещё перезаряжается или отключён правилами' };
+    if (kind === 'dropFlag') { b.flags?.dropBy(t); return { ok: true }; }
+    if (kind === 'selfDestruct') { b.selfDestruct(t); return { ok: true }; }
+    if (kind === 'loadout') {
+      t.pendingLoadout = payload;
+      if (t.alive) b.selfDestruct(t);
+      return { ok: true };
+    }
+    return { ok: false };
+  }
+  prepareRebuild(t) {
+    if (!t.pendingLoadout || t.netRebuilding) return false;
+    t.netRebuilding = true; const lo = t.pendingLoadout; t.pendingLoadout = null;
+    this.build({ ...cardOf(t), loadout: lo }).then(next => {
+      if (next) this.replacements.push({ old: t, next });
+    }).catch(e => { t.netRebuilding = false; this.session.emit('notice', 'Техника не загрузилась: ' + e.message); });
+    return true;
+  }
+  commitReplacements() {
+    for (const { old, next } of this.replacements.splice(0)) {
+      if (this.disposed || !this.b.tanks.includes(old)) continue;
+      const wasPlayer = old.isPlayer, at = this.b.tanks.indexOf(old), stats = old.stats, bot = old.bot;
+      this.destroy(old); next.stats = stats; next.bot = bot; if (bot) bot.t = next;
+      this.b.tanks.splice(at, 0, next); this.b.scene.add(next.root);
+      if (wasPlayer) this.b.player = next;
+      this.b.respawn(next); this.prepareBody(next);
+      if (!this.host) { const state = this.latest?.tanks.find(x => x.id === next.netId); if (state) this.applyTank(next, state, true); }
+    }
+  }
+  beforeStep() {
+    if (!this.host) return;
+    for (const t of this.b.tanks) if (t.netPeer && !t.isPlayer) {
+      const rec = this.session.inputFor(t.netPeer); Object.assign(t.input, rec.input); t.netAppliedSeq = rec.seq;
+    }
+  }
+  afterFrame(dt) {
+    this.commitReplacements(); if (!this.host) return;
+    this.snapAcc += dt;
+    if (this.snapAcc >= 1 / SNAP_HZ) { this.snapAcc %= 1 / SNAP_HZ; this.session.sendSnapshot(makeSnapshot(this.b, this.session, ++this.seq)); this.session.updateSummary(this.b.score, this.b.timeLeft); }
+  }
+  receive(s) {
+    if (!validSnapshot(s) || this.disposed) return;
+    this.latest = s; this.buffer.push(s, performance.now());
+    const known = new Set(s.tanks.map(t => t.id));
+    for (const t of this.b.tanks.slice()) if (!known.has(t.netId) && !t.isPlayer) this.destroy(t);
+    const remoteStates = s.tanks.filter(state => !this.find(state.id)?.isPlayer);
+    const ownStates = s.tanks.filter(state => this.find(state.id)?.isPlayer);
+    for (const state of [...remoteStates, ...ownStates]) {
+      let t = this.find(state.id);
+      if (!t) {
+        if (!this.builds.has(state.id)) {
+          const job = this.build(state.card).then(next => {
+            if (!next || !this.latest?.tanks.some(x => x.id === state.id)) return;
+            this.b.tanks.push(next); this.b.scene.add(next.root); this.b.respawn(next, true); this.prepareBody(next);
+            this.applyTank(next, this.latest.tanks.find(x => x.id === state.id), true);
+          }).catch(e => this.session.emit('notice', e.message)).finally(() => this.builds.delete(state.id)); this.builds.set(state.id, job);
         }
-        for (const t of battle.tanks) t.flag = null;
-        for (const team of ['red', 'blue']) { const f = battle.flags.f[team]; if (f && f.carrier) f.carrier.flag = team; }
+        continue;
       }
-      // бонусы: строим те же ящики, что у хоста
-      if (snap.bx && battle.bonuses) {
-        const have = battle.bonuses.boxes;
-        const rebuild = have.length !== snap.bx.length;
-        if (rebuild && battle.bonuses.clearRemote) battle.bonuses.clearRemote();
-        snap.bx.forEach((b, i) => {
-          if (rebuild || !have[i]) { if (battle.bonuses.addAt) battle.bonuses.addAt(b[0], new THREE.Vector3(b[1], b[2], b[3])); }
-          else { have[i].pos.set(b[1], b[2], b[3]); if (have[i].group) have[i].group.position.copy(have[i].pos); }
-        });
+      if (loadoutKey(t.loadout) !== loadoutKey(state.card.loadout)) { t.pendingLoadout = state.card.loadout; this.prepareRebuild(t); continue; }
+      this.applyTank(t, state);
+    }
+    this.applyWorld(s);
+  }
+  applyTank(t, s, force = false) {
+    const b = this.b, newSpawn = t.netSpawnTime !== s.spawnTime, wasAlive = t.alive, oldPos = t.root.position.clone();
+    if (!t.body) t.spawn(vec(s.p).addScaledVector(UP, -0.3), 0);
+    const pos = { x: s.p[0], y: s.p[1], z: s.p[2] };
+    t.body.setTranslation(pos, true); t.body.setRotation(rotation(s.q), true); t.body.setLinvel({ x: s.v[0], y: s.v[1], z: s.v[2] }, true); t.body.setAngvel({ x: s.av[0], y: s.av[1], z: s.av[2] }, true);
+    if (!t.isPlayer) { t.body.setNextKinematicTranslation(pos); t.body.setNextKinematicRotation(rotation(s.q)); }
+    t.hp = s.hp; t.maxHp = s.maxHp; t.alive = s.alive; t.ghost = s.ghost; t.root.visible = s.visible;
+    t.spawnTime = s.spawnTime; t.deadTime = s.deadTime; t.respawnAt = s.respawnAt; t.selfDestructAt = s.selfDestructAt;
+    t.stats = { ...s.stats }; t.effects = { ...s.effects }; t.supplyCd = { ...s.supplyCd }; t.freeze = s.freeze; t.burn = s.burn;
+    if (!t.isPlayer) Object.assign(t.input, s.input);
+    t.turretYaw = s.ty; t.gunPitch = s.gp; assignVec(t.curPos, s.p); t.prevPos.copy(t.curPos); t.curQuat.fromArray(s.q); t.prevQuat.copy(t.curQuat);
+    if (!wasAlive && s.alive || newSpawn || force) { t.setBurnt(!s.alive); if (t.isPlayer) { this.history.clear(); this.correction.set(0, 0, 0); b.tcam.mode = 'follow'; } }
+    if (wasAlive && !s.alive) { t.setBurnt(true); if (t.isPlayer) b.tcam.mode = 'dead'; }
+    t.setOpacity(s.ghost > 0 ? 0.6 : 1);
+    b.physics.setTankGhost(t.colliders, s.ghost > 0); if (!s.alive) b.physics.setTankWreck(t.colliders);
+    if (s.w) for (const [key, val] of Object.entries(s.w)) if (key !== 'target') t.weapon[key] = val;
+    t.weapon.target = s.w?.target ? this.find(s.w.target) : null;
+    if (t.isPlayer && s.alive && !newSpawn && !force) {
+      const saved = { ...t.input };
+      // Replay only unacknowledged movement. Combat is never run on the client.
+      for (const f of this.history.acknowledge(s.ack)) {
+        Object.assign(t.input, f.input); t.physicsStep(f.dt); b.physics.step(f.dt); t.postStep();
       }
-    },
-    // Свой танк считаем локально: иначе «тугой» отклик (RTT + 66 мс). Хост остаётся авторитетом:
-    // расхождение больше 2.5 м — мгновенная коррекция, меньше — плавное подтягивание.
-    predictOwn(t, s, dt) {
-      if (!t.predPos) { t.predPos = new THREE.Vector3().copy(t.root.position); t.predYaw = 0; }
-      const snapPos = _pv.set(s[0], s[1], s[2]);
-      const err = t.predPos.distanceTo(snapPos);
-      if (err > 2.5) { t.predPos.copy(snapPos); }
-      else if (err > 0.02) { t.predPos.lerp(snapPos, Math.min(1, dt * 3.5)); }
-      // интегрируем ввод: скорость и поворот из ТТХ корпуса
-      const h = t.hs || {};
-      const maxSpeed = (h.speed || 6) * 1.0;
-      const turnRate = ((h.turn || 110) * Math.PI / 180);
-      const thr = (t.input && t.input.throttle) || 0;
-      const steer = (t.input && t.input.steer) || 0;
-      t.predYaw = ((t.predYaw || 0) + steer * turnRate * dt);
-      const fwdX = -Math.sin(t.predYaw), fwdZ = -Math.cos(t.predYaw);
-      const step = maxSpeed * thr * dt;
-      if (Math.abs(step) > 1e-4) { t.predPos.x += fwdX * step; t.predPos.z += fwdZ * step; }
-      t.root.position.copy(t.predPos);
-      t.root.quaternion.setFromAxisAngle(new THREE.Vector3(0, 1, 0), t.predYaw);
-      t.curPos.copy(t.predPos); t.prevPos.copy(t.predPos);
-      t.curQuat.copy(t.root.quaternion); t.prevQuat.copy(t.root.quaternion);
-      // башня: доворачиваем локально к точке прицела, снапшот только поправляет явные расхождения
-      const ts = t.ts || {};
-      const turRate = ((ts.rot || 90) * Math.PI / 180);
-      if (t.input && t.input.turretTo != null) {
-        t.turretYaw = lerpAngle(t.turretYaw || 0, t.input.turretTo, Math.min(1, dt * Math.max(2, turRate)));
-      } else if (Math.abs(lerpAngle(t.turretYaw || 0, s[7], 1)) > 0.35) {
-        t.turretYaw = s[7];
+      Object.assign(t.input, saved);
+      this.correction.copy(oldPos).sub(t.curPos); if (this.correction.length() > 4) this.correction.set(0, 0, 0);
+    }
+    if (force || newSpawn || t.isPlayer) { t.root.position.copy(t.curPos); t.root.quaternion.copy(t.curQuat); t.turretPivot.rotation.y = t.turretYaw; }
+    t.netSpawnTime = s.spawnTime;
+  }
+  applyWorld(s) {
+    const b = this.b, previous = b.state, round = b.roundNo;
+    b.time = s.time; b.roundStart = s.roundStart; b.roundNo = s.roundNo; b.restartAt = s.restartAt; b.netTimeLeft = s.timeLeft;
+    b.state = s.state; b.score = { ...s.score }; b.paused = s.paused;
+    if (previous !== 'end' && s.state === 'end') { const res = b.results(); res.me = res.rows.find(r => r.isPlayer); res.win = b.teamMode ? res.winner === b.player.team : res.winner === b.player; b.emit('end', res); }
+    if (round !== s.roundNo) b.emit('restart'); b.emit('pause', s.paused);
+    for (const t of b.tanks) t.flag = null;
+    for (const fs of s.flags || []) {
+      const f = b.flags?.f[fs.team]; if (!f) continue; f.state = fs.state; assignVec(f.pos, fs.p); f.carrier = this.find(fs.carrier) || null;
+      f.mesh.position.copy(f.pos); if (f.carrier) f.carrier.flag = f;
+    }
+    this.syncObjects(s.bonuses || [], this.boxes, data => {
+      const x = b.bonuses.addAt(data.type, vec(data.p)); x.netId = data.id; return x;
+    }, (x, data) => { assignVec(x.pos, data.p); x.group.position.copy(x.pos); }, x => { b.scene.remove(x.group); b.bonuses.boxes = b.bonuses.boxes.filter(v => v !== x); });
+    this.syncObjects(s.mines || [], this.mines, data => {
+      const g = new THREE.Group(), mesh = new THREE.Mesh(b.bonuses.mineGeo, b.bonuses.mineMat); mesh.position.y = 0.07; g.add(mesh);
+      const lamp = new THREE.Mesh(b.bonuses.lampGeo, new THREE.MeshBasicMaterial({ color: data.team === 'blue' ? 0x3388ff : 0xff3322 })); lamp.position.y = 0.17; g.add(lamp); b.scene.add(g);
+      return { group: g, lamp };
+    }, (m, data) => { assignVec(m.group.position, data.p); m.group.quaternion.fromArray(data.q); }, m => { b.scene.remove(m.group); m.lamp.material.dispose(); });
+    this.syncObjects(s.projectiles || [], this.projectiles, data => {
+      const pos = vec(data.p), sprite = b.fx.spawn('fx/' + data.weapon + '/m' + data.mod + '/shot.png', { pos, size: 1, life: 99, fade: false, frame: 0 });
+      return { sprite, pos };
+    }, (p, data) => { p.pos.fromArray(data.p); p.sprite?.pos.copy(p.pos); p.dir = vec(data.d); p.speed = data.speed; p.age = 0; }, p => { if (p.sprite) p.sprite.life = p.sprite.t; });
+  }
+  syncObjects(list, map, create, update, remove) {
+    const ids = new Set(list.map(x => x.id)); for (const [id, x] of map) if (!ids.has(id)) { remove(x); map.delete(id); }
+    for (const data of list) { let x = map.get(data.id); if (!x) { x = create(data); map.set(data.id, x); } update(x, data); }
+  }
+  clientFrame(dt) {
+    const b = this.b, t = b.player; this.commitReplacements();
+    this.acc += Math.min(dt, 0.1); let count = 0;
+    while (this.acc >= STEP && count++ < 6) {
+      this.sendAcc += STEP;
+      if (this.sendAcc >= 1 / INPUT_HZ) { this.sendAcc %= 1 / INPUT_HZ; this.session.sendInput(t.input); this.ownSeq = this.session.seq; }
+      if (t.alive && b.state === 'play' && !b.paused && this.latest) {
+        this.history.add(this.ownSeq, t.input, STEP); t.physicsStep(STEP); b.physics.step(STEP); t.postStep();
       }
-      if (t.turretPivot) t.turretPivot.rotation.y = t.turretYaw;
-      t.gunPitch = (t.gunPitch || 0) + ((s[8] || 0) - (t.gunPitch || 0)) * Math.min(1, dt * 10);
-      t.hp = s[9]; t.maxHp = s[10] || t.maxHp;
-      const alive = !!s[11];
-      if (t.alive !== alive) { t.alive = alive; t.setBurnt(!alive); if (!alive) t.predPos = null; }
-      t.ghost = s[12] ? 1 : 0;
-    },    event(e) {
-      if (!e) return;
-      if (e.k === 'imp') {
-        tn.set(e.n[0], e.n[1], e.n[2]);
-        battle.impact(new THREE.Vector3(e.p[0], e.p[1], e.p[2]), tn, e.w, { fxMod: e.m | 0 });
-      } else if (e.k === 'shot') {
-        const p = new THREE.Vector3(e.p[0], e.p[1], e.p[2]);
-        if (battle.fx && battle.fx.spawn) battle.fx.spawn('proc:smoke', { pos: p, vel: new THREE.Vector3(0, 0.6, 0), size: 0.8, grow: 2.2, life: 0.35, color: [0.9, 0.85, 0.7], alpha: 0.5 });
-        if (battle.emit) battle.emit('remoteShot', e.w);
-      } else if (e.k === 'kill') {
-        const v = battle.tanks[e.v], killer = battle.tanks[e.n];
-        if (v) battle.feed({ who: killer || v, text: killer && killer !== v ? 'уничтожил' : 'самоуничтожился', target: killer && killer !== v ? v : null, kind: 'kill', weapon: e.w });
-      } else if (e.k === 'joined') {
-        battle.emit('netNeedResync');
-      } else if (e.k === 'loadout') {
-        rebuildQueue.push({ id: e.id, lo: e.lo });
+      this.acc -= STEP;
+    }
+    this.correction.multiplyScalar(Math.exp(-dt * 14)); t.root.position.copy(t.curPos).add(this.correction); t.root.quaternion.copy(t.curQuat); t.turretPivot.rotation.y = t.turretYaw;
+    const pair = this.buffer.pair(performance.now());
+    if (pair) {
+      const states = new Map(pair.a.tanks.map(s => [s.id, s]));
+      for (const s of pair.b.tanks) {
+        const remote = this.find(s.id); if (!remote || remote.isPlayer) continue; const a = states.get(s.id) || s;
+        const jump = a.spawnTime !== s.spawnTime || vec(a.p).distanceToSquared(vec(s.p)) > 64;
+        const alpha = jump ? 1 : pair.alpha; remote.root.position.lerpVectors(vec(a.p), vec(s.p), alpha);
+        remote.root.quaternion.slerpQuaternions(new THREE.Quaternion().fromArray(a.q), new THREE.Quaternion().fromArray(s.q), alpha);
+        let angle = Math.atan2(Math.sin(s.ty - a.ty), Math.cos(s.ty - a.ty)); remote.turretYaw = a.ty + angle * alpha;
+        remote.turretPivot.rotation.y = remote.turretYaw; remote.gunPitch = a.gp + (s.gp - a.gp) * alpha;
       }
-    },
-  };
-  session.clientTick = (b, dt) => api.apply(session.snap, dt);
-  session.clientEvent = (e) => api.event(e);
-  return api;
+    }
+    for (const other of b.tanks) {
+      const w = other.weapon; if (w) w.frame(dt);
+      const loopKey = ({ firebird: 'flame', freeze: 'frost', isida: 'isida' })[other.loadout.turret];
+      if (loopKey && w.active && other.alive) {
+        if (!this.streamSounds.has(other)) { const snd = audio.loop(loopKey, { pos: other.curPos, vol: 0.5 }); if (snd) this.streamSounds.set(other, snd); }
+        this.streamSounds.get(other)?.setPos(other.curPos);
+      } else if (this.streamSounds.has(other)) { this.streamSounds.get(other).stop(); this.streamSounds.delete(other); }
+      if (other.kick > 0) { other.kick = Math.max(0, other.kick - dt * 6); other.turretMesh.position.z = other.kick * other.kick * 0.14; }
+    }
+    for (const p of this.projectiles.values()) { p.age += dt; if (p.sprite && p.age < 0.12) p.sprite.pos.addScaledVector(p.dir, p.speed * dt); }
+    if (b.flags) for (const f of Object.values(b.flags.f)) if (f.carrier) {
+      const mount = f.carrier.turretPart.flagMount.clone(); f.carrier.turretPivot.localToWorld(mount); f.mesh.position.copy(mount);
+    }
+    b.updateAudio(dt);
+  }
+  effect(e) {
+    if (!e || this.disposed) return; const b = this.b, t = this.find(e.id), src = this.find(e.src);
+    if (e.kind === 'impact') { b.impact(vec(e.p), vec(e.n), e.weapon, { fxMod: e.mod }); return; }
+    if (e.kind === 'shot') {
+      const p = vec(e.p), d = vec(e.d); if (t) t.kick = 1;
+      b.fx.muzzleSmoke(p, d, 1); b.fx.flash(p, 0xffc070, 18, 0.1, 10);
+      b.fx.spawn('proc:glow', { pos: p, size: 1.5, life: 0.1, color: [2, 1.5, 0.8] });
+      if (e.weapon === 'railgun' || e.weapon === 'shaft') b.fx.spawn('proc:beam', { pos: p, axis: vec(e.end).sub(p), size: 0.3, life: 0.45, color: [0.7, 1, 2] });
+      audio.play(({ railgun: 'railShot', shaft: 'shaftShot' })[e.weapon] || e.weapon, { pos: p, vol: 0.8 }); return;
+    }
+    if (e.kind === 'damage' && t) { b.emit('damage', t, e.d, src, e.wid, { dot: e.dot, point: e.p ? vec(e.p) : null }); return; }
+    if (e.kind === 'kill' && t) { b.fx.bigExplosion(t.centerWorld(new THREE.Vector3())); audio.play('tankBoom', { pos: t.curPos, vol: 1 }); b.feed({ who: src || t, target: src && src !== t ? t : null, kind: src && src !== t ? 'kill' : 'self', weapon: e.wid, text: 'самоуничтожился' }); b.emit('kill', t, src, e.wid); if (t.isPlayer) b.emit('death', t, src); }
+    if (e.kind === 'flag') { b.feed({ who: t, text: ({ take: 'взял флаг', lose: 'потерял флаг', return: 'вернул флаг', capture: 'захватил флаг' })[e.action] }); audio.play(({ take: 'flagTake', lose: 'flagLost', return: 'flagReturn', capture: 'flagCapture' })[e.action], { ui: true, vol: 0.8 }); }
+    if (e.kind === 'pickup' && t?.isPlayer) audio.play('pickup', { ui: true, vol: 0.8 });
+  }
+  dispose() {
+    if (this.disposed) return; this.disposed = true; for (const off of this.off) off(); this.off = [];
+    for (const sound of this.streamSounds.values()) sound.stop(); this.streamSounds.clear();
+    for (const mine of this.mines.values()) { this.b.scene.remove(mine.group); mine.lamp.material.dispose(); } this.mines.clear();
+    if (this.host) { this.session.onRequest = null; this.session.onEnterPlayer = null; }
+    this.b.netSync = null;
+  }
 }

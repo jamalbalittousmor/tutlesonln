@@ -23,6 +23,7 @@ import { input } from '../core/input.js';
 import { settings } from '../core/settings.js';
 import { tuneScene } from '../gfx/texquality.js';
 import { Outlines } from '../gfx/outline.js';
+import { tunedStats, emptyInput } from '../net/protocol.js';
 
 const STEP = 1 / 60;
 // WoT-style control: the gun elevates/depresses towards the reticle within these limits (rad)
@@ -110,7 +111,9 @@ export class Battle extends Emitter {
     this.cfg = { ...DEFAULT_CFG, ...cfg };
     this.mode = this.cfg.mode;
     this.teamMode = this.mode !== 'DM';
-    this.stats = tuneStats({ hull: S.hull, turret: S.turret }, (this.cfg.net && this.cfg.net.lobby && this.cfg.net.lobby.tuning) || cfg.tuning);
+    const rules = this.cfg.net?.lobby;
+    this.stats = rules ? { hull: (id, mod) => tunedStats(S.hull(id, mod), 'hull', id, mod, rules),
+      turret: (id, mod) => tunedStats(S.turret(id, mod), 'turret', S.turretKey(id), mod, rules) } : tuneStats({ hull: S.hull, turret: S.turret }, cfg.tuning);
     this.time = 0; this.roundStart = 0; this.state = 'loading'; this.paused = false;
     this.tanks = []; this.bots = []; this.player = null;    this.score = { red: 0, blue: 0 };
     this.acc = 0; this.frameNo = 0;
@@ -120,7 +123,7 @@ export class Battle extends Emitter {
     this.disposed = false;
     this.roundNo = 1;
     // ---- сеть: client = мир не считаем, только применяем снапшоты; host = считаем и рассылаем
-    this.netClient = false;
+    this.netClient = !!cfg.net?.isClient;
     this.netSession = null;
     this.netTimeLeft = null;
     this.nextNetId = 0;
@@ -138,7 +141,8 @@ export class Battle extends Emitter {
     const op0 = onProgress; onProgress = (p, label) => { if (label && label !== lastL) { const n = performance.now(); if (lastL) lm[lastL] = Math.round((lm[lastL] || 0) + n - lastT); lastL = label; lastT = n; } op0(p, label); };
     await applyPhysicsTuning();
     const man = getManifest();
-    const meta = man.maps.find(m => m.id === this.cfg.mapId) || man.maps.find(m => m.ok);
+    const meta = man.maps.find(m => m.id === this.cfg.mapId && m.ok) || (!this.cfg.net && man.maps.find(m => m.ok));
+    if (!meta) throw new Error('Карта недоступна: ' + this.cfg.mapId);
     this.meta = meta; this.man = man;
     this.theme = themeOf(meta, this.cfg);
     if (!this.cfg.name) this.cfg.name = meta.name + ' ' + this.mode;
@@ -299,13 +303,14 @@ export class Battle extends Emitter {
       for (const p of netcfg.players) {
         const t = new Tank(this, { name: p.name, loadout: p.loadout, team: p.team || null, isPlayer: p.peerId === netcfg.myPeerId });
         t.netPeer = p.peerId;
-        t.netId = this.nextNetId++;
+        t.netId = p.netId || p.peerId;
+        t.rankIdx = p.rank | 0;
         if (t.isPlayer) { this.player = t; t.rankIdx = p.rank | 0; }
         list.push(t);
       }
       for (const b of (netcfg.bots || [])) {
         const t = new Tank(this, { name: b.name, loadout: b.loadout, team: b.team || null });
-        t.netId = this.nextNetId++;
+        t.netId = b.netId;
         list.push(t);
       }
       await Promise.all(list.map(async (t) => {
@@ -316,6 +321,7 @@ export class Battle extends Emitter {
         onProgress(++done / list.length);
       }));
       this.tanks = list;
+      if (!list.some(t => t.isPlayer)) throw new Error('В составе боя отсутствует ваш танк');
       // ботов-контроллеров держит только хост: клиент мира не считает
       if (!this.netClient) for (const t of list) if (!t.isPlayer && !t.netPeer) { t.bot = new Bot(this, t, cfg.botLevel); this.bots.push(t.bot); }
       this.assignRoles();
@@ -408,6 +414,7 @@ export class Battle extends Emitter {
   }
 
   respawn(t, initial = false) {
+    if (!initial && this.netSync && (t.netRebuilding || this.netSync.prepareRebuild(t))) return;
     const s = this.pickSpawn(t);
     t.spawn(s.pos, s.yaw);
     if (!initial) t.ghost = 3.0;
@@ -439,8 +446,10 @@ export class Battle extends Emitter {
     if (target.effects.da > 0) d *= 0.5;
     const prot = S.paintProtection(target.paintName, weaponId);
     if (prot) d *= 1 - prot;
-    if (target.isPlayer && (this.cfg.netGod || settings.get('dGod'))) d = 0;
-    else if (attacker && attacker.isPlayer && !self && (this.cfg.netOneShot || settings.get('dOneShot'))) d = Math.max(d, target.hp + 1);
+    if (this.netClient) return 0;
+    const rules = this.cfg.net?.lobby;
+    if (rules ? target.netPeer && rules.god : target.isPlayer && settings.get('dGod')) d = 0;
+    else if (!self && (rules ? attacker?.netPeer && rules.oneShot : attacker?.isPlayer && settings.get('dOneShot'))) d = Math.max(d, target.hp + 1);
     if (!(d > 0)) return 0;
     target.hp -= d; target.lastDamageTime = this.time;
     if (attacker && !self) { target.lastHitBy = attacker; target.lastHitTime = this.time; attacker.stats.damage += d; }
@@ -486,6 +495,7 @@ export class Battle extends Emitter {
     }
   }
   impact(point, normal, kind, weapon) {
+    if (this.netSync?.host) this.emit('netEffect', { kind: 'impact', p: point.toArray(), n: normal.toArray(), weapon: kind, mod: weapon?.fxMod || 0 });
     const fx = this.fx, mod = weapon ? weapon.fxMod : 0;
     const p = point.clone().addScaledVector(normal, 0.3);
     if (kind === 'smoky') {
@@ -602,8 +612,8 @@ export class Battle extends Emitter {
   centerMessage(text, color = '#d8f06a', dur = 3) { this.emit('center', { text, color, dur }); }
   botChat(t, text) { if (settings.get('pBotChat')) this.emit('chat', { who: t, text, team: false }); }
   say(text, team) {
+    if (this.netSession) { this.netSession.chat(text, team); return; }
     this.emit('chat', { who: this.player, text, team: !!team });
-    if (this.netSession && this.netSession.role) this.netSession.chat(text, team);
     // bots sometimes answer
     if (settings.get('pBotChat') && Math.random() < 0.35 && this.bots.length) {
       const b = pick(this.bots); setTimeout(() => !this.disposed && this.botChat(b.t, pick([')', '+', 'ага', 'го', 'ок', 'лол', 'ну давай', 'не мешай', '++'])), rand(1200, 3500));
@@ -666,7 +676,6 @@ export class Battle extends Emitter {
     this.readPlayerInput(dt);
     // сеть: клиент не симулирует мир, он его рисует по снапшотам; хост считает и рассылает
     if (this.netClient) { this.netClientFrame(dt); return; }
-    if (this.netSession && this.netSession.hostTick) this.netSession.hostTick(this, dt);
     this.acc += dt;
     let n = 0;
     while (this.acc >= STEP && n < 6) { this.step(STEP); this.acc -= STEP; n++; }
@@ -689,6 +698,7 @@ export class Battle extends Emitter {
     this.outlines.update(dt);
     if (this.skyBox) this.skyBox.follow(this.cam);
     this.updateAudio(dt);
+    if (this.netSync) this.netSync.afterFrame(dt);
     if (this.state === 'play') {
       const tl = this.timeLeft; if (tl !== null && tl <= 0) this.endRound('time');
     } else if (this.state === 'end' && this.time >= this.restartAt) this.restartRound();
@@ -697,22 +707,22 @@ export class Battle extends Emitter {
 
   // клиент сети: свой мир не считаем — рисуем последний снапшот, держим камеру и отправляем инпут
   netClientFrame(dt) {
-    const s = this.netSession;
-    if (s && s.clientTick) s.clientTick(this, dt);
+    this.netSync?.clientFrame(dt);
     this.fx.update(dt);
     if (this.skyBox) this.skyBox.follow(this.cam);
     this.updateCamera(dt);
     this.updateAim();
     this.outlines.update(dt);
-    if (s) s.pumpClientInput(this.player, dt * 1000);
   }
 
   step(h) {
+    this.netSync?.beforeStep();
+    this.netTick = (this.netTick || 0) + 1;
     this.time += h;    const playing = this.state === 'play';
     if (playing) for (const b of this.bots) if (b.t.alive) b.step(h);
     for (const t of this.tanks) if (t.body) t.physicsStep(h);
     for (const t of this.tanks) if (t.weapon) t.weapon.step(h, playing && t.alive && !!t.input.fire);
-    if (this.cfg.netNoReload && this.state === 'play') { for (const t of this.tanks) if (t.weapon && t.alive) t.weapon.noReload(); }
+    if (this.cfg.net) { if (this.cfg.net.lobby.noReload && this.state === 'play') for (const t of this.tanks) if (t.netPeer && t.weapon && t.alive) t.weapon.noReload(); }
     else if (this.player && this.player.weapon && settings.get('dNoReload')) this.player.weapon.noReload();
     this.projectiles.step(h);
     this.physics.step(h);
@@ -756,17 +766,21 @@ export class Battle extends Emitter {
     if (input.hit('bigger')) this.app.setViewport(Math.min(1, settings.get('viewport') + 0.1));
     if (input.hit('smaller')) this.app.setViewport(Math.max(0.4, settings.get('viewport') - 0.1));
     if (this.paused || this.state !== 'play') return;
-    if (input.hit('selfDestruct')) this.selfDestruct(t);
+    if (input.hit('selfDestruct')) { if (this.netSession) this.netSession.request('selfDestruct'); else this.selfDestruct(t); }
     if (t.alive) {
       const ids = ['medkit', 'da', 'dd', 'nitro', 'mine'];
-      for (let i = 0; i < 5; i++) if (input.hit('sup' + (i + 1))) { if (!this.bonuses.useSupply(t, ids[i])) audio.play('dry', { ui: true, vol: 0.4 }); }
-      if (input.hit('dropFlag') && this.flags) this.flags.dropBy(t);
+      for (let i = 0; i < 5; i++) if (input.hit('sup' + (i + 1))) {
+        if (this.netSession) this.netSession.request('supply', ids[i]);
+        else if (!this.bonuses.useSupply(t, ids[i])) audio.play('dry', { ui: true, vol: 0.4 });
+      }
+      if (input.hit('dropFlag') && this.flags) { if (this.netSession) this.netSession.request('dropFlag'); else this.flags.dropBy(t); }
     }
     const cu = input.is('camUp'), cd = input.is('camDown');
     if (cu || cd) { if (this.tcam.mouseStyle) this.tcam.oPitch = clamp(this.tcam.oPitch - (cu ? 1 : -1) * dt * 0.9, -1.2, 0.5); else this.tcam.changeHeight((cu ? 1 : -1) * dt * 1.1); }
     if (input.mouse.wheel && !this.tcam.mouseStyle) this.tcam.changeHeight(-input.mouse.wheel * 0.06);
   }
   setPaused(p) {
+    if (this.cfg.net) return; // a local menu cannot pause the shared world
     this.paused = p;
     if (p) { for (const t of this.tanks) t.input.fire = false; }
     this.emit('pause', p);
@@ -774,6 +788,7 @@ export class Battle extends Emitter {
 
   readPlayerInput(dt) {
     const t = this.player, inp = t.input, tc = this.tcam;
+    inp.manualAim = tc.mouseStyle; inp.autoAim = settings.get('pAutoAim') === 'off' ? 'off' : 'orig';
     if (!t.alive || this.state !== 'play' || this.chatOpen || tc.mode === 'free') {
       inp.throttle = 0; inp.steer = 0; inp.turret = 0; inp.fire = false; inp.aimPitch = null; inp.turretTo = null; inp.gunPitch = null;
       if (tc.mode === 'free') this.freeCamInput(dt);
@@ -968,6 +983,7 @@ export class Battle extends Emitter {
   }
 
   dispose() {
+    this.netSync?.dispose();
     this.disposed = true;
     for (const e of this.engines.values()) e.stop(); this.engines.clear();
     if (this.turretSnd) { this.turretSnd.stop(); this.turretSnd = null; }

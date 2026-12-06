@@ -1,442 +1,295 @@
-// Лобби и протокол. Всё, что не является чистой передачей байтов, живёт здесь:
-// роли (host/client), состав, права админа, дедупликация ников, heartbeat, snapshot-контракт.
-// Транспорт подключается через ITransport и о технологии ничего не знает.
-import { Emitter } from '../core/util.js';
-import { createTransport, makeCode, normalizeCode } from './transport.js';
-import { profile } from '../core/profile.js';
+// Room lifecycle and authority, independent of the renderer. See multiplayer-v2.md.
+import { Events, VERSION, clone, record, cleanText, validId, DEFAULT_LOBBY, DEFAULT_LOADOUT,
+  cleanLobby, cleanLoadout, allowedLoadout, cleanInput, emptyInput, packet, validPacket, RateLimit } from './protocol.js';
+import { createTransport, makeCode, parseCode } from './transport.js';
+import { HULLS, TURRETS } from '../data/stats.js';
+import { validSnapshot } from './snapshot.js';
+export { DEFAULT_LOBBY } from './protocol.js';
 
-export const PROTO = 1;
-
-export const MSG = {
-  HELLO: 'hello',       // клиент → хост: хочу войти (ник, версия протокола)
-  WELCOME: 'welcome',   // хост → клиент: принят (id, выданный ник, лобби, старт уже идёт?)
-  CARD: 'card',         // каждый → всем: карточка игрока {name, ready, admin, team, loadout}
-  LOBBY: 'lobby',       // хост → всем: настройки лобби
-  START: 'start',       // хост → всем: старт боя + полный cfg
-  INPUT: 'input',       // клиент → хост: кадр управления
-  SNAP: 'snap',         // хост → всем: снапшот мира
-  EVENT: 'evt',         // хост → всем: события (смерть, выстрел) для эффектов и фида
-  REQ: 'req',           // клиент → хост: просьба (сменить технику, готовность)
-  DEC: 'dec',           // хост → всем: решение по просьбе
-  KICK: 'kick',         // хост → клиент: вылет
-  CHAT: 'chat',         // любой → всем
-  PING: 'ping', PONG: 'pong',
-  BYE: 'bye',
-};
-
-// Ограничения размера: одно сообщение действия в trystero — 16 КБ, поэтому снапшот режем квантованием.
-export const LIMIT = { input: 240, card: 800, lobby: 6000, start: 14000, snap: 15000, req: 900, chat: 400 };
-
-export const DEFAULT_LOBBY = {
-  mapId: 'summer_2042',
-  mode: 'TDM',
-  timeLimit: 15,
-  scoreLimit: 0,
-  bots: 3,
-  botLevel: 'easy',
-  botTier: 'mixed',
-  supplies: 'all',
-  ff: false,
-  sky: 'auto',
-  // админские флаги: включать может только хост
-  noReload: false,
-  oneShot: false,
-  god: false,
-  // пул вооружения: пусто = всё разрешено
-  hullsOff: [], turretsOff: [],
-  // множители ТТХ: { hull: {id: {hp:1.5}}, turret: {id: {reload:0.5}} }
-  tuning: { hull: {}, turret: {} },
-  transport: 'trystero-nostr',
-};
-
-const now = () => Date.now();
-
-export class NetSession extends Emitter {
-  constructor() {
-    super();
-    this.role = null;           // 'host' | 'client'
-    this.state = 'idle';        // idle | connecting | lobby | battle
-    this.code = '';
-    this.transport = null;
-    this.me = { peerId: '', name: 'Танкист', ready: false };
-    this.players = new Map();   // peerId → {peerId, name, ready, admin, team, loadout, rtt, lastSeen}
-    this.lobby = { ...DEFAULT_LOBBY };
-    this.started = false;
-    this.cfg = null;            // полный конфиг боя (приходит с START)
-    this.battle = null;
-    this.seq = 0;
-    this.lastInputSent = 0;
-    this.hostLastSeen = 0;
-    this.remoteInputs = new Map(); // peerId → {frame, t, seq, at}
-    this._inputViolations = new Map();
-    this.snap = null;              // последний снапшот (для применения в бою)
-    this.audio = null;
-    this._hb = null;
-    this._snapT = 0;
-    this._inT = 0;
-    this._errors = 0;
+export class NetSession extends Events {
+  constructor({ transportFactory = createTransport, clock = () => performance.now(), timers = true } = {}) {
+    super(); this.factory = transportFactory; this.clock = clock; this.timers = timers;
+    this.maps = []; this.paints = []; this.connectionOptions = {};
+    this.identity = { name: 'Танкист', loadout: { ...DEFAULT_LOADOUT }, rank: 12, manualAim: true, autoAim: 'orig' };
+    this.generation = 0; this.pending = new Map(); this._reset();
   }
-
+  _reset() {
+    this.state = 'idle'; this.role = null; this.selfId = ''; this.hostId = ''; this.code = ''; this.transportKind = 'trystero';
+    this.players = new Map(); this.lobby = clone(DEFAULT_LOBBY); this.match = null; this.transport = null;
+    this.error = ''; this.myRtt = null; this.chatLog = []; this.seq = 0; this.snapshotSeq = 0;
+    this.remoteInputs = new Map(); this.rates = new Map(); this.seen = new Map(); this.banned = new Set();
+    this.localJoined = false; this.entering = false; this.lastHostSeen = 0; this.pings = new Map(); this.summaryAt = 0;
+    this.activeSnapshot = null; this._jobs = new Map();
+    this._matchNo = 0; this._requestNo = 0; this._pingNo = 0; this.admissionNo = 0;
+  }
   get isHost() { return this.role === 'host'; }
-  _setState(s) { if (this.state === s) return; this.state = s; this.emit('state', s); }
-  get myName() { return this.me.name; }
-
-  // ------------------------------------------------------------------ вход
-  async host(name, lobbyPatch = {}) {
-    this.role = 'host';
-    this.me.name = String(name || 'Танкист').slice(0, 20);
-    this.me.loadout = profile.loadout(); this.me.rank = profile.rank;
-    this.code = makeCode(6);
-    this.transport = createTransport(lobbyPatch.transport || DEFAULT_LOBBY.transport);
-    this.lobby = { ...DEFAULT_LOBBY, ...lobbyPatch };
-    this._wire();
-    this._setState('connecting');
+  get hostPeer() { return this.hostId; }
+  get me() { return this.players.get(this.selfId) || { peerId: this.selfId, ...this.identity }; }
+  get started() { return !!this.match; }
+  configure({ maps = this.maps, paints = this.paints } = {}) { this.maps = maps.filter(x => x.ok !== false); this.paints = paints.map(x => typeof x === 'string' ? x : x.id); }
+  setIdentity(value) { this.identity = { ...this.identity, ...value }; }
+  setConnectionOptions(value) { if (this.state === 'idle') this.connectionOptions = clone(value); }
+  _change() { this.emit('change'); }
+  async _connect(kind, code, hosting) {
+    this.leave(); const generation = ++this.generation; this.abort = new AbortController();
+    this.role = hosting ? 'host' : 'client'; this.state = 'connecting'; this.transportKind = kind; this.code = code; this._change();
+    const tr = this.transport = this.factory(kind, this.connectionOptions);
+    this.trOffs = [tr.on('message', (id, m) => { if (generation === this.generation) this._receive(id, m); }),
+      tr.on('peerLeave', id => { if (generation === this.generation) this._peerLeft(id); }),
+      tr.on('peerJoin', id => { if (!hosting && generation === this.generation) this._hello(id); }),
+      tr.on('error', e => { if (generation === this.generation) this.emit('notice', e.message || String(e)); })];
+    let timer;
     try {
-      await Promise.race([
-        this.transport.createRoom(this.code),
-        new Promise((_, rej) => setTimeout(() => rej(new Error('релеи не ответили за 15 с — попробуйте «Локально» или ещё раз')), 15000)),
-      ]);
+      await Promise.race([tr.open({ code, hosting, signal: this.abort.signal }),
+        new Promise((_, reject) => { timer = setTimeout(() => reject(new Error('Подключение не установлено за 20 секунд. Проверьте код и выбранный способ связи.')), 20000); })]);
+      if (generation !== this.generation) throw new Error('Подключение отменено');
+      this.selfId = tr.selfId; this.hostId = hosting ? this.selfId : tr.hostId;
+      this.lastHostSeen = this.clock();
+      if (hosting) {
+        const patch = this._hostPatch || {}; this._hostPatch = null;
+        let l = { ...clone(DEFAULT_LOBBY), ...patch, transport: kind };
+        if (this.maps.length && !this.maps.some(m => m.id === l.mapId)) l.mapId = this.maps[0].id;
+        const map = this.maps.find(m => m.id === l.mapId);
+        if (map && !map.modes.includes(l.mode)) l.mode = map.modes[0];
+        this.lobby = cleanLobby(l, this.maps); this.players.set(this.selfId, this._card(this.selfId, this.identity.name, true));
+        this.state = 'lobby'; this._change();
+      } else {
+        await new Promise((resolve, reject) => {
+          this._welcome = { resolve, reject }; this._hello(this.hostId);
+          this._helloTimer = setInterval(() => this._hello(this.hostId), 1000);
+          this._welcomeTimer = setTimeout(() => reject(new Error('Хост не подтвердил вход. Проверьте код, версию игры и доступность хоста.')), 20000);
+          this.abort.signal.addEventListener('abort', () => reject(new Error('Подключение отменено')), { once: true });
+        });
+      }
+      if (this.timers) this._heartbeat = setInterval(() => this.heartbeat(), 1000);
+      return code;
     } catch (e) {
-      try { this.transport.leave(); } catch (e2) { /* ignore */ }
-      this.transport = null; this.role = null; this._setState('idle');
+      if (generation === this.generation) { this.leave(); this.error = e.message; this._change(); }
       throw e;
+    } finally { clearTimeout(timer); }
+  }
+  host(name, patch = {}) { this.setIdentity({ name: cleanText(name || this.identity.name, 20) }); this._hostPatch = patch; const kind = patch.transport || 'trystero'; return this._connect(kind, makeCode(kind), true); }
+  join(code, name) { const parsed = parseCode(code); this.setIdentity({ name: cleanText(name || this.identity.name, 20) }); return this._connect(parsed.kind, parsed.code, false); }
+  _card(peerId, name, admin = false) { return { peerId, name: cleanText(name, 20) || 'Танкист', admin, team: null,
+    loadout: allowedLoadout(this.identity.loadout, this.lobby, this.paints), rank: this.identity.rank | 0, inGame: false, loaded: false, rtt: null }; }
+  _hello(id) { if (id && this.role === 'client' && this.state === 'connecting') this._send(id, 'hello', { ...this.identity, name: cleanText(this.identity.name, 20) }); }
+  _send(id, type, data = {}, volatile = false) { return !!this.transport?.send(id, packet(type, data), { volatile }); }
+  _all(type, data, volatile = false) { for (const id of this.players.keys()) if (id !== this.selfId) this._send(id, type, data, volatile); }
+  _room() { return { hostId: this.hostId, lobby: this.lobby, players: [...this.players.values()], match: this.match }; }
+  publishRoom() { if (!this.isHost) return; this._all('room', this._room()); this._change(); }
+  _applyRoom(data) {
+    if (!validId(data.hostId) || !Array.isArray(data.players) || data.players.length > 64 || !data.players.every(p => record(p) && validId(p.peerId) && typeof p.name === 'string')) return false;
+    let lobby; try { lobby = cleanLobby(data.lobby, this.maps); } catch { return false; }
+    const previous = this.match?.id;
+    this.lobby = lobby; this.players = new Map(data.players.map(p => [p.peerId, clone(p)])); this.match = data.match ? clone(data.match) : null;
+    if (previous && previous !== this.match?.id) { this.localJoined = false; this.entering = false; this.snapshotSeq = 0; this.activeSnapshot = null; this.emit('matchChanged'); }
+    this._change(); return true;
+  }
+  uniqueName(want) {
+    const base = cleanText(want, 20) || 'Танкист', used = new Set([...this.players.values()].map(p => p.name.toLocaleLowerCase()));
+    if (!used.has(base.toLocaleLowerCase())) return base;
+    for (let n = 1; n < 100; n++) {
+      const suffix = ' (' + n + ')', name = base.slice(0, 20 - suffix.length).trimEnd() + suffix;
+      if (!used.has(name.toLocaleLowerCase())) return name;
     }
-    this.players.set(this.transport.selfId, { peerId: this.transport.selfId, name: this.me.name, ready: true, admin: true, team: null, loadout: this.me.loadout, rank: this.me.rank | 0, lastSeen: now(), rtt: 0 });
-    this.me.peerId = this.transport.selfId;
-    this._startHeartbeat();
-    this._setState('lobby');
-    this.emit('lobby');
-    return this.code;
+    return base.slice(0, 12) + ' (' + Math.floor(Math.random() * 900 + 100) + ')';
   }
-
-  async join(code, name, transportKind) {
-    this.role = 'client';
-    this.me.name = String(name || 'Танкист').slice(0, 20);
-    this.code = normalizeCode(code);
-    this.transport = createTransport(transportKind || this.lobby.transport);
-    this._wire();
-    this._setState('connecting');
-    await this.transport.joinRoom(this.code);
-    // если хост не ответил за 45 с — говорим прямо, а не висим вечно
-    setTimeout(() => { if (this.role === 'client' && this.state === 'connecting') { this.connectError = 'хост не ответил за 45 с'; this.emit('state', 'connecting'); } }, 45000);
-    this.me.peerId = this.transport.selfId;
-    this._startHeartbeat();
-    // стучимся, пока не позовут: хост мог ещё не подняться
-    this._hello();
-    // стучимся, пока не позовут: карточка хоста в списке — ещё не приглашение, поэтому условие — отсутствие WELCOME
-    this._helloRetry = setInterval(() => { if (!this.hostPeer) this._hello(); }, 2000);
-    setTimeout(() => { if (this._helloRetry) { clearInterval(this._helloRetry); this._helloRetry = null; } }, 120000);
-    return this.code;
-  }
-
-  leave() {
-    try { this.transport && this.transport.broadcast({ t: MSG.BYE, v: PROTO }); } catch (e) { /* ignore */ }
-    clearInterval(this._hb); this._hb = null;
-    if (this._helloRetry) { clearInterval(this._helloRetry); this._helloRetry = null; }
-    try { this.transport && this.transport.leave(); } catch (e) { /* ignore */ }
-    this.transport = null;
-    this.players.clear();
-    this.role = null; this.started = false; this.battle = null; this.snap = null;
-    this._setState('idle');
-    this.emit('lobby');
-  }
-
-  _wire() {
-    const tr = this.transport;
-    tr.onMessage((peerId, data) => this._onMessage(peerId, data));
-    tr.onPeerJoin((peerId) => this._onPeerJoin(peerId));
-    tr.onPeerLeave((peerId) => this._onPeerLeave(peerId));
-  }
-
-  _send(peerId, t, payload) {
-    const m = { t, v: PROTO, ...payload };
-    const size = JSON.stringify(m).length;
-    if (size > 15000) { console.warn('[net] сообщение слишком большое, отброшено:', t, size); return; }
-    try { peerId ? this.transport.send(peerId, m) : this.transport.broadcast(m); } catch (e) { /* пир мог отвалиться */ }
-  }
-
-  // ------------------------------------------------------------------ ники
-  // Хост выдаёт уникальные имена: второй «Вася» становится «Вася (1)», третий — «Вася (2)».
-  uniqueName(want, ignorePeer) {
-    const base = String(want || 'Танкист').trim().slice(0, 20) || 'Танкист';
-    const used = new Set([...this.players.values()].filter(p => p.peerId !== ignorePeer).map(p => p.name.toLowerCase()));
-    if (!used.has(base.toLowerCase())) return base;
-    for (let i = 1; i < 100; i++) {
-      const cand = `${base} (${i})`;
-      if (!used.has(cand.toLowerCase())) return cand;
+  _rate(peer, group, rate, burst) { const key = peer + ':' + group; let r = this.rates.get(key); if (!r) this.rates.set(key, r = new RateLimit(rate, burst)); return r.allow(this.clock()); }
+  _receive(peer, m) {
+    if (!validId(peer)) return;
+    if (m?.type === 'hello' && m.v !== VERSION && this.isHost) { this._send(peer, 'kick', { reason: 'Версии игры различаются. Обновите страницу у всех участников.' }); return; }
+    if (!validPacket(m)) return;
+    if (!this._rate(peer, 'all', 90, 140)) return;
+    const { type, data } = m;
+    if (this.isHost) {
+      if (this.banned.has(peer)) return;
+      if (type === 'hello') {
+        if (!this._rate(peer, 'hello', 1, 4)) return;
+        if (!this.players.has(peer)) {
+          if (this.players.size >= 64) { this._send(peer, 'kick', { reason: 'В комнате уже 64 участника' }); return; }
+          const card = this._card(peer, this.uniqueName(data.name));
+          card.loadout = allowedLoadout(data.loadout, this.lobby, this.paints); card.rank = Math.max(0, Math.min(26, data.rank | 0));
+          this.players.set(peer, card);
+        }
+        this.seen.set(peer, this.clock()); this._send(peer, 'welcome', this._room()); this.publishRoom(); return;
+      }
+      if (!this.players.has(peer)) return;
+    } else {
+      if (peer !== (this.hostId || this.transport?.hostId)) return;
+      if (type === 'welcome') {
+        if (this.state !== 'connecting' || !this._applyRoom(data) || !this.players.has(this.selfId)) return;
+        this.hostId = peer; this.state = 'lobby'; clearInterval(this._helloTimer); clearTimeout(this._welcomeTimer);
+        this._welcome?.resolve(); this._welcome = null; this._change();
+      } else if (type === 'room') {
+        if (this.state !== 'lobby' || !this._applyRoom(data)) return;
+      } else if (type === 'kick' || type === 'closed') {
+        const reason = cleanText(data.reason) || 'Комната закрыта'; this._welcome?.reject(new Error(reason));
+        this.leave(); this.error = reason; this.emit('closed', reason); this._change(); return;
+      } else if (!this.players.has(this.selfId)) return;
+      this.lastHostSeen = this.clock();
     }
-    return base + ' (' + Math.floor(Math.random() * 900 + 100) + ')';
+    this.seen.set(peer, this.clock());
+    switch (type) {
+      case 'ping': if (Number.isSafeInteger(data.id)) this._send(peer, 'pong', { id: data.id }); break;
+      case 'pong': {
+        const key = peer + ':' + data.id, at = this.pings.get(key); if (at == null) break;
+        this.pings.delete(key); const rtt = Math.round(this.clock() - at);
+        if (rtt >= 0 && rtt < 12000) { const p = this.players.get(peer); if (p) p.rtt = rtt; if (!this.isHost) this.myRtt = rtt; this._change(); } break;
+      }
+      case 'bye': if (this.isHost) this._peerLeft(peer); break;
+      case 'closed': case 'kick': if (!this.isHost) { const reason = cleanText(data.reason) || 'Комната закрыта'; this.leave(); this.error = reason; this.emit('closed', reason); this._change(); } break;
+      case 'input': {
+        if (!this.isHost || !this.players.get(peer)?.loaded || data.matchId !== this.match?.id || !this._rate(peer, 'input', 40, 12)) break;
+        const frame = cleanInput(data); if (!frame || frame.seq <= (this.remoteInputs.get(peer)?.seq || 0)) break;
+        this.remoteInputs.set(peer, { ...frame, at: this.clock() }); break;
+      }
+      case 'request': {
+        if (!this.isHost || !Number.isSafeInteger(data.id) || !this._rate(peer, 'request', 8, 12)) break;
+        const key = peer + ':' + data.id;
+        if (this._jobs.has(key)) { this._jobs.get(key).then(res => this._send(peer, 'decision', { id: data.id, ...res })); break; }
+        const job = this._action(peer, data.kind, data.payload).catch(e => ({ ok: false, reason: e.message || 'Запрос отклонён' })); this._jobs.set(key, job);
+        if (this._jobs.size > 256) this._jobs.delete(this._jobs.keys().next().value);
+        job.then(res => this._send(peer, 'decision', { id: data.id, ...res })); break;
+      }
+      case 'decision': {
+        if (this.isHost) break; const p = this.pending.get(data.id); if (!p) break;
+        clearTimeout(p.timer); this.pending.delete(data.id); p.resolve(data); break;
+      }
+      case 'snapshot': if (!this.isHost && this.localJoined && data.matchId === this.match?.id && validSnapshot(data) && data.seq > this.snapshotSeq) {
+        this.snapshotSeq = data.seq; this.activeSnapshot = data; this.emit('snapshot', data);
+      } break;
+      case 'event': if (!this.isHost && this.localJoined && data.matchId === this.match?.id) this.emit('event', data.event); break;
+      case 'chat': {
+        if (this.isHost) { if (this._rate(peer, 'chat', 1.5, 4)) this._chat(peer, data.text, data.team === true); }
+        else this._chatReceived(data); break;
+      }
+    }
   }
-
-  // ------------------------------------------------------------------ хост-действия
   setLobby(patch) {
     if (!this.isHost) return false;
-    this.lobby = { ...this.lobby, ...patch };
-    this._send(null, MSG.LOBBY, { lobby: this.lobby });
-    this.emit('lobby');
-    return true;
+    // The current match keeps an immutable copy. New settings apply at the next start.
+    this.lobby = cleanLobby({ ...this.lobby, ...patch }, this.maps);
+    for (const p of this.players.values()) p.loadout = allowedLoadout(p.loadout, this.lobby, this.paints);
+    this.publishRoom(); return true;
   }
-
-  kick(peerId, reason = 'исключён хостом') {
-    if (!this.isHost) return false;
-    this._send(peerId, MSG.KICK, { reason });
-    this.emit('kicked', peerId, reason);
-    setTimeout(() => this._dropPeer(peerId), 120);
-    return true;
+  startMatch() {
+    if (!this.isHost || this.entering) return false;
+    if (this.localJoined) { this.emit('matchChanged'); this.localJoined = false; }
+    for (const p of this.players.values()) { p.inGame = false; p.loaded = false; }
+    const l = cleanLobby(this.lobby, this.maps), bots = [];
+    for (let i = 0; i < l.bots; i++) {
+      const mod = l.botTier === 'mine' ? this.me.loadout.hullMod : l.botTier === 'mixed' ? i % 4 : Number(l.botTier);
+      bots.push({ peerId: null, netId: 'bot:' + i, name: 'Бот ' + (i + 1), team: null, rank: mod * 6,
+        loadout: allowedLoadout({ hull: HULLS[i % HULLS.length], turret: TURRETS[i % TURRETS.length], hullMod: mod, turretMod: mod, paint: 'colormap' }, l, this.paints) });
+    }
+    if (l.mode !== 'DM') for (let i = 0; i < bots.length; i++) bots[i].team = i % 2 ? 'blue' : 'red';
+    this.match = { id: this.code + ':' + (++this._matchNo), running: true, score: { red: 0, blue: 0 }, timeLeft: l.timeLimit ? l.timeLimit * 60 : null,
+      players: [], bots, cfg: { mapId: l.mapId, mode: l.mode, timeLimit: l.timeLimit, scoreLimit: l.scoreLimit, bots: 0,
+        maxPlayers: Math.max(8, this.players.size + bots.length), botLevel: l.botLevel, supplies: l.supplies, ff: l.ff,
+        sky: l.sky === 'auto' ? null : l.sky, theme: l.theme, tod: l.tod, net: { lobby: clone(l) } } };
+    this.remoteInputs.clear(); this.snapshotSeq = 0; this.publishRoom(); return true;
   }
-
-  start(cfg) {
-    if (!this.isHost) return false;
-    const players = [...this.players.values()].map(p => ({
-      peerId: p.peerId, name: p.name, team: p.team, ready: !!p.ready, loadout: p.loadout || profile.loadout(), rank: p.rank | 0,
-    }));
-    this.cfg = { ...cfg, net: { proto: PROTO, host: this.me.peerId, players, bots: Array.isArray(cfg.netBots) ? cfg.netBots : [], lobby: this.lobby } };
-    this.started = true;
-    this._send(null, MSG.START, { cfg: this.cfg });
-    this.emit('start', this.cfg);
-    return true;
+  _teamFor() { const active = [...(this.match?.players || []), ...(this.match?.bots || [])]; return active.filter(p => p.team === 'red').length <= active.filter(p => p.team === 'blue').length ? 'red' : 'blue'; }
+  async _action(peer, kind, payload) {
+    const p = this.players.get(peer); if (!p) return { ok: false, reason: 'Игрок не в комнате' };
+    if (kind === 'enter') {
+      if (!this.match) return { ok: false, reason: 'Хост ещё не начал бой' };
+      if (!p.inGame) {
+        p.inGame = true; p.loaded = false; p.team = this.match.cfg.mode === 'DM' ? null : (p.team || this._teamFor());
+        p.loadout = allowedLoadout(p.loadout, this.match.cfg.net.lobby, this.paints);
+        const card = { ...clone(p), netId: peer };
+        this.match.players.push(card);
+        try { if (peer !== this.selfId) await this.onEnterPlayer?.(card); }
+        catch (e) { p.inGame = false; this.match.players = this.match.players.filter(x => x.peerId !== peer); throw e; }
+      }
+      this.publishRoom(); return { ok: true, match: clone(this.match) };
+    }
+    if (kind === 'exit') {
+      if (p.inGame) { p.inGame = false; p.loaded = false; this.remoteInputs.delete(peer); this.match.players = this.match.players.filter(x => x.peerId !== peer); this.emit('playerLeft', peer); this.publishRoom(); }
+      return { ok: true };
+    }
+    if (kind === 'loaded') { if (payload?.matchId !== this.match?.id || !p.inGame) return { ok: false }; p.loaded = true; this.publishRoom(); return { ok: true }; }
+    if (kind === 'team' && !p.inGame) { p.team = payload === 'red' || payload === 'blue' ? payload : null; this.publishRoom(); return { ok: true }; }
+    if (kind === 'loadout') {
+      const lo = cleanLoadout(payload, p.inGame ? this.match.cfg.net.lobby : this.lobby, this.paints);
+      if (!lo) return { ok: false, reason: 'Эта техника запрещена правилами комнаты' };
+      if (p.inGame) {
+        if (!this.onRequest) return { ok: false, reason: 'Бой ещё загружается' };
+        const res = await this.onRequest(peer, kind, lo); if (!res?.ok) return res || { ok: false };
+      }
+      p.loadout = lo; this.publishRoom(); return { ok: true, reason: p.inGame ? 'Техника изменится при возрождении' : '' };
+    }
+    if (p.inGame && p.loaded && ['supply', 'dropFlag', 'selfDestruct'].includes(kind)) {
+      if (kind === 'supply' && !['medkit', 'da', 'dd', 'nitro', 'mine'].includes(payload)) return { ok: false };
+      return await this.onRequest?.(peer, kind, payload) || { ok: false, reason: 'Бой не готов' };
+    }
+    return { ok: false, reason: 'Действие недоступно' };
   }
-
-  // ------------------------------------------------------------------ клиент-действия
-  setReady(v) { // v1.1: готовность убрана как лишний шаг; оставлено для совместимости
-    return;
-    if (this.isHost) return;
-    this.me.ready = !!v;
-    this._send(null, MSG.CARD, { name: this.me.name, ready: this.me.ready });
-    this.emit('lobby');
+  request(kind, payload = null) {
+    if (this.state !== 'lobby') return Promise.resolve({ ok: false, reason: 'Нет соединения' });
+    if (this.isHost) return this._action(this.selfId, kind, payload).catch(e => ({ ok: false, reason: e.message }));
+    const id = ++this._requestNo || (this._requestNo = 1);
+    return new Promise(resolve => { const timer = setTimeout(() => { this.pending.delete(id); resolve({ ok: false, reason: 'Хост не ответил на запрос' }); }, 15000);
+      this.pending.set(id, { resolve, timer }); this._send(this.hostId, 'request', { id, kind, payload }); });
   }
-
-  request(kind, payload) {
-    if (this.isHost) return;
-    this._send(null, MSG.REQ, { kind, payload });
+  async enterMatch() {
+    if (this.entering || this.localJoined) return;
+    const admission = ++this.admissionNo;
+    this.entering = true; this._change();
+    const res = await this.request('enter');
+    if (admission !== this.admissionNo || this.state !== 'lobby') return;
+    if (!res.ok) { this.entering = false; this.emit('notice', res.reason || 'Не удалось войти'); this._change(); return; }
+    this.match = res.match; this.snapshotSeq = 0; this.activeSnapshot = null;
+    this.localJoined = true; this.emit('enter', clone(res.match));
   }
-
-  chat(text) {
-    const s = String(text || '').slice(0, 200);
-    if (!s) return;
-    this._send(null, MSG.CHAT, { from: this.me.name, text: s });
-    this.emit('chat', { from: this.me.name, text: s, self: true });
+  async markLoaded(id) {
+    if (id !== this.match?.id) return;
+    const admission = this.admissionNo; this.entering = false;
+    const res = await this.request('loaded', { matchId: id });
+    if (admission === this.admissionNo && res.ok) { this.localJoined = true; this._change(); }
   }
-
-  // ------------------------------------------------------------------ приём сообщений
-  _onMessage(peerId, m) {
-    if (!m || typeof m !== 'object') return;
-    if (m.v && m.v !== PROTO) { this.emit('incompatible', peerId, m.v); return; }
-    const p = this.players.get(peerId);
-    if (p) p.lastSeen = now();
-
-    switch (m.t) {
-      case MSG.HELLO: {
-        if (!this.isHost) return;
-        // повторный стук от уже принятого игрока: отвечаем только свежим состоянием, но НЕ заводим
-        // его заново — иначе клиент получает WELCOME со cfg на каждый HELLO и пересоздаёт бой (был баг: 8 стартов подряд)
-        if (this.players.has(peerId)) {
-          this._send(peerId, MSG.CARD, { peerId, name: this.players.get(peerId).name, ready: !!this.players.get(peerId).ready, admin: false });
-          return;
-        }
-        const name = this.uniqueName(m.name, peerId);
-        const card = { peerId, name, ready: false, admin: false, team: null, loadout: m.loadout || null, rank: m.rank | 0, lastSeen: now(), rtt: 0 };
-        this.players.set(peerId, card);
-        this._send(peerId, MSG.WELCOME, {
-          name, host: this.me.name, hostId: this.me.peerId, peerId,
-          lobby: this.lobby,
-          started: this.started,
-          cfg: this.started ? this.cfg : null,
-          players: [...this.players.values()].map(x => ({ peerId: x.peerId, name: x.name, ready: x.ready, admin: x.admin, team: x.team })),
-        });
-        this._send(null, MSG.CARD, { peerId, name, ready: false, admin: false });
-        this.emit('peer', peerId, name);
-        this.emit('lobby');
-        return;
-      }
-      case MSG.WELCOME: {
-        if (this.isHost) return;
-        if (this._helloRetry) { clearInterval(this._helloRetry); this._helloRetry = null; }
-        this.me.name = m.name || this.me.name;
-        this.hostPeer = m.hostId || m.host; // peerId хоста (раньше здесь было имя — ввод гостя терялся)
-        this.hostName = m.host;
-        if (this._helloRetry) { clearInterval(this._helloRetry); this._helloRetry = null; }
-        this.lobby = { ...DEFAULT_LOBBY, ...(m.lobby || {}) };
-        this.players.set(peerId, { peerId, name: m.host, ready: true, admin: true, team: null, lastSeen: now(), rtt: 0 });
-        for (const x of m.players || []) if (!this.players.has(x.peerId)) this.players.set(x.peerId, { ...x, lastSeen: now(), rtt: 0 });
-        this.hostLastSeen = now();
-        this.connectError = null;
-        this._setState('lobby');
-        this.emit('joined', this.me.name);
-        this.emit('lobby');
-        if (m.started && m.cfg && !this.started) { this.cfg = m.cfg; this.started = true; this.emit('start', m.cfg); }
-        return;
-      }
-      case MSG.CARD: {
-        if (!p) { this.players.set(peerId, { peerId, name: m.name, ready: !!m.ready, admin: !!m.admin, team: m.team || null, lastSeen: now(), rtt: 0 }); }
-        else { p.name = m.name || p.name; p.ready = !!m.ready; p.admin = !!m.admin; if (m.team !== undefined) p.team = m.team; }
-        this.emit('lobby');
-        return;
-      }
-      case MSG.LOBBY: {
-        if (this.isHost) return;
-        this.lobby = { ...this.lobby, ...(m.lobby || {}) };
-        this.emit('lobby');
-        return;
-      }
-      case MSG.START: {
-        if (this.isHost || this.started) return; // идемпотентно: второй START не пересоздаёт бой
-        this.cfg = m.cfg; this.started = true;
-        this._setState('battle');
-        this.emit('start', m.cfg);
-        return;
-      }
-      case MSG.INPUT: {
-        if (!this.isHost) return;
-        // Валидация на хосте. Не античит, но отсекает мусор и «турбо-палец»: кадры идут не чаще 40 Гц,
-        // seq строго растёт, числа конечные и в разумных пределах. Нарушения считаем, спам отбрасываем.
-        const f = m.f;
-        const okFrame = Array.isArray(f) && f.length >= 5
-          && Number.isFinite(f[0]) && Number.isFinite(f[1]) && Number.isFinite(f[2]) && Number.isFinite(f[3])
-          && (f[5] == null || Number.isFinite(f[5])) && (f[6] == null || Number.isFinite(f[6]));
-        const rec = this.remoteInputs.get(peerId);
-        const prevSeq = rec ? rec.seq : -1, prevAt = rec ? rec.at : 0;
-        const tNow = now();
-        if (!okFrame || f[0] <= prevSeq || (tNow - prevAt) < 20) {
-          this._inputViolations.set(peerId, (this._inputViolations.get(peerId) || 0) + 1);
-          return;
-        }
-        const clamp1 = (v) => Math.max(-1, Math.min(1, v));
-        this.remoteInputs.set(peerId, {
-          seq: f[0], at: tNow, t: tNow,
-          frame: [f[0], clamp1(f[1]), clamp1(f[2]), clamp1(f[3]), !!f[4],
-            f[5] == null ? null : Math.atan2(Math.sin(f[5]), Math.cos(f[5])),
-            f[6] == null ? null : Math.max(-1.6, Math.min(1.6, f[6])), !!f[7]],
-        });
-        return;
-      }
-      case MSG.SNAP: {
-        if (this.isHost) return;
-        this.hostLastSeen = now();
-        this.snap = m;
-        this.emit('snapshot', m);
-        return;
-      }
-      case MSG.EVENT: {
-        if (this.isHost) return;
-        if (this.clientEvent) this.clientEvent(m.e);
-        this.emit('event', m.e);
-        return;
-      }
-      case MSG.REQ: {
-        if (!this.isHost) return;
-        this.emit('request', peerId, m.kind, m.payload);
-        return;
-      }
-      case MSG.DEC: {
-        if (this.isHost) return;
-        this.emit('decision', m.kind, m.ok, m.reason);
-        return;
-      }
-      case MSG.KICK: {
-        this.emit('kick', m.reason || 'исключён');
-        return;
-      }
-      case MSG.CHAT: {
-        this.emit('chat', { from: m.from, text: m.text });
-        return;
-      }
-      case MSG.PING: { this._send(peerId, MSG.PONG, { t0: m.t0 }); return; }
-      case MSG.PONG: {
-        const rtt = now() - (m.t0 || now());
-        this.myRtt = rtt;
-        if (p) p.rtt = rtt; else if (peerId === this.hostPeer) this.players.set(peerId, { ...(this.players.get(peerId) || { peerId, name: this.hostName || 'хост', admin: true }), rtt });
-        return;
-      }
-      case MSG.BYE: { this._dropPeer(peerId); return; }
-      default: return;
+  exitMatch() { ++this.admissionNo; this.localJoined = false; this.entering = false; this.activeSnapshot = null; return this.request('exit'); }
+  setTeam(team) { return this.request('team', team); }
+  setLoadout(lo) { return this.request('loadout', lo); }
+  kick(peer) { if (!this.isHost || peer === this.selfId) return; this.banned.add(peer); this._send(peer, 'kick', { reason: 'Хост исключил вас из комнаты' }); this._peerLeft(peer); setTimeout(() => this.transport?.closePeer(peer), 100); }
+  _peerLeft(peer) {
+    if (this.isHost) { if (!this.players.has(peer)) return; this.players.delete(peer); this.remoteInputs.delete(peer); this.seen.delete(peer);
+      if (this.match) this.match.players = this.match.players.filter(x => x.peerId !== peer); this.emit('playerLeft', peer); this.publishRoom();
+    } else if (peer === this.hostId && this.state === 'lobby') { const reason = 'Связь с хостом потеряна. Бой остановлен.'; this.leave(); this.error = reason; this.emit('closed', reason); this._change(); }
+  }
+  chat(text, team = false) { if (this.state !== 'lobby') return; if (this.isHost) this._chat(this.selfId, text, team); else this._send(this.hostId, 'chat', { text: cleanText(text), team }); }
+  _chat(peer, text, team) {
+    const from = this.players.get(peer); text = cleanText(text); if (!from || !text) return;
+    const message = { peerId: peer, from: from.name, text, team: !!(team && from.team), teamId: from.team };
+    for (const p of this.players.values()) if (p.peerId !== this.selfId && (!message.team || p.team === from.team)) this._send(p.peerId, 'chat', message);
+    if (!message.team || this.me.team === from.team) this._chatReceived(message);
+  }
+  _chatReceived(m) { if (typeof m.text !== 'string' || typeof m.from !== 'string') return; const c = { peerId: m.peerId, from: cleanText(m.from, 28), text: cleanText(m.text), team: m.team === true }; this.chatLog.push(c); if (this.chatLog.length > 80) this.chatLog.shift(); this.emit('chat', c); }
+  sendInput(input) {
+    if (this.isHost || !this.localJoined) return; const frame = cleanInput({ seq: ++this.seq, input }); if (frame) this._send(this.hostId, 'input', { matchId: this.match.id, ...frame }, true);
+  }
+  inputFor(peer) { const rec = this.remoteInputs.get(peer); return rec && this.clock() - rec.at < 500 ? rec : { seq: rec?.seq || 0, input: emptyInput() }; }
+  sendSnapshot(data) { if (!this.isHost || !this.match) return; this._all('snapshot', { ...data, matchId: this.match.id }, true); }
+  sendEvent(event) { if (this.isHost && this.match) this._all('event', { matchId: this.match.id, event }); }
+  updateSummary(score, timeLeft) { if (!this.isHost || !this.match) return; this.match.score = { ...score }; this.match.timeLeft = timeLeft; if (this.clock() - this.summaryAt > 1500) { this.summaryAt = this.clock(); this.publishRoom(); } }
+  heartbeat() {
+    if (this.state !== 'lobby') return; const now = this.clock();
+    for (const [key, at] of this.pings) if (now - at > 12000) this.pings.delete(key);
+    const ids = this.isHost ? [...this.players.keys()].filter(id => id !== this.selfId) : [this.hostId];
+    for (const id of ids) { const seq = ++this._pingNo || (this._pingNo = 1); this.pings.set(id + ':' + seq, now); this._send(id, 'ping', { id: seq });
+      const last = this.isHost ? this.seen.get(id) ?? now : this.lastHostSeen;
+      if (now - last > 12000) this._peerLeft(id);
     }
   }
-
-  _hello(peerId) { this._send(peerId || null, MSG.HELLO, { name: this.me.name, proto: PROTO, loadout: profile.loadout(), rank: profile.rank }); }
-
-  _onPeerJoin(peerId) {
-    // Хост представляется; клиент сразу стучится именно этому пиру — ждать таймера незачем.
-    if (this.isHost) { this._send(peerId, MSG.CARD, { peerId: this.me.peerId, name: this.me.name, ready: true, admin: true }); return; }
-    if (this.hostPeer) return; // уже вошли — повторный стук не нужен
-    this._hello(peerId);
-  }
-
-  _onPeerLeave(peerId) { this._dropPeer(peerId); }
-
-  _dropPeer(peerId) {
-    const p = this.players.get(peerId);
-    if (!p) return;
-    this.players.delete(peerId);
-    this.remoteInputs.delete(peerId);
-    this.emit('peerLeft', peerId, p.name);
-    this.emit('lobby');
-  }
-
-  // ------------------------------------------------------------------ heartbeat
-  // Не полагаемся на onPeerLeave библиотеки: свой пинг раз в секунду и таймаут 5 с.
-  _startHeartbeat() {
-    this._hb = setInterval(() => {
-      if (this.isHost) this._send(null, MSG.PING, { t0: now() });
-      else if (this.hostPeer) this._send(this.hostPeer, MSG.PING, { t0: now() });
-      const t = now();
-      for (const [peerId, p] of [...this.players]) {
-        if (peerId === this.transport.selfId) continue;
-        if (t - (p.lastSeen || 0) > 5000) this._dropPeer(peerId);
-      }
-      if (!this.isHost && this.hostPeer && t - (this.hostLastSeen || t) > 7000) {
-        // хост молчит: не рвём сразу, но говорим UI честно
-        this.emit('hostLost');
-        this.hostLastSeen = t;
-      }
-    }, 1000);
-  }
-
-  // ------------------------------------------------------------------ бой
-  attachBattle(battle) {
-    this.battle = battle;
-    battle.netSession = this;
-    battle.netClient = !this.isHost;
-    battle.netIds = battle.netIds || new Map();
-    this.emit('battle', battle);
-  }
-
-  // хост: снапшот мира всем клиентам (собирает battleNet)
-  // Повторная выдача конфига конкретному пиру (опоздавший после старта)
-  resendStart(peerId, cfg) { if (cfg) this._send(peerId, MSG.START, { cfg }); }
-  sendSnapshot(snap) { this._send(null, MSG.SNAP, snap); }
-  // хост: событие для эффектов/фида (смерть, старт, конец)
-  sendEvent(e) { this._send(null, MSG.EVENT, { e }); }
-  // клиент: собрать и отправить свой инпут (30 Гц)
-  pumpClientInput(t, dtMs) {
-    const tNow = now();
-    if (tNow - this._inT < 33) return;
-    this._inT = tNow;
-    const i = t.input;
-    this._send(this.hostPeer, MSG.INPUT, {
-      f: [++this.seq, +i.throttle.toFixed(2), +i.steer.toFixed(2), +i.turret.toFixed(2), i.fire ? 1 : 0,
-        i.turretTo == null ? null : +i.turretTo.toFixed(3), i.gunPitch == null ? null : +i.gunPitch.toFixed(3), i.center ? 1 : 0],
-    });
-  }
-
-  // хост: разложить пришедшие инпуты по танкам и потушить замолчавших
-  applyRemoteInputs(battle) {
-    const t = now();
-    for (const [peerId, rec] of this.remoteInputs) {
-      const tank = battle.playerByPeer(peerId);
-      if (!tank) continue;
-      if (t - rec.t > 900) { tank.input.throttle = 0; tank.input.steer = 0; tank.input.turret = 0; tank.input.fire = false; continue; }
-      const f = rec.frame || [];
-      tank.input.throttle = f[1] || 0;
-      tank.input.steer = f[2] || 0;
-      tank.input.turret = f[3] || 0;
-      tank.input.fire = !!f[4];
-      tank.input.turretTo = f[5] == null ? null : f[5];
-      tank.input.gunPitch = f[6] == null ? null : f[6];
-      if (f[7]) tank.input.center = true;
-    }
+  pingOf(peer) { if (peer === this.hostId) return this.isHost ? 0 : this.myRtt; if (peer === this.selfId && !this.isHost) return this.myRtt; return this.players.get(peer)?.rtt ?? null; }
+  inviteUrl(base = globalThis.location?.href || 'https://example.invalid/game/') { const u = new URL(base); u.search = ''; u.hash = ''; u.searchParams.set('room', this.code); return u.href; }
+  leave() {
+    if (this.transport) { if (this.isHost) this._all('closed', { reason: 'Хост закрыл комнату' }); else this._send(this.hostId, 'bye'); }
+    ++this.generation; this.abort?.abort(); clearInterval(this._heartbeat); clearInterval(this._helloTimer); clearTimeout(this._welcomeTimer);
+    this._welcome?.reject(new Error('Подключение отменено')); this._welcome = null;
+    for (const { resolve, timer } of this.pending.values()) { clearTimeout(timer); resolve({ ok: false, reason: 'Соединение закрыто' }); } this.pending.clear();
+    for (const off of this.trOffs || []) off(); this.trOffs = []; this.transport?.leave();
+    this.onRequest = null; this.onEnterPlayer = null; this._reset(); this._change();
   }
 }
-
-// Один экземпляр на вкладку: лобби — это состояние приложения, а не экрана.
 export const net = new NetSession();

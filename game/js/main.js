@@ -16,12 +16,9 @@ import { openSettings } from './ui/settings.js';
 import { Hud } from './ui/hud.js';
 import { NetLobby } from './ui/netlobby.js';
 import { net } from './net/session.js';
-import { installHost, installClient, rebuildTank, addPlayerTank } from './net/battleNet.js';
+import { NetworkController } from './net/controller.js';
 import { openNetGarage } from './ui/netgarage.js';
 import { setUiRoot, anyWindowOpen, closeTopWindow, confirmBox, openName, toast } from './ui/windows.js';
-
-const HULL_POOL = ['wasp', 'hunter', 'titan', 'dictator', 'hornet', 'viking', 'mammoth'];
-const TURRET_POOL = ['smoky', 'firebird', 'twins', 'railgun', 'isida', 'thunder', 'freeze', 'ricochet', 'shaft'];
 
 const TIPS = [
   'Управление мышью (как в World of Tanks): мышь — обзор и наведение, ЛКМ — выстрел, колесо — дистанция камеры.',
@@ -82,6 +79,7 @@ window.__input = input; // отладка: состояние ввода (тес
     this.shell = new Shell(this, this.uiRoot);
     this.play = new PlayScreen(this, this.uiRoot);
     this.hangar = new HangarScreen(this, this.uiRoot);
+    this.network = new NetworkController(this);
     this.netlobby = new NetLobby(this, this.uiRoot);
     const h = el('div'); this.uiRoot.append(h); this.hud = new Hud(this, h);
     this.loading = this.makeLoading(); this.uiRoot.append(this.loading.root);
@@ -90,7 +88,8 @@ window.__input = input; // отладка: состояние ввода (тес
     });
     this.bindGlobal();
     this.setMode('play');
-    if (profile.isNew) openName(this, true);
+    if (new URLSearchParams(location.search).has('room')) this.setMode('net');
+    else if (profile.isNew) openName(this, true);
     requestAnimationFrame((t) => this.loop(t));
   }
 
@@ -163,7 +162,7 @@ window.__input = input; // отладка: состояние ввода (тес
 
   async startBattle(cfg) {
     if (this.loadingBattle) return;
-    if (this.battle) this.leaveBattle(true, false);
+    if (this.battle) this.leaveBattle(true, false, true);
     this.loadingBattle = true;
     const man = this.man; const meta = man.maps.find(m => m.id === cfg.mapId);
     this.loading.show(meta ? meta.name : '', cfg);
@@ -189,145 +188,9 @@ window.__input = input; // отладка: состояние ввода (тес
     this.focusGame();
     audio.play('spawn', { ui: true, vol: 0.6 });
     audio.playMusic('battle'); audio.ambience(true);
+    return b;
   }
-  // Хост: проверить и применить смену техники (себе или клиенту по просьбе).
-  async applyNetLoadout(peerId, lo) {
-    const b = this.battle;
-    if (!b || !net.isHost || !lo) return false;
-    const tank = peerId === net.transport.selfId ? b.player : b.playerByPeer(peerId);
-    if (!tank) return false;
-    const L = net.lobby;
-    if ((L.hullsOff || []).includes(lo.hull) || (L.turretsOff || []).includes(lo.turret)) return false; // пул
-    const clean = {
-      hull: lo.hull, hullMod: Math.max(0, Math.min(3, lo.hullMod | 0)),
-      turret: lo.turret, turretMod: Math.max(0, Math.min(3, lo.turretMod | 0)),
-      paint: lo.paint || tank.loadout.paint, skin: null,
-    };
-    await rebuildTank(b, tank, clean);
-    const p = net.players.get(peerId);
-    if (p) p.loadout = { ...tank.loadout };
-    net.sendEvent({ k: 'loadout', id: tank.netId, lo: tank.loadout });
-    return true;
-  }
-
-  // Хост: игрок вошёл после старта — создать ему танк и выдать конфиг, где он уже есть.
-  async admitLateJoiner(peerId) {
-    const b = this.battle;
-    if (!b || !net.isHost || !net.started) return;
-    if (b.playerByPeer(peerId)) return;
-    const p = net.players.get(peerId);
-    if (!p) return;
-    const tank = await addPlayerTank(b, net, { peerId, name: p.name, team: p.team, loadout: p.loadout });
-    if (net.cfg && net.cfg.net && Array.isArray(net.cfg.net.players)) {
-      net.cfg.net.players.push({ peerId, name: p.name, team: tank.team, ready: true, loadout: tank.loadout, rank: p.rank | 0 });
-      net.resendStart(peerId, net.cfg);
-    }
-  }
-  // ---- сеть: тикер для хоста. В фоновой вкладке requestAnimationFrame задушен, и мир «замирает»,
-  // поэтому хост-симуляцию дополнительно тянет Worker: его таймеры браузер душит намного позже.
-  startNetTicker() {
-    if (this._netTicker) return;
-    try {
-      const src = "let id=null;onmessage=e=>{if(e.data==='start'){if(id)clearInterval(id);id=setInterval(()=>postMessage(1),10)}else if(e.data==='stop'){clearInterval(id);id=null}}";
-      const w = new Worker(URL.createObjectURL(new Blob([src], { type: 'application/javascript' })));
-      w.onmessage = () => this.netHiddenTick();
-      w.postMessage('start');
-      this._netTicker = w;
-      this._netTickerEl = document.createElement('div');
-      this._netTickerEl.id = 'net-host-warn';
-      this._netTickerEl.className = 'hidden';
-      this._netTickerEl.textContent = 'Вы хост: вкладка в фоне — бой идёт медленнее. Вернитесь на неё.';
-      document.body.append(this._netTickerEl);
-      document.addEventListener('visibilitychange', () => this.updateHostBanner());
-      this.updateHostBanner();
-    } catch (e) { console.warn('[net] worker ticker:', e && e.message); }
-  }
-
-  stopNetTicker() {
-    if (this._netTicker) { try { this._netTicker.postMessage('stop'); this._netTicker.terminate(); } catch (e) { /* ignore */ } }
-    this._netTicker = null;
-    if (this._netTickerEl) { this._netTickerEl.remove(); this._netTickerEl = null; }
-  }
-
-  updateHostBanner() {
-    const el2 = this._netTickerEl; if (!el2) return;
-    const on = document.hidden && net.isHost && this.mode === 'battle' && this.battle;
-    el2.classList.toggle('hidden', !on);
-  }
-
-  // один шаг симуляции вне requestAnimationFrame (вызывается воркером)
-  netHiddenTick() {
-    if (!document.hidden) return;
-    if (!net.isHost || !this.battle || this.mode !== 'battle') return;
-    const now = performance.now();
-    const last = this._netTickAt || now;
-    const dt = Math.min(0.1, Math.max(0, (now - last) / 1000));
-    this._netTickAt = now;
-    if (dt <= 0) return;
-    this.updateHostBanner();
-    try { this.battle.frame(dt); input.endFrame(); } catch (e) { console.error(e); }
-  }
-  // ---- сеть: сборка конфига боя из настроек лобби (только хост) и запуск боя у всех
-  startNetBattleFromLobby() {
-    if (!net.isHost) return;
-    const L = net.lobby;
-    const man = this.man;
-    const pTier = 3;
-    const botNames = ['Vovan_2000', 'DeD_MoPo3', 'Snaiper_RU', 'Bratok', 'Sanya_Pro', 'KoT_B_CanoGax', 'Tankist_86', 'Pyro_Max', 'Kolyan', 'Zloy_Ded', 'Dimon4ik', 'Mr_Railgun'];
-    const hulls = HULL_POOL.filter(h => !(L.hullsOff || []).includes(h));
-    const turrets = TURRET_POOL.filter(t => !(L.turretsOff || []).includes(t));
-    const pick = (arr, i) => arr[Math.floor(Math.random() * arr.length)] || arr[0];
-    const bots = [];
-    const nBots = Math.max(0, Math.min(20, L.bots | 0));
-    for (let i = 0; i < nBots; i++) {
-      bots.push({
-        name: botNames[i % botNames.length] + (i >= botNames.length ? '_' + (i + 1) : ''),
-        team: null,
-        loadout: {
-          hull: pick(hulls.length ? hulls : HULL_POOL, i), hullMod: L.botTier === 'low' ? 0 : 3,
-          turret: pick(turrets.length ? turrets : TURRET_POOL, i), turretMod: L.botTier === 'low' ? 0 : 3,
-          paint: 'colormap', skin: null,
-        },
-      });
-    }
-    const cfg = {
-      mapId: L.mapId, mode: L.mode, theme: null,
-      timeLimit: L.timeLimit | 0, scoreLimit: 0, maxPlayers: 16,
-      bots: nBots, botLevel: L.botLevel, botTier: L.botTier === 'any' ? 'mixed' : L.botTier,
-      supplies: L.supplies || 'all', ff: !!L.ff, sky: L.sky || 'auto',
-      netBots: bots,
-      tuning: L.tuning || { hull: {}, turret: {} },
-      netNoReload: !!L.noReload, netOneShot: !!L.oneShot, netGod: !!L.god,
-    };
-    net.start(cfg);
-  }
-
-  // вызывается у всех по сообщению START (хост — сразу после нажатия, клиент — по сети)
-  async startNetBattle(cfg) {
-    // сетевой бой не должен стартовать «под модалкой»: пока окно открыто, ввод выключен (input.enabled=false)
-    // и игрок не может ни ехать, ни стрелять. Закрываем всё, что осталось от меню/первого запуска.
-    for (let i = 0; i < 8 && closeTopWindow(); i++) { /* закрыть все окна */ }
-    document.querySelectorAll('.modal-back').forEach(e => e.remove());
-    const bcfg = { ...cfg };
-    bcfg.net = { ...(bcfg.net || {}), myPeerId: (net.transport && net.transport.selfId) || '' };
-    bcfg.playerLoadout = (bcfg.net && bcfg.net.players ? (bcfg.net.players.find(p => p.peerId === bcfg.net.myPeerId) || {}).loadout : null) || profile.loadout();
-    await this.startBattle(bcfg);
-    const b = this.battle;
-    if (!b) return;
-    if (net.isHost) {
-      installHost(b, net);
-      // просьбы клиентов: смена техники
-      net.on('request', (peerId, kind, payload) => { if (kind === 'loadout') this.applyNetLoadout(peerId, payload); });
-    } else {
-      installClient(b, net);
-    }
-    net.attachBattle(b);
-    this.startNetTicker();
-    // опоздавший: хост догружает танк и выдаёт ему полный конфиг
-    net.on('peer', (peerId) => this.admitLateJoiner(peerId));
-    // чат из сети → в фид боя (своё сообщение уже показано локально из battle.say)
-    net.on('chat', (m) => { if (m && !m.self && this.battle) this.battle.emit('chat', { who: { name: m.from }, text: m.text }); });
-  }
+  startNetBattleFromLobby() { return net.startMatch(); }
   // v9: cosmetic experience — the player's battle score is added to the profile XP; rank-up = sound + message
   bindXp(b) {
     b.on('score', (t, n) => {
@@ -339,14 +202,16 @@ window.__input = input; // отладка: состояние ввода (тес
       b.centerMessage('Новое звание: ' + profile.rankName, '#ffd84a', 4);
     });
   }
-  leaveBattle(skipConfirm, toMenu = true) {
+  leaveBattle(skipConfirm, toMenu = true, internal = false) {
     const b = this.battle; if (!b) return;
     const go = () => {
       this.hud.unbind();
+      const networkBattle = !!b.cfg.net;
       b.dispose(); this.battle = null;
       audio.ambience(false); audio.playMusic('menu');
       input.captureGame = false; input.exitLock(); input.enabled = true;
-      if (toMenu) this.setMode('play');
+      if (networkBattle && !internal) this.network.exit();
+      if (toMenu) this.setMode(networkBattle ? 'net' : 'play');
     };
     if (skipConfirm) go(); else confirmBox('Выход из боя', 'Покинуть бой?', 'Выйти', go);
   }
@@ -407,15 +272,14 @@ window.__input = input; // отладка: состояние ввода (тес
     if (this.manual) { requestAnimationFrame((t) => this.loop(t)); return; }
     try {
       const b = this.battle;
-      if (b && this.mode === 'battle') {
+      if (b && (this.mode === 'battle' || (b.cfg.net && net.isHost))) {
         // windows (menu / results / settings) do not stop the battle — like the online original; P pauses
         // В сетевом бою управление не должно зависеть от остатков окон меню: закрываем их на старте,
         // но страховка нужна — иначе клиент «не едет», хотя бой идёт. Чат по-прежнему глушит ввод.
-        const netBattle = !!(b.netSession && b.netSession.role);
-        input.enabled = !this.hud.chatOpen && (netBattle || !anyWindowOpen());
+        input.enabled = this.mode === 'battle' && !this.hud.chatOpen && !anyWindowOpen();
+        this.network?.frame(now);
         b.frame(dt);
-        this.R.render(b.scene, b.cam);
-        this.hud.update(dt);
+        if (this.mode === 'battle') { this.R.render(b.scene, b.cam); this.hud.update(dt); }
       } else if (this.mode === 'hangar') this.hangar.frame(dt);
     } catch (e) { console.error(e); }
     input.endFrame();

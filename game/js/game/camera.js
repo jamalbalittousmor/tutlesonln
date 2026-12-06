@@ -7,6 +7,8 @@
 import * as THREE from 'three';
 import { clamp, damp, lerp, wrapAngle, DEG } from '../core/util.js';
 import { settings } from '../core/settings.js';
+import { tuning } from '../core/content.js';
+import { CameraMotion } from './cameraMotion.js';
 
 const _v = new THREE.Vector3(), _t = new THREE.Vector3(), _d = new THREE.Vector3(), _q = new THREE.Quaternion();
 const _pos = new THREE.Vector3(), _look = new THREE.Vector3(), _sa = new THREE.Vector3(), _sb = new THREE.Vector3();
@@ -36,13 +38,16 @@ export class TankCamera {
     this.oYaw = 0; this.oPitch = -0.2; this.oDist = settings.get('cCamDist') || 9;
     this.sniper = false; this.zoomI = 0;
     this.focus = new THREE.Vector3(); this.view = new THREE.Vector3(0, 0, -1);
+    this.motion = new CameraMotion(tuning('camera') || undefined); this.focusAim = false; this.focusBlend = 0;
   }
   get mouseStyle() { return settings.get('cMode') === 'mouse'; }
   snap(tank) {
+    this.motion.reset(); this.focusAim = false; this.focusBlend = 0;
     this.yaw = tank.aimYaw(); this.oYaw = this.yaw; this.oPitch = -0.2; this.curDist = this.mouseStyle ? this.oDist : this.dist;
     this.sniper = false; this.update(0, tank, true);
   }
   startSwoop(tank) {
+    this.motion.reset(); this.focusAim = false; this.focusBlend = 0;
     this.mode = 'swoop'; this.swoopT = 0; this.sniper = false;
     this.swoopFrom.copy(this.cam.position);
     this.swoopFromLook.copy(this.lookAt);
@@ -127,6 +132,12 @@ export class TankCamera {
     let fov = this.fovBase;
     if (this.mode === 'free' || this.mode === 'fixed') return this.updateFree(dt);
     if (!tank) return;
+    const focusing = this.focusAim && this.mode === 'follow' && !this.sniper && tank.alive;
+    this.focusBlend = damp(this.focusBlend, focusing ? 1 : 0, this.motion.tuning.focusResponse, dt);
+    const velocity = tank.body?.linvel() || tank.velocity;
+    this.motion.step(dt, { speed: Math.hypot(velocity.x, velocity.z), vertical: velocity.y, maxSpeed: tank.hs.speed,
+      grounded: tank.grounded, active: tank.alive && this.mode === 'follow' && !this.sniper,
+      aim: this.focusBlend, fovStrength: settings.get('cSpeedFov') ?? 1, rideStrength: settings.get('cRideMotion') ?? 0.65 });
     if (this.mode === 'scope') {
       // Shaft: eye just above the muzzle, looking along the scope direction
       const w = tank.weapon;
@@ -146,6 +157,10 @@ export class TankCamera {
     const pos = _pos.set(0, 0, 0), look = _look.set(0, 0, 0);
     if (this.mode === 'dead' && !this.mouseStyle) this.elev = clamp(this.elev + dt * 0.08, 0, 50 * DEG);
     this.targetPose(tank, pos, look, dt, instant);
+    if (this.mode === 'follow' && !this.sniper) {
+      // Move eye and look target together: bumps never steer the aim ray or roll the horizon.
+      pos.y += this.motion.offset; look.y += this.motion.offset;
+    }
     if (this.mode === 'swoop') {
       this.swoopT = Math.min(1, this.swoopT + dt / 1.3);
       const k = this.swoopT; const e = k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
@@ -157,7 +172,7 @@ export class TankCamera {
     }
     if (this.shake > 0) {
       const amp = settings.get('pCamShake') ?? 1;
-      const s = this.shake * 0.25 * amp * (this.sniper ? 0.3 : 1);
+      const s = this.shake * 0.25 * amp * (this.sniper ? 0.3 : 1 - this.focusBlend * 0.8);
       pos.x += (Math.random() - 0.5) * s; pos.y += (Math.random() - 0.5) * s; pos.z += (Math.random() - 0.5) * s;
       this.shake = Math.max(0, this.shake - dt * 2.5);
     }
@@ -165,7 +180,12 @@ export class TankCamera {
     cam.up.copy(UP);
     cam.lookAt(look);
     if (this.mouseStyle && this.sniper && this.mode === 'follow') fov = fov / ZOOMS[this.zoomI];
-    this.zoom = this.fovBase / fov;
+    else {
+      const focusZoom = clamp(settings.get('cFocusZoom') || this.motion.tuning.focusZoom, 1.1, 1.8);
+      const focusedFov = 2 * Math.atan(Math.tan(this.fovBase * DEG / 2) / focusZoom) / DEG;
+      fov = lerp(this.fovBase, focusedFov, this.focusBlend) + this.motion.fov;
+    }
+    this.zoom = Math.tan(this.fovBase * DEG / 2) / Math.tan(cam.fov * DEG / 2);
     if (Math.abs(cam.fov - fov) > 0.01) { cam.fov = lerp(cam.fov, fov, instant ? 1 : 1 - Math.exp(-14 * dt)); cam.updateProjectionMatrix(); }
   }
   // keyboard style height control (Q/E): positive = up

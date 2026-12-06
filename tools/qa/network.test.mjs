@@ -9,6 +9,9 @@ import * as snapshot from '../../game/js/net/snapshot.js';
 import { NetSession, DEFAULT_LOBBY, net } from '../../game/js/net/session.js';
 import { makeCode, parseCode } from '../../game/js/net/transport.js';
 import { HULLS, TURRETS, hull, turret } from '../../game/js/data/stats.js';
+import { ResumeStore, RESUME_MS } from '../../game/js/net/resume.js';
+import { ruleDifferences, RoomPresets } from '../../game/js/net/roomRules.js';
+import { CameraMotion } from '../../game/js/game/cameraMotion.js';
 
 const { Events, packet, emptyInput } = protocol;
 const MAPS = [
@@ -208,8 +211,8 @@ class FakeTransport extends Events {
 
 class Harness {
   constructor() { this.clock = new VirtualClock(); this.network = new FakeNetwork(this.clock); this.sessions = []; }
-  session(name = 'Player') {
-    const s = new NetSession({ transportFactory: this.network.factory, clock: () => this.clock.now, timers: false });
+  session(name = 'Player', storage) {
+    const s = new NetSession({ transportFactory: this.network.factory, clock: () => this.clock.now, timers: false, storage });
     s.configure({ maps: MAPS, paints: PAINTS });
     s.setIdentity({ name, loadout: copy(protocol.DEFAULT_LOADOUT), rank: 12, manualAim: true, autoAim: 'off' });
     this.sessions.push(s); return s;
@@ -228,6 +231,8 @@ class Harness {
     return tr;
   }
   async ready(session) {
+    // The UI offers entry only after the new room summary arrives.
+    await drain();
     await settle(session.enterMatch(), 'enterMatch');
     await settle(session.markLoaded(session.match.id), 'markLoaded');
     assert.equal(session.localJoined, true);
@@ -308,17 +313,18 @@ test('session, protocol and snapshot import without DOM, THREE, profile or rende
 });
 
 test('versioned packets reject malformed, unknown, oversized and non-JSON envelopes', () => {
-  assert.equal(protocol.VERSION, 2);
+   assert.equal(protocol.VERSION, 3);
   assert.equal(protocol.INPUT_HZ, 30); assert.equal(protocol.SNAP_HZ, 15); assert.equal(protocol.STEP, 1 / 60);
   assert.equal(protocol.validPacket(packet('chat', { text: 'hello' })), true);
   const circular = {}; circular.self = circular;
   for (const value of [null, [], {}, { ...packet('chat'), v: 1 }, packet('admin'), packet('__proto__'),
-    { ...packet('chat'), data: [] }, { ...packet('chat'), data: null }, packet('chat', circular),
+    { ...packet('chat'), data: [] }, { ...packet('chat'), data: null }, { ...packet('chat'), type: { toString: null } }, packet('chat', circular),
     packet('chat', { n: 1n }), packet('chat', { text: 'x'.repeat(1801) }), packet('input', { padding: 'x'.repeat(1501) })]) {
     assert.equal(protocol.validPacket(value), false, 'invalid envelope must be discarded');
   }
   assert.equal(protocol.validPacket(packet('chat', { text: 'x'.repeat(1000) })), true);
   assert.equal(protocol.validPacket(packet('chat', { text: 'я'.repeat(1000) })), false, 'limit counts UTF-8 bytes');
+  assert.equal(protocol.cleanText({ toString: null }), '');
 });
 
 test('room codes preserve transport and invitations contain one canonical code', () => {
@@ -878,12 +884,12 @@ sessionTest('snapshots and combat events stay inactive in the lobby and resume a
   const host = await lab.host(), guest = await lab.join(host), snapshots = [], events = [];
   host.startMatch(); await drain();
   guest.on('snapshot', value => snapshots.push(value)); guest.on('event', value => events.push(value));
-  host.sendSnapshot(fullSnapshot(1)); host.sendEvent({ kind: 'kill', id: guest.selfId }); await drain();
+  host.sendSnapshot(fullSnapshot(1)); host.sendEvent({ kind: 'kill', id: guest.selfId, wid: 'self' }); await drain();
   assert.equal(guest.activeSnapshot, null); assert.equal(guest.snapshotSeq, 0);
   assert.deepEqual(snapshots, []); assert.deepEqual(events, []);
-  await lab.ready(guest); host.sendSnapshot(fullSnapshot(2)); host.sendEvent({ kind: 'kill', id: guest.selfId }); await drain();
+  await lab.ready(guest); host.sendSnapshot(fullSnapshot(2)); host.sendEvent({ kind: 'kill', id: guest.selfId, wid: 'self' }); await drain();
   assert.equal(snapshots.length, 1); assert.equal(events.length, 1);
-  await settle(guest.exitMatch()); host.sendSnapshot(fullSnapshot(3)); host.sendEvent({ kind: 'kill', id: guest.selfId }); await drain();
+  await settle(guest.exitMatch()); host.sendSnapshot(fullSnapshot(3)); host.sendEvent({ kind: 'kill', id: guest.selfId, wid: 'self' }); await drain();
   assert.equal(snapshots.length, 1); assert.equal(events.length, 1); assert.equal(guest.activeSnapshot, null);
 });
 
@@ -978,12 +984,12 @@ sessionTest('matching request IDs from different peers never share a result or e
 sessionTest('request floods are bounded while new requests recover after virtual refill', async lab => {
   const host = await lab.host(), guest = await lab.join(host);
   for (let id = 1000; id < 1040; id++) guest.transport.send(host.selfId,
-    packet('request', { id, kind: 'team', payload: 'red' }));
+    packet('request', { id, kind: 'team', payload: 'red', matchId: null }));
   await drain();
   const decisions = () => lab.network.sent.filter(record => record.from === host.selfId && record.message.type === 'decision');
   assert.equal(decisions().length, 12);
   await lab.clock.advance(125);
-  guest.transport.send(host.selfId, packet('request', { id: 1040, kind: 'team', payload: 'blue' })); await drain();
+  guest.transport.send(host.selfId, packet('request', { id: 1040, kind: 'team', payload: 'blue', matchId: null })); await drain();
   assert.equal(decisions().length, 13); assert.equal(host.players.get(guest.selfId).team, 'blue');
 });
 
@@ -1071,7 +1077,7 @@ sessionTest('only a real host kick removes the player, cancels pending work and 
   assert.equal(host.players.has(host.selfId), true); assert.equal(lab.clock.jobs.size, 0);
 });
 
-sessionTest('heartbeat measures RTT only for outstanding pings and host removes silent players after 12 seconds', async lab => {
+sessionTest('heartbeat measures RTT and reserves silent players after 12 seconds, then expires their seat', async lab => {
   const host = await lab.host(), guest = await lab.join(host);
   lab.network.hold = record => record.message.type === 'pong';
   host.heartbeat(); await drain(); await lab.clock.advance(37); lab.network.hold = null; lab.network.releaseHeld(); await drain();
@@ -1080,8 +1086,10 @@ sessionTest('heartbeat measures RTT only for outstanding pings and host removes 
   const lastSeen = lab.clock.now;
   lab.network.drop = record => ['ping', 'pong'].includes(record.message.type);
   await lab.clock.advance(11_999); host.heartbeat(); await drain(); assert.equal(host.players.has(guest.selfId), true);
-  await lab.clock.advance(2); host.heartbeat(); await drain(); assert.equal(host.players.has(guest.selfId), false);
-  assert.ok(lab.clock.now - lastSeen > 12_000); assert.equal(host.remoteInputs.has(guest.selfId), false);
+  const id = guest.selfId;
+  await lab.clock.advance(2); host.heartbeat(); await drain(); assert.equal(host.players.get(id).connected, false);
+  assert.ok(lab.clock.now - lastSeen > 12_000); assert.equal(host.remoteInputs.has(id), false);
+  await lab.clock.advance(RESUME_MS); host.heartbeat(); await drain(); assert.equal(host.players.has(id), false);
 });
 
 sessionTest('client heartbeat timeout stops its match, emits a reason and cancels pending requests', async lab => {
@@ -1098,7 +1106,7 @@ sessionTest('client heartbeat timeout stops its match, emits a reason and cancel
 
 sessionTest('failed asynchronous admission rolls back the roster and can be retried', async lab => {
   const host = await lab.host(), guest = await lab.join(host), events = [], notices = [];
-  host.startMatch(); guest.on('enter', value => events.push(value)); guest.on('notice', text => notices.push(text));
+  host.startMatch(); await drain(); guest.on('enter', value => events.push(value)); guest.on('notice', text => notices.push(text));
   host.onEnterPlayer = async () => { throw new Error('Synthetic build failed'); };
   await settle(guest.enterMatch());
   assert.equal(guest.entering, false); assert.equal(host.players.get(guest.selfId).inGame, false);
@@ -1108,7 +1116,7 @@ sessionTest('failed asynchronous admission rolls back the roster and can be retr
 
 sessionTest('disconnect during pending guest admission cannot leave a ghost entity or enter a departed room', async lab => {
   const host = await lab.host(), guest = await lab.join(host), gate = deferred(), events = [];
-  host.startMatch(); host.onEnterPlayer = () => gate.promise; guest.on('enter', value => events.push(value));
+  host.startMatch(); await drain(); host.onEnterPlayer = () => gate.promise; guest.on('enter', value => events.push(value));
   try {
     const entering = guest.enterMatch(); await drain(); const peer = guest.selfId;
     guest.leave(); await settle(entering); gate.resolve(); await drain();
@@ -1127,7 +1135,7 @@ sessionTest('leave during a pending local host enter cannot resurrect a match or
 
 sessionTest('exit while admission is pending invalidates its eventual enter result', async lab => {
   const host = await lab.host(), guest = await lab.join(host), gate = deferred(), events = [];
-  host.startMatch(); host.onEnterPlayer = () => gate.promise; guest.on('enter', value => events.push(value));
+  host.startMatch(); await drain(); host.onEnterPlayer = () => gate.promise; guest.on('enter', value => events.push(value));
   try {
     const entering = guest.enterMatch(); await drain();
     await settle(guest.exitMatch()); gate.resolve(); await settle(entering);
@@ -1135,4 +1143,151 @@ sessionTest('exit while admission is pending invalidates its eventual enter resu
     assert.equal(host.players.get(guest.selfId).inGame, false); assert.equal(host.match.players.length, 0);
     assert.equal(events.length, 0, 'a cancelled admission must not launch the renderer after exit');
   } finally { gate.resolve(); await drain(); }
+});
+
+class MemoryStorage {
+  constructor() { this.values = new Map(); }
+  getItem(key) { return this.values.get(key) ?? null; }
+  setItem(key, value) { this.values.set(key, String(value)); }
+  removeItem(key) { this.values.delete(key); }
+}
+
+test('tab reload retains connection privacy and server settings without exposing them in invites', () => {
+  const storage = new MemoryStorage(), before = new NetSession({ timers: false, storage });
+  before.setConnectionOptions({ relayOnly: true, peer: { host: 'peer.example.invalid', secure: true },
+    iceServers: [{ urls: 'turn:turn.example.invalid:3478', username: 'test', credential: 'fixture' }] });
+  const after = new NetSession({ timers: false, storage }); after.code = 'N-ABCDEFGH';
+  assert.deepEqual(after.connectionOptions, before.connectionOptions);
+  assert.equal(after.inviteUrl().includes('fixture'), false);
+  assert.equal(JSON.stringify(after._room()).includes('credential'), false);
+  before.leave(); after.leave();
+});
+
+sessionTest('host can leave a battle, retain the room, and move everybody through two maps', async lab => {
+  const host = await lab.host(), guest = await lab.join(host), code = host.code;
+  host.startMatch(); await lab.ready(host); await lab.ready(guest);
+  const first = host.match.id;
+  await settle(host.exitMatch()); await drain();
+  assert.equal(host.code, code); assert.equal(host.state, 'lobby'); assert.equal(host.match.id, first);
+  assert.equal(guest.localJoined, true); assert.equal(host.me.inGame, false);
+  host.setLobby({ mapId: 'arena_dm', mode: 'DM', turretsOff: ['thunder'] });
+  assert.equal(host.match.cfg.mapId, 'summer_2042'); assert.equal(guest.me.loadout.turret, 'thunder');
+  assert.equal(guest.finishMatch(), false); host.finishMatch(); await drain();
+  assert.equal(guest.match, null); assert.equal(guest.localJoined, false); assert.equal(guest.state, 'lobby');
+  assert.equal(host.players.size, 2); assert.equal(host.code, code);
+  host.startMatch(); await lab.ready(host); await lab.ready(guest);
+  assert.notEqual(host.match.id, first); assert.equal(guest.match.cfg.mapId, 'arena_dm');
+  assert.notEqual(guest.me.loadout.turret, 'thunder'); assert.equal(guest.code, code);
+});
+
+sessionTest('tab reload resumes a stable player and existing tank without resetting combat or team', async lab => {
+  const storage = new MemoryStorage(), host = await lab.host(), guest = lab.session('Pilot', storage);
+  await settle(guest.join(host.code, 'Pilot')); await settle(guest.setTeam('blue'));
+  host.startMatch();
+  const tanks = new Map(), gone = []; let builds = 0;
+  host.onEnterPlayer = async card => { builds++; tanks.set(card.peerId, { hp: 37, reload: 2, score: 9, supplyCd: 99 }); };
+  host.on('playerLeft', id => { tanks.delete(id); gone.push(id); });
+  await lab.ready(guest); guest.sendInput({ ...emptyInput(), throttle: 1, fire: true }); await drain();
+  const id = guest.selfId, before = tanks.get(id), token = guest.resumeCredential;
+  assert.ok(token.length === 64); assert.equal(JSON.stringify(host._room()).includes(token), false);
+  const outsider = await lab.join(host, 'Other');
+  assert.equal(JSON.stringify(outsider._room()).includes(token), false);
+  guest.suspend(); await drain();
+  assert.equal(host.players.get(id).connected, false); assert.deepEqual(host.inputFor(id).input, emptyInput());
+  assert.strictEqual(tanks.get(id), before); assert.deepEqual(gone, []);
+  host.setJoinLocked(true);
+  const reloaded = lab.session('Other name', storage); await settle(reloaded.join(host.code)); await drain();
+  assert.equal(reloaded.selfId, id); assert.notEqual(reloaded.transport.selfId, id);
+  assert.equal(reloaded.me.name, 'Pilot'); assert.equal(reloaded.me.team, 'blue');
+  assert.equal(reloaded.localJoined, true); await settle(reloaded.markLoaded(reloaded.match.id));
+  assert.equal(builds, 1); assert.strictEqual(tanks.get(id), before); assert.deepEqual(before, { hp: 37, reload: 2, score: 9, supplyCd: 99 });
+  reloaded.sendInput({ ...emptyInput(), throttle: -1 }); await drain();
+  assert.equal(host.inputFor(id).seq, 1); assert.equal(host.inputFor(id).input.throttle, -1);
+  assert.equal(host.match.players.filter(p => p.peerId === id).length, 1);
+});
+
+sessionTest('resume proof cannot be replaced by a nickname, forged ID or another room host', async lab => {
+  const storage = new MemoryStorage(), host = await lab.host(), guest = lab.session('Pilot', storage);
+  await settle(guest.join(host.code)); const id = guest.selfId, token = guest.resumeCredential;
+  guest.suspend(); await drain();
+  const impostor = await lab.join(host, 'Pilot'); assert.notEqual(impostor.selfId, id);
+  assert.equal(impostor.me.name, 'Pilot (1)');
+  const raw = await lab.raw(host); raw.send(host.selfId, packet('hello', { name: 'Pilot', peerId: id, resumeToken: 'a'.repeat(64) })); await drain();
+  assert.equal(host.players.has(raw.selfId), false); assert.equal(host.players.get(id).connected, false);
+  const otherHost = await lab.host();
+  const poisoned = new ResumeStore(storage).read(); poisoned.code = otherHost.code; new ResumeStore(storage).write(poisoned);
+  const reconnect = lab.session('Pilot', storage); await settle(reconnect.join(otherHost.code));
+  const hello = lab.network.sent.findLast(r => r.from === reconnect.transport.selfId && r.message.type === 'hello');
+  assert.equal(hello.message.data.resumeToken, undefined); assert.equal(JSON.stringify(otherHost._room()).includes(token), false);
+});
+
+sessionTest('expired and kicked resume capabilities are revoked and explicit leave clears tab storage', async lab => {
+  const storage = new MemoryStorage(), host = await lab.host(), guest = lab.session('Pilot', storage);
+  await settle(guest.join(host.code)); const id = guest.selfId; guest.suspend(); await drain();
+  await lab.clock.advance(RESUME_MS); host.heartbeat(); await drain(); assert.equal(host.players.has(id), false);
+  const reload = lab.session('Pilot', storage); await assert.rejects(settle(reload.join(host.code)), /истекло/);
+  assert.equal(new ResumeStore(storage).read(), null);
+  await settle(reload.join(host.code)); const saved = new ResumeStore(storage).read(); host.kick(reload.selfId); await drain();
+  new ResumeStore(storage).write(saved); const kicked = lab.session('Pilot', storage);
+  await assert.rejects(settle(kicked.join(host.code)), /истекло/);
+  await settle(kicked.join(host.code)); kicked.leave(); await drain(); assert.equal(new ResumeStore(storage).read(), null);
+});
+
+sessionTest('room capacity and closed admission are host-owned and do not disconnect members', async lab => {
+  const host = await lab.host({ maxPlayers: 2 }), guest = await lab.join(host);
+  const extra = lab.session(); await assert.rejects(settle(extra.join(host.code)), /свободных мест/);
+  assert.equal(guest.setJoinLocked(false), false); host.setJoinLocked(true); await drain();
+  assert.equal(guest.joinLocked, true); assert.equal(guest.state, 'lobby');
+  guest.leave(); await drain(); await assert.rejects(settle(extra.join(host.code)), /закрыл вход/);
+  host.setJoinLocked(false); await settle(extra.join(host.code)); assert.equal(host.players.size, 2);
+});
+
+sessionTest('requests from an old round cannot affect a replacement battle', async lab => {
+  const host = await lab.host(), guest = await lab.join(host); host.startMatch(); await lab.ready(guest);
+  let calls = 0; host.onRequest = async () => { calls++; return { ok: true }; };
+  lab.network.hold = r => r.message.type === 'request'; const pending = guest.request('supply', 'mine'); await drain();
+  host.finishMatch(); host.startMatch(); await drain(); lab.network.hold = null; lab.network.releaseHeld(); await drain();
+  assert.equal((await settle(pending)).ok, false); assert.equal(calls, 0); assert.equal(guest.localJoined, false);
+});
+
+sessionTest('ending a round during asset admission cancels both sides without resurrecting it', async lab => {
+  const host = await lab.host(), guest = await lab.join(host), gate = deferred(); host.startMatch();
+  await drain(); host.onEnterPlayer = () => gate.promise; const entering = guest.enterMatch(); await drain();
+  host.finishMatch(); await drain(); gate.resolve(); await settle(entering);
+  assert.equal(host.match, null); assert.equal(guest.match, null); assert.equal(guest.entering, false);
+});
+
+sessionTest('malformed host room and effects are rejected before touching client state', async lab => {
+  const host = await lab.host(), guest = await lab.join(host); host.startMatch(); await lab.ready(guest);
+  const before = copy(guest._room()), events = []; guest.on('event', e => events.push(e));
+  for (const mutate of [r => r.players.push(r.players[0]), r => r.match.players[0].loadout = null,
+    r => r.match.cfg.net.lobby.mapId = 'missing', r => r.hostId = guest.selfId, r => r.match.bots = [null]]) {
+    const room = copy(host._room()); mutate(room); host._send(guest.selfId, 'room', room); await drain(); assert.deepEqual(guest._room(), before);
+  }
+  for (const e of [{ kind: 'shot', id: guest.selfId, p: [1, 2] }, { kind: 'impact', p: [1, 2, 3], n: [0, 1, 0], weapon: '../bad', mod: 0 },
+    { kind: 'damage', id: guest.selfId, d: Infinity, wid: 'smoky' }, { kind: 'admin' }]) host.sendEvent(e);
+  await drain(); assert.deepEqual(events, []);
+  host.sendEvent({ kind: 'kill', id: guest.selfId, wid: 'self' }); await drain(); assert.equal(events.length, 1);
+});
+
+test('presets survive storage, validate unavailable maps and describe effective rule differences', () => {
+  const storage = new MemoryStorage(), presets = new RoomPresets(storage, MAPS);
+  const rules = protocol.cleanLobby({ ...copy(DEFAULT_LOBBY), mines: false, turretsOff: ['railgun'], tuning: { hull: { viking: { 3: { hp: 180 } } } } }, MAPS);
+  presets.save('Дуэль', rules); rules.bots = 17;
+  assert.equal(presets.list()[0].rules.bots, 3);
+  const labels = ruleDifferences(presets.list()[0].rules);
+  assert.ok(labels.includes('Без мин')); assert.ok(labels.some(s => s.includes('180') && s.includes('150')));
+  presets.remove('Дуэль'); assert.deepEqual(presets.list(), []);
+  assert.throws(() => presets.save('bad', { ...rules, mapId: 'gone' }));
+});
+
+test('camera has no idle bob, bounds its response, suppresses motion while aiming and settles after bumps', () => {
+  const camera = new CameraMotion();
+  for (let i = 0; i < 120; i++) camera.step(1 / 60, { grounded: 1 });
+  assert.equal(camera.offset, 0); assert.equal(camera.fov, 0);
+  for (let i = 0; i < 120; i++) camera.step(1 / 60, { speed: 10, maxSpeed: 10, vertical: i % 2 ? 2 : -2, grounded: 1 });
+  assert.ok(camera.fov > 4 && camera.fov <= 6.2); assert.ok(Math.abs(camera.offset) <= .065);
+  for (let i = 0; i < 240; i++) camera.step(1 / 60, { speed: 10, grounded: 1, aim: 1 });
+  assert.ok(camera.fov < .001); assert.ok(Math.abs(camera.offset) < .00001);
+  camera.step(1, { speed: 1000, vertical: 1000, grounded: 1 }); assert.equal(camera.fov, 0); assert.equal(camera.offset, 0);
 });

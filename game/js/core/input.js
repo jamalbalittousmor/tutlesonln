@@ -23,6 +23,7 @@ const BIND = {
   debug: ['F3'],
   freeCam: ['F4'],
   zoom: ['ShiftLeft', 'ShiftRight'],
+  controlMode: ['KeyV'],
 };
 const GAME_KEYS = new Set(Object.values(BIND).flat().filter(k => k !== 'Escape' && k !== 'F3'));
 
@@ -41,12 +42,20 @@ class Input {
       for (const fn of this.listeners) fn(e);
     });
     window.addEventListener('keyup', (e) => { this.down.delete(e.code); this.released.add(e.code); });
-    window.addEventListener('blur', () => { this.down.clear(); this.mouse.buttons = 0; });
+    window.addEventListener('blur', () => this.clear());
     window.addEventListener('mousemove', (e) => { if (this.mouse.locked) { this.mouse.dx += e.movementX; this.mouse.dy += e.movementY; } });
-    window.addEventListener('mousedown', (e) => { if (this.mouse.locked) { this.mouse.buttons |= 1 << e.button; e.preventDefault(); } });
-    window.addEventListener('mouseup', (e) => { this.mouse.buttons &= ~(1 << e.button); });
-    window.addEventListener('wheel', (e) => { if (this.mouse.locked) this.mouse.wheel += Math.sign(e.deltaY); }, { passive: true });
-    document.addEventListener('pointerlockchange', () => { this.mouse.locked = !!document.pointerLockElement; if (!this.mouse.locked) this.mouse.buttons = 0; });
+    // MouseEvent.buttons uses left=1, right=2, middle=4 (not 1 << MouseEvent.button).
+    window.addEventListener('mousedown', (e) => { if (this.mouse.locked && this.enabled) { this.mouse.buttons = e.buttons; e.preventDefault(); } });
+    window.addEventListener('mouseup', (e) => { this.mouse.buttons = this.mouse.locked && this.enabled ? e.buttons : 0; });
+    window.addEventListener('wheel', (e) => { if (this.mouse.locked && this.enabled) { this.mouse.wheel += Math.sign(e.deltaY); e.preventDefault(); } }, { passive: false });
+    document.addEventListener('pointerlockchange', () => {
+      const wasLocked = this.mouse.locked, intentional = this.unlockExpected;
+      this.mouse.locked = !!document.pointerLockElement; this.lockPending = false; this.unlockExpected = false;
+      if (this.mouse.locked && (!this.captureGame || !this.enabled)) { this.exitLock(); return; }
+      if (!this.mouse.locked) { this.clear(); if (wasLocked) this.onUnlock?.(intentional); }
+    });
+    document.addEventListener('pointerlockerror', () => { this.lockPending = false; });
+    document.addEventListener('visibilitychange', () => { if (document.hidden) this.clear(); });
   }
   isTyping(e) { const t = e.target; return t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || t.isContentEditable); }
   _press(code) { this.down.add(code); this.pressed.add(code); }
@@ -59,16 +68,19 @@ class Input {
   // (первый вход в бой по горячей клавише, автофокус после респауна): без отлова это необработанный reject
   // и ошибка в консоли у игрока. Поэтому гасим оба, а не только первый.
   requestLock(el) {
-    const plain = () => {
-      try { const p = el.requestPointerLock(); if (p && p.catch) p.catch(() => { /* нет жеста — не страшно */ }); } catch (e) { /* старый браузер кидает синхронно */ }
-    };
+    if (!el?.requestPointerLock || this.mouse.locked || this.lockPending || !this.captureGame || !this.enabled) return;
+    this.lockPending = true; this.clear();
+    const failed = () => { this.lockPending = false; };
     try {
       const p = el.requestPointerLock({ unadjustedMovement: true });
-      if (p && p.catch) p.catch(plain);
-    } catch (e) { plain(); }
+      p?.catch(e => {
+        if (e.name !== 'NotSupportedError' || !this.captureGame || !this.enabled) { failed(); return; }
+        try { el.requestPointerLock()?.catch(failed); } catch { failed(); }
+      });
+    } catch { failed(); }
   }
-  exitLock() { if (document.pointerLockElement) document.exitPointerLock(); }
-  clear() { this.down.clear(); this.pressed.clear(); this.released.clear(); }
+  exitLock() { this.clear(); if (document.pointerLockElement) { this.unlockExpected = true; document.exitPointerLock(); } }
+  clear() { this.down.clear(); this.pressed.clear(); this.released.clear(); this.mouse.buttons = 0; this.mouse.dx = 0; this.mouse.dy = 0; this.mouse.wheel = 0; }
 }
 export const input = new Input();
 export { BIND };

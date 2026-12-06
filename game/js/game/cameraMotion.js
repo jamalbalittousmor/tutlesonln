@@ -1,0 +1,26 @@
+// Numeric camera response, independent of rendering and the input device.
+export const CAMERA_DEFAULTS = Object.freeze({ speedFov: 5, accelFov: 1.2, fovResponse: 3,
+  bumpScale: 0.0025, bumpLimit: 0.065, spring: 14, focusZoom: 1.45, focusResponse: 12 });
+const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+export class CameraMotion {
+  constructor(tuning = CAMERA_DEFAULTS) { this.tuning = { ...CAMERA_DEFAULTS, ...tuning }; this.reset(); }
+  reset() { this.lastSpeed = null; this.lastVertical = null; this.fov = 0; this.offset = 0; this.velocity = 0; }
+  step(dt, { speed = 0, vertical = 0, maxSpeed = 10, grounded = 0, active = true, aim = 0, fovStrength = 1, rideStrength = 1 } = {}) {
+    if (!(dt > 0) || ![speed, vertical, maxSpeed].every(Number.isFinite)) return;
+    if (dt > 0.25) { this.reset(); return; }
+    const t = this.tuning, acceleration = this.lastSpeed == null ? 0 : (speed - this.lastSpeed) / dt;
+    const verticalAcceleration = this.lastVertical == null ? 0 : (vertical - this.lastVertical) / dt;
+    this.lastSpeed = speed; this.lastVertical = vertical;
+    const ratio = clamp(speed / Math.max(4, maxSpeed), 0, 1);
+    const targetFov = active ? (t.speedFov * ratio * ratio + t.accelFov * clamp(acceleration / 6, 0, 1)) * clamp(fovStrength, 0, 1) * (1 - aim) : 0;
+    this.fov += (targetFov - this.fov) * (1 - Math.exp(-t.fovResponse * dt));
+    const moving = speed > 0.5 || vertical < -1;
+    const target = active && moving && grounded > 0 ? -clamp(verticalAcceleration * t.bumpScale, -t.bumpLimit, t.bumpLimit) *
+      clamp(rideStrength, 0, 1) * (1 - aim * 0.85) : 0;
+    // Exact critically damped spring for a constant target over this frame.
+    const delta = this.offset - target, j = this.velocity + t.spring * delta, decay = Math.exp(-t.spring * dt);
+    this.offset = target + (delta + j * dt) * decay;
+    this.velocity = (this.velocity - t.spring * j * dt) * decay;
+    this.offset = clamp(this.offset, -t.bumpLimit, t.bumpLimit);
+  }
+}

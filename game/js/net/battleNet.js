@@ -45,6 +45,10 @@ export class BattleSync {
       session.onRequest = (peer, kind, payload) => this.request(peer, kind, payload);
       session.onEnterPlayer = p => this.addPlayer(p);
       on(session, 'playerLeft', peer => this.remove(peer));
+      on(session, 'playerDisconnected', peer => { const t = battle.playerByPeer(peer); if (t) {
+        Object.assign(t.input, emptyInput()); battle.flags?.dropBy(t); t.netAppliedSeq = 0;
+      } });
+      on(battle, 'end', () => session.updateSummary(battle.score, battle.timeLeft, false));
       on(battle, 'netEffect', event => session.sendEvent(event));
       on(battle, 'damage', (t, d, src, wid, o) => session.sendEvent({ kind: 'damage', id: t.netId, src: src?.netId, d: num(d), wid, dot: !!o.dot, p: o.point ? xyz(o.point) : null }));
       on(battle, 'kill', (v, k, w) => session.sendEvent({ kind: 'kill', id: v.netId, src: k?.netId, wid: w }));
@@ -70,15 +74,18 @@ export class BattleSync {
     const id = p.netId || p.peerId; if (this.find(id)) return;
     if (this.builds.has(id)) return this.builds.get(id);
     const promise = this.build({ ...p, netId: id }).then(t => {
-      if (!t || !this.session.players.get(p.peerId)?.inGame) return;
+      if (!t) return;
+      if (!this.session.players.get(p.peerId)?.inGame) { this.destroy(t); return; }
       // Commit a complete entity between frames, never a half-built tank.
       this.b.tanks.push(t); this.b.scene.add(t.root); this.b.respawn(t, true); this.prepareBody(t);
+      if (t.isPlayer) { this.b.player = t; this.b.tcam.snap(t); this.b.tcam.mode = 'follow'; }
     }).finally(() => this.builds.delete(id)); this.builds.set(id, promise); return promise;
   }
   find(id) { return this.b.tanks.find(t => t.netId === id); }
   remove(peer) {
     const t = this.b.tanks.find(t => t.netPeer === peer); if (!t) return;
     if (this.b.flags) this.b.flags.dropBy(t); this.b.bonuses.removeMinesOf(t); this.destroy(t);
+    if (t.isPlayer) { t.alive = false; Object.assign(t.input, emptyInput()); }
   }
   destroy(t) {
     const b = this.b; if (t.body) b.physics.removeBody(t.body, t.colliders); t.body = null; t.weapon?.dispose();
@@ -108,7 +115,7 @@ export class BattleSync {
   }
   commitReplacements() {
     for (const { old, next } of this.replacements.splice(0)) {
-      if (this.disposed || !this.b.tanks.includes(old)) continue;
+      if (this.disposed || !this.b.tanks.includes(old)) { this.destroy(next); continue; }
       const wasPlayer = old.isPlayer, at = this.b.tanks.indexOf(old), stats = old.stats, bot = old.bot;
       this.destroy(old); next.stats = stats; next.bot = bot; if (bot) bot.t = next;
       this.b.tanks.splice(at, 0, next); this.b.scene.add(next.root);
@@ -126,7 +133,7 @@ export class BattleSync {
   afterFrame(dt) {
     this.commitReplacements(); if (!this.host) return;
     this.snapAcc += dt;
-    if (this.snapAcc >= 1 / SNAP_HZ) { this.snapAcc %= 1 / SNAP_HZ; this.session.sendSnapshot(makeSnapshot(this.b, this.session, ++this.seq)); this.session.updateSummary(this.b.score, this.b.timeLeft); }
+    if (this.snapAcc >= 1 / SNAP_HZ) { this.snapAcc %= 1 / SNAP_HZ; this.session.sendSnapshot(makeSnapshot(this.b, this.session, ++this.seq)); this.session.updateSummary(this.b.score, this.b.timeLeft, this.b.state === 'play'); }
   }
   receive(s) {
     if (!validSnapshot(s) || this.disposed) return;
@@ -140,7 +147,8 @@ export class BattleSync {
       if (!t) {
         if (!this.builds.has(state.id)) {
           const job = this.build(state.card).then(next => {
-            if (!next || !this.latest?.tanks.some(x => x.id === state.id)) return;
+            if (!next) return;
+            if (!this.latest?.tanks.some(x => x.id === state.id)) { this.destroy(next); return; }
             this.b.tanks.push(next); this.b.scene.add(next.root); this.b.respawn(next, true); this.prepareBody(next);
             this.applyTank(next, this.latest.tanks.find(x => x.id === state.id), true);
           }).catch(e => this.session.emit('notice', e.message)).finally(() => this.builds.delete(state.id)); this.builds.set(state.id, job);
@@ -167,7 +175,7 @@ export class BattleSync {
     if (wasAlive && !s.alive) { t.setBurnt(true); if (t.isPlayer) b.tcam.mode = 'dead'; }
     t.setOpacity(s.ghost > 0 ? 0.6 : 1);
     b.physics.setTankGhost(t.colliders, s.ghost > 0); if (!s.alive) b.physics.setTankWreck(t.colliders);
-    if (s.w) for (const [key, val] of Object.entries(s.w)) if (key !== 'target') t.weapon[key] = val;
+    if (s.w) for (const key of ['reload', 'ammo', 'fuel', 'charge', 'active', 'state', 'pressT', 'scopeT', 'aimPitch', 'reach', 'healMode']) if (Object.hasOwn(s.w, key)) t.weapon[key] = s.w[key];
     t.weapon.target = s.w?.target ? this.find(s.w.target) : null;
     if (t.isPlayer && s.alive && !newSpawn && !force) {
       const saved = { ...t.input };

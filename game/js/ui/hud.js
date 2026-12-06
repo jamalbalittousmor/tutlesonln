@@ -6,7 +6,7 @@ import { el, clamp, fmtTime, fmtNum, lerp } from '../core/util.js';
 import { rankIcon, icon } from './icons.js';
 import { net } from '../net/session.js';
 import { openNetGarage } from './netgarage.js';
-import { openWindow, openHelp } from './windows.js';
+import { openWindow, openHelp, anyWindowOpen } from './windows.js';
 import { input } from '../core/input.js';
 import { settings } from '../core/settings.js';
 import { audio } from '../core/audio.js';
@@ -49,6 +49,8 @@ export class Hud {
     // right: kill feed; left: chat
     this.feedEl = E('feed'); this.chatEl = E('chat'); this.centerEl = E('center');
     this.hintEl = E('hint-msg hidden');
+    this.captureHint = el('button', { class: 'capture-hint hidden', type: 'button', onclick: () => this.app.focusGame() }, 'Нажмите, чтобы управлять танком', el('small', {}, 'Esc — меню · V — сменить управление'));
+    this.controlHint = E('control-hint');
     // bottom: own tank status (HP / weapon / effects) + supplies
     this.hpFill = el('i'); this.hpTxt = el('span', { class: 'v' }); this.enFill = el('i');
     this.effEl = E('effs');
@@ -64,7 +66,7 @@ export class Hud {
     this.pausedEl = E('paused hidden', 'Пауза', el('small', {}, 'Нажмите P, чтобы продолжить'));
     this.statsEl = E('stats-tab hidden'); this.debugEl = el('div', { id: 'debug', class: 'hidden' });
     root.append(this.flash, this.scopeEl, this.snipeEl, this.platesEl, this.numsEl, this.crossEl, this.markEl, this.hitEl, this.dirEl, this.topEl, this.feedEl, this.centerEl,
-      this.hintEl, this.chatEl, this.bottomEl, this.fpsEl, this.deadEl, this.pausedEl, this.statsEl, this.debugEl);
+      this.hintEl, this.captureHint, this.controlHint, this.chatEl, this.bottomEl, this.fpsEl, this.deadEl, this.pausedEl, this.statsEl, this.debugEl);
     this.nums = []; this.numPool = [];
     this.fpsT = 0; this.fpsN = 0; this.fps = 60;
     this.flashV = 0; this.centerT = 0; this.hitT = 0;
@@ -79,6 +81,7 @@ export class Hud {
     this.b = b; this.root.classList.remove('hidden');
     for (const x of [this.feedEl, this.chatEl, this.platesEl, this.numsEl]) x.replaceChildren();
     this.plates.clear(); this.nums = []; this.numPool = []; this.dot.clear();
+    this._hpV = this._enV = this._effSig = null;
     const on = (ev, fn) => this.offs.push(b.on(ev, fn));
     on('feed', (it) => this.addFeed(it));
     on('center', (m) => this.center(m.text, m.color, m.dur));
@@ -259,6 +262,7 @@ export class Hud {
   // ---------------------------------------------------------------- results (end of round)
   showResults(res) {
     const b = this.b; if (!b) return;
+    if (this.app.mode !== 'battle') return;
     if (document.pointerLockElement) input.exitLock();
     let head;
     if (b.teamMode) head = el('div', { class: 'res-head ' + (res.winner || '') }, res.winner ? (res.winner === 'red' ? 'Победили красные' : 'Победили синие') : 'Ничья', el('span', { class: 'sc' }, res.score.red + ' : ' + res.score.blue));
@@ -271,7 +275,8 @@ export class Hud {
     this.cdEl = el('div', { class: 'hint' });
     this.resultsWin = openWindow({ title: 'Итоги боя — ' + b.meta.name, width: 'min(900px, 94vw)', closable: true, onClose: () => { this.resultsWin = null; },
       body: el('div', { class: 'results' }, head, mine, tables, this.cdEl),
-      buttons: [{ label: 'Покинуть бой', cls: 'ghost', onclick: () => this.app.leaveBattle(true) }, { label: 'Следующий раунд', cls: 'primary' }] });
+      buttons: b.cfg.net ? [{ label: 'В комнату', cls: 'primary', onclick: () => this.app.network.returnLobby() }] :
+        [{ label: 'Покинуть бой', cls: 'ghost', onclick: () => this.app.leaveBattle(true) }, { label: 'Следующий раунд', cls: 'primary', onclick: () => b.restartRound() }] });
   }
 
   // ---------------------------------------------------------------- battle menu (Esc)
@@ -281,14 +286,16 @@ export class Hud {
     const close = () => { if (this.menuWin) { this.menuWin.close(); this.menuWin = null; } };
     const btn = (label, cls, fn) => el('button', { class: 'btn wide ' + cls, onclick: () => { close(); fn(); } }, label);
     const b = this.b;
-    this.menuWin = openWindow({ title: 'Меню боя', width: '320px', cls: 'menu-win', onClose: () => { this.menuWin = null; },
+    input.clear();
+    this.menuWin = openWindow({ title: b.cfg.net ? 'Бой продолжается' : 'Меню паузы', width: '340px', cls: 'menu-win', onClose: () => { this.menuWin = null; },
       body: el('div', { class: 'menu-list' },
         btn('Продолжить', 'primary', () => this.app.focusGame && this.app.focusGame()),
         btn('Настройки', '', () => this.app.openSettings()),
         btn('Управление', '', () => openHelp()),
         b.cfg.net ? btn('Техника (B)', '', () => openNetGarage(this.app)) : btn(b.paused ? 'Снять паузу' : 'Пауза', '', () => b.setPaused(!b.paused)),
         b.cfg.net ? btn('Открыть лобби', '', () => this.app.network.returnLobby()) : btn('Начать раунд заново', '', () => { b.restartRound(); this.app.focusGame && this.app.focusGame(); }),
-        btn('Покинуть бой', 'danger', () => this.app.leaveBattle(true))) });
+         btn('Покинуть бой', 'danger', () => this.app.leaveBattle(true)),
+         b.cfg.net ? el('p', { class: 'net-hint' }, 'Лобби открывается поверх боя. Выход из боя сохраняет комнату.') : null) });
   }
 
   // ---------------------------------------------------------------- per frame
@@ -296,6 +303,9 @@ export class Hud {
     const b = this.b; if (!b || b.state === 'loading') return;
     const now = performance.now();
     const p = b.player;
+    this.captureHint.classList.toggle('hidden', input.mouse.locked || anyWindowOpen() || this.chatOpen || this.app.mode !== 'battle');
+    const controlText = b.turretLocked ? 'Башня зафиксирована · отпустите ПКМ' : b.tcam.focusAim ? 'Точное прицеливание · отпустите СКМ' : b.tcam.mouseStyle ? 'Мышь · V — управление 2011 · СКМ — прицел' : 'Управление 2011 · V — мышь';
+    if (this.controlHint.textContent !== controlText) this.controlHint.textContent = controlText;
     // fps
     this.fpsT += dt; this.fpsN++;
     if (this.fpsT >= 0.5) { this.fps = this.fpsN / this.fpsT; this.fpsT = 0; this.fpsN = 0; }
@@ -344,7 +354,7 @@ export class Hud {
     const tab = input.is('stats') && !this.resultsWin;
     this.statsEl.classList.toggle('hidden', !tab);
     if (tab && (!this._statsT || now - this._statsT > 300)) { this._statsT = now; this.renderStats(); }
-    if (this.resultsWin && this.cdEl && b.state === 'end') this.cdEl.textContent = 'Следующий раунд начнётся через ' + Math.max(0, Math.ceil(b.restartAt - b.time)) + ' с';
+    if (this.resultsWin && this.cdEl && b.state === 'end') this.cdEl.textContent = b.cfg.net ? 'Следующий бой начнёт хост. Комната и приглашение сохраняются.' : 'Следующий раунд начнётся через ' + Math.max(0, Math.ceil(b.restartAt - b.time)) + ' с';
     this.flushDot();
     this.updateAim(dt, scoping);
     this.updateNums(dt);
@@ -383,6 +393,7 @@ export class Hud {
       const h = left > 0 ? clamp(left / total, 0, 1) * 100 : 0;
       if (s._h !== h) { s._h = h; s.cd.style.height = h + '%'; s.t.textContent = left > 0 ? String(Math.ceil(left)) : ''; }
       const active = (s.id === 'da' && p.effects.da > 0) || (s.id === 'dd' && p.effects.dd > 0) || (s.id === 'nitro' && p.effects.nitro > 0);
+      s.e.classList.toggle('hidden', s.id === 'mine' && b.cfg.net?.lobby.mines === false);
       s.e.classList.toggle('act', active);
       s.e.classList.toggle('na', !p.alive || left > 0);
     }
@@ -465,10 +476,12 @@ export class Hud {
   updatePlates(dt) {
     const b = this.b, cam = b.cam;
     const showName = settings.get('pNameplates') !== false, showHp = settings.get('pHpBars') !== false;
+    const showEffects = settings.get('pSupplyIcons') !== false;
     const seen = new Set();
     const scope = b.player.weapon && b.player.weapon.scoping;
-    if (showName || showHp) for (const t of b.tanks) {
-      if (t.left || t.isPlayer || !t.alive || !t.root.visible) continue;
+    if (showName || showHp || showEffects) for (const t of b.tanks) {
+      if (t.left || !t.alive || !t.root.visible) continue;
+      if (t.isPlayer && (scope || b.tcam.sniper || !showEffects)) continue;
       _v.copy(t.root.position); _v.y += (t.height || 2.2) + 0.5;
       const d = cam.position.distanceTo(_v);
       const ally = b.isAlly(b.player, t);
@@ -478,10 +491,18 @@ export class Hud {
       if (!s) continue;
       let pl = this.plates.get(t); if (!pl) pl = this.makePlate(t);
       seen.add(t);
-      if (pl.mode !== (showName ? 1 : 0) + (showHp ? 2 : 0)) { pl.mode = (showName ? 1 : 0) + (showHp ? 2 : 0); pl.n.style.display = showName ? '' : 'none'; pl.h.style.display = showHp ? '' : 'none'; }
+      const names = showName && !t.isPlayer, health = showHp && !t.isPlayer;
+      if (pl.mode !== (names ? 1 : 0) + (health ? 2 : 0)) { pl.mode = (names ? 1 : 0) + (health ? 2 : 0); pl.n.style.display = names ? '' : 'none'; pl.h.style.display = health ? '' : 'none'; }
+      const visibleEffects = showEffects && (t.isPlayer || b.camSees(t));
+      for (const [id, node] of pl.effects) {
+        const left = id === 'medkit' ? Math.max(0, (t.supplyCd.medkit || 0) - S.SUPPLY_COOLDOWN + 1.2 - b.time) : t.effects[id] || 0;
+        node.classList.toggle('hidden', !visibleEffects || left <= 0);
+        node.classList.toggle('expiring', id !== 'medkit' && left > 0 && left < 3);
+        node.title = SUP_RU[id] + (id === 'medkit' ? '' : ' · ' + Math.ceil(left) + ' с');
+      }
       const sc = clamp(1.15 - d / 260, 0.62, 1) * (scope ? 0.9 : 1);
       pl.e.style.display = '';
-      pl.e.style.transform = `translate(${s.x.toFixed(1)}px,${s.y.toFixed(1)}px) translate(-50%,-100%) scale(${sc.toFixed(2)})`;
+      pl.e.style.transform = `translate(${s.x.toFixed(1)}px,${(s.y - (t.isPlayer ? 28 : 0)).toFixed(1)}px) translate(-50%,-100%) scale(${sc.toFixed(2)})`;
       const hp = clamp(t.hp / t.maxHp, 0, 1);
       if (pl.hpV !== hp) { pl.hpV = hp; pl.hp.style.width = (hp * 100).toFixed(1) + '%'; }
       const rel = ally ? 'ally' : 'enemy';
@@ -489,15 +510,19 @@ export class Hud {
       pl.e.style.opacity = t.ghost > 0 ? '0.55' : '1';
       const fl = !!t.flag; if (pl.flV !== fl) { pl.flV = fl; pl.fl.style.display = fl ? '' : 'none'; pl.fl.style.color = t.flag ? (t.flag.team === 'red' ? '#ff5a40' : '#4aa2ff') : ''; }
     }
-    for (const [t, pl] of this.plates) if (!seen.has(t) && pl.e.style.display !== 'none') pl.e.style.display = 'none';
+    for (const [t, pl] of this.plates) {
+      if (t.left || !b.tanks.includes(t)) { pl.e.remove(); this.plates.delete(t); }
+      else if (!seen.has(t) && pl.e.style.display !== 'none') pl.e.style.display = 'none';
+    }
   }
   makePlate(t) {
     const hp = el('i');
     const fl = el('span', { class: 'fl', html: icon('flag', 14), style: { display: 'none' } });
     const n = el('div', { class: 'n' }, fl, el('span', { class: 'rank', html: rankIcon(t.rankIdx || 0, 14) }), el('span', { class: 'nmx' }, t.name));
     const h = el('div', { class: 'h' }, hp);
-    const e = el('div', { class: 'plate' }, n, h);
-    const pl = { e, n, h, hp, fl, mode: -1 };
+    const effects = new Map(['medkit', 'da', 'dd', 'nitro'].map(id => [id, el('span', { class: 'plate-effect ' + id + ' hidden', html: icon(id, 18), 'aria-label': SUP_RU[id] })]));
+    const e = el('div', { class: 'plate' }, el('div', { class: 'plate-effects' }, ...effects.values()), n, h);
+    const pl = { e, n, h, hp, fl, effects, mode: -1 };
     this.platesEl.append(e); this.plates.set(t, pl);
     return pl;
   }

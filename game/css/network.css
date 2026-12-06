@@ -18,6 +18,7 @@
   background: #18221a; color: #cce3be; overflow-wrap: anywhere;
 }
 .net-garage .net-message:empty { display: none; }
+.menu-win .net-hint { font-size: 12px; line-height: 1.5; color: var(--dim); margin: 8px 0 0; }
 #netlobby .bad, .net-garage .bad { color: #ffab9f; }
 #netlobby .net-message.bad, .net-garage .net-message.bad { background: #2b1c19; border-color: #785147; }
 #netlobby .net-grid, .net-garage .net-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
@@ -95,6 +96,34 @@
 #netlobby .net-stat-inputs .net-field:last-child { max-width: 125px; }
 #netlobby .net-stat-result { display: block; color: #b7d49d; font: 12px/1.6 var(--mono); margin-top: 5px; overflow-wrap: anywhere; }
 #netlobby .net-copy { display: block; margin-top: 8px; }
+#netlobby .net-eyebrow { color: #9caf9f; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; }
+#netlobby .net-entry { max-width: 760px; padding: clamp(20px, 4vw, 42px); border-color: #3b4c40; }
+#netlobby .net-entry h2 { font-size: clamp(24px, 3vw, 34px); line-height: 1.2; margin-top: 12px; max-width: 550px; }
+#netlobby .net-entry > .net-field { max-width: 330px; }
+#netlobby .net-entry-actions { margin: 24px 0 16px; }
+#netlobby .net-room-head { border-color: #42523e; background: linear-gradient(120deg, #222f25, #19201d); }
+#netlobby .net-room-head h2 { margin: 0; font-size: 15px; font-weight: 400; color: #acb9aa; }
+#netlobby .net-match-row { align-items: center; gap: 20px; padding-top: 16px; border-top: 1px solid #ffffff0e; }
+#netlobby .net-map-image { width: 142px; height: 96px; object-fit: cover; border-radius: 8px; border: 1px solid #ffffff18; flex: none; }
+#netlobby .net-match-info { flex: 1; min-width: 0; }
+#netlobby .net-match-summary { font-size: 18px; line-height: 1.4; font-weight: 600; }
+#netlobby .net-primary-actions { flex-direction: column; align-items: stretch; max-width: 260px; }
+#netlobby .net-primary-actions > .primary { min-height: 44px; font-size: 16px; }
+#netlobby .net-primary-actions > .btn { height: auto; white-space: normal; line-height: 1.35; padding: 9px 14px; }
+#netlobby .net-specials summary { font-size: 12px; cursor: pointer; color: #b7d29b; padding: 6px 0; }
+#netlobby .net-rule-chips { display: flex; flex-wrap: wrap; gap: 6px; max-height: 200px; overflow: auto; margin-top: 8px; }
+#netlobby .net-rule-chip { font-size: 11px; padding: 5px 9px; border: 1px solid #586740; background: #232f20; border-radius: 6px; }
+#netlobby .net-next-summary { border-left: 3px solid #c8b878; padding: 8px 12px; background: #c8b8780a; font-size: 12px; color: #d3caad; margin: 12px 0 0; line-height: 1.5; }
+#netlobby .net-quick { grid-column: 1 / -1; }
+#netlobby .net-quick-grid { display: grid; grid-template-columns: minmax(160px, 2fr) minmax(130px, 1.4fr) minmax(65px, .5fr); gap: 12px; }
+#netlobby .net-quick-footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 10px; }
+#netlobby .net-quick .net-details .net-actions { margin-top: 12px; }
+#netlobby .net-squad-list { display: flex; flex-direction: column; gap: 6px; }
+#netlobby .net-squad[data-team="red"] > h4 { color: #f1a397; }
+#netlobby .net-squad[data-team="blue"] > h4 { color: #a1c9ef; }
+#netlobby .net-disconnected { opacity: .65; border-style: dashed; }
+#netlobby .net-room-footer { display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap; font-size: 11px; color: var(--dim); padding: 18px 2px 2px; }
+#netlobby .net-tabs { position: sticky; top: -1px; z-index: 2; background: var(--bg); padding-top: 10px; }
 .net-garage .w-head, .net-garage .w-foot { flex: none; }
 .net-garage .w-body { overscroll-behavior: contain; }
 .net-garage .net-message { margin: 12px 0 0; }
@@ -131,6 +160,9 @@
   #netlobby .net-chat-log { height: 104px; }
   #netlobby .net-player { padding: 8px; gap: 8px; }
   #netlobby .net-player .btn { padding: 0 8px; }
+  #netlobby .net-map-image { width: 90px; height: 80px; }
+  #netlobby .net-match-summary { font-size: 15px; }
+  #netlobby .net-primary-actions > .btn { padding: 7px 10px; font-size: 12px; }
   .net-garage { max-height: calc(100dvh - 12px); }
   .net-garage .w-head { padding: 8px 12px; }
   .net-garage .w-body { padding: 10px 14px; }
@@ -145,4 +177,9 @@
   #netlobby .net-match-row .net-actions .btn { flex: 1; }
   #netlobby .net-player { flex-wrap: wrap; }
   #netlobby .net-player-info { flex-basis: 100%; }
+  #netlobby .net-match-row { display: grid; grid-template-columns: 72px minmax(0, 1fr); align-items: start; gap: 12px; }
+  #netlobby .net-map-image { width: 72px; height: 78px; }
+  #netlobby .net-match-row .net-actions { grid-column: 1 / -1; }
+  #netlobby .net-quick-grid { grid-template-columns: 1fr; }
+  #netlobby .net-quick-footer { align-items: flex-start; flex-direction: column; }
 }

@@ -8,7 +8,9 @@ game/                    сама игра (статический сайт, о�
   js/core/               assets, audio, content (loadTuning), input, profile (опыт/звания), settings, util
   js/data/               stats.js (характеристики, звания RANKS + rankOf), stats2012.js
   js/game/               battle (бой, счёт, загрузка + loadTimes), tank (физика корпуса, applyRecoil/applyHitImpulse, PHYS),
-                         weapons, bonuses, ctf, ai, nav, camera, physics (Rapier)
+                         weapons, bonuses, ctf, ai, nav, camera + cameraMotion, physics (Rapier)
+  js/net/                transport → session → controller/BattleSync; protocol/snapshot — проверка данных,
+                         resume — секреты вкладки, roomRules — сводка и местные наборы правил
   js/gfx/                renderer (композер/постобработка), effects (частицы, пул света 12), tankskin (материалы, PBR-режимы),
                          mapbuild, models, parser3ds, sky, tod, ssao, outline, hangar, texquality, thumbs
   js/ui/                 hud, hangar, play, settings, shell, windows, icons
@@ -27,4 +29,6 @@ docs/STRUCTURE.md        этот файл
 ## Правила
 - Числа для баланса и тюнинга храните в `content/tuning/*.json` и читайте через `loadTuning(name, defaults)`, а не в коде.
 - После правки content/ запускайте `python3 tools/build_content.py <раздел>`, затем `validate`.
-- После любой правки кода запускайте `node tools/qa/smoke.mjs --root . --quick`. Должно быть 0 ошибок.
+- После правок кода запускайте итоговый `node tools/qa/smoke.mjs --root . --quick --minimum --chromium PATH`.
+  Должно быть 0 ошибок. Повседневные прогоны — только минимальная графика; сетевую логику
+  сначала проверяет `node --test tools/qa/network.test.mjs` без браузера.

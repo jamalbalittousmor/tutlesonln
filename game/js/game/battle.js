@@ -17,6 +17,8 @@ import { Flags, OTHER } from './ctf.js';
 import { NavGrid } from './nav.js';
 import { Bot, BOT_NAMES } from './ai.js';
 import { TankCamera, ZOOMS } from './camera.js';
+import { loadTuning } from '../core/content.js';
+import { CAMERA_DEFAULTS } from './cameraMotion.js';
 import * as S from '../data/stats.js';
 import { audio } from '../core/audio.js';
 import { input } from '../core/input.js';
@@ -139,7 +141,7 @@ export class Battle extends Emitter {
     // v9: load-time marks per stage (battle.loadTimes, printed as [load] in the console)
     const T0 = performance.now(), lm = this.loadTimes = {}; let lastL = null, lastT = T0;
     const op0 = onProgress; onProgress = (p, label) => { if (label && label !== lastL) { const n = performance.now(); if (lastL) lm[lastL] = Math.round((lm[lastL] || 0) + n - lastT); lastL = label; lastT = n; } op0(p, label); };
-    await applyPhysicsTuning();
+    await Promise.all([applyPhysicsTuning(), loadTuning('camera', CAMERA_DEFAULTS)]);
     const man = getManifest();
     const meta = man.maps.find(m => m.id === this.cfg.mapId && m.ok) || (!this.cfg.net && man.maps.find(m => m.ok));
     if (!meta) throw new Error('Карта недоступна: ' + this.cfg.mapId);
@@ -672,7 +674,7 @@ export class Battle extends Emitter {
     const dt = Math.min(rdt, 0.1);
     this.frameNo++;
     this.handleKeys(dt);
-    if (this.paused) { this.updateCamera(0); return; }
+    if (this.paused || this.uiPaused) { this.updateCamera(0); return; }
     this.readPlayerInput(dt);
     // сеть: клиент не симулирует мир, он его рисует по снапшотам; хост считает и рассылает
     if (this.netClient) { this.netClientFrame(dt); return; }
@@ -701,7 +703,7 @@ export class Battle extends Emitter {
     if (this.netSync) this.netSync.afterFrame(dt);
     if (this.state === 'play') {
       const tl = this.timeLeft; if (tl !== null && tl <= 0) this.endRound('time');
-    } else if (this.state === 'end' && this.time >= this.restartAt) this.restartRound();
+    } else if (!this.cfg.net && this.state === 'end' && this.time >= this.restartAt) this.restartRound();
     if (this.state === 'end') this.time += dt; // results countdown runs while the simulation idles
   }
 
@@ -758,6 +760,17 @@ export class Battle extends Emitter {
   handleKeys(dt) {
     if (this.chatOpen) return;
     const t = this.player;
+    if (input.hit('controlMode')) {
+      settings.set('cMode', this.tcam.mouseStyle ? 'keyboard' : 'mouse');
+      this.centerMessage(this.tcam.mouseStyle ? 'Управление мышью · ПКМ — блок башни · СКМ — приближение' : 'Управление 2011 · Z/X — башня · V — вернуть мышь', '#d8f06a', 3);
+    }
+    const controlMode = settings.get('cMode');
+    if (this.controlMode && this.controlMode !== controlMode) {
+      const tc = this.tcam, dir = this.cam.getWorldDirection(_v);
+      tc.yaw = tc.oYaw = Math.atan2(-dir.x, -dir.z); tc.oPitch = Math.asin(clamp(dir.y, -1, 1));
+      tc.sniper = false; tc.focusAim = false; this.aimLock = null; t.input.center = false;
+    }
+    this.controlMode = controlMode;
     if (input.hit('pause')) this.setPaused(!this.paused);
     if (input.hit('freeCam')) {
       if (this.tcam.mode === 'free') { this.tcam.mode = t.alive ? 'follow' : 'dead'; }
@@ -788,11 +801,15 @@ export class Battle extends Emitter {
 
   readPlayerInput(dt) {
     const t = this.player, inp = t.input, tc = this.tcam;
+    tc.focusAim = input.enabled && input.mouse.locked && (input.mouse.buttons & 4) !== 0 && tc.mouseStyle && !tc.sniper &&
+      !t.weapon.scoping && tc.mode === 'follow' && t.alive && this.state === 'play';
+    this.turretLocked = input.enabled && input.mouse.locked && (input.mouse.buttons & 2) !== 0 && tc.mouseStyle;
     inp.manualAim = tc.mouseStyle; inp.autoAim = settings.get('pAutoAim') === 'off' ? 'off' : 'orig';
-    if (!t.alive || this.state !== 'play' || this.chatOpen || tc.mode === 'free') {
+    if (!input.enabled || (this.netSession && !this.netSession.localJoined) || !t.alive || this.state !== 'play' || this.chatOpen || tc.mode === 'free') {
       inp.throttle = 0; inp.steer = 0; inp.turret = 0; inp.fire = false; inp.aimPitch = null; inp.turretTo = null; inp.gunPitch = null;
-      if (tc.mode === 'free') this.freeCamInput(dt);
-      else if (!t.alive && tc.mouseStyle) this.orbitInput(dt);
+      inp.center = false; this.steerS = 0; tc.focusAim = false; this.turretLocked = false;
+      if (input.enabled && tc.mode === 'free') this.freeCamInput(dt);
+      else if (input.enabled && !t.alive && tc.mouseStyle) this.orbitInput(dt);
       return;
     }
     let thr = (input.is('forward') ? 1 : 0) - (input.is('back') ? 1 : 0);
@@ -819,9 +836,7 @@ export class Battle extends Emitter {
       inp.aimPitch = null;
       if (mouseStyle) {
         this.orbitInput(dt);
-        // the turret turns at full speed towards the point under the reticle (Z/X override); right button = free look
-        const freeLook = mouse.locked && (mouse.buttons & 2) !== 0;
-        if (!freeLook || !this.aimLock) this.aimLock = (this.aimLock || new THREE.Vector3()).copy(this.aimPoint || t.root.position);
+        this.aimLock = (this.aimLock || new THREE.Vector3()).copy(this.aimPoint || t.root.position);
         if (tur !== 0) inp.center = false;
         if (tur === 0 && !inp.center && this.aimPoint) {
           const piv = t.turretPivot.getWorldPosition(_v);
@@ -831,6 +846,7 @@ export class Battle extends Emitter {
         }
       }
     }
+    if (this.turretLocked) { tur = 0; inp.center = false; inp.turretTo = null; inp.gunPitch = t.gunPitch; inp.aimPitch = 0; }
     // hull steering ramps up/down a little (setting cSteerSmooth: 0 = instant, as the original keys)
     const sm = settings.get('cSteerSmooth') ?? 0.5;
     if (sm > 0 && st !== 0 && Math.sign(st) !== Math.sign(this.steerS || 0)) this.steerS = 0;
@@ -843,7 +859,7 @@ export class Battle extends Emitter {
     const tc = this.tcam, mouse = input.mouse;
     if (mouse.locked) {
       const sens = settings.get('cSens') || 1, inv = settings.get('cInvertY') ? -1 : 1;
-      const k = 0.0021 * sens * (tc.sniper ? 0.5 / ZOOMS[tc.zoomI] : 1);
+      const k = 0.0021 * sens * (tc.sniper ? 0.5 / ZOOMS[tc.zoomI] : 1 / Math.max(1, tc.zoom));
       tc.oYaw = wrapAngle(tc.oYaw - mouse.dx * k);
       tc.oPitch = clamp(tc.oPitch - mouse.dy * k * inv, -1.2, tc.sniper ? 0.35 : 0.5);
     }
@@ -983,6 +999,7 @@ export class Battle extends Emitter {
   }
 
   dispose() {
+    if (this.disposed) return;
     this.netSync?.dispose();
     this.disposed = true;
     for (const e of this.engines.values()) e.stop(); this.engines.clear();

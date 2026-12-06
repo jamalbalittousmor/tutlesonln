@@ -16,8 +16,9 @@ const args = Object.fromEntries(process.argv.slice(2).reduce((a, v, i, arr) => {
 }, []));
 const ROOT = path.resolve(args.root || '.');
 const GAME = fs.existsSync(path.join(ROOT, 'game', 'index.html')) ? path.join(ROOT, 'game') : ROOT;
-const OUT = path.resolve(args.out || '/data/qa/smoke');
+const OUT = path.resolve(args.out || 'qa/out/smoke');
 const QUICK = !!args.quick;
+const MINIMUM = !!args.minimum;
 const SECONDS = +(args.seconds || (QUICK ? 6 : 20));
 fs.mkdirSync(OUT, { recursive: true });
 
@@ -37,7 +38,10 @@ const report = { started: new Date().toISOString(), root: ROOT, quick: QUICK, st
 const step = (name, data = {}) => { const s = { name, t: +(performance.now() / 1000).toFixed(2), ...data }; report.steps.push(s); console.log('[smoke]', name, JSON.stringify(data).slice(0, 300)); };
 
 let chromium;
-try { ({ chromium } = require('playwright')); } catch (e) { console.error('playwright не найден: npm i playwright (или запуск из /data)'); process.exit(2); }
+try { ({ chromium } = require('playwright')); } catch {
+  try { ({ chromium } = createRequire(path.join(process.env.TO2011_QA_DEPS || path.join(ROOT, '../to2011-agent'), 'package.json'))('playwright-core')); }
+  catch { console.error('Нужен playwright или playwright-core в TO2011_QA_DEPS'); process.exit(2); }
+}
 
 async function main() {
   await new Promise(r => server.listen(0, '127.0.0.1', r));
@@ -45,7 +49,7 @@ async function main() {
   // system Chromium first (sandbox / CI), then Playwright's bundled browser
   const exe = args.chromium || ['/usr/local/bin/chromium', '/usr/bin/chromium', '/usr/bin/chromium-browser', '/usr/bin/google-chrome'].find(p => fs.existsSync(p));
   const browser = await chromium.launch({ headless: true, executablePath: exe, args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--autoplay-policy=no-user-gesture-required', '--no-sandbox'] });
-  const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
+  const page = await browser.newPage({ viewport: MINIMUM ? { width: 800, height: 450 } : { width: 1280, height: 720 } });
   page.on('console', (m) => {
     if (m.type() === 'error') report.console.errors.push(m.text().slice(0, 500));
     else if (m.type() === 'warning') report.console.warnings++;
@@ -53,13 +57,22 @@ async function main() {
   page.on('pageerror', (e) => report.pageErrors.push(String(e && e.stack || e).slice(0, 800)));
   page.on('response', (r) => { if (r.status() >= 400) report.failedRequests.push(r.status() + ' ' + r.url().replace(/^https?:\/\/[^/]+/, '')); });
   page.on('requestfailed', (r) => report.failedRequests.push('FAIL ' + r.url().replace(/^https?:\/\/[^/]+/, '')));
-  await page.addInitScript(() => { try { localStorage.setItem('qa', '1'); } catch (e) { /* */ } });
+  await page.addInitScript(minimum => {
+    localStorage.setItem('qa', '1');
+    localStorage.setItem('tanki2011.profile.v3', JSON.stringify({ name: 'Проверка', rank: 12, xp: 0, created: 1,
+      equip: { hull: 'viking', hullMod: 3, turret: 'smoky', turretMod: 3, paint: 'colormap', skin: null },
+      stats: { battles: 0, wins: 0, kills: 0, deaths: 0, playTime: 0, best: 0 } }));
+    if (minimum) localStorage.setItem('tanki2011.settings.v3', JSON.stringify({ gPreset: 'classic', gLit: false, gScale: .5,
+      gMSAA: 0, gPostAA: 'off', gAniso: 1, gMipBias: 0, gTexUp: 0, gShadows: 0, gAO: 'off', gBloom: false,
+      gSharpen: 0, gVignette: 0, gEnv: false, gFog: 'off', gDynLights: false, gTankStyle: 'classic', gFx: 'low',
+      gDecals: false, gDetail: 0, gPBR: 'classic', gFpsLimit: 20, music: false, volume: 0 }));
+  }, MINIMUM);
 
   const t0 = Date.now();
   await page.goto(`http://127.0.0.1:${port}/index.html`);
   await page.waitForFunction(() => window.__app && window.__app.man && window.__app.play, null, { timeout: 120000 });
   step('menu', { bootMs: Date.now() - t0, gpu: await page.evaluate(() => __app.gpuName), quality: await page.evaluate(() => __app.qualityName) });
-  await page.evaluate(() => { document.querySelectorAll('.modal-back').forEach(m => m.remove()); });
+  await page.evaluate(async () => { const { closeTopWindow } = await import('./js/ui/windows.js'); while (closeTopWindow()) {} });
   await page.screenshot({ path: path.join(OUT, '00_menu.png') });
 
   // hangar: switch hulls / turrets through the profile (all items are unlocked)
@@ -88,21 +101,21 @@ async function main() {
     maps = [...pref.filter(m => allMaps.includes(m)), ...allMaps.filter(m => !pref.includes(m))].slice(0, n);
   }
   const modes = ['DM', 'CTF', 'TDM'];
-  const presets = QUICK ? ['classic', 'high'] : ['classic', 'low', 'high', 'ultra'];
+  const presets = MINIMUM ? ['classic'] : QUICK ? ['classic', 'high'] : ['classic', 'low', 'high', 'ultra'];
 
   for (let i = 0; i < maps.length; i++) {
     const mapId = maps[i], mode = modes[i % modes.length];
     const errBefore = report.console.errors.length + report.pageErrors.length;
     const t1 = Date.now();
-    const ok = await page.evaluate(async ({ mapId, mode }) => {
-      document.querySelectorAll('.modal-back').forEach(m => m.remove());
-      await __app.startBattle({ mapId, mode, bots: 5, timeLimit: 15 });
+    const ok = await page.evaluate(async ({ mapId, mode, minimum }) => {
+      const { closeTopWindow } = await import('./js/ui/windows.js'); while (closeTopWindow()) {}
+      await __app.startBattle({ mapId, mode, bots: minimum ? 1 : 5, timeLimit: 15 });
       return !!__app.battle;
-    }, { mapId, mode });
+    }, { mapId, mode, minimum: MINIMUM });
     const loadMs = Date.now() - t1;
     if (!ok) { report.battles.push({ mapId, mode, ok: false, loadMs }); step('battle-fail', { mapId, mode }); continue; }
     // deterministic stepping: simulate SECONDS of play, firing every weapon
-    const res = await page.evaluate(async ({ seconds, presets }) => {
+    const res = await page.evaluate(async ({ seconds, presets, minimum }) => {
       const a = __app, b = a.battle; a.manual = true;
       const r = a.R.r; const out = { frames: 0, presets: {} };
       const me = b.player || b.me || (b.tanks && b.tanks[0]);
@@ -122,13 +135,13 @@ async function main() {
         r.info.autoReset = false; r.info.reset(); a.tick(1); r.info.autoReset = true;
         out.presets[p] = { calls: r.info.render.calls, triangles: r.info.render.triangles, frameMs: +ms.toFixed(1), textures: r.info.memory.textures, geometries: r.info.memory.geometries };
       }
-      a.settings.set('gPreset', 'auto');
+      if (!minimum) a.settings.set('gPreset', 'auto');
       // Esc menu open / close
-      try { a.hud.openMenu(); step(5); document.querySelectorAll('.modal-back').forEach(m => m.remove()); } catch (e) { console.error('esc menu: ' + e.message); }
+      try { a.hud.openMenu(); step(5); a.hud.menuWin.close(); } catch (e) { console.error('esc menu: ' + e.message); }
       out.score = (b.players || b.tanks || []).length;
       a.manual = false;
       return out;
-    }, { seconds: SECONDS, presets });
+    }, { seconds: SECONDS, presets, minimum: MINIMUM });
     await page.screenshot({ path: path.join(OUT, `b${i + 1}_${mapId}_${mode}.png`) });
     await page.evaluate(() => { __app.leaveBattle(true, true); });
     const errs = report.console.errors.length + report.pageErrors.length - errBefore;

@@ -2,6 +2,7 @@
 import { el } from '../core/util.js';
 import { icon } from './icons.js';
 import { settings } from '../core/settings.js';
+import { input } from '../core/input.js';
 
 let uiRoot = null;
 export function setUiRoot(r) { uiRoot = r; }
@@ -11,6 +12,7 @@ export function closeTopWindow() { const w = stack[stack.length - 1]; if (w && w
 
 // buttons: [{ label, cls: 'primary' | 'danger' | 'ghost' | '', onclick(api) -> false keeps the window open }]
 export function openWindow({ title, body, buttons = [], width, closable = true, onClose, cls = '' }) {
+  input.enabled = false; input.clear(); input.exitLock();
   const bodyEl = el('div', { class: 'w-body' }); if (body) bodyEl.append(...[].concat(body));
   const foot = el('div', { class: 'w-foot' });
   const win = el('div', { class: 'window ' + cls, style: width ? { width: typeof width === 'number' ? width + 'px' : width } : null },
@@ -20,7 +22,7 @@ export function openWindow({ title, body, buttons = [], width, closable = true, 
   back.addEventListener('mousedown', (e) => { if (e.target === back && closable) api.close(); });
   const api = {
     root: back, win, body: bodyEl, closable,
-    close() { if (!back.isConnected) return; back.remove(); const i = stack.indexOf(api); if (i >= 0) stack.splice(i, 1); onClose && onClose(); },
+    close() { if (!back.isConnected) return; back.remove(); const i = stack.indexOf(api); if (i >= 0) stack.splice(i, 1); input.clear(); input.enabled = !stack.length; onClose && onClose(); },
   };
   for (const b of buttons) foot.append(el('button', { class: 'btn ' + (b.cls || ''), onclick: () => { const r = b.onclick ? b.onclick(api) : undefined; if (r !== false && b.close !== false) api.close(); } }, b.label));
   (uiRoot || document.body).append(back);
@@ -66,12 +68,14 @@ export function openHelp() {
         mouse ? K(['Мышь'], 'камера и прицел: башня поворачивается за прицелом') : K(['Z', 'X'], 'поворот башни'),
         mouse ? K(['ЛКМ'], 'выстрел (или пробел)') : K(['Пробел'], 'выстрел'),
         mouse ? K(['ПКМ'], 'осмотреться: башня остаётся на месте') : K(['C'], 'башню по центру'),
+        mouse ? K(['СКМ'], 'удерживать: плавное приближение от третьего лица') : null,
         mouse ? K(['Колесо'], 'дальность камеры; до упора — снайперский вид') : K(['Q', 'E'], 'высота камеры'),
         mouse ? K(['Shift'], 'снайперский вид ×2 / ×4 / ×8 (колесо)') : K(['Колесо'], 'высота камеры'),
         mouse ? K(['Z', 'X', 'C'], 'башня клавишами / по центру') : null),
       sec('Бой',
         K(['1', '2', '3', '4', '5'], 'аптечка, защита, урон, ускорение, мина'),
         K(['F'], 'бросить флаг'), K(['Del'], 'самоуничтожение (3 с)'),
+        K(['V'], 'переключить мышь / управление 2011'),
         K(['Tab'], 'статистика'), K(['Enter'], 'чат, T — командный'),
         K(['P'], 'пауза'), K(['Esc'], 'меню боя'),
         K(['F3'], 'отладка'), K(['F4'], 'свободная камера'), K(['F11'], 'полный экран'))),

@@ -53,6 +53,7 @@ export const DEFAULTS = {
   invertReverse: false,   // keyboard: swap left/right while reversing (2011 option)
   camFollowPitch: false,
   cSteerSmooth: 0.5,      // hull steering ramp: 0 = instant (original keys) … 1 = smooth
+  cFocusZoom: 1.45, cSpeedFov: 1, cRideMotion: 0.65,
   // gameplay
   pAutoAim: 'orig',       // keyboard mode: orig (the shell is steered by the vertical fan, like 2011) | off. Mouse mode: never
   pDmgNumbers: true,
@@ -62,6 +63,7 @@ export const DEFAULTS = {
   pOutlines: 'contour',   // contour | xray | off
   pNameplates: true,
   pHpBars: true,
+  pSupplyIcons: true,
   pBotChat: false,
   pKillFeed: true,
   pRanks: true,           // v9: cosmetic experience / rank-ups from battle score (nothing is locked)

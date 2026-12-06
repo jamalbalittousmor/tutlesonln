@@ -199,6 +199,7 @@ export class Bonuses {
   useSupply(t, id) {
     const b = this.b;
     if (!t.alive || b.cfg.supplies !== 'all' || b.state !== 'play') return false;
+    if (id === 'mine' && b.cfg.net?.lobby.mines === false) return false;
     const cdUntil = t.supplyCd[id] || 0;
     if (b.time < cdUntil) return false;
     const snd = audio.has('pickup') ? 'pickup' : (id === 'medkit' ? 'medkit' : 'supply');

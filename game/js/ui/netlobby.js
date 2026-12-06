@@ -1,7 +1,10 @@
 // Сетевой экран: постоянные формы, точечные обновления и явный вход в бой.
 import { el, fmtTime } from '../core/util.js';
 import { net, DEFAULT_LOBBY } from '../net/session.js';
-import { TRANSPORTS } from '../net/transport.js';
+import { TRANSPORTS, parseCode } from '../net/transport.js';
+import { ruleDifferences, RoomPresets } from '../net/roomRules.js';
+import { ORIG } from '../core/assets.js';
+import { confirmBox } from './windows.js';
 import { HULLS, TURRETS, NAMES, RANKS, hull as hullStats, turret as turretStats } from '../data/stats.js';
 import { TOD_LIST, todPreset } from '../gfx/tod.js';
 
@@ -80,7 +83,7 @@ export class NetLobby {
       net.on('notice', message => this.status(errorText(message))),
     ];
     this.render();
-    const invitation = new URL(location.href).searchParams.get('room');
+    const invitation = new URL(location.href).searchParams.get('room') || net.resumeStore.read()?.code;
     if (invitation) {
       this.codeInput.value = invitation.trim().toUpperCase();
       // App finishes constructing its screens before we open the network tab.
@@ -113,7 +116,7 @@ export class NetLobby {
     this.transportHint = el('p', { class: 'net-hint' });
     this.updateTransportHint();
     this.codeInput = el('input', {
-      class: 'inp net-code-input', maxlength: 10, placeholder: 'P-ABCD2345', autocomplete: 'off',
+      class: 'inp net-code-input', maxlength: 2048, placeholder: 'Код или ссылка друга', autocomplete: 'off',
       autocapitalize: 'characters', spellcheck: 'false', 'aria-label': 'Полный код лобби',
       onkeydown: e => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); this.connect('join'); } },
     });
@@ -124,24 +127,27 @@ export class NetLobby {
     this.peerPort = el('input', { class: 'inp', value: configured.peer?.port ?? '', type: 'number', min: 1, max: 65535, step: 1, placeholder: 'Авто' });
     this.peerPath = el('input', { class: 'inp', value: configured.peer?.path || '', placeholder: '/', autocomplete: 'off', spellcheck: 'false' });
     this.peerSecure = el('input', { type: 'checkbox', checked: configured.peer?.secure !== false });
+    this.relayOnly = el('input', { type: 'checkbox', checked: configured.relayOnly === true });
     this.iceServers = el('textarea', {
       class: 'inp net-json', rows: 3, maxlength: 8192, spellcheck: 'false',
       placeholder: '[{"urls":"stun:example.org:3478"},{"urls":"turn:example.org:3478","username":"имя","credential":"пароль"}]',
     });
     if (configured.iceServers !== undefined) this.iceServers.value = JSON.stringify(configured.iceServers, null, 2);
     const advanced = el('details', { class: 'net-details' }, el('summary', {}, 'Настройки подключения'),
+      field('Способ связи при создании комнаты', this.transport), this.transportHint,
       el('p', { class: 'net-hint' }, 'Пустые поля используют стандартные настройки транспорта. Свой PeerServer нужен только для PeerJS; ICE-серверы задают STUN/TURN для соединения через интернет. Настройки своего PeerServer нужны всем участникам; в приглашение они не входят.'),
       el('div', { class: 'net-grid' }, field('PeerServer: адрес без https://', this.peerHost), field('Порт', this.peerPort),
         field('Путь', this.peerPath), el('label', { class: 'net-check' }, this.peerSecure, 'Защищённое соединение (TLS)')),
-      field('ICE-серверы (массив JSON)', this.iceServers, 'urls — строка или массив адресов stun:/turn:. Для TURN можно добавить username и credential.'));
+      field('ICE-серверы (массив JSON)', this.iceServers, 'urls — строка или массив адресов stun:/turn:. Для TURN можно добавить username и credential.'),
+      el('label', { class: 'net-check' }, this.relayOnly, 'Скрывать мой IP от игроков: только через TURN'),
+      el('p', { class: 'net-hint' }, 'Для этого нужен свой рабочий TURN. Параметры действуют только в этой вкладке и не передаются с приглашением. При прямом P2P участники соединения могут узнать IP друг друга.'));
     return el('section', { class: 'card net-card net-entry' },
-      el('h2', {}, 'Сетевая игра'),
-      el('p', { class: 'net-lead' }, 'Создайте лобби и пригласите друзей по коду или ссылке. Хост выбирает правила и начинает раунд.'),
-      el('div', { class: 'net-grid' }, field('Позывной', this.nick), field('Подключение при создании', this.transport)),
-      this.transportHint,
+      el('span', { class: 'net-eyebrow' }, 'Вечер с друзьями'), el('h2', {}, 'Одна комната. Сколько угодно боёв.'),
+      el('p', { class: 'net-lead' }, 'Соберитесь по одной ссылке, выберите технику и играйте. Карты меняются, приглашение остаётся.'),
+      field('Как вас увидят друзья', this.nick),
       el('div', { class: 'net-entry-actions' }, this.createButton, el('span', { class: 'net-hint' }, 'или'),
         field('Полный код лобби', this.codeInput), this.joinButton),
-      el('p', { class: 'net-hint' }, 'P- — PeerJS, N- — Nostr, L- — вкладки одного origin. При входе транспорт определяется полным кодом, включая префикс и дефис.'),
+      el('p', { class: 'net-hint' }, 'Гость выбирает момент входа в бой. Хост управляет картами и правилами.'),
       advanced);
   }
 
@@ -183,16 +189,18 @@ export class NetLobby {
         return clean;
       });
     }
+    options.relayOnly = this.relayOnly.checked;
+    if (options.relayOnly && !options.iceServers?.some(s => [].concat(s.urls).some(url => /^turns?:/i.test(url)))) throw Error('Для скрытия IP добавьте TURN-сервер в настройки подключения.');
     return options;
   }
 
   async connect(kind) {
     if (net.state !== 'idle' || this.connectionBusy) return;
-    const code = this.codeInput.value.trim().toUpperCase();
-    if (kind === 'join' && !/^[PNL]-[A-Z0-9]{8}$/.test(code)) {
-      this.status('Нужен полный код: P-, N- или L- и 8 букв/цифр. Например, P-ABCD2345.', true);
-      return;
-    }
+    let code = this.codeInput.value.trim();
+    if (kind === 'join') try {
+      if (/^https?:/i.test(code)) code = new URL(code).searchParams.get('room');
+      code = parseCode(code).code;
+    } catch (e) { this.status(errorText(e), true); return; }
     const name = this.nick.value.trim() || 'Танкист';
     let options;
     try { options = this.connectionOptions(); } catch (e) { this.status(errorText(e), true); return; }
@@ -206,7 +214,10 @@ export class NetLobby {
       if (attempt !== this.connectionAttempt) return;
       if (kind === 'host') await net.host(name, { transport: this.transport.value });
       else await net.join(code, name);
-      if (attempt === this.connectionAttempt) this.status(kind === 'host' ? 'Лобби готово. Отправьте друзьям приглашение.' : 'Вы в лобби. Вход в бой — отдельной кнопкой.');
+      if (net.state === 'lobby') { const url = new URL(location.href);
+        if (net.isHost) url.searchParams.delete('room'); else url.searchParams.set('room', net.code);
+        history.replaceState(history.state, '', url); }
+      if (attempt === this.connectionAttempt) this.status();
     } catch (e) {
       if (attempt === this.connectionAttempt) this.status(errorText(e), true);
     } finally {
@@ -224,6 +235,9 @@ export class NetLobby {
   }
 
   async leave(cancel = false) {
+    if (!cancel && net.isHost && net.state === 'lobby') {
+      confirmBox('Закрыть комнату для всех?', 'Все участники будут отключены. Это приглашение перестанет работать.', 'Закрыть комнату', () => this.leave(true)); return;
+    }
     ++this.connectionAttempt;
     this.connectionBusy = false;
     try {
@@ -249,7 +263,15 @@ export class NetLobby {
     this.matchScore = el('p', { class: 'net-score' });
     this.actionHint = el('p', { class: 'net-hint' });
     this.matchAction = button('Начать бой', () => this.matchCommand(), 'primary');
-    this.newRound = button('Новый раунд', () => this.matchCommand(true));
+    this.newRound = button('Завершить бой и сменить карту', () => this.matchCommand(true), 'ghost');
+    this.leaveButton = button('Покинуть комнату', () => this.leave(), 'ghost sm');
+    this.exitBattleButton = button('Покинуть бой', () => this.app.network.exit(), 'ghost');
+    this.roomRole = el('span', { class: 'net-eyebrow' });
+    this.mapImage = el('img', { class: 'net-map-image', alt: '', draggable: 'false' });
+    this.ruleChips = el('div', { class: 'net-rule-chips' });
+    this.ruleDetails = el('details', { class: 'net-specials' }, el('summary', {}, 'Все отличия правил'), this.ruleChips);
+    this.ruleTeaser = el('p', { class: 'net-hint' });
+    this.nextSummary = el('p', { class: 'net-next-summary' });
     this.source = select([['next', 'Настройки следующего раунда'], ['current', 'Правила текущего раунда']], () => {
       this.rulesSource = this.source.value;
       this.render();
@@ -257,10 +279,11 @@ export class NetLobby {
     this.sourceLabel = field('Правила и ТТХ', this.source);
     this.rulesHint = el('p', { class: 'net-hint' });
     const panels = { people: this.buildPeople(), rules: this.buildRules(), stats: this.buildStats() };
+    this.quickSetup = this.buildQuickSetup(); panels.people.prepend(this.quickSetup);
     this.panels = panels;
     this.tabs = new Map();
     const nav = el('div', { class: 'net-tabs', role: 'tablist', 'aria-label': 'Разделы лобби' });
-    for (const [id, label] of [['people', 'Состав и чат'], ['rules', 'Правила боя'], ['stats', 'ТТХ']]) {
+    for (const [id, label] of [['people', 'Комната'], ['rules', 'Правила боя'], ['stats', 'Редактор ТТХ']]) {
       const b = button(label, () => this.setTab(id));
       b.id = 'net-tab-' + id;
       b.setAttribute('role', 'tab'); b.setAttribute('aria-controls', 'net-panel-' + id);
@@ -278,14 +301,16 @@ export class NetLobby {
     this.setTab('people', false);
     return el('section', { class: 'net-room hidden' },
       el('header', { class: 'card net-card net-room-head' },
-        el('div', { class: 'net-heading' }, el('h2', {}, 'Лобби ', this.roomCode), this.roomTransport,
+        el('div', { class: 'net-heading' }, el('h2', {}, 'Комната ', this.roomCode), this.roomRole,
           el('div', { class: 'net-room-tools' }, button('Код', () => this.copy(false), 'ghost sm'),
-            button('Пригласить', () => this.copy(true), 'ghost sm'), button('Выйти', () => this.leave(), 'ghost sm'))),
-        el('div', { class: 'net-match-row' }, el('div', {}, this.matchSummary, this.matchScore, this.actionHint),
-          el('div', { class: 'net-actions' }, this.newRound, this.matchAction))),
+            button('Пригласить друзей', () => this.copy(true), 'primary sm'), this.leaveButton)),
+        el('div', { class: 'net-match-row' }, this.mapImage, el('div', { class: 'net-match-info' }, this.matchSummary, this.matchScore, this.actionHint),
+          el('div', { class: 'net-actions net-primary-actions' }, this.matchAction, this.exitBattleButton, this.newRound)),
+        this.ruleTeaser, this.ruleDetails, this.nextSummary),
       nav,
       el('div', { class: 'net-rule-source hidden' }, this.sourceLabel, this.rulesHint),
-      panels.people, panels.rules, panels.stats);
+      panels.people, panels.rules, panels.stats,
+      el('footer', { class: 'net-room-footer' }, this.roomTransport, el('span', {}, 'Комната живёт, пока хост держит вкладку открытой.')));
   }
 
   setTab(id, restore = true) {
@@ -311,7 +336,7 @@ export class NetLobby {
 
   async matchCommand(next = false) {
     if (this.actionBusy || this.app.loadingBattle) return;
-    if (!next && this.app.battle) {
+    if (!next && this.app.battle && net.localJoined && net.match?.running) {
       if (this.app.network?.resume) this.app.network.resume();
       else { this.app.setMode('battle'); this.app.focusGame(); }
       return;
@@ -319,15 +344,49 @@ export class NetLobby {
     if ((next || !net.match?.running) && (!net.isHost || this.rulesProblem(net.lobby))) return;
     this.actionBusy = true; this.status(); this.render();
     try {
-      if (next && this.app.battle) checkResult(await net.exitMatch());
+      if (next) { checkResult(net.finishMatch()); this.status('Все вернулись в комнату. Выберите карту и начните следующий бой.'); return; }
       // App owns the enter event and automatically enters after the host's startMatch.
-      checkResult(await (next || !net.match?.running ? net.startMatch() : net.enterMatch()));
+      checkResult(await (!net.match?.running ? net.startMatch() : net.enterMatch()));
     } catch (e) { this.status(errorText(e), true); }
     finally { this.actionBusy = false; this.render(); }
   }
 
+  buildQuickSetup() {
+    const update = patch => this.command(() => net.setLobby(patch));
+    this.quickMap = select(this.maps.map(m => [m.id, m.name || m.id]), () => {
+      const map = this.maps.find(m => m.id === this.quickMap.value);
+      update({ mapId: map.id, mode: map.modes.includes(net.lobby.mode) ? net.lobby.mode : map.modes[0] });
+    });
+    this.quickMode = select(MODES, () => update({ mode: this.quickMode.value }));
+    this.quickBots = el('input', { class: 'inp', type: 'number', min: 0, max: 31, step: 1,
+      onchange: () => { if (this.quickBots.value !== '' && this.quickBots.validity.valid) update({ bots: this.quickBots.valueAsNumber }); else this.quickBots.reportValidity(); } });
+    this.joinLock = el('input', { type: 'checkbox', onchange: () => this.command(() => net.setJoinLocked(this.joinLock.checked)) });
+    this.quickTitle = el('h3');
+    let storage; try { storage = localStorage; } catch { storage = null; }
+    this.presets = new RoomPresets(storage, this.maps);
+    this.presetSelect = select([], () => {
+      const preset = this.presets.list().find(p => p.name === this.presetSelect.value);
+      if (preset) update({ ...preset.rules, transport: net.transportKind });
+    }, { 'aria-label': 'Сохранённый набор правил' });
+    this.presetName = el('input', { class: 'inp', maxlength: 40, placeholder: 'Например, «Дуэль на рельсах»', 'aria-label': 'Название набора' });
+    const refresh = () => this.presetSelect.replaceChildren(el('option', { value: '' }, 'Выбрать сохранённый набор…'),
+      ...this.presets.list().map(p => el('option', { value: p.name }, p.name)));
+    refresh();
+    return el('section', { class: 'card net-card net-quick' }, this.quickTitle,
+      el('div', { class: 'net-quick-grid' }, field('Карта', this.quickMap), field('Режим', this.quickMode), field('Боты', this.quickBots)),
+      el('div', { class: 'net-quick-footer' }, el('label', { class: 'net-check' }, this.joinLock, 'Закрыть вход новым игрокам'),
+        button('Все настройки боя →', () => this.setTab('rules'), 'ghost sm')),
+      el('details', { class: 'net-details' }, el('summary', {}, 'Мои наборы правил'),
+        el('p', { class: 'net-hint' }, 'Карта, боты и правила сохраняются в этом браузере. Во время боя выбранный набор действует со следующего раунда.'),
+        el('div', { class: 'net-grid' }, field('Сохранённые', this.presetSelect), field('Имя набора', this.presetName)),
+        el('div', { class: 'net-actions' },
+          button('Сохранить набор', () => this.command(() => { const name = this.presets.save(this.presetName.value, net.lobby); refresh(); this.presetSelect.value = name; }, 'Набор сохранён в этом браузере.')),
+          button('Удалить выбранный', () => this.command(() => { this.presets.remove(this.presetSelect.value); refresh(); }), 'ghost'))));
+  }
+
   buildPeople() {
     this.roster = el('div', { class: 'net-roster', role: 'list', 'aria-label': 'Участники лобби' });
+    this.rosterGroups = new Map();
     this.rosterCount = el('span', { class: 'net-badge' });
     this.team = select([['', 'Автоматически'], ['red', 'Красные'], ['blue', 'Синие']], () => this.command(() => net.setTeam(this.team.value || null)));
     this.teamHint = el('p', { class: 'net-hint' });
@@ -367,10 +426,21 @@ export class NetLobby {
   }
 
   refreshRoster() {
+    const teamMode = (net.match?.running ? net.match.cfg.mode : net.lobby.mode) !== 'DM';
     const players = [...net.players.values()].sort((a, b) => Number(b.peerId === net.hostId) - Number(a.peerId === net.hostId));
+    const groups = teamMode ? [['red', 'Красная команда'], ['blue', 'Синяя команда'], ['', 'Выбирают команду']] : [['', 'Каждый за себя']];
+    for (const [key, group] of this.rosterGroups) if (!groups.some(([id]) => id === key)) { group.root.remove(); this.rosterGroups.delete(key); }
+    for (const [key, label] of groups) {
+      if (!this.rosterGroups.has(key)) {
+        const title = el('h4'), list = el('div', { class: 'net-squad-list' }), root = el('section', { class: 'net-squad', 'data-team': key }, title, list);
+        this.rosterGroups.set(key, { root, title, list }); this.roster.append(root);
+      }
+      const group = this.rosterGroups.get(key), count = players.filter(p => (teamMode ? p.team || '' : '') === key).length;
+      text(group.title, label + ' · ' + count); show(group.root, count > 0 || key !== '');
+    }
     const ids = new Set(players.map(p => p.peerId));
     for (const [id, row] of this.playerRows) if (!ids.has(id)) { row.root.remove(); this.playerRows.delete(id); }
-    players.forEach((p, index) => {
+    players.forEach(p => {
       let row = this.playerRows.get(p.peerId);
       if (!row) {
         row = { name: el('b'), badge: el('span', { class: 'net-player-state' }), loadout: el('span', { class: 'net-player-loadout' }),
@@ -383,18 +453,20 @@ export class NetLobby {
       const isHost = p.peerId === net.hostId, me = p.peerId === net.selfId;
       row.root.classList.toggle('net-host', isHost);
       text(row.name, p.name); row.name.title = RANKS[p.rank]?.name || '';
-      text(row.badge, [isHost ? 'Хост' : '', me ? 'Вы' : '', p.inGame ? 'В бою' : 'В лобби'].filter(Boolean).join(' · '));
+      text(row.badge, [isHost ? 'Хост' : '', me ? 'Вы' : '', p.connected === false ? 'Переподключается · место сохранено' : p.inGame ? (p.loaded ? 'В бою' : 'Загружает карту') : 'В лобби'].filter(Boolean).join(' · '));
+      row.root.classList.toggle('net-disconnected', p.connected === false);
       const lo = p.loadout || {}, paint = this.paints.find(item => item.id === lo.paint);
       text(row.loadout, lo.hull && lo.turret ? `${NAMES[lo.hull] || lo.hull} М${lo.hullMod} · ${NAMES[lo.turret] || lo.turret} М${lo.turretMod} · ${paint?.name || lo.paint || 'Без краски'}` : 'Техника не выбрана');
       text(row.team, p.team === 'red' ? 'Красные' : p.team === 'blue' ? 'Синие' : 'Без команды');
       row.team.dataset.team = p.team || '';
       const rtt = net.pingOf(p.peerId);
-      text(row.ping, numeric(rtt) && rtt >= 0 ? Math.round(rtt) + ' мс' : '… мс');
+      text(row.ping, p.connected === false ? 'Нет связи' : numeric(rtt) && rtt >= 0 ? Math.round(rtt) + ' мс' : '… мс');
       show(row.kick, net.isHost && !isHost && !me);
-      if (this.roster.children[index] !== row.root) this.roster.insertBefore(row.root, this.roster.children[index] || null);
+      const group = this.rosterGroups.get(teamMode ? p.team || '' : '');
+      if (row.root.parentElement !== group.list) group.list.append(row.root);
     });
-    text(this.rosterCount, players.length);
-    const self = net.players.get(net.selfId), teamMode = (net.match?.running ? net.match.cfg.mode : net.lobby.mode) !== 'DM';
+    text(this.rosterCount, players.length + ' / ' + net.lobby.maxPlayers);
+    const self = net.players.get(net.selfId);
     syncValue(this.team, self?.team || ''); this.team.disabled = !self || !teamMode || self.inGame;
     text(this.teamHint, teamMode ? self?.inGame ? 'Для смены команды нужно сначала выйти из боя.' : 'Команда указана в составе лобби.' : 'В режиме «Каждый за себя» команды не используются.');
     this.teamChat.disabled = !teamMode || !self?.team;
@@ -561,7 +633,8 @@ export class NetLobby {
           this.ruleNumber('bots', 'Ботов', 0, 31), this.ruleSelect('botLevel', [['easy', 'Лёгкие'], ['normal', 'Средние'], ['hard', 'Сложные']], 'Сложность ботов'),
           this.ruleSelect('botTier', TIERS, 'Техника ботов'),
           this.ruleSelect('supplies', [['all', 'Припасы и ящики'], ['boxes', 'Только ящики'], ['none', 'Без припасов и ящиков']], 'Припасы')),
-        this.mapHint, this.ruleCheck('ff', 'Огонь по своим')),
+         this.mapHint, this.ruleNumber('maxPlayers', 'Мест в комнате (включая хоста)', 2, 32),
+         this.ruleCheck('ff', 'Огонь по своим'), this.ruleCheck('mines', 'Разрешить мины')),
       el('section', { class: 'card net-card' }, el('h3', {}, 'Окружение'),
         el('div', { class: 'net-grid' }, field('Время суток', tod), this.ruleSelect('sky', SKIES, 'Небо боя'),
           this.ruleSelect('theme', [['', 'Обычная'], ['space', 'Космос: низкая гравитация']], 'Тема', value => value || null)),
@@ -704,16 +777,38 @@ export class NetLobby {
     }
     if (!net.match) this.rulesSource = 'next';
     text(this.roomCode, net.code);
+    text(this.roomRole, net.isHost ? 'Вы управляете комнатой' : 'В гостях у ' + (net.players.get(net.hostId)?.name || 'друга'));
+    text(this.leaveButton, net.isHost ? 'Закрыть комнату' : 'Покинуть комнату');
     text(this.roomTransport, TRANSPORTS.find(t => t.id === net.transportKind)?.label || net.transportKind);
+    show(this.quickSetup, net.isHost);
+    text(this.quickTitle, net.match ? 'Следующий бой' : 'Подготовка боя');
+    syncValue(this.quickMap, net.lobby.mapId); syncValue(this.quickMode, net.lobby.mode); syncValue(this.quickBots, net.lobby.bots);
+    const nextMap = this.maps.find(m => m.id === net.lobby.mapId);
+    for (const option of this.quickMode.options) option.disabled = !nextMap?.modes.includes(option.value);
+    this.joinLock.checked = net.joinLocked;
     const match = net.match, cfg = match?.cfg || net.lobby, map = this.maps.find(m => m.id === cfg.mapId);
     text(this.matchSummary, `${match ? (match.running ? 'Бой идёт' : 'Раунд завершён') : 'До старта'} · ${map?.name || cfg.mapId} · ${MODES.find(([id]) => id === cfg.mode)?.[1] || cfg.mode}`);
+    if (this.mapImage.dataset.map !== map?.id) {
+      this.mapImage.dataset.map = map?.id || ''; if (map?.preview) this.mapImage.src = ORIG + map.preview;
+      show(this.mapImage, !!map?.preview);
+    }
+    const changes = ruleDifferences(match ? this.roundRules() : net.lobby), signature = changes.join('|');
+    if (signature !== this.ruleSignature) { this.ruleSignature = signature;
+      this.ruleChips.replaceChildren(...changes.map(label => el('span', { class: 'net-rule-chip' }, label))); }
+    text(this.ruleTeaser, changes.length ? changes.slice(0, 3).join(' · ') + (changes.length > 3 ? ` · ещё ${changes.length - 3}` : '') : 'Обычные правила · вся техника доступна');
+    show(this.ruleDetails, changes.length > 3);
+    const pending = match && JSON.stringify(net.lobby) !== JSON.stringify(this.roundRules());
+    text(this.nextSummary, pending ? `Со следующего раунда: ${nextMap?.name || net.lobby.mapId} · ${net.lobby.mode} · ботов: ${net.lobby.bots}. ${ruleDifferences(net.lobby).slice(0, 3).join(' · ')}` : '');
+    show(this.nextSummary, !!pending);
     text(this.matchScore, match ? `Счёт: ${match.score?.red ?? 0} : ${match.score?.blue ?? 0} · ${cfg.timeLimit ? 'Осталось ' + fmtTime(match.timeLeft || 0) : 'Без таймера'}` : 'Хост начинает раунд; гости входят в бой отдельной кнопкой.');
     const problem = this.rulesProblem(net.lobby);
-    text(this.matchAction, this.app.loadingBattle || this.actionBusy ? 'Подождите…' : this.app.battle ? 'Продолжить' : match?.running ? 'Войти в бой' : net.isHost ? (match ? 'Начать новый раунд' : 'Начать бой') : 'Ожидание старта');
-    this.matchAction.disabled = this.actionBusy || this.app.loadingBattle || (!this.app.battle && !match?.running && (!net.isHost || !!problem));
-    show(this.newRound, !!this.app.battle && net.isHost && !!match && !match.running);
+    const inBattle = !!this.app.battle && net.localJoined;
+    text(this.matchAction, this.app.loadingBattle || this.actionBusy || net.entering ? 'Загружаем карту…' : inBattle && match?.running ? 'Вернуться в бой' : match?.running ? 'Войти в бой' : net.isHost ? (match ? 'Начать новый раунд' : 'Начать бой') : 'Хост настраивает бой');
+    this.matchAction.disabled = this.actionBusy || this.app.loadingBattle || net.entering || (!match?.running && (!net.isHost || !!problem));
+    show(this.exitBattleButton, inBattle && !!match?.running);
+    show(this.newRound, net.isHost && !!match);
     this.newRound.disabled = this.actionBusy || this.app.loadingBattle || !!problem;
-    text(this.actionHint, !this.app.battle && !match?.running ? problem || (net.isHost ? 'Вы управляете стартом раунда.' : 'Настройки и старт раунда задаёт хост.') : 'Выход из боя возвращает в это лобби.');
+    text(this.actionHint, !match?.running ? problem || (net.isHost ? 'Друзья смогут войти, когда будут готовы.' : 'Выберите технику. Кнопка станет доступна после старта.') : inBattle ? 'Бой продолжается. Ваш танк остаётся на карте.' : net.isHost ? 'Вы обслуживаете бой из лобби. Можно войти снова.' : 'Можно войти сейчас — ждать нового раунда не нужно.');
     const rules = this.shownRules(), edit = this.editable();
     this.source.options[1].disabled = !match;
     syncValue(this.source, this.rulesSource);
@@ -729,7 +824,7 @@ export class NetLobby {
       if (type === 'checked') node.checked = !!value; else syncValue(node, value);
       node.disabled = !edit;
     }
-    text(this.mapHint, this.rulesProblem(rules) || 'ID карты: ' + rules.mapId + ' · режимы: ' + knownMap.modes.join(', '));
+    text(this.mapHint, this.rulesProblem(rules) || 'Доступные режимы: ' + knownMap.modes.join(', '));
     this.mapHint.classList.toggle('bad', !!this.rulesProblem(rules));
     this.refreshRoster(); this.refreshLoadout(); this.refreshStats(); this.syncChat();
   }

@@ -84,7 +84,7 @@ window.__input = input; // отладка: состояние ввода (тес
     const h = el('div'); this.uiRoot.append(h); this.hud = new Hud(this, h);
     this.loading = this.makeLoading(); this.uiRoot.append(this.loading.root);
     window.addEventListener('keydown', (e) => {
-      if (e.code === 'KeyB' && this.mode === 'battle' && this.battle && net.role && !anyWindowOpen()) { e.preventDefault(); openNetGarage(this); }
+      if (e.code === 'KeyB' && !e.repeat && !input.isTyping(e) && !this.hud.chatOpen && this.mode === 'battle' && this.battle && net.role && !anyWindowOpen()) { e.preventDefault(); openNetGarage(this); }
     });
     this.bindGlobal();
     this.setMode('play');
@@ -153,31 +153,51 @@ window.__input = input; // отладка: состояние ввода (тес
   }
   confirmLeave(text, fn) {
     if (!this.battle) { fn(); return; }
+    if (this.battle.cfg.net) {
+      if (net.isHost) confirmBox('Завершить бой для всех?', 'Текущий бой завершится, друзья вернутся в лобби. Комната и приглашение сохранятся.', 'Завершить бой', () => { net.finishMatch(); fn(); });
+      else confirmBox('Выход из боя', text, 'Выйти', () => { this.network.exit().then(fn); });
+      return;
+    }
     confirmBox('Выход из боя', text, 'Выйти', () => { this.leaveBattle(true, false); fn(); });
   }
   goPlay() { if (this.loadingBattle) return; this.confirmLeave('Покинуть бой и вернуться к выбору карты?', () => this.setMode('play')); }
   goHangar() { if (this.loadingBattle) return; this.confirmLeave('Покинуть бой и перейти в ангар?', () => this.setMode('hangar')); }
-  goNet() { if (this.loadingBattle) return; this.confirmLeave('Покинуть бой и вернуться в лобби?', () => this.setMode('net')); }
+  goNet() { if (this.loadingBattle) return; if (this.battle?.cfg.net) { this.network.returnLobby(); return; } this.confirmLeave('Покинуть бой и вернуться в лобби?', () => this.setMode('net')); }
   openSettings(tab) { return openSettings(this, tab); }
 
   async startBattle(cfg) {
     if (this.loadingBattle) return;
+    const loadId = this.battleLoadId = (this.battleLoadId || 0) + 1;
     if (this.battle) this.leaveBattle(true, false, true);
     this.loadingBattle = true;
     const man = this.man; const meta = man.maps.find(m => m.id === cfg.mapId);
     this.loading.show(meta ? meta.name : '', cfg);
     this.setMode('loading');
-    const b = new Battle(this, cfg);
+    // Asset caches are shared. Finish disposal of a cancelled load before another
+    // battle starts loading, so an obsolete map cannot release the new map's textures.
+    const previous = this.battleLoadingWork || Promise.resolve();
+    const work = previous.then(async () => {
+      if (loadId !== this.battleLoadId) return null;
+      const battle = new Battle(this, cfg);
+      try { await battle.load((p, label) => { if (loadId === this.battleLoadId) this.loading.set(p, label); }); }
+      catch (e) { battle.dispose(); throw e; }
+      if (loadId !== this.battleLoadId) { battle.dispose(); return null; }
+      return battle;
+    });
+    this.battleLoadingWork = work.then(() => {}, () => {});
+    let b;
     try {
-      await b.load((p, label) => this.loading.set(p, label));
+      b = await work;
     } catch (e) {
+      if (loadId !== this.battleLoadId) return;
       console.error(e);
       this.loadingBattle = false; this.loading.hide();
-      try { b.dispose(); } catch (e2) { /* ignore */ }
       this.setMode('play');
       toast('Не удалось загрузить бой: ' + e.message, 5000);
       return;
     }
+    if (!b) return;
+    if (loadId !== this.battleLoadId) { b.dispose(); return; }
     this.loadingBattle = false;
     this.battle = b;
     this.hud.bind(b);
@@ -189,6 +209,10 @@ window.__input = input; // отладка: состояние ввода (тес
     audio.play('spawn', { ui: true, vol: 0.6 });
     audio.playMusic('battle'); audio.ambience(true);
     return b;
+  }
+  cancelBattleLoad() {
+    this.battleLoadId = (this.battleLoadId || 0) + 1;
+    if (this.loadingBattle) { this.loadingBattle = false; this.loading?.hide(); }
   }
   startNetBattleFromLobby() { return net.startMatch(); }
   // v9: cosmetic experience — the player's battle score is added to the profile XP; rank-up = sound + message
@@ -205,19 +229,19 @@ window.__input = input; // отладка: состояние ввода (тес
   leaveBattle(skipConfirm, toMenu = true, internal = false) {
     const b = this.battle; if (!b) return;
     const go = () => {
+      if (b.cfg.net && !internal) { this.network.exit(); return; }
       this.hud.unbind();
       const networkBattle = !!b.cfg.net;
       b.dispose(); this.battle = null;
       audio.ambience(false); audio.playMusic('menu');
       input.captureGame = false; input.exitLock(); input.enabled = true;
-      if (networkBattle && !internal) this.network.exit();
       if (toMenu) this.setMode(networkBattle ? 'net' : 'play');
     };
     if (skipConfirm) go(); else confirmBox('Выход из боя', 'Покинуть бой?', 'Выйти', go);
   }
   focusGame() {
     if (document.activeElement && document.activeElement !== document.body) document.activeElement.blur();
-    if (this.battle) input.requestLock(this.canvas);
+    if (this.battle && this.mode === 'battle' && !anyWindowOpen() && !this.hud.chatOpen) input.requestLock(this.canvas);
   }
   toggleFullscreen() {
     // in launcher.py the whole window goes fullscreen (same as F11)
@@ -247,13 +271,18 @@ window.__input = input; // отладка: состояние ввода (тес
     window.addEventListener('keydown', unlockAudio);
     window.addEventListener('keydown', (e) => {
       if (e.code === 'Escape') {
+        if (e.repeat || performance.now() - (this.escapeUnlockAt || -1000) < 250) { e.preventDefault(); return; }
         if (this.hud && this.hud.chatOpen) return;
         if (anyWindowOpen()) { closeTopWindow(); e.preventDefault(); return; }
         if (this.battle && this.mode === 'battle') { this.hud.openMenu(); e.preventDefault(); }
       } else if (e.code === 'F11' && !e.repeat) { e.preventDefault(); this.toggleFullscreen(); }
     });
-    this.canvas.addEventListener('mousedown', () => { if (this.battle && this.mode === 'battle' && !input.mouse.locked && !anyWindowOpen()) input.requestLock(this.canvas); });
-    document.addEventListener('pointerlockchange', () => { if (!document.pointerLockElement) input.mouse.buttons = 0; });
+    this.canvas.addEventListener('mousedown', e => { if (e.button === 0 && this.battle && this.mode === 'battle' && !input.mouse.locked && !anyWindowOpen() && !this.hud.chatOpen) input.requestLock(this.canvas); });
+    input.onUnlock = intentional => {
+      if (!intentional && this.mode === 'battle' && this.battle && !this.hud.chatOpen && !anyWindowOpen()) {
+        this.escapeUnlockAt = performance.now(); this.hud.openMenu();
+      }
+    };
     window.addEventListener('contextmenu', (e) => { if (!(e.target && e.target.tagName === 'INPUT')) e.preventDefault(); });
     document.addEventListener('visibilitychange', () => { if (document.hidden) input.clear(); });
   }
@@ -272,11 +301,12 @@ window.__input = input; // отладка: состояние ввода (тес
     if (this.manual) { requestAnimationFrame((t) => this.loop(t)); return; }
     try {
       const b = this.battle;
-      if (b && (this.mode === 'battle' || (b.cfg.net && net.isHost))) {
+      if (b && (this.mode === 'battle' || b.cfg.net) && !(b.cfg.net && net.isHost && document.hidden)) {
         // windows (menu / results / settings) do not stop the battle — like the online original; P pauses
         // В сетевом бою управление не должно зависеть от остатков окон меню: закрываем их на старте,
         // но страховка нужна — иначе клиент «не едет», хотя бой идёт. Чат по-прежнему глушит ввод.
         input.enabled = this.mode === 'battle' && !this.hud.chatOpen && !anyWindowOpen();
+        b.uiPaused = !b.cfg.net && anyWindowOpen();
         this.network?.frame(now);
         b.frame(dt);
         if (this.mode === 'battle') { this.R.render(b.scene, b.cam); this.hud.update(dt); }

@@ -10,7 +10,7 @@ const quat = v => vector(v, 4, -1.001, 1.001) && Math.abs(Math.hypot(...v) - 1) 
 const team = v => v === null || v === 'red' || v === 'blue';
 const loadout = v => record(v) && HULLS.includes(v.hull) && TURRETS.includes(v.turret) &&
   Number.isInteger(v.hullMod) && v.hullMod >= 0 && v.hullMod <= 3 && Number.isInteger(v.turretMod) && v.turretMod >= 0 && v.turretMod <= 3 &&
-  typeof v.paint === 'string' && v.paint.length <= 64 && (v.skin === null || typeof v.skin === 'string');
+  typeof v.paint === 'string' && /^[a-zA-Z0-9_-]{1,64}$/.test(v.paint) && v.skin === null;
 const controls = v => record(v) && ['throttle', 'steer', 'turret'].every(k => finite(v[k], -1, 1)) && typeof v.fire === 'boolean' &&
   (v.center === undefined || typeof v.center === 'boolean') && (v.turretTo === undefined || v.turretTo === null || finite(v.turretTo, -Math.PI, Math.PI)) &&
   (v.gunPitch === undefined || v.gunPitch === null || finite(v.gunPitch, -1.6, 1.6)) &&
@@ -19,7 +19,9 @@ const controls = v => record(v) && ['throttle', 'steer', 'turret'].every(k => fi
 const counters = v => record(v) && ['kills', 'deaths', 'score', 'flags', 'returns', 'damage'].every(k => finite(v[k], 0, 1e9));
 const weapon = v => record(v) && finite(v.reload, 0, 1e6) && (v.ammo === undefined || finite(v.ammo, 0, 1e6)) &&
   (v.fuel === undefined || finite(v.fuel, 0, 1e6)) && (v.charge === undefined || finite(v.charge, -1, 1e6)) &&
-  (v.active === undefined || typeof v.active === 'boolean') && (v.state === undefined || typeof v.state === 'string' && v.state.length <= 24) &&
+  (v.active === undefined || typeof v.active === 'boolean') && (v.state === undefined || ['idle', 'press', 'scope'].includes(v.state)) &&
+  ['pressT', 'scopeT', 'reach'].every(k => v[k] === undefined || finite(v[k], 0, 1e6)) &&
+  (v.aimPitch === undefined || finite(v.aimPitch, -Math.PI, Math.PI)) && (v.healMode === undefined || typeof v.healMode === 'boolean') &&
   (v.target === undefined || v.target === null || validId(v.target));
 
 export function validSnapshot(s) {

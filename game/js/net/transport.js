@@ -175,6 +175,7 @@ export class ITransport {
       if (parsed.kind !== this.kind) throw transportError(this.kind, 'wrong-transport', 'Префикс кода не соответствует выбранному транспорту.');
       if (signal?.aborted) throw aborted(this.kind);
       if (this.options.iceServers !== undefined && !Array.isArray(this.options.iceServers)) throw transportError(this.kind, 'invalid-options', 'iceServers должен быть массивом RTCIceServer.');
+      if (this.options.relayOnly && this.kind !== 'local' && !this.options.iceServers?.some(s => [].concat(s.urls || []).some(url => /^turns?:/i.test(url)))) throw transportError(this.kind, 'invalid-options', 'Для скрытия IP нужен настроенный TURN-сервер.');
     } catch (error) { return Promise.reject(error); }
     this._active = true;
     this._opened = false;
@@ -478,6 +479,7 @@ export class PeerJSTransport extends ITransport {
     }
     if (custom?.config && typeof custom.config === 'object') peerOptions.config = { ...custom.config };
     if (this.options.iceServers !== undefined) peerOptions.config = { ...peerOptions.config, iceServers: this.options.iceServers };
+    if (this.options.relayOnly) peerOptions.config = { ...peerOptions.config, iceTransportPolicy: 'relay' };
     const peer = new Peer(this.selfId, peerOptions);
     this._peer = peer;
     const current = () => this._current(operation) && this._peer === peer;
@@ -872,7 +874,7 @@ export class TrysteroTransport extends ITransport {
     const NativePeer = globalThis.RTCPeerConnection;
     const owner = this;
     function CapturedPeer(config) {
-      const pc = new NativePeer(config);
+      const pc = new NativePeer({ ...config, ...(owner.options.relayOnly ? { iceTransportPolicy: 'relay' } : {}) });
       owner._capturePeer(pc, operation);
       return pc;
     }

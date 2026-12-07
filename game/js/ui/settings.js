@@ -14,10 +14,9 @@ export function openSettings(app, tab = 'gfx') {
   const rows = [];
   const refreshers = [];
   const refresh = () => { for (const f of refreshers) f(); };
-  // a detailed graphics option: under «Авто» the detected preset is copied first, then the option changes → «Своя»
+  // Manual quality edits save «Свои»; colour edits keep the active quality preset.
   const setG = (k, v) => {
-    if (settings.get('gPreset') === 'auto') settings.setMany({ ...app.effectiveGfx(), [k]: v, gPreset: 'custom' });
-    else settings.setGfx(k, v);
+    settings.setGfx(k, v);
     if (HEAVY.has(k) && app.battle) toast('Это изменение полностью применится в следующем бою');
     refresh();
   };
@@ -46,10 +45,9 @@ export function openSettings(app, tab = 'gfx') {
 
   // ---------------------------------------------------------------- graphics
   const presetBox = el('div', { class: 'presets' });
-  const presetList = [['auto', 'Авто', 'Подбирается по видеокарте' + (app.autoQuality ? ': ' + GFX_PRESETS[app.autoQuality].label.toLowerCase() : '')],
-    ...Object.entries(GFX_PRESETS).map(([k, p]) => [k, p.label, p.desc]), ['custom', 'Своя', 'Ваши детальные настройки ниже']];
+  const presetList = [...Object.entries(GFX_PRESETS).map(([k, p]) => [k, p.label, p.desc]), ['custom', 'Свои', 'Вернуть последний набор ручных настроек']];
   const pbtns = presetList.map(([k, label, desc]) => {
-    const b = el('button', { class: 'preset', onclick: () => { if (k === 'custom') { settings.set('gPreset', 'custom'); refresh(); return; } settings.applyPreset(k); refresh(); } }, el('b', {}, label), el('span', {}, desc));
+    const b = el('button', { class: 'preset', onclick: () => { settings.applyPreset(k); refresh(); } }, el('b', {}, label), el('span', {}, desc));
     b._k = k; presetBox.append(b); return b;
   });
   refreshers.push(() => { const cur = settings.get('gPreset'); for (const b of pbtns) b.classList.toggle('on', b._k === cur); });
@@ -75,14 +73,13 @@ export function openSettings(app, tab = 'gfx') {
     head('Свет и тени'),
     toggle('gLit', 'Освещение', 'выключено — плоская картинка как во Flash-клиенте'),
     seg('gShadows', 'Тени', [[0, 'выкл'], [512, '512'], [1024, '1K'], [2048, '2K']], 'разрешение карты теней; 512 быстрее, 2K чётче'),
-    slider('gShadowDist', 'Дальность теней', 30, 120, 5, (x) => x + ' м'),
-    seg('gShadowSoft', 'Края теней', [['hard', 'чёткие'], ['soft', 'мягкие'], ['vsm', 'размытые']]),
-    slider('gShadowSoftness', 'Мягкость теней', 0.25, 3, 0.05, (x) => x.toFixed(2)),
+    slider('gShadowDist', 'Область теней вокруг камеры', 30, 120, 5, (x) => x + ' м', 'меньше область — чётче тени при том же разрешении'),
+    seg('gShadowSoft', 'Края теней', [['hard', 'чёткие'], ['soft', 'мягкие']], 'чёткие — более узкая граница; мягкие — более плавный переход'),
     seg('gAO', 'Затенение (AO)', [['off', 'выкл'], ['sao', 'SAO'], ['gtao', 'GTAO']], 'тени в углах и под объектами'),
     slider('gAOStrength', 'Сила затенения', 0, 1, 0.05, pct),
     toggle('gEnv', 'Отражения неба', 'металл и блики отражают небо карты'),
     toggle('gDynLights', 'Свет от выстрелов и взрывов'),
-    head('Цвет'),
+    head('Цвет · независимо от пресета качества'),
     seg('gTone', 'Тонмаппинг', [['off', 'выкл'], ['neutral', 'нейтральный'], ['agx', 'AgX'], ['aces', 'ACES']]),
     slider('gExposure', 'Яркость', 0.5, 1.8, 0.05, pct),
     slider('gSaturation', 'Насыщенность', 0.5, 1.5, 0.05, pct),
@@ -100,6 +97,8 @@ export function openSettings(app, tab = 'gfx') {
   // ---------------------------------------------------------------- controls
   const ctl = [
     seg('cMode', 'Управление', [['mouse', 'мышь (как в WoT)'], ['keyboard', 'клавиатура (2011)']], 'V — переключить в бою. Мышь: ПКМ блокирует башню, удержание колёсика приближает вид от третьего лица. Клавиатура: Z/X — башня'),
+    head('Режим мыши (WoT)'),
+    slider('cFocusZoom', 'Приближение полуприцела', 1.1, 2.5, 0.05, x => '×' + x.toFixed(2), 'удержание колёсика: вид от третьего лица'),
     slider('cSens', 'Чувствительность мыши', 0.2, 3, 0.05, (x) => x.toFixed(2)),
     toggle('cInvertY', 'Инвертировать мышь по вертикали'),
     slider('cCamDist', 'Дистанция камеры', 4, 20, 0.5, (x) => x + ' м', 'начальная, колесо меняет её в бою'),
@@ -107,8 +106,7 @@ export function openSettings(app, tab = 'gfx') {
     toggle('invertReverse', 'Инверсия поворота при движении назад', 'как опция клиента 2011'),
     toggle('camFollowPitch', 'Камера повторяет наклон танка', 'клавиатурный режим'),
     slider('pCamShake', 'Тряска камеры', 0, 1.5, 0.05, pct),
-    slider('cFocusZoom', 'Приближение на колёсико', 1.1, 1.8, 0.05, x => '×' + x.toFixed(2), 'удержание средней кнопки, танк остаётся в кадре'),
-    slider('cSpeedFov', 'Угол обзора на скорости', 0, 1, 0.05, pct, 'плавное расширение до 6,2°; 0 — выключить'),
+    slider('cSpeedFov', 'Угол обзора на скорости', 0, 1, 0.05, pct, 'плавное расширение до 10°; 0 — выключить'),
     slider('cRideMotion', 'Реакция камеры на неровности', 0, 1, 0.05, pct, 'короткое затухающее смещение, без раскачивания горизонта'),
     el('div', { class: 'srow' }, el('div', { class: 'sl' }, el('div', { class: 'st' }, 'Клавиши'), el('div', { class: 'sh' }, 'полный список управления')), el('div', { class: 'sc' }, el('button', { class: 'btn', onclick: () => openHelp() }, 'Показать'))),
   ];
@@ -137,7 +135,7 @@ export function openSettings(app, tab = 'gfx') {
     seg('pOutlines', 'Контуры танков', [['contour', 'контур'], ['xray', 'контур + сквозь стены'], ['off', 'выкл']], 'красный — противник, зелёный — союзник'),
     toggle('pNameplates', 'Имена над танками'),
     toggle('pHpBars', 'Полоски здоровья над танками'),
-    toggle('pSupplyIcons', 'Припасы над танками', 'значки активной защиты, урона и ускорения; у видимых танков и своего'),
+    toggle('pSupplyIcons', 'Припасы над другими танками', 'свои активные припасы выделены оранжевым на нижней панели'),
     toggle('pKillFeed', 'Лента уничтожений'),
     toggle('pRanks', 'Опыт и звания', 'звание растёт за очки в бою; только косметика, ничего не блокирует'),
     toggle('pBotChat', 'Боты пишут в чат'),

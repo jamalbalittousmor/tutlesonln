@@ -21,18 +21,110 @@ export function installShaderPatches() {
 // apply anisotropy + LOD bias to one material (call again after the settings change, then needsUpdate)
 export function tuneMaterial(m) {
   if (!m) return m;
-  const bias = TQ.bias;
+  const bias = m.alphaTest > 0 ? 0 : TQ.bias, previousBias = m.defines?.MIP_BIAS;
   const had = m.defines && 'MIP_BIAS' in m.defines;
   if (Math.abs(bias) > 0.01) { m.defines = { ...(m.defines || {}), MIP_BIAS: bias.toFixed(2) }; }
   else if (had) { const d = { ...m.defines }; delete d.MIP_BIAS; m.defines = d; }
   for (const k of ['map', 'normalMap', 'roughnessMap', 'aoMap']) {
     const t = m[k]; if (t && t.anisotropy !== TQ.aniso) { t.anisotropy = TQ.aniso; t.needsUpdate = !!t.image; }
   }
-  m.needsUpdate = true;
+  if (previousBias !== m.defines?.MIP_BIAS) m.needsUpdate = true;
   return m;
 }
 export function tuneScene(scene) {
   scene.traverse(o => { if (o.material) for (const m of [].concat(o.material)) if (m.map || m.normalMap) tuneMaterial(m); });
+}
+
+// Original PNGs contain white RGB under alpha=0. Extend opaque colours before filtering/mip generation
+// so cutout edges do not pick up that white matte. Alpha and opaque texels stay unchanged.
+const cutoutTextures = new WeakMap();
+function prepareCutoutPixels(data, width, height) {
+  let whiteUnderAlpha = false;
+  for (let i = 0; i < data.length; i += 4) {
+    if (data[i + 3] < 128 && data[i] > 180 && data[i + 1] > 180 && data[i + 2] > 180) { whiteUnderAlpha = true; break; }
+  }
+  if (!whiteUnderAlpha) return null;
+  const count = width * height, queue = new Int32Array(count), seen = new Uint8Array(count);
+  let head = 0, tail = 0;
+  // Interior opaque texels cannot fill neighbours. Edge seeds retain the
+  // row-major BFS order without queueing the whole solid area.
+  for (let i = 0; i < count; i++) {
+    if (data[i * 4 + 3] < 128) continue;
+    seen[i] = 1;
+    const x = i % width;
+    if ((x > 0 && data[(i - 1) * 4 + 3] < 128) || (x + 1 < width && data[(i + 1) * 4 + 3] < 128) ||
+        (i >= width && data[(i - width) * 4 + 3] < 128) || (i + width < count && data[(i + width) * 4 + 3] < 128)) queue[tail++] = i;
+  }
+  // Eight breadth-first layers; alpha and visible RGB are never written.
+  for (let depth = 0; depth < 8 && head < tail; depth++) {
+    const end = tail;
+    while (head < end) {
+      const i = queue[head++], x = i % width, p = i * 4;
+      if (x > 0 && !seen[i - 1]) {
+        const j = i - 1, q = j * 4; seen[j] = 1;
+        data[q] = data[p]; data[q + 1] = data[p + 1]; data[q + 2] = data[p + 2]; queue[tail++] = j;
+      }
+      if (x + 1 < width && !seen[i + 1]) {
+        const j = i + 1, q = j * 4; seen[j] = 1;
+        data[q] = data[p]; data[q + 1] = data[p + 1]; data[q + 2] = data[p + 2]; queue[tail++] = j;
+      }
+      if (i >= width && !seen[i - width]) {
+        const j = i - width, q = j * 4; seen[j] = 1;
+        data[q] = data[p]; data[q + 1] = data[p + 1]; data[q + 2] = data[p + 2]; queue[tail++] = j;
+      }
+      if (i + width < count && !seen[i + width]) {
+        const j = i + width, q = j * 4; seen[j] = 1;
+        data[q] = data[p]; data[q + 1] = data[p + 1]; data[q + 2] = data[p + 2]; queue[tail++] = j;
+      }
+    }
+  }
+  return { data: new Uint8Array(data.buffer, data.byteOffset, data.byteLength), width, height };
+}
+function prepareCutoutImage(image) {
+  const { width, height } = image;
+  // DataTextures already contain unpremultiplied bytes; avoid a canvas round-trip.
+  if (image.data) return prepareCutoutPixels(new Uint8Array(image.data), width, height);
+  const canvas = typeof OffscreenCanvas !== 'undefined' ? new OffscreenCanvas(width, height) : document.createElement('canvas');
+  canvas.width = width; canvas.height = height;
+  // Keep the original Canvas conversion: willReadFrequently changes visible RGB rounding.
+  const ctx = canvas.getContext('2d');
+  ctx.drawImage(image, 0, 0);
+  return prepareCutoutPixels(ctx.getImageData(0, 0, width, height).data, width, height);
+}
+export function cutoutTexture(source) {
+  if (cutoutTextures.has(source)) return cutoutTextures.get(source);
+  const tex = new THREE.DataTexture(new Uint8Array([255, 255, 255, 255]), 1, 1);
+  for (const k of ['colorSpace', 'wrapS', 'wrapT', 'minFilter', 'magFilter', 'anisotropy', 'generateMipmaps', 'flipY']) tex[k] = source[k];
+  cutoutTextures.set(source, tex);
+  let disposed = false;
+  const dispose = () => {
+    disposed = true; tex.dispose();
+    if (tex.image?.data?.length > 4) tex.image = { data: null, width: tex.image.width, height: tex.image.height };
+    cutoutTextures.delete(source); source.removeEventListener('dispose', dispose);
+  };
+  source.addEventListener('dispose', dispose);
+  const useSource = () => {
+    // Materials created before ready still hold the wrapper; update its image too.
+    tex.isDataTexture = source.isDataTexture === true; tex.image = source.image; tex.needsUpdate = !!source.image;
+    cutoutTextures.set(source, source); return source;
+  };
+  tex.userData.ready = Promise.resolve(source.userData.ready).then(() => {
+    if (disposed) return tex;
+    const image = source.image;
+    if (!image) { tex.userData.missing = true; return tex; }
+    const prepared = prepareCutoutImage(image);
+    if (!prepared) return useSource();
+    // DataTexture retains RGB at alpha=0; a canvas upload would premultiply those colours back to zero.
+    tex.image = prepared; tex.needsUpdate = true;
+    return tex;
+  }).catch(error => {
+    if (disposed) return tex;
+    // Preparation is optional: one bad PNG must not reject buildMap's readiness barrier.
+    // Caching the source also prevents repeated warnings/retries for this texture.
+    console.warn('cutout texture: using original image after preparation failed', error);
+    return useSource();
+  });
+  return tex;
 }
 
 // ---------------------------------------------------------------- GPU upscale

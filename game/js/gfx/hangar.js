@@ -5,7 +5,7 @@ import { getManifest, getTexture, getJSON } from '../core/assets.js';
 import { loadTankPart, loadPropMesh } from './models.js';
 import { composeSkin, tankMaterial } from './tankskin.js';
 import { makeSky, SkyBox } from './sky.js';
-import { propMaterial } from './mapbuild.js';
+import { propMaterial, repairPropNormals } from './mapbuild.js';
 import { toMatrix, damp, clamp } from '../core/util.js';
 
 // repeated copy of a cached texture (the cached instance is shared with the maps and must keep its own repeat)
@@ -13,8 +13,24 @@ function texRep(path, rx, ry) {
   const base = getTexture(path); const t = base.clone();
   t.userData = { own: true }; // freed with the garage scene
   t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rx, ry); t.anisotropy = 8;
-  if (base.image) t.needsUpdate = true; else base.userData.ready.then(() => { t.needsUpdate = true; });
+  let disposed = false;
+  t.addEventListener('dispose', () => { disposed = true; });
+  if (base.image) t.needsUpdate = true; else base.userData.ready.then(() => { if (!disposed) t.needsUpdate = true; });
   return t;
+}
+
+// Props/ground own their geometry and materials; only cloned ground textures are owned.
+// makeSky returns uncached textures too, even before a SkyBox has taken ownership.
+function disposeObject(group, sky = false) {
+  group.traverse(o => {
+    if (o.geometry && !o.userData.sharedGeo) o.geometry.dispose();
+    if (o.material) for (const m of Array.isArray(o.material) ? o.material : [o.material]) {
+      if (m.map && (sky || m.map.userData.own)) m.map.dispose();
+      m.dispose();
+    }
+    if (o.isLight && o.shadow) o.shadow.dispose();
+  });
+  group.clear();
 }
 
 export function paintFileOf(man, id) {
@@ -30,15 +46,28 @@ export function partMetaOf(man, L) {
 
 // hull + turret meshes for a loadout {hull, hullMod, turret, turretMod, paint, skin}; geometry/skins are cached & shared
 export async function buildTankModel(man, L, quality, parts = { hull: true, turret: true }) {
+  return tankModel(man, L, quality, parts, () => true);
+}
+async function tankModel(man, L, quality, parts, current) {
   const { hm, tm } = partMetaOf(man, L);
   const paint = paintFileOf(man, L.paint || 'colormap');
   const g = new THREE.Group();
   const res = { group: g, hull: null, turret: null, hp: null, tp: null };
   const jobs = [];
-  if (parts.hull) jobs.push(Promise.all([loadTankPart(hm.model, 'hull'), composeSkin(hm.lightmap, hm.details, paint)]).then(([hp, sk]) => { res.hp = hp; res.hull = new THREE.Mesh(hp.geometry, tankMaterial(sk, quality)); }));
-  if (parts.turret) jobs.push(Promise.all([loadTankPart(tm.model, 'turret'), composeSkin(tm.lightmap, tm.details, paint)]).then(([tp, sk]) => { res.tp = tp; res.turret = new THREE.Mesh(tp.geometry, tankMaterial(sk, quality)); }));
-  if (parts.turret && !parts.hull) jobs.push(loadTankPart(hm.model, 'hull').then(hp => { res.hpMount = hp.mount; }));
-  await Promise.all(jobs);
+  let hull, turret, mount;
+  // Load only shared assets in parallel. A failed/cancelled sibling must never leave
+  // an orphan material behind (Promise.all can reject before the other job finishes).
+  if (parts.hull) jobs.push(Promise.all([loadTankPart(hm.model, 'hull'), composeSkin(hm.lightmap, hm.details, paint)]).then(v => { hull = v; }));
+  if (parts.turret) jobs.push(Promise.all([loadTankPart(tm.model, 'turret'), composeSkin(tm.lightmap, tm.details, paint)]).then(v => { turret = v; }));
+  if (parts.turret && !parts.hull) jobs.push(loadTankPart(hm.model, 'hull').then(hp => { mount = hp.mount; }));
+  try { await Promise.all(jobs); }
+  catch (e) { if (!current()) return null; throw e; }
+  if (!current()) return null;
+  try {
+    if (hull) { res.hp = hull[0]; res.hull = new THREE.Mesh(res.hp.geometry, tankMaterial(hull[1], quality)); }
+    if (turret) { res.tp = turret[0]; res.turret = new THREE.Mesh(res.tp.geometry, tankMaterial(turret[1], quality)); }
+    if (mount) res.hpMount = mount;
+  } catch (e) { disposeModel(res); throw e; }
   for (const m of [res.hull, res.turret]) if (m) { m.castShadow = true; m.receiveShadow = true; g.add(m); }
   if (res.turret && res.hp) res.turret.position.copy(res.hp.mount);
   return res;
@@ -49,24 +78,30 @@ export function disposeModel(res) {
 }
 
 let libs = null;
-async function propObject(libName, group, name, quality) {
+async function propObject(libName, group, name, quality, current) {
   libs = libs || await getJSON('lib/libs.json');
+  if (!current()) return null;
   const lib = libs[libName]; if (!lib) throw new Error('lib ' + libName);
   const t = lib.groups[group] && lib.groups[group][name]; if (!t || !t.mesh) throw new Error('prop ' + name);
   const parts = await loadPropMesh(lib.dir, t.mesh, t.mats);
+  if (!current()) return null;
   const M = toMatrix(0, 0, 0, 0, 0, 0, new THREE.Matrix4());
   const g = new THREE.Group();
-  for (const p of parts) {
-    const geo = new THREE.BufferGeometry();
-    geo.setAttribute('position', new THREE.BufferAttribute(p.pos.slice(), 3));
-    geo.setAttribute('normal', new THREE.BufferAttribute(p.nrm.slice(), 3));
-    geo.setAttribute('uv', new THREE.BufferAttribute(p.uv.slice(), 2));
-    geo.applyMatrix4(M);
-    const transparent = p.transparency > 0.05;
-    const mat = propMaterial(p.tex, p.color, quality, transparent ? { transparent: true, opacity: 1 - p.transparency } : {});
-    const mesh = new THREE.Mesh(geo, mat); mesh.castShadow = !transparent; mesh.receiveShadow = true;
-    g.add(mesh);
-  }
+  try {
+    for (const p of parts) {
+      const geo = new THREE.BufferGeometry();
+      // Attach immediately so the error path also owns partially built props.
+      const mesh = new THREE.Mesh(geo, []); g.add(mesh);
+      geo.setAttribute('position', new THREE.BufferAttribute(p.pos.slice(), 3));
+      geo.setAttribute('normal', new THREE.BufferAttribute(p.nrm.slice(), 3));
+      geo.setAttribute('uv', new THREE.BufferAttribute(p.uv.slice(), 2));
+      repairPropNormals(geo.attributes.position.array, geo.attributes.normal.array);
+      geo.applyMatrix4(M);
+      const transparent = p.transparency > 0.05;
+      const mat = propMaterial(p.tex, p.color, quality, transparent ? { transparent: true, opacity: 1 - p.transparency } : {});
+      mesh.material = mat; mesh.castShadow = !transparent; mesh.receiveShadow = true;
+    }
+  } catch (e) { disposeObject(g); throw e; }
   return g;
 }
 
@@ -108,6 +143,7 @@ export class Hangar {
     this.yaw = -0.75; this.yawVel = 0; this.auto = true; this.drag = null; this.zoom = 1;
     this.model = null; this.modelKey = ''; this.loading = null;
     this.ready = false; this.quality = 'high'; this.disposed = false;
+    this._initGeneration = 0; this._tankGeneration = 0;
     this.layout = LAYOUT;
     this.bindInput();
   }
@@ -131,6 +167,7 @@ export class Hangar {
   // Some software rasterizers keep losing the context while the sky is drawn: after a second loss within 30 s
   // the garage runs without the sky (plain horizon colour) instead of looping
   contextRestored() {
+    if (this.disposed) return;
     try {
       if (!this.safeSky && this.R.recentLosses() >= 2) {
         this.safeSky = true;
@@ -140,6 +177,12 @@ export class Hangar {
     } catch (e) { console.warn(e); }
   }
   async init(quality) {
+    if (this.disposed) return;
+    const generation = ++this._initGeneration;
+    const current = () => !this.disposed && generation === this._initGeneration;
+    ++this._tankGeneration;
+    this.ready = false; this.modelKey = '';
+    if (generation > 1) { clearScene(this); this.scene.add(this.turn); }
     this.quality = quality;
     const lit = quality !== 'classic';
     this.scene.userData.exposure = lit ? 1.18 : 1; // applied by Renderer.render for this scene
@@ -151,9 +194,17 @@ export class Hangar {
     let info = null;
     try {
       info = await makeSky(skyMeta.file);
+      if (!current()) { disposeObject(info.group, true); return; }
       if (this.skyBox) this.skyBox.dispose();
-      this.skyBox = new SkyBox(this.r, info, { env: lit && !this.safeSky }).attach(scene, { envIntensity: 0.8, show: !this.safeSky });
-    } catch (e) { console.warn('garage sky', e); scene.background = new THREE.Color(0x9fb8c8); }
+      this.skyBox = new SkyBox(this.r, info, { env: lit && !this.safeSky });
+      this.skyBox.attach(scene, { envIntensity: 0.8, show: !this.safeSky });
+    } catch (e) {
+      if (!current()) return;
+      if (this.skyBox) { this.skyBox.dispose(); this.skyBox = null; }
+      else if (info) disposeObject(info.group, true);
+      scene.environment = null;
+      console.warn('garage sky', e); scene.background = new THREE.Color(0x9fb8c8);
+    }
     // light
     const sd = info ? info.sunAzimuthDir.clone() : new THREE.Vector3(0.5, 0, 0.8);
     sd.y = 0; sd.normalize();
@@ -190,22 +241,28 @@ export class Hangar {
     // props
     await Promise.all(this.layout.map(async ([lib, grp, name, x, y, z, yaw]) => {
       try {
-        const o = await propObject(lib, grp, name, quality);
+        const o = await propObject(lib, grp, name, quality, current);
+        if (!current()) { if (o) disposeObject(o); return; }
         o.position.set(x, y, z); o.rotation.y = yaw * Math.PI / 180;
         scene.add(o);
         o.userData.prop = name;
-      } catch (e) { console.warn('garage prop', name, e.message); }
+      } catch (e) { if (current()) console.warn('garage prop', name, e.message); }
     }));
-    if (this.disposed) return;
+    if (!current()) return;
     this.ready = true;
   }
   // show a loadout on the turntable (keeps the old model until the new one is ready)
   async setTank(man, L) {
+    if (this.disposed) return;
     const key = [L.hull, L.hullMod, L.skin || L.turret, L.turretMod, L.paint].join('|');
     if (key === this.modelKey) return;
     this.modelKey = key;
-    const res = await buildTankModel(man, L, this.quality);
-    if (key !== this.modelKey) { disposeModel(res); return; }
+    const generation = ++this._tankGeneration;
+    const current = () => !this.disposed && generation === this._tankGeneration;
+    let res;
+    try { res = await tankModel(man, L, this.quality, { hull: true, turret: true }, current); }
+    catch (e) { if (!current()) return; this.modelKey = ''; throw e; }
+    if (!current()) { disposeModel(res); return; }
     const g = res.group;
     // stand on the platform, centred
     const bb = res.hp.bbox; const cx = (bb.min.x + bb.max.x) / 2, cz = (bb.min.z + bb.max.z) / 2;
@@ -239,16 +296,19 @@ export class Hangar {
   }
   // frees the garage scene (the renderer is shared and stays); cached tank/prop textures stay in the asset cache
   dispose() {
+    if (this.disposed) return;
     this.disposed = true; this.ready = false;
+    ++this._initGeneration; ++this._tankGeneration;
     for (const [type, fn, opt] of this._ls || []) this.host.removeEventListener(type, fn, opt);
     this._ls = [];
-    if (this.model) { this.turn.remove(this.model.group); disposeModel(this.model); this.model = null; }
-    if (this.skyBox) { this.skyBox.dispose(); this.skyBox = null; }
-    this.scene.traverse(o => {
-      if (o.geometry && !o.userData.sharedGeo) o.geometry.dispose();
-      if (o.material) for (const m of Array.isArray(o.material) ? o.material : [o.material]) { if (m.map && m.map.userData.own) m.map.dispose(); m.dispose(); }
-      if (o.isLight && o.shadow && o.shadow.map) o.shadow.map.dispose();
-    });
-    this.scene.clear();
+    clearScene(this);
   }
+}
+
+function clearScene(h) {
+  if (h.model) { h.turn.remove(h.model.group); disposeModel(h.model); h.model = null; }
+  if (h.skyBox) { h.skyBox.dispose(); h.skyBox = null; }
+  h.scene.environment = null;
+  disposeObject(h.scene);
+  h.turn.clear(); h.platform = null; h.sun = null;
 }

@@ -83,16 +83,19 @@ export class Renderer {
   // g = settings.gfx(); extraScale: automatic resolution drop on software GPUs
   configure(g, extraScale = 1) {
     const prev = this.g;
+    const oldScale = this.extraScale;
     this.g = { ...g }; this.extraScale = extraScale;
     this.qName = g.gLit ? 'lit' : 'classic';
-    this.q = { shadows: g.gLit ? (g.gShadows | 0) : 0 };
+    this.q = { shadows: g.gLit ? Math.min(2048, g.gShadows | 0) : 0 };
     const sm = this.r.shadowMap;
     sm.enabled = this.q.shadows > 0;
-    // soft = PCF with a radius (PCFSoft ignores shadow.radius), hard = bilinear PCF (crisp, anti-aliased edge)
-    const type = g.gShadowSoft === 'vsm' ? THREE.VSMShadowMap : THREE.PCFShadowMap /* v7: 'hard' = PCF radius 1 (was swapped with PCFSoft) */;
+    // At radius 1, PCF has the narrower edge; PCFSoft interpolates it and ignores radius in r180.
+    const type = g.gShadowSoft === 'hard' ? THREE.PCFShadowMap : THREE.PCFSoftShadowMap;
     if (sm.type !== type) { sm.type = type; this.shadowTypeChanged = true; }
-    this.r.toneMapping = g.gLit ? (TONE[g.gTone] ?? THREE.NeutralToneMapping) : THREE.NoToneMapping;
-    this._rebuild = true;
+    this.r.toneMapping = TONE[g.gTone] ?? THREE.NeutralToneMapping;
+    const postKeys = ['gScale', 'gMSAA', 'gPostAA', 'gLit', 'gAO', 'gAOStrength', 'gBloom', 'gBloomStrength',
+      'gSharpen', 'gVignette', 'gSaturation', 'gContrast'];
+    if (oldScale !== extraScale || postKeys.some(k => prev[k] !== g[k])) this._rebuild = true;
     return prev;
   }
   get pixelRatio() {
@@ -138,7 +141,7 @@ export class Renderer {
       ao.updateGtaoMaterial({ radius: 1.4 + 1.4 * k, distanceExponent: 1.3, thickness: 2.0, scale: 1.0 + 0.5 * k, samples: fast ? 8 : 12, distanceFallOff: 1.0 });
       ao.updatePdMaterial({ lumaPhi: 10, depthPhi: 2, normalPhi: 3, radius: fast ? 4 : 5, rings: 2, samples: fast ? 6 : 8 });
       c.addPass(ao); this.passes.ao = ao;
-      SSAO.ssaoTexel.value.set(1 / W, 1 / H); SSAO.ssaoStrength.value = Math.min(1, 0.55 + 0.5 * k); SSAO.ssaoDirect.value = 0.25 + 0.2 * k;
+      SSAO.ssaoTexel.value.set(1 / W, 1 / H); SSAO.ssaoStrength.value = Math.min(1, 0.55 + 0.5 * k); SSAO.ssaoDirect.value = 0;
       SSAO.ssaoOn.value = 1;
     }
     c.addPass(new RenderPass(scene, camera));

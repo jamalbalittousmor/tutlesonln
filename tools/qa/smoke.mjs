@@ -8,6 +8,7 @@ import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
+import { installBrowserHarness } from './browserHarness.mjs';
 
 const require = createRequire(import.meta.url);
 const args = Object.fromEntries(process.argv.slice(2).reduce((a, v, i, arr) => {
@@ -26,6 +27,7 @@ const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/jav
 const server = http.createServer((req, res) => {
   try {
     let p = decodeURIComponent(new URL(req.url, 'http://x').pathname);
+    if (p === '/favicon.ico') { res.writeHead(204); res.end(); return; }
     if (p.endsWith('/')) p += 'index.html';
     const f = path.join(GAME, p);
     if (!f.startsWith(GAME) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { res.writeHead(404); res.end('404'); return; }
@@ -49,7 +51,9 @@ async function main() {
   // system Chromium first (sandbox / CI), then Playwright's bundled browser
   const exe = args.chromium || ['/usr/local/bin/chromium', '/usr/bin/chromium', '/usr/bin/chromium-browser', '/usr/bin/google-chrome'].find(p => fs.existsSync(p));
   const browser = await chromium.launch({ headless: true, executablePath: exe, args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--autoplay-policy=no-user-gesture-required', '--no-sandbox'] });
-  const page = await browser.newPage({ viewport: MINIMUM ? { width: 800, height: 450 } : { width: 1280, height: 720 } });
+  const context = await browser.newContext({ viewport: MINIMUM ? { width: 800, height: 450 } : { width: 1280, height: 720 } });
+  await installBrowserHarness(context);
+  const page = await context.newPage();
   page.on('console', (m) => {
     if (m.type() === 'error') report.console.errors.push(m.text().slice(0, 500));
     else if (m.type() === 'warning') report.console.warnings++;
@@ -57,8 +61,9 @@ async function main() {
   page.on('pageerror', (e) => report.pageErrors.push(String(e && e.stack || e).slice(0, 800)));
   page.on('response', (r) => { if (r.status() >= 400) report.failedRequests.push(r.status() + ' ' + r.url().replace(/^https?:\/\/[^/]+/, '')); });
   page.on('requestfailed', (r) => report.failedRequests.push('FAIL ' + r.url().replace(/^https?:\/\/[^/]+/, '')));
-  await page.addInitScript(minimum => {
+  await context.addInitScript(minimum => {
     localStorage.setItem('qa', '1');
+    localStorage.setItem('tanki2011.dataVersion', 't058');
     localStorage.setItem('tanki2011.profile.v3', JSON.stringify({ name: 'Проверка', rank: 12, xp: 0, created: 1,
       equip: { hull: 'viking', hullMod: 3, turret: 'smoky', turretMod: 3, paint: 'colormap', skin: null },
       stats: { battles: 0, wins: 0, kills: 0, deaths: 0, playTime: 0, best: 0 } }));
@@ -101,7 +106,7 @@ async function main() {
     maps = [...pref.filter(m => allMaps.includes(m)), ...allMaps.filter(m => !pref.includes(m))].slice(0, n);
   }
   const modes = ['DM', 'CTF', 'TDM'];
-  const presets = MINIMUM ? ['classic'] : QUICK ? ['classic', 'high'] : ['classic', 'low', 'high', 'ultra'];
+  const presets = MINIMUM ? ['classic'] : QUICK ? ['classic', 'high'] : ['classic', 'medium', 'high', 'ultra'];
 
   for (let i = 0; i < maps.length; i++) {
     const mapId = maps[i], mode = modes[i % modes.length];
@@ -118,26 +123,48 @@ async function main() {
     const res = await page.evaluate(async ({ seconds, presets, minimum }) => {
       const a = __app, b = a.battle; a.manual = true;
       const r = a.R.r; const out = { frames: 0, presets: {} };
-      const me = b.player || b.me || (b.tanks && b.tanks[0]);
-      const fire = (on) => { try { const inp = a.input || null; if (me && me.ctl) me.ctl.fire = on; } catch (e) { /* */ } };
+      const key = (type, code, value) => (document.activeElement || document.body).dispatchEvent(new KeyboardEvent(type, { code, key: value, bubbles: true, cancelable: true, view: window }));
+      let firing = false;
+      const fire = on => { if (on !== firing) { key(on ? 'keydown' : 'keyup', 'Space', ' '); firing = on; } };
       const step = (n) => { a.tick(n); out.frames += n; };
       const n = Math.round(seconds * 60);
       for (let k = 0; k < n; k += 30) { fire((k / 30) % 4 < 2); step(30); await new Promise(r => setTimeout(r, 0)); }
+      fire(false);
       // graphics presets on the fly
+      const expectedPresets = {
+        classic: { gLit: false, gShadows: 0, gAO: 'off', gMSAA: 2, gScale: 1 },
+        medium: { gLit: true, gShadows: 1024, gAO: 'off', gMSAA: 2, gScale: 1 },
+        high: { gLit: true, gShadows: 2048, gAO: 'gtao', gMSAA: 4, gScale: 1 },
+        ultra: { gLit: true, gShadows: 2048, gAO: 'gtao', gMSAA: 8, gScale: 1.25 },
+      };
+      const previousGraphics = { ...a.settings.gfx(), gPreset: a.settings.get('gPreset') };
       for (const p of presets) {
-        a.settings.set('gPreset', p);
+        a.settings.applyPreset(p);
         await new Promise(r => setTimeout(r, 50));
+        const gfx = a.settings.gfx(), expectedGfx = expectedPresets[p];
+        const mismatches = Object.keys(expectedGfx).filter(k => gfx[k] !== expectedGfx[k]);
+        if (a.settings.get('gPreset') !== p) mismatches.push('gPreset');
+        const presetCheck = { gfx, expectedGfx, presetValid: mismatches.length === 0, mismatches };
+        if (!presetCheck.presetValid) {
+          out.presets[p] = presetCheck;
+          console.error('Graphics preset verification failed: ' + p + ' ' + JSON.stringify(presetCheck));
+          continue;
+        }
         step(10);
         const ts = performance.now(); const K = 10;
         for (let k = 0; k < K; k++) a.tick(1);
         const ms = (performance.now() - ts) / K;
         // post-processing resets renderer.info on every pass: count one whole frame manually
         r.info.autoReset = false; r.info.reset(); a.tick(1); r.info.autoReset = true;
-        out.presets[p] = { calls: r.info.render.calls, triangles: r.info.render.triangles, frameMs: +ms.toFixed(1), textures: r.info.memory.textures, geometries: r.info.memory.geometries };
+        out.presets[p] = { ...presetCheck, calls: r.info.render.calls, triangles: r.info.render.triangles, frameMs: +ms.toFixed(1), textures: r.info.memory.textures, geometries: r.info.memory.geometries };
       }
-      if (!minimum) a.settings.set('gPreset', 'auto');
+      if (!minimum) a.settings.setMany(previousGraphics);
       // Esc menu open / close
-      try { a.hud.openMenu(); step(5); a.hud.menuWin.close(); } catch (e) { console.error('esc menu: ' + e.message); }
+      key('keydown', 'Escape', 'Escape'); key('keyup', 'Escape', 'Escape'); step(5);
+      await new Promise(r => setTimeout(r, 0));
+      if (!a.hud.menuWin || document.pointerLockElement) throw new Error('Escape did not open the menu and release pointer lock.');
+      key('keydown', 'Escape', 'Escape'); key('keyup', 'Escape', 'Escape');
+      if (a.hud.menuWin) throw new Error('Escape did not close the menu.');
       out.score = (b.players || b.tanks || []).length;
       a.manual = false;
       return out;
@@ -145,7 +172,7 @@ async function main() {
     await page.screenshot({ path: path.join(OUT, `b${i + 1}_${mapId}_${mode}.png`) });
     await page.evaluate(() => { __app.leaveBattle(true, true); });
     const errs = report.console.errors.length + report.pageErrors.length - errBefore;
-    report.battles.push({ mapId, mode, ok: true, loadMs, errors: errs, ...res });
+    report.battles.push({ mapId, mode, ok: Object.values(res.presets).every(p => p.presetValid), loadMs, errors: errs, ...res });
     step('battle', { mapId, mode, loadMs, errors: errs, presets: res.presets });
   }
   // re-enter the first map once more (leave / re-enter path, leak check)
@@ -163,10 +190,8 @@ async function main() {
   await browser.close();
 }
 
-const IGNORE = [/favicon/i, /AudioContext was not allowed/i, /GPU stall due to ReadPixels/i];
 main().then(() => {
-  report.console.errors = report.console.errors.filter(e => !IGNORE.some(r => r.test(e)));
-  report.failedRequests = [...new Set(report.failedRequests)].filter(e => !IGNORE.some(r => r.test(e)));
+  report.failedRequests = [...new Set(report.failedRequests)];
   report.ok = report.console.errors.length === 0 && report.pageErrors.length === 0 && report.failedRequests.length === 0 && report.battles.every(b => b.ok);
   report.finished = new Date().toISOString();
   fs.writeFileSync(path.join(OUT, 'report.json'), JSON.stringify(report, null, 1));

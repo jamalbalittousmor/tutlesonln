@@ -29,6 +29,16 @@ export class PlayScreen {
     this.st.tod = normTod(this.st.tod); this.todOpen = false;
     this.filter = 'all'; this.q = '';
     this.sel = this.groups.find(g => g.name === this.st.name) || this.groups.find(g => g.name === 'Сандал') || this.groups[0];
+    // «Сброс» in settings emits '*'; without this the next panel save would
+    // write the old setup back over the reset defaults.
+    settings.on('change', (key) => {
+      if (key !== '*') return;
+      const saved = settings.get('lastBattle') || {};
+      this.st = { ...DEF, ...saved }; this.st.tod = normTod(this.st.tod);
+      this.sel = this.groups.find(g => g.name === this.st.name) || this.sel;
+      for (const c of this.grid.children) c.classList.toggle('sel', c._g === this.sel);
+      if (!this.root.classList.contains('hidden')) this.renderPanel();
+    });
     this.build(root);
   }
   meta(g = this.sel, variant = this.st.variant) { return g.v[variant] || g.v.summer || g.v.winter || g.v.main; }
@@ -93,24 +103,32 @@ export class PlayScreen {
   }
 
   renderPanel() {
+    const scroll = this.panel.querySelector('.opts')?.scrollTop || 0;
+    const active = document.activeElement;
+    const hadPanelFocus = this.panel.contains(active);
+    const focusKey = hadPanelFocus ? active.dataset.focus : null;
     const g = this.sel, st = this.st; if (!g) return;
     const m = this.meta();
     const maxBots = clamp((m.players || 16) - 1 + 4, 3, 31);
     st.bots = clamp(st.bots, 0, maxBots);
-    const seg = (key, opts, onSet, setter) => el('div', { class: 'seg' }, ...opts.map(([v, t, dis]) => el('button', { class: String(key === '_tod' ? st.tod.preset : st[key]) === String(v) ? 'on' : '', disabled: !!dis, onclick: () => { if (setter) setter(v); else st[key] = v; onSet && onSet(v); this.renderPanel(); } }, t)));
+    const seg = (key, opts, onSet, setter) => el('div', { class: 'seg' }, ...opts.map(([v, t, dis]) => el('button', {
+      'data-focus': `${key}:${v}`,
+      class: String(key === 'tod-preset' ? st.tod.preset : st[key]) === String(v) ? 'on' : '',
+      disabled: !!dis, onclick: () => { if (setter) setter(v); else st[key] = v; onSet && onSet(v); this.renderPanel(); },
+    }, t)));
     const row = (label, ctl) => el('div', { class: 'prow' }, el('label', {}, label), ctl);
     const variants = [['summer', 'Лето', !g.v.summer], ['winter', 'Зима', !g.v.winter]];
     const prev = st.space && m.previewSpace ? m.previewSpace : m.preview;
     const botsOut = el('b', {}, String(st.bots));
-    const bots = el('input', { type: 'range', min: 0, max: maxBots, step: 1, value: st.bots, oninput: (e) => { st.bots = +e.target.value; botsOut.textContent = String(st.bots); }, onchange: () => this.save() });
+    const bots = el('input', { type: 'range', 'data-focus': 'bots', min: 0, max: maxBots, step: 1, value: st.bots, oninput: (e) => { st.bots = +e.target.value; botsOut.textContent = String(st.bots); }, onchange: () => this.save() });
     const team = st.mode !== 'DM';
     const lim = LIMITS[st.mode];
     if (!lim.includes(st.limit)) st.limit = 0;
     const skies = [['auto', 'Как на карте'], ['proc', 'Процедурное (по времени суток)'], ...(this.man.skies || []).map(s => [s.id, s.name])];
-    const skySel = el('select', { class: 'inp', onchange: (e) => { st.sky = e.target.value; this.save(); } }, ...skies.map(([v, t]) => el('option', { value: v, selected: v === st.sky }, t)));
+    const skySel = el('select', { class: 'inp', 'data-focus': 'sky', onchange: (e) => { st.sky = e.target.value; this.save(); } }, ...skies.map(([v, t]) => el('option', { value: v, selected: v === st.sky }, t)));
     this.panel.replaceChildren(el('div', { class: 'card setup-in' },
       el('div', { class: 'big-pv', style: { backgroundImage: prev ? `url("${ORIG}${prev}")` : 'none' } }, el('div', { class: 'cap' }, el('h2', {}, g.name), el('span', {}, (g.v.main ? g.catName + ' · ' : '') + m.size[0] + '×' + m.size[1] + ' м · точек появления: ' + m.spawns))),
-      el('div', { class: 'opts' },
+      el('div', { class: 'opts', tabindex: -1 },
         g.v.main ? null : row('Вариант', seg('variant', variants, () => { const mm = this.meta(); if (!mm.modes.includes(st.mode)) st.mode = mm.modes.includes('TDM') ? 'TDM' : mm.modes[0]; this.renderGrid(); })),
         row('Режим', seg('mode', ['DM', 'TDM', 'CTF'].map(x => [x, MODE_RU[x], !m.modes.includes(x)]))),
         row('Боты', el('div', { class: 'slider' }, bots, botsOut)),
@@ -120,14 +138,22 @@ export class PlayScreen {
         row('Время', seg('time', [[0, '∞'], [5, '5'], [10, '10'], [15, '15'], [20, '20'], [30, '30 мин']])),
         row(st.mode === 'CTF' ? 'Лимит флагов' : 'Лимит убийств', seg('limit', lim.map(x => [x, x ? String(x) : 'нет']))),
         row('Припасы', seg('supplies', [['all', 'припасы + бонусы'], ['bonuses', 'только бонусы'], ['none', 'ничего']])),
-        row('Время суток', seg('_tod', TOD_LIST.map(([v, t]) => [v, t]), null, (v) => { st.tod = todPreset(v); if (st.sky === 'auto' || st.sky === 'proc') st.sky = st.tod.sky; })),
+        row('Время суток', seg('tod-preset', TOD_LIST.map(([v, t]) => [v, t]), null, (v) => { st.tod = todPreset(v); if (st.sky === 'auto' || st.sky === 'proc') st.sky = st.tod.sky; })),
         this.todPanel(),
         row('Небо', skySel),
         el('div', { class: 'prow' }, el('label', {}, 'Особое'), el('div', { class: 'checks' },
-          el('label', { class: 'chk' }, el('input', { type: 'checkbox', checked: !!st.space, onchange: (e) => { st.space = e.target.checked; this.renderPanel(); } }), 'Космос (низкая гравитация)'),
-          team ? el('label', { class: 'chk' }, el('input', { type: 'checkbox', checked: !!st.ff, onchange: (e) => { st.ff = e.target.checked; this.save(); } }), 'Огонь по своим') : null))),
-      el('div', { class: 'go' }, el('button', { class: 'btn primary xl', onclick: () => this.start() }, 'В бой'))));
+          el('label', { class: 'chk' }, el('input', { type: 'checkbox', 'data-focus': 'space', checked: !!st.space, onchange: (e) => { st.space = e.target.checked; this.renderPanel(); } }), 'Космос (низкая гравитация)'),
+          team ? el('label', { class: 'chk' }, el('input', { type: 'checkbox', 'data-focus': 'ff', checked: !!st.ff, onchange: (e) => { st.ff = e.target.checked; this.save(); } }), 'Огонь по своим') : null))),
+      el('div', { class: 'go' }, el('button', { class: 'btn primary xl', 'data-focus': 'start', onclick: () => this.start() }, 'В бой'))));
     this.save();
+    const opts = this.panel.querySelector('.opts');
+    opts.scrollTop = scroll;
+    if (hadPanelFocus) {
+      const target = focusKey ? this.panel.querySelector(`[data-focus="${CSS.escape(focusKey)}"]`) : null;
+      target?.focus({ preventScroll: true });
+      // The control may be gone, disabled (Reset), or hidden in closed details.
+      if (document.activeElement !== target) opts.focus({ preventScroll: true });
+    }
   }
   // v4: fine time-of-day sliders (collapsible)
   todPanel() {
@@ -136,18 +162,22 @@ export class PlayScreen {
     const rng = (key, label, min, max, step, fmt) => {
       const out = el('b', {}, fmt(t[key]));
       return el('div', { class: 'prow' }, el('label', {}, label), el('div', { class: 'slider' },
-        el('input', { type: 'range', min, max, step, value: t[key], oninput: (e) => { t[key] = +e.target.value; out.textContent = fmt(t[key]); }, onchange: () => { this.save(); this.renderPanel(); } }), out));
+        el('input', { type: 'range', 'data-focus': `tod:${key}`, min, max, step, value: t[key], oninput: (e) => { t[key] = +e.target.value; out.textContent = fmt(t[key]); }, onchange: () => {
+          this.save(); const summary = this.panel.querySelector('details.tod summary');
+          if (summary) summary.textContent = 'Тонкая настройка освещения' + (!todIsDefault(t) ? ' · изменено' : '');
+          const reset = this.panel.querySelector('.tod-act button'); if (reset) reset.disabled = todIsDefault(t);
+        } }), out));
     };
     const custom = !todIsDefault(t);
     const d = el('details', { class: 'tod', open: this.todOpen, ontoggle: (e) => { this.todOpen = e.target.open; } },
-      el('summary', {}, 'Тонкая настройка освещения' + (custom ? ' · изменено' : '')),
+      el('summary', { 'data-focus': 'tod-summary' }, 'Тонкая настройка освещения' + (custom ? ' · изменено' : '')),
       rng('elev', t.preset === 'night' ? 'Высота луны' : 'Высота солнца', 2, 88, 1, (x) => Math.round(x) + '°'),
       rng('az', t.preset === 'night' ? 'Поворот луны' : 'Поворот солнца', -180, 180, 5, (x) => Math.abs(x) < 0.5 ? 'по небу' : (x > 0 ? '+' : '') + Math.round(x) + '°'),
       rng('sun', t.preset === 'night' ? 'Яркость луны' : 'Яркость солнца', 0, 2, 0.05, pct),
       rng('amb', 'Рассеянный свет', 0, 2, 0.05, pct),
       rng('fog', 'Дымка', 0, 3, 0.1, (x) => x < 0.05 ? 'нет' : pct(x)),
       rng('tint', 'Оттенок', -1, 1, 0.05, (x) => Math.abs(x) < 0.025 ? 'нейтральный' : (x > 0 ? 'теплее ' : 'холоднее ') + Math.round(Math.abs(x) * 100) + '%'),
-      el('div', { class: 'tod-act' }, el('button', { class: 'btn sm', disabled: !custom, onclick: () => { this.st.tod = todPreset(t.preset); this.save(); this.renderPanel(); } }, 'Сбросить к пресету')));
+      el('div', { class: 'tod-act' }, el('button', { class: 'btn sm', 'data-focus': 'tod-reset', disabled: !custom, onclick: () => { this.st.tod = todPreset(t.preset); this.save(); this.renderPanel(); } }, 'Сбросить к пресету')));
     return d;
   }
   save() { settings.set('lastBattle', { ...this.st, name: this.sel ? this.sel.name : this.st.name }); }

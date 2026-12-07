@@ -60,7 +60,6 @@ export class NetworkController {
       }
       ready();
       await net.markLoaded(match.id); this.startClock();
-      b.centerMessage('B — техника · Esc — лобби и меню · Enter — чат', '#e8f5c8', 5);
     } catch (e) {
       ready?.();
       this.loadingReady = Promise.resolve();

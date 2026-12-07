@@ -82,7 +82,7 @@ export function composeSkin(lightmap, details, paintFile, opts = {}) {
         N[i] = Math.round((vx * 0.5 + 0.5) * 255); N[i + 1] = Math.round((vy * 0.5 + 0.5) * 255); N[i + 2] = Math.round((vz * 0.5 + 0.5) * 255); N[i + 3] = 255;
         // roughness (green channel): crevices and details rougher, open painted panels a bit smoother
         const lu = lum[y * W + x], da = detA ? detA[y * W + x] : 0;
-        const r = Math.min(0.95, Math.max(0.38, 0.6 + (0.5 - lu) * 0.55 + da * 0.12));
+        const r = Math.min(0.98, Math.max(0.72, 0.84 + (0.5 - lu) * 0.2 + da * 0.08));
         Rr[i] = Rr[i + 1] = Rr[i + 2] = Math.round(r * 255); Rr[i + 3] = 255;
       }
       nx.putImageData(nid, 0, 0); rx.putImageData(rid, 0, 0);
@@ -98,14 +98,14 @@ export function composeSkin(lightmap, details, paintFile, opts = {}) {
 
 // quality: renderer qName ('classic' = unlit 2011 look, 'lit' = lit graphics)
 export function tankMaterial(tex, quality) {
-  if (quality === 'classic' || !SKIN.lit) return new THREE.MeshLambertMaterial({ map: tex });
+  if (quality === 'classic' || !SKIN.lit) return new THREE.MeshBasicMaterial({ map: tex });
   const nm = tex.userData.normalMap, rm = tex.userData.roughnessMap;
   const mode = SKIN.pbr || 'full';
   if (SKIN.style === 'classic' || mode === 'classic' || !nm) return new THREE.MeshStandardMaterial({ map: tex, roughness: 0.82, metalness: 0.0, envMapIntensity: 0.45 });
   if (mode === 'limited') return new THREE.MeshStandardMaterial({ map: tex, normalMap: nm, normalScale: new THREE.Vector2(0.7, -0.7), roughness: 0.8, metalness: 0.04, envMapIntensity: 0.5 });
   return new THREE.MeshStandardMaterial({
-    map: tex, normalMap: nm, normalScale: new THREE.Vector2(0.9, -0.9), roughnessMap: rm, roughness: 1.0,
-    metalness: 0.06, envMapIntensity: 0.6,
+    map: tex, normalMap: nm, normalScale: new THREE.Vector2(0.45, -0.45), roughnessMap: rm, roughness: 1.0,
+    metalness: 0.025, envMapIntensity: 0.4,
   });
 }
 

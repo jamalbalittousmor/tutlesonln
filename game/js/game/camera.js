@@ -132,6 +132,7 @@ export class TankCamera {
     let fov = this.fovBase;
     if (this.mode === 'free' || this.mode === 'fixed') return this.updateFree(dt);
     if (!tank) return;
+    if (this.shake > 0) { this.motion.impulse(this.shake); this.shake = 0; }
     const focusing = this.focusAim && this.mode === 'follow' && !this.sniper && tank.alive;
     this.focusBlend = damp(this.focusBlend, focusing ? 1 : 0, this.motion.tuning.focusResponse, dt);
     const velocity = tank.body?.linvel() || tank.velocity;
@@ -170,18 +171,16 @@ export class TankCamera {
       look.lerpVectors(this.swoopFromLook, look, Math.min(1, e * 1.4));
       if (this.swoopT >= 1) this.mode = 'follow';
     }
-    if (this.shake > 0) {
-      const amp = settings.get('pCamShake') ?? 1;
-      const s = this.shake * 0.25 * amp * (this.sniper ? 0.3 : 1 - this.focusBlend * 0.8);
-      pos.x += (Math.random() - 0.5) * s; pos.y += (Math.random() - 0.5) * s; pos.z += (Math.random() - 0.5) * s;
-      this.shake = Math.max(0, this.shake - dt * 2.5);
-    }
+    const jolt = this.motion.kick * (settings.get('pCamShake') ?? 1) * (this.sniper ? .2 : 1 - this.focusBlend * .65);
+    // A brief damped recoil, no random camera noise and no alteration of aim angles.
+    _v.copy(this.view).multiplyScalar(-jolt); _v.y += jolt * .25;
+    pos.add(_v); look.add(_v);
     cam.position.copy(pos); this.lookAt.copy(look);
     cam.up.copy(UP);
     cam.lookAt(look);
     if (this.mouseStyle && this.sniper && this.mode === 'follow') fov = fov / ZOOMS[this.zoomI];
     else {
-      const focusZoom = clamp(settings.get('cFocusZoom') || this.motion.tuning.focusZoom, 1.1, 1.8);
+      const focusZoom = clamp(settings.get('cFocusZoom') || this.motion.tuning.focusZoom, 1.1, 2.5);
       const focusedFov = 2 * Math.atan(Math.tan(this.fovBase * DEG / 2) / focusZoom) / DEG;
       fov = lerp(this.fovBase, focusedFov, this.focusBlend) + this.motion.fov;
     }

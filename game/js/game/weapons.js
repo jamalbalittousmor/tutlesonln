@@ -31,7 +31,7 @@ export function autoAim(w, origin, fwd, maxDist, upDeg, downDeg, wantAlly = fals
       const a = sgn * i * FAN_STEP;
       if (a > up + 1e-6 || -a > down + 1e-6) continue;
       _fd.copy(fwd); if (a) _fd.applyAxisAngle(right, a);
-      const h = b.physics.cast(origin, _fd, maxDist, { exclude: me.body });
+      const h = b.physics.cast(origin, _fd, maxDist, { exclude: me.body, shot: true });
       const t = h && h.owner && h.owner.tank;
       if (!t || t === me || !t.alive || t.ghost > 0) continue;
       if (wantAlly ? !b.isAlly(me, t) : !b.canDamage(me, t)) continue;
@@ -98,14 +98,14 @@ class Weapon {
     if (!(s.maxDist > 0) || s.kind === 'stream' || s.kind === 'beam') {
       const R = s.kind === 'beam' ? (s.maxDist || 10) : (s.range ? s.range[1] : 20);
       const d = this.barrelDir(fwd);
-      const h = b.physics.cast(muzzle, d, R, { exclude: t.body });
+      const h = b.physics.cast(muzzle, d, R, { exclude: t.body, shot: true });
       const tk = h && h.owner && h.owner.tank;
       return { point: h ? h.point.clone() : muzzle.clone().addScaledVector(d, R), tank: tk && tk !== t && tk.alive ? tk : null, short: true, dist: h ? h.dist : R };
     }
     const { origin, blocked } = safeOrigin(t, muzzle, b.physics);
     if (blocked) return { point: blocked.point.clone(), tank: null, blocked: true, dist: 0 };
     const dir = this.barrelDir(fwd);
-    const h = b.physics.cast(origin, dir, s.maxDist, { exclude: t.body });
+    const h = b.physics.cast(origin, dir, s.maxDist, { exclude: t.body, shot: true });
     const tk = h && h.owner && h.owner.tank;
     return { point: h ? h.point.clone() : origin.clone().addScaledVector(dir, Math.min(s.maxDist, 300)), tank: tk && tk !== t && tk.alive ? tk : null, dist: h ? h.dist : null };
   }
@@ -120,11 +120,11 @@ class Weapon {
     const m = this.t.worldMuzzle(0, _a);
     this.t.applyRecoil(dir, k, m); // v9: tank.js applyRecoil (PHYS tuning)
     // a small camera jolt for the player's own heavy shots
-    if (this.t.isPlayer && k >= 1) this.b.tcam.addShake(Math.min(0.3, k * 0.07));
+    if (this.t.isPlayer) this.b.tcam.addShake(Math.min(0.7, 0.12 + k * 0.11));
   }
-  impactFx(point, normal, kind) { this.b.impact(point, normal, kind, this); }
+  impactFx(point, normal, kind, onTank = false) { this.b.impact(point, normal, kind, this, onTank); }
   networkShot(muzzle, dir, end = null) {
-    if (this.b.netSync?.host) this.b.emit('netEffect', { kind: 'shot', id: this.t.netId, weapon: this.id,
+    if (this.b.netSync?.host) this.b.emit('netEffect', { kind: 'shot', id: this.t.netId, weapon: this.id, mod: this.fxMod,
       p: muzzle.toArray(), d: dir.toArray(), end: (end || muzzle.clone().addScaledVector(dir, 120)).toArray() });
   }
 }
@@ -143,9 +143,9 @@ class Cannon extends Weapon {
     const muzzle = t.worldMuzzle(0); const fwd = t.turretDir();
     const { origin, blocked } = safeOrigin(t, muzzle, b.physics);
     const dir = blocked ? fwd.clone() : this.aimDir(origin, fwd, s.maxDist);
-    const hit = blocked ? { dist: 0.5, point: blocked.point, normal: blocked.normal, owner: { kind: 'static' } } : b.physics.cast(origin, dir, s.maxDist, { exclude: t.body });
+    const hit = blocked ? { dist: 0.5, point: blocked.point, normal: blocked.normal, owner: { kind: 'static' } } : b.physics.cast(origin, dir, s.maxDist, { exclude: t.body, shot: true });
     this.muzzleFlash('shot', muzzle, dir, this.thunder ? 2.6 : 2.0, this.thunder ? 1.5 : 0.75, 0.09);
-    b.fx.flash(muzzle, 0xffc070, 18, 0.08, 10);
+    b.fx.flash(muzzle, 0xffc070, this.thunder ? 220 : 140, this.thunder ? .19 : .15, 12);
     b.fx.muzzleSmoke(muzzle, dir, this.thunder ? 1.4 : 1);
     b.fx.spawn('proc:glow', { pos: muzzle.clone().addScaledVector(dir, 0.4), size: this.thunder ? 2.6 : 1.8, life: 0.07, color: [2.2, 1.6, 0.9] });
     audio.play(this.thunder ? 'thunder' : 'smoky', { pos: muzzle, vol: t.isPlayer ? 0.9 : (settings.get('bgShots') ? 0.8 : 0) });
@@ -155,7 +155,7 @@ class Cannon extends Weapon {
     const base = randIn(s.dmg) * falloff(s.range, hit.dist);
     const target = hit.owner && hit.owner.tank;
     if (target) b.damage(target, base, t, this.id, { point: hit.point, dir, impulse: s.impulse });
-    this.impactFx(hit.point, hit.normal, this.thunder ? 'thunder' : 'smoky');
+    this.impactFx(hit.point, hit.normal, this.thunder ? 'thunder' : 'smoky', !!target);
     if (this.thunder) b.splash(hit.point, base, s.splash, t, this.id, target, s.impulse * 0.8);
   }
 }
@@ -163,6 +163,7 @@ class Cannon extends Weapon {
 // ------------------------------------------------------------------ Railgun
 class Railgun extends Weapon {
   constructor(t, b) { super(t, b); this.charge = -1; this.chargeFx = null; this.snd = null; }
+  packFx() { return ['rail/beam', 'rail/charge1', 'rail/charge2', 'rail/charge3'].map(id => this.pfx(id)).filter(Boolean); }
   reset() { super.reset(); this.charge = -1; this.stopLoops(); }
   stopLoops() { if (this.snd) { this.snd.stop(0.04); this.snd = null; } }
   energy() { return this.charge >= 0 ? 0 : clamp(1 - this.reload / (this.s.reload - this.s.charge), 0, 1); }
@@ -207,7 +208,7 @@ class Railgun extends Weapon {
     let end = null; const victims = [];
     if (blocked) end = blocked.point.clone();
     else {
-      const hits = b.physics.castAll(origin, dir, s.maxDist, { exclude: t.body });
+      const hits = b.physics.castAll(origin, dir, s.maxDist, { exclude: t.body, shot: true });
       for (const h of hits) {
         if (h.owner && h.owner.tank) { if (!victims.find(v => v.t === h.owner.tank)) victims.push({ t: h.owner.tank, h }); continue; }
         end = h.point; this.impactFx(h.point, h.normal, 'rail'); break;
@@ -258,7 +259,7 @@ export class Projectiles {
       while (remain > 1e-4 && !p.dead && guard++ < 4) {
         const seg = Math.min(remain, p.maxDist - p.dist);
         if (seg <= 1e-4) { p.dead = true; p.onExpire && p.onExpire(p); break; }
-        const h = b.physics.cast(p.pos, p.dir, seg + p.radius * 0.5, { exclude: p.ownerBody });
+        const h = b.physics.cast(p.pos, p.dir, seg + p.radius * 0.5, { exclude: p.ownerBody, shot: true });
         if (h) {
           const tank = h.owner && h.owner.tank;
           if (tank) { if (tank.alive) { p.pos.copy(h.point); p.dead = true; p.onHit(p, h, tank); break; } }
@@ -302,7 +303,7 @@ class Twins extends Weapon {
     const vis = b.fx.spawn(this.fx('shot'), { pos: p.pos, size: 0.95, life: 99, fade: false, frame: 0, update: (q) => q.pos.copy(p.pos) });
     p.vis = [vis];
     p.onHit = (p, h, tank) => {
-      if (b.netSync?.host) b.emit('netEffect', { kind: 'impact', p: h.point.toArray(), n: h.normal.toArray(), weapon: 'smoky', mod: 0 });
+      if (b.netSync?.host) b.emit('netEffect', { kind: 'impact', p: h.point.toArray(), n: h.normal.toArray(), weapon: 'twins', mod: self.fxMod, tank: !!tank });
       if (tank) b.damage(tank, randIn(s.dmg) * falloff(s.range, p.dist), t, 'twins', { point: h.point, dir: p.dir, impulse: s.impulse });
       b.fx.spawn(self.fx('explosion'), { pos: h.point.clone().addScaledVector(h.normal, 0.3), size: 2.6, life: 0.4, fade: false });
       b.fx.flash(h.point, 0x88aaff, 10, 0.12, 8);
@@ -342,12 +343,12 @@ class Ricochet extends Weapon {
     const trail = b.fx.spawn(this.fx('fade'), { pos: p.pos, axis: p.dir.clone().multiplyScalar(-2.4), size: 0.5, life: 99, fade: false, frame: 0, update: (q) => { q.pos.copy(p.pos); q.axis.copy(p.dir).multiplyScalar(-Math.min(2.4, p.dist + 0.01)); } });
     p.vis = [vis, trail];
     p.onBounce = (p, h) => {
-      if (b.netSync?.host) b.emit('netEffect', { kind: 'impact', p: h.point.toArray(), n: h.normal.toArray(), weapon: 'smoky', mod: 0 });
+      if (b.netSync?.host) b.emit('netEffect', { kind: 'impact', p: h.point.toArray(), n: h.normal.toArray(), weapon: 'ricochet', mod: self.fxMod, tank: false, bounce: true });
       b.fx.spawn(self.fx('explosion'), { pos: h.point.clone().addScaledVector(h.normal, 0.2), size: 1.1, life: 0.25, fade: false });
       audio.play('bounce', { pos: h.point, vol: 0.6 });
     };
     p.onHit = (p, h, tank) => {
-      if (b.netSync?.host) b.emit('netEffect', { kind: 'impact', p: h.point.toArray(), n: h.normal.toArray(), weapon: 'smoky', mod: 0 });
+      if (b.netSync?.host) b.emit('netEffect', { kind: 'impact', p: h.point.toArray(), n: h.normal.toArray(), weapon: 'ricochet', mod: self.fxMod, tank: !!tank });
       if (tank && (tank !== t || p.bounce > 0)) {
         if (tank !== t) b.damage(tank, randIn(s.dmg) * falloff(s.range, p.dist), t, 'ricochet', { point: h.point, dir: p.dir, impulse: s.impulse });
       }
@@ -366,7 +367,7 @@ class Stream extends Weapon {
     super(t, b); this.fuel = 1; this.active = false; this.tick = 0; this.emit = 0; this.loopSnd = null; this.reach = 20; this.reachT = 0;
     this.cold = !!this.s.cold; this.fxNames = ['fireball'];
   }
-  packFx() { return this.cold ? ['freeze/particle'] : ['flame/fire', 'flame/muzzle']; }
+  packFx() { return this.cold ? [] : ['flame/muzzle']; }
   get fxDir() { return this.cold ? 'freeze' : 'firebird'; }
   reset() { super.reset(); this.fuel = 1; this.active = false; }
   energy() { return this.fuel; }
@@ -384,7 +385,7 @@ class Stream extends Weapon {
   }
   applyTick(dt) {
     const t = this.t, b = this.b, s = this.s;
-    const muzzle = t.worldMuzzle(0); const fwd = t.turretDir();
+    const muzzle = t.worldMuzzle(0); const fwd = this.barrelDir(t.turretDir());
     const { origin, blocked } = safeOrigin(t, muzzle, b.physics);
     // how far the stream reaches (walls stop it)
     const wall = blocked ? blocked : b.physics.cast(origin, fwd, s.range[1], { staticOnly: true });
@@ -410,7 +411,7 @@ class Stream extends Weapon {
     if (!this.active) return;
     const t = this.t, b = this.b;
     this.emit += dt * 46;
-    const muzzle = t.worldMuzzle(0); const fwd = t.turretDir();
+    const muzzle = t.worldMuzzle(0); const fwd = this.barrelDir(t.turretDir());
     const speed = this.cold ? 17 : 19;
     const tv = t.velocity;
     while (this.emit >= 1) {
@@ -418,9 +419,9 @@ class Stream extends Weapon {
       const spread = new THREE.Vector3(rand(-1, 1), rand(-0.6, 0.6), rand(-1, 1)).multiplyScalar(0.16);
       const v = fwd.clone().add(spread).normalize().multiplyScalar(speed * rand(0.85, 1.1)).add(tv);
       const life = Math.max(0.12, Math.min(this.reach, 20) / speed) * rand(0.85, 1.05);
-      const pk = this.cold ? (b.fx.has('freeze/particle') ? 'pack:freeze/particle' : null) : (b.fx.has('flame/fire') ? 'pack:flame/fire' : null);
-      if (pk) b.fx.spawn(pk, { pos: muzzle.clone().addScaledVector(fwd, 0.2), vel: v, size: 0.6, grow: this.cold ? 5 : 6, life, rot: rand(0, 6.3), spin: rand(-1.5, 1.5), fadeStart: 0.6, alpha: this.cold ? 0.75 : 1, color: this.cold ? [1, 1, 1] : [1.25, 1.1, 1] });
-      else b.fx.spawn(this.fx('fireball'), { pos: muzzle.clone().addScaledVector(fwd, 0.2), vel: v, size: 0.55, grow: this.cold ? 5.5 : 6.5, life, rot: rand(0, 6.3), spin: rand(-2, 2), fadeStart: 0.55, alpha: this.cold ? 0.8 : 1 });
+      b.fx.spawn(this.fx('fireball'), { pos: muzzle.clone().addScaledVector(fwd, 0.2), vel: v, size: 0.55,
+        grow: this.cold ? 5.5 : 6.5, life, rot: rand(0, 6.3), spin: rand(-2, 2), fadeStart: 0.55,
+        alpha: this.cold ? 0.8 : 1, lightGroup: this.cold ? null : this });
     }
     // muzzle tongue (pack) and a steady flickering light that travels with the jet
     this._mz = (this._mz || 0) - dt;
@@ -428,11 +429,6 @@ class Stream extends Weapon {
     const now = performance.now(), fl = 0.82 + 0.12 * Math.sin(now * 0.031) * Math.sin(now * 0.017) + rand(-0.1, 0.1);
     const reach = Math.min(this.reach, 20);
     if (this.cold) b.fx.flash(_a.copy(muzzle).addScaledVector(fwd, reach * 0.35), 0x88ccff, 18 * fl, 0.1, 10, this);
-    else {
-      // v7: two flickering lights along the jet -> the flame really lights the ground, walls and targets
-      b.fx.flash(_a.copy(muzzle).addScaledVector(fwd, Math.min(5, reach * 0.3)).addScaledVector(UPV, 0.4), 0xff7424, (this.t.isPlayer ? 190 : 130) * fl, 0.12, 22, this);
-      if (this.t.isPlayer || reach > 6) b.fx.flash(_a.copy(muzzle).addScaledVector(fwd, reach * 0.68).addScaledVector(UPV, 0.6), 0xff9a3c, 110 * (1.9 - fl), 0.12, 18, this._fl2 || (this._fl2 = {}));
-    }
     if (this.loopSnd) this.loopSnd.setPos(muzzle);
   }
 }
@@ -440,6 +436,7 @@ class Stream extends Weapon {
 // ------------------------------------------------------------------ Isida (lock-on beam, damages enemies / heals allies)
 class Isida extends Weapon {
   constructor(t, b) { super(t, b); this.fuel = 1; this.active = false; this.target = null; this.tick = 0; this.loopSnd = null; this.healMode = false; this.spray = 0; }
+  packFx() { return ['damage_shaft', 'heal_shaft', 'damage_start', 'heal_start', 'damage_end', 'heal_end', 'idle_spark'].map(name => this.pfx('isida/' + name)).filter(Boolean); }
   reset() { super.reset(); this.fuel = 1; this.active = false; this.target = null; }
   energy() { return this.fuel; }
   stopLoops() { if (this.loopSnd) { this.loopSnd.stop(0.08); this.loopSnd = null; } }
@@ -492,14 +489,26 @@ class Isida extends Weapon {
     const b = this.b, t = this.t;
     const m = t.worldMuzzle(0), fwd = t.turretDir();
     const col = this.target ? (this.healMode ? [0.35, 1.3, 0.7] : [1.4, 0.55, 0.2]) : [0.9, 0.9, 0.4];
+    const mode = this.healMode ? 'heal' : 'damage';
+    // The pack calls its muzzle/spark burst "start" and the target contact "end".
+    const sparkId = this.pfx('isida/' + (this.target ? mode + '_start' : 'idle_spark'));
+    const sparkPath = sparkId ? 'pack:' + sparkId : 'proc:glow';
+    const sparkColor = sparkId ? [1, 1, 1] : col;
+    this.fxTime = (this.fxTime || 0) + dt;
     this.spray += dt * 60;
     if (this.target) {
       const end = this.target.centerWorld(new THREE.Vector3());
+      const shaftId = this.pfx('isida/' + mode + '_shaft'), endId = this.pfx('isida/' + mode + '_end');
+      const phase = id => { const info = b.fx.info(id); return Math.floor(this.fxTime * (info.fps || 30)) % info.frames; };
+      // Short overlapping parts keep the same total opacity at high frame rates.
+      const life = Math.max(0.08, dt * 2), weight = dt / life;
+      if (shaftId) b.fx.spawn('pack:' + shaftId, { pos: m, axis: new THREE.Vector3().subVectors(end, m), size: 0.3, life, frame: 0, alpha: 0.8 * weight, fade: false });
+      if (sparkId) b.fx.spawn(sparkPath, { pos: m, size: 0.7, life, frame: phase(sparkId), alpha: 0.8 * weight, fade: false });
       while (this.spray >= 1) {
         this.spray -= 1;
         const ph = Math.random();
         const self = this; const off = rand(0, 6.28), sp = rand(0.6, 1.0);
-        b.fx.spawn('proc:glow', { pos: m.clone(), size: rand(0.25, 0.45), life: 0.35, color: col, alpha: 0.9, fadeStart: 0.6, update: (p) => {
+        b.fx.spawn(sparkPath, { pos: m.clone(), size: rand(0.25, 0.45), life: 0.35, color: sparkColor, alpha: 0.9, fadeStart: 0.6, update: (p) => {
           const k = Math.min(1, (p.t / p.life) * sp + ph * 0.0);
           const a = self.t.worldMuzzle(0, _a); const e = self.target ? self.target.centerWorld(_d) : end;
           p.pos.lerpVectors(a, e, k);
@@ -507,12 +516,12 @@ class Isida extends Weapon {
           p.pos.x += Math.cos(off + k * 9) * w; p.pos.y += Math.sin(off + k * 9) * w * 0.7; p.pos.z += Math.sin(off * 1.3 + k * 9) * w;
         } });
       }
-      b.fx.spawn('proc:glow', { pos: end, size: 1.4, life: 0.08, color: col, alpha: 0.5 });
+      b.fx.spawn(endId ? 'pack:' + endId : 'proc:glow', { pos: end, size: 1.4, life: endId ? life : 0.08, color: endId ? [1, 1, 1] : col, alpha: endId ? 0.5 * weight : 0.5, ...(endId ? { frame: phase(endId), fade: false } : {}) });
     } else {
       while (this.spray >= 1) {
         this.spray -= 1;
         const v = fwd.clone().add(new THREE.Vector3(rand(-0.3, 0.3), rand(-0.2, 0.2), rand(-0.3, 0.3))).normalize().multiplyScalar(rand(4, 7));
-        b.fx.spawn('proc:glow', { pos: m.clone(), vel: v, size: 0.3, grow: 1, life: 0.35, color: col, alpha: 0.7 });
+        b.fx.spawn(sparkPath, { pos: m.clone(), vel: v, size: 0.3, grow: 1, life: 0.35, color: sparkColor, alpha: 0.7 });
       }
     }
   }
@@ -521,6 +530,7 @@ class Isida extends Weapon {
 // ------------------------------------------------------------------ Shaft (arcade shot on tap, sniper scope on hold)
 class Shaft extends Weapon {
   constructor(t, b) { super(t, b); this.state = 'idle'; this.pressT = 0; this.charge = 0; this.aimPitch = 0; this.scopeT = 0; this.laser = null; this.dot = null; this.hum = null; this.zoomSnd = null; this.laserEnd = new THREE.Vector3(); this.fxNames = ['shot', 'explosion']; }
+  packFx() { return ['shaft/trail', 'shaft/muzzle'].map(id => this.pfx(id)).filter(Boolean); }
   // sniper eye: on top of the turret, a little behind the muzzle (camera + aim ray origin)
   eyePos(out = new THREE.Vector3()) {
     const m = this.t.worldMuzzle(0, _d);
@@ -588,15 +598,15 @@ class Shaft extends Weapon {
     const from = origin;
     if (aimed && !blocked) {
       const eye = this.eyePos(new THREE.Vector3());
-      const eh = b.physics.cast(eye, dir, s.maxDist, { exclude: t.body });
+      const eh = b.physics.cast(eye, dir, s.maxDist, { exclude: t.body, shot: true });
       const P = eh ? eh.point : eye.clone().addScaledVector(dir, s.maxDist);
       const d2 = new THREE.Vector3().subVectors(P, from); if (d2.lengthSq() > 0.25) dir = d2.normalize();
     }
-    const hit = blocked ? { dist: 0.5, point: blocked.point, normal: blocked.normal, owner: { kind: 'static' } } : b.physics.cast(from, dir, s.maxDist + 2, { exclude: t.body });
+    const hit = blocked ? { dist: 0.5, point: blocked.point, normal: blocked.normal, owner: { kind: 'static' } } : b.physics.cast(from, dir, s.maxDist + 2, { exclude: t.body, shot: true });
     const dmg = aimed ? lerp(s.aimDmg[0], s.aimDmg[1], this.charge) : randIn(s.dmg);
     const end = hit ? hit.point : from.clone().addScaledVector(dir, s.maxDist);
     if (hit && hit.owner && hit.owner.tank) b.damage(hit.owner.tank, dmg, t, 'shaft', { point: hit.point, dir, impulse: s.impulse * (aimed ? 0.6 + this.charge : 0.6), aimed });
-    if (hit) { this.impactFx(hit.point, hit.normal, 'shaft'); }
+    if (hit) { this.impactFx(hit.point, hit.normal, 'shaft', !!hit.owner?.tank); }
     b.fx.spawn(this.fx('shot'), { pos: muzzle.clone().addScaledVector(dir, 0.4), size: 1.6, life: 0.12, fade: false, frame: 0 });
     const trId = this.pfx('shaft/trail');
     if (trId) b.fx.spawn('pack:' + trId, { pos: muzzle, axis: new THREE.Vector3().subVectors(end, muzzle), size: aimed ? 0.55 : 0.35, life: 0.45, frame: 0, color: [1.3, 1.1, 1], fadeStart: 0.1 });
@@ -613,7 +623,7 @@ class Shaft extends Weapon {
     const b = this.b, t = this.t;
     const muzzle = t.worldMuzzle(0); const dir = this.scopeDir(_c);
     const eye = this.eyePos(new THREE.Vector3());
-    const h = b.physics.cast(eye, dir, this.s.maxDist, { exclude: t.body });
+    const h = b.physics.cast(eye, dir, this.s.maxDist, { exclude: t.body, shot: true });
     const end = h ? h.point : eye.clone().addScaledVector(dir, this.s.maxDist);
     this.laserEnd.copy(end);
     if (this.hum) this.hum.setPos(muzzle);

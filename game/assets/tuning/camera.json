@@ -1,11 +1,11 @@
 {
   "_doc": "Спокойная камера: реакция на скорость и реальные неровности, без искусственной периодической тряски.",
-  "speedFov": 5,
-  "accelFov": 1.2,
+  "speedFov": 8,
+  "accelFov": 2,
   "fovResponse": 3,
   "bumpScale": 0.0025,
   "bumpLimit": 0.065,
   "spring": 14,
-  "focusZoom": 1.45,
+  "focusZoom": 1.75,
   "focusResponse": 12
 }

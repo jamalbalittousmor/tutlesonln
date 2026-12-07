@@ -134,13 +134,16 @@ export function validEvent(e) {
   const vector = v => Array.isArray(v) && v.length === 3 && v.every(n => finite(n, -1e6, 1e6));
   const weapon = v => TURRETS.includes(v) || ['mine', 'fall', 'self'].includes(v);
   switch (e.kind) {
-    case 'impact': return vector(e.p) && vector(e.n) && weapon(e.weapon) && Number.isInteger(e.mod) && finite(e.mod, 0, 3);
+    case 'impact': return vector(e.p) && vector(e.n) && weapon(e.weapon) && Number.isInteger(e.mod) && finite(e.mod, 0, 3) &&
+      (e.tank === undefined || typeof e.tank === 'boolean') && (e.bounce === undefined || typeof e.bounce === 'boolean');
     case 'shot': return validId(e.id) && vector(e.p) && vector(e.d) && weapon(e.weapon) &&
+      (e.mod === undefined || (Number.isInteger(e.mod) && finite(e.mod, 0, 3))) &&
       (!['railgun', 'shaft'].includes(e.weapon) || vector(e.end));
     case 'damage': return validId(e.id) && (e.src == null || validId(e.src)) && finite(e.d, 0, 1e6) && weapon(e.wid) && (e.p == null || vector(e.p));
     case 'kill': return validId(e.id) && (e.src == null || validId(e.src)) && weapon(e.wid);
     case 'flag': return ['take', 'lose', 'return', 'capture'].includes(e.action) && ['red', 'blue'].includes(e.team) && (e.id == null || validId(e.id));
-    case 'pickup': return validId(e.id) && ['medkit', 'armorup', 'damageup', 'nitro', 'crystal', 'crystal_100'].includes(e.bonus);
+    case 'pickup': return validId(e.id) && ['medkit', 'armorup', 'damageup', 'nitro', 'crystal', 'crystal_100'].includes(e.bonus) &&
+      (e.boxId === undefined || validId(e.boxId)) && (e.p === undefined || vector(e.p));
     default: return false;
   }
 }

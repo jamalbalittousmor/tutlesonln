@@ -53,7 +53,7 @@ export function todLight(tod, info, { theme = null, proc = false } = {}) {
   let sunI = 3.75 * (0.38 + 0.62 * smooth(1, 24, e)) * t.sun;
   const ambDay = 0.72 + 0.28 * smooth(0, 22, e);
   // v7: less ambient fill, stronger sun -> shadows read clearly (v5 looked as if shadows were off)
-  let hemiEnv = 0.33 * ambDay * t.amb, hemiNoEnv = 0.92 * ambDay * t.amb, envI = 0.5 * ambDay * t.amb;
+  let hemiEnv = 0.30 * ambDay * t.amb, hemiNoEnv = 0.70 * ambDay * t.amb, envI = 0.32 * ambDay * t.amb;
   // Low sun needs more direct-to-ambient contrast to make long shadows readable.
   const lowSun = 1 - smooth(4, 25, e);
   sunI *= 1 + 0.3 * lowSun;

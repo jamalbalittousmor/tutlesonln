@@ -17,6 +17,9 @@ export const CHASSIS = {
   base: { drive: 1000, f1: 0.05, f2: 2, f3: 2, t1: 1.5, t2: 0.05, turnFr: 0.8, inner: 1, outer: 1, dynIn: 0.6, dynOut: 0.05, turnFrMove: 1.2, limIn: 0.3, limOut: 1, small: 0.5 },
 };
 const UP = new THREE.Vector3(0, 1, 0);
+// Query-only material: a shot can start inside a nearby turret (point-blank),
+// so the ray must see its exit surface from both sides. Never rendered.
+export const SHOT_QUERY_MAT = new THREE.MeshBasicMaterial({ side: THREE.DoubleSide });
 // v9: physics tuning (content/tuning/physics.json → game/assets/tuning/physics.json). 1 = the 2011 values.
 export const PHYS = { recoilScale: 1, recoilLift: 1, hitImpulseScale: 1, hitImpulseLift: 1, kickRecover: 6, maxAngularKick: 4, chassis: {} };
 const CHASSIS0 = JSON.parse(JSON.stringify(CHASSIS));
@@ -27,6 +30,23 @@ export async function applyPhysicsTuning() {
   return PHYS;
 }
 let _id = 1;
+
+// Clip an oriented helper against the suspension clearance plane in hull space.
+// Cropping its unrotated Y half-size left tilted front/rear boxes below that plane.
+function chassisBox(b, clearance = .3) {
+  const corners = Array.from({ length: 8 }, (_, i) => new THREE.Vector3(
+    (i & 1 ? 1 : -1) * b.half.x, (i & 2 ? 1 : -1) * b.half.y,
+    (i & 4 ? 1 : -1) * b.half.z).applyQuaternion(b.quat).add(b.center));
+  if (corners.every(p => p.y >= clearance)) return b;
+  const points = corners.filter(p => p.y >= clearance);
+  for (let i = 0; i < 8; i++) for (const bit of [1, 2, 4]) {
+    const j = i ^ bit; if (j <= i) continue;
+    const a = corners[i], c = corners[j];
+    if ((a.y < clearance) !== (c.y < clearance)) points.push(a.clone().lerp(c, (clearance - a.y) / (c.y - a.y)));
+  }
+  if (points.length < 4) return null;
+  return { ...b, vertices: new Float32Array(points.flatMap(p => p.toArray())) };
+}
 
 export class Tank {
   constructor(battle, opts) {
@@ -75,31 +95,32 @@ export class Tank {
     this.hullMat = tankMaterial(hs, quality); this.turretMat = tankMaterial(ts, quality);
     this.hullMesh = new THREE.Mesh(hp.geometry, this.hullMat);
     this.turretMesh = new THREE.Mesh(tp.geometry, this.turretMat);
+    // Query-only mesh: turret hits do not alter chassis collisions or mass.
+    this.shotMesh = new THREE.Mesh(tp.geometry, SHOT_QUERY_MAT); this.shotMesh.matrixAutoUpdate = false;
     for (const m of [this.hullMesh, this.turretMesh]) { m.castShadow = true; m.receiveShadow = true; m.userData.tank = this; }
     this.turretPivot.position.copy(hp.mount);
     this.turretPivot.add(this.turretMesh);
     this.turretPivot.add(this.barrel);
     this.root.add(this.hullMesh, this.turretPivot);
+    this.prepareChassis(hp);
+    this.height = hp.bbox.max.y + (tp.bbox.max.y - tp.bbox.min.y);
+  }
+
+  // Shared by the game and the numeric chassis bench; uses the original model helpers.
+  prepareChassis(hp) {
+    this.hullPart = hp;
     // physics shape from the hull's collision boxes (BoxXX helpers), lifted so the suspension carries the hull
-    const boxes = (hp.boxes.length ? hp.boxes : [hp.body].filter(Boolean)).map(b => {
-      const c = b.center.clone(); const h = b.half.clone();
-      // the suspension carries the hull at ~ground level (root), so the boxes start 30 cm up: small bumps and slope
-      // changes are taken by the rays instead of the hull scraping the ground (bots used to get stuck on it)
-      const CLR = 0.3, top = c.y + h.y;
-      if (c.y - h.y < CLR) { const t2 = Math.max(top, CLR + 0.1); h.y = (t2 - CLR) / 2; c.y = CLR + h.y; }
-      return { center: c, half: h, quat: b.quat };
-    });
+    const boxes = (hp.boxes.length ? hp.boxes : [hp.body].filter(Boolean)).map(b => chassisBox(b)).filter(Boolean);
     const bb = hp.bbox;
     this.halfSize = new THREE.Vector3((bb.max.x - bb.min.x) / 2, (bb.max.y - bb.min.y) / 2, (bb.max.z - bb.min.z) / 2);
     this.shape = { boxes, half: this.halfSize, mass: this.hs.mass, comY: 0.45 };
     this.radius = Math.hypot(this.halfSize.x, this.halfSize.z);
-    this.chassis = CHASSIS[L.hull] || CHASSIS.base;
+    this.chassis = CHASSIS[this.loadout.hull] || CHASSIS.base;
     // rank of every suspension ray from the front of its track (the original indexes spL0..4 / spR0..4 front to back)
     for (const side of [hp.suspension.left, hp.suspension.right]) {
       const order = side.map((s, i) => [s.origin.z, i]).sort((a, b) => a[0] - b[0]);
       order.forEach(([, i], r) => { side[i].rank = r; });
     }
-    this.height = bb.max.y + (tp.bbox.max.y - tp.bbox.min.y);
   }
 
   get hs() { return this.battle.stats.hull(this.loadout.hull, this.loadout.hullMod); }
@@ -191,7 +212,7 @@ export class Tank {
     const wn = angv.dot(up); // yaw rate (+ = to the left)
     let nL = 0, nR = 0;
     // Average upward-facing support normals; used for slope holding and body-side grip.
-    const support = new THREE.Vector3(); let supportCount = 0;
+    const support = new THREE.Vector3(); let supportCount = 0, staticSupport = 0;
     this.contacts.length = 0;
     const doSide = (list, side) => {
       const n = list.length, half = 0.5 * (n - 1);
@@ -204,6 +225,10 @@ export class Tank {
         const hit = ph.cast(o, down, L, { exclude: b });
         this.contacts.push({ o, hit, L });
         if (!hit) { s._c = 0; continue; }
+        // A real side face at a seam is a chassis obstacle, not a suspension support.
+        // A zero normal means the ray started inside a collider (Rapier solid
+        // cast): that is a floor/step contact, not a side face — keep the spring.
+        if (hit.normal.lengthSq() > 1e-8 && (hit.normal.dot(up) <= .2 || hit.normal.y <= 0)) { s._c = 0; continue; }
         if (side === 0) nL++; else nR++;
         const c = L - hit.dist; s._c = c;
         // velocity of the contact point
@@ -214,7 +239,7 @@ export class Tank {
         if (N < 0) N = 0;
         N = Math.min(N, mass * 60 / rays);
         const nrm = hit.normal;
-        if (nrm.y > 0.45) { support.add(nrm); supportCount++; }
+        if (nrm.y > 0.45) { support.add(nrm); supportCount++; if (hit.owner?.kind === 'static') staticSupport++; }
         // contact frame: lateral (right) and track direction (forward) in the ground plane
         const lat = _pl.crossVectors(fwdB, nrm); const ll = lat.lengthSq();
         if (ll < 1e-8) lat.set(1, 0, 0).applyQuaternion(q); else lat.multiplyScalar(1 / Math.sqrt(ll));
@@ -265,6 +290,7 @@ export class Tank {
     doSide(S.left, 0); doSide(S.right, 1);
     const contacts = nL + nR;
     this.grounded = contacts / rays;
+    this.restNormal = null;
     // Hold on the actual supporting plane rather than assuming the hull has already aligned to it.
     // Only apply while enough rays touch a driveable surface; never hold on a wall or in mid-air.
     if (supportCount >= Math.ceil(rays / 2) && support.lengthSq() > 1e-6) {
@@ -284,6 +310,18 @@ export class Tank {
         b.applyImpulse({ x: -Math.sign(sideways) * side.x * dv * mass,
           y: -Math.sign(sideways) * side.y * dv * mass,
           z: -Math.sign(sideways) * side.z * dv * mass }, true);
+      }
+      // Static friction is resolved after integration, so gravity and the contact
+      // solver cannot reintroduce drift in the same step. Never pin the position.
+      if (!throttle && !steer && staticSupport >= Math.ceil(rays * .8) && support.y > Math.SQRT1_2) this.restNormal = support;
+      if (this.restNormal && angv.lengthSq() < .05*.05 && vel.lengthSq() < .08*.08) {
+        const after=b.linvel(), normalSpeed=after.x*support.x+after.y*support.y+after.z*support.z;
+        const tangent=new THREE.Vector3(after.x-support.x*normalSpeed,after.y-support.y*normalSpeed,after.z-support.z*normalSpeed);
+        // Counter the gravity contribution to position over Rapier's substeps;
+        // postStep resolves the remaining velocity. No change to drive forces.
+        const gravityStep=g*dt*ph.gravityPositionFraction;
+        tangent.y-=gravityStep; tangent.addScaledVector(support,gravityStep*support.y);
+        b.applyImpulse(tangent.multiplyScalar(-mass),true);
       }
     }
     // ---------- turret: constant angular speed, no acceleration (as in the original)
@@ -316,6 +354,14 @@ export class Tank {
   // after world.step: refresh current state for interpolation
   postStep() {
     if (!this.body) return;
+    const n = this.restNormal;
+    if (n) {
+      const v = this.body.linvel(), w = this.body.angvel(), along = v.x*n.x + v.y*n.y + v.z*n.z;
+      const tangent = new THREE.Vector3(v.x-n.x*along, v.y-n.y*along, v.z-n.z*along);
+      if (tangent.lengthSq() < .08*.08 && Math.abs(along) < .1 && Math.hypot(w.x,w.y,w.z) < .05) {
+        this.body.setLinvel({ x:n.x*along, y:n.y*along, z:n.z*along }, true);
+      }
+    }
     const t = this.body.translation(), r = this.body.rotation();
     this.curPos.set(t.x, t.y, t.z); this.curQuat.set(r.x, r.y, r.z, r.w);
   }

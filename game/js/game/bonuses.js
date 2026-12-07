@@ -192,8 +192,21 @@ export class Bonuses {
     }
     t.boxes = (t.boxes || 0) + 1;
     audio.play(audio.has('pickup') || type !== 'medkit' ? 'pickup' : 'medkit', { pos: x.pos, vol: t.isPlayer ? 0.95 : 0.55, vary: 0.02 });
-    b.fx.spawn('proc:glow', { pos: x.pos.clone().add(new THREE.Vector3(0, 0.6, 0)), size: 2.5, grow: 1, life: 0.4, color: type === 'crystal_100' ? [1.6, 1.3, 0.3] : [1, 1, 1.2] });
-    b.emit('pickup', t, type);
+    this.pickupVisual(type, x.pos);
+    b.emit('pickup', t, type, x);
+  }
+  pickupVisual(type, pos) {
+    const source = this.mats.get(type); if (!source) return;
+    const material = source.clone(); material.transparent = true; material.depthWrite = false;
+    material.defines = { ...(material.defines || {}), NO_SSAO: 1 };
+    const mesh = new THREE.Mesh(boxGeo, material); mesh.position.copy(pos); mesh.userData.noAO = true;
+    const startY = pos.y; let time = 0; this.b.scene.add(mesh);
+    this.b.fx.extra.push({ update: dt => {
+      time += dt; const k = Math.min(1, time / 2.2);
+      mesh.position.y = startY + 6 * (1 - Math.pow(1 - k, 1.3)); mesh.rotation.y += dt * 1.4;
+      material.opacity = 1 - k * k;
+      return k < 1;
+    }, dispose: () => { this.b.scene.remove(mesh); material.dispose(); } });
   }
   // ---------------------------------------------------------------- supplies (garage items, keys 1–5)
   useSupply(t, id) {

@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
+import { installBrowserHarness, sendKey, sendMouse, clickButton } from './browserHarness.mjs';
 const root = path.resolve(fileURLToPath(new URL('../..', import.meta.url)));
 const require = createRequire(path.join(process.env.TO2011_QA_DEPS || path.join(root, '../to2011-agent'), 'package.json'));
 const { chromium } = require('playwright-core');
@@ -29,18 +30,18 @@ report.base = base;
 const executablePath = process.env.CHROME_EXE;
 const browser = await chromium.launch({ executablePath, headless: true, args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
 const context = await browser.newContext({ viewport: { width: 800, height: 450 }, deviceScaleFactor: 1 });
+await installBrowserHarness(context);
 const pages = { host: await context.newPage(), guest: await context.newPage() };
 async function init(pg, name) {
   pg.on('console', m => {
     if (m.type() !== 'error') return;
-    const text = m.text();
-    // Public relays are redundant and may individually return 5xx; the room still works through quorum.
-    if (/^WebSocket connection to 'wss:\/\/(?:relay\.|nos\.|nostr\.|relay\.damus|relay\.primal|relay\.snort)/.test(text)) report.warnings.push(name + ': ' + text);
-    else report.errors.push(name + ': ' + text);
+    report.errors.push(name + ': ' + m.text());
   });
   pg.on('pageerror', e => report.errors.push(name + ': ' + e.message));
   pg.on('response', r => { if (r.status() >= 400) report.missing.push(r.url() + ': ' + r.status()); });
+  pg.on('requestfailed', r => report.errors.push(name + ': ' + r.url() + ': ' + r.failure()?.errorText));
   await pg.addInitScript(() => {
+    localStorage.setItem('tanki2011.dataVersion', 't058');
     localStorage.setItem('tanki2011.settings.v3', JSON.stringify({ gPreset: 'classic', gLit: false, gScale: 0.5, gMSAA: 0,
       gPostAA: 'off', gAniso: 1, gMipBias: 0, gTexUp: 0, gShadows: 0, gAO: 'off', gBloom: false, gSharpen: 0,
       gVignette: 0, gEnv: false, gFog: 'off', gDynLights: false, gTankStyle: 'classic', gFx: 'low', gDecals: false,
@@ -62,7 +63,7 @@ const settle = ms => new Promise(resolve => setTimeout(resolve, ms));
 // Network admission, input and replication still use the real WebRTC connection.
 async function advanceHost(seconds) {
   await pages.host.evaluate(seconds => {
-    const a = __app; a.manual = true; __input.enabled = false; __input.clear();
+    const a = __app; a.manual = true; window.dispatchEvent(new Event('blur'));
     try { for (let i = 0; i < Math.ceil(seconds * 60); i++) { a.battle.frame(1 / 60); __input.endFrame(); } }
     finally { a.manual = false; }
   }, seconds);
@@ -73,11 +74,11 @@ try {
   if (!controlsOnly) {
   await init(pages.guest, 'guest');
   await pages.host.evaluate(kind => { __app.netlobby.nick.value = 'Друг'; if (kind !== 'default') __app.netlobby.transport.value = kind; }, report.transport);
-  await pages.host.getByRole('button', { name: 'Создать лобби', exact: true }).click();
+  await clickButton(pages.host, 'Создать лобби');
   await pages.host.waitForFunction(() => __net.state === 'lobby' || !!__net.error, null, { timeout: 25000 });
   const code = await pages.host.evaluate(() => { if (__net.error) throw Error(__net.error); return __net.code; }); report.code = code;
   await pages.guest.evaluate(c => { __app.netlobby.nick.value = 'Друг'; __app.netlobby.codeInput.value = c; }, code);
-  await pages.guest.getByRole('button', { name: 'Войти по коду', exact: true }).click();
+  await clickButton(pages.guest, 'Войти по коду');
   await pages.guest.waitForFunction(() => __net.players.size === 2 || !!__net.error, null, { timeout: 25000 });
   const names = await pages.guest.evaluate(() => [...__net.players.values()].map(p => p.name));
   check('room handshake / unique names', names.includes('Друг') && names.includes('Друг (1)'), names);
@@ -107,17 +108,17 @@ try {
   const guestId = await pages.guest.evaluate(() => __net.selfId);
   const roster = await pages.host.evaluate(id => ({ tanks: __app.battle.tanks.map(t => t.netId), found: !!__app.battle.playerByPeer(id) }), guestId);
   check('late entry has authoritative tank', roster.found && new Set(roster.tanks).size === 2, roster);
-  await pages.guest.bringToFront(); await pages.guest.mouse.click(400, 225);
+  await sendMouse(pages.guest, 'click', { x: 400, y: 225 });
   await pages.guest.waitForFunction(() => window.__input?.enabled && !document.querySelector('.modal-back'), null, { timeout: 5000 });
   await pages.host.waitForFunction(id => __app.battle.playerByPeer(id)?.grounded > .5, guestId, { timeout: 15000 });
   const movementStart = await pages.host.evaluate(id => ({ p: __app.battle.playerByPeer(id).curPos.toArray(), time: __app.battle.time, tick: __app.battle.netTick }), guestId);
   const before = movementStart.p;
-  await pages.guest.keyboard.down('w'); await settle(30);
+  await sendKey(pages.guest, 'keydown', 'KeyW'); await settle(30);
   await pages.guest.evaluate(() => { for (let i = 0; i < 30; i++) { __app.battle.frame(1 / 60); __input.endFrame(); } });
   await pages.host.waitForFunction(time => __app.battle.time > time + 1.5, movementStart.time, { timeout: 15000 });
   const driving = await pages.host.evaluate(id => { const b = __app.battle, t = b.playerByPeer(id); return { input: t.input.throttle, p: t.curPos.toArray(), ack: t.netAppliedSeq,
     time: b.time, tick: b.netTick, grounded: t.grounded, velocity: t.velocity.toArray(), alive: t.alive, ghost: t.ghost, state: b.state }; }, guestId);
-  await pages.guest.keyboard.up('w');
+  await sendKey(pages.guest, 'keyup', 'KeyW');
   check('guest drive input applied by host', driving.input === 1 && driving.ack > 0, driving);
   check('host observes guest movement', Math.hypot(driving.p[0] - before[0], driving.p[2] - before[2]) > 0.1, { before, ...driving });
   // Place both tanks at neighbouring valid spawns, then aim from actual transforms for deterministic shooting.
@@ -128,10 +129,10 @@ try {
     guest.weapon.reload = 0; me.hp = 1; return { hp: me.hp, id: me.netId };
   }, guestId);
   await settle(300);
-  await pages.guest.keyboard.down('Space'); await settle(30);
+  await sendKey(pages.guest, 'keydown', 'Space'); await settle(30);
   await pages.guest.evaluate(() => { for (let i = 0; i < 20; i++) { __app.battle.frame(1 / 60); __input.endFrame(); } });
   await settle(900);
-  await pages.guest.keyboard.up('Space');
+  await sendKey(pages.guest, 'keyup', 'Space');
   const shotState = await pages.host.evaluate(id => {
     const b = __app.battle, me = b.player, guest = b.playerByPeer(id);
     return { alive: me.alive, hp: me.hp, guestReload: guest.weapon.reload, guestFire: guest.input.fire,
@@ -155,15 +156,16 @@ try {
   await pages.guest.evaluate(() => __net.chat('Связь работает'));
   await pages.host.waitForFunction(() => __net.chatLog.some(m => m.text === 'Связь работает'));
   check('battle chat', true);
-  await pages.host.bringToFront(); await pages.host.keyboard.down('Tab'); await settle(300);
+  await sendKey(pages.host, 'keydown', 'Tab'); await settle(300);
   const tab = await pages.host.locator('.stats-tab').evaluate(el => ({ visible: !el.classList.contains('hidden'), text: el.textContent }));
-  await pages.host.keyboard.up('Tab'); check('scoreboard with ping', tab.visible && tab.text.includes('Пинг') && tab.text.includes('Друг (1)'), tab);
+  await sendKey(pages.host, 'keyup', 'Tab'); check('scoreboard with ping', tab.visible && tab.text.includes('Пинг') && tab.text.includes('Друг (1)'), tab);
   await shot('battle');
   const beforeReload = await pages.host.evaluate(id => {
     const b = __app.battle, t = b.playerByPeer(id); window.__retainedTank = t;
     t.hp = 37; t.weapon.reload = 45; t.supplyCd.medkit = b.time + 55; t.stats.score = 7;
     return { id, team: t.team, cd: t.supplyCd.medkit, code: __net.code };
   }, guestId);
+  // F5 needs a real navigation; an untrusted KeyboardEvent cannot reload a page.
   await pages.guest.reload({ waitUntil: 'domcontentloaded' }); await waitBattle(pages.guest);
   await pages.guest.waitForFunction(() => __net.activeSnapshot?.tanks.some(t => t.card.peerId === __net.selfId), null, { timeout: 10000 });
   const continuity = await pages.host.evaluate(id => {
@@ -181,14 +183,14 @@ try {
   await pages.host.waitForFunction(id => !__app.battle.playerByPeer(id), guestId, { timeout: 5000 }); check('leave removes entity', true);
   await pages.guest.evaluate(() => __net.enterMatch()); await waitBattle(pages.guest); check('rejoin same match', true);
   await pages.host.evaluate(() => __app.network.returnLobby());
-  await pages.host.getByRole('button', { name: 'Завершить бой и сменить карту', exact: true }).click();
+  await clickButton(pages.host, 'Завершить бой и сменить карту');
   await pages.guest.waitForFunction(() => __app.mode === 'net' && !__net.match && !__app.battle);
   check('finish returns both players to the same room', await pages.host.evaluate(code => __net.code === code && __net.players.size === 2 && !__app.battle, code));
   await pages.host.evaluate(() => {
     const map = __app.man.maps.find(m => m.ok && m.modes.includes('CTF') && m.id === 'summer_silence') || __app.man.maps.find(m => m.ok && m.modes.includes('CTF') && m.id !== 'summer_sandal');
     __net.setLobby({ mapId: map.id, mode: 'CTF', bots: 1 });
   });
-  await pages.host.getByRole('button', { name: 'Начать бой', exact: true }).click();
+  await clickButton(pages.host, 'Начать бой');
   await waitBattle(pages.host);
   await pages.guest.evaluate(() => __net.enterMatch()); await waitBattle(pages.guest);
   const ctf = await pages.guest.evaluate(() => ({ flags: Object.keys(__app.battle.flags?.f || {}), bots: __app.battle.tanks.filter(t => !t.netPeer).length }));
@@ -205,7 +207,7 @@ try {
   const tickBefore = await pages.guest.evaluate(() => __net.activeSnapshot?.tick || 0);
   await pages.guest.waitForFunction(tick => (__net.activeSnapshot?.tick || 0) > tick + 10, tickBefore, { timeout: 10000 });
   check('guest still receives simulation with host in lobby', true);
-  await pages.host.getByRole('button', { name: 'Войти в бой', exact: true }).click(); await waitBattle(pages.host);
+  await clickButton(pages.host, 'Войти в бой'); await waitBattle(pages.host);
   check('host re-enters without rebuilding guest world', await pages.host.evaluate(id => __app.battle.tanks.some(t => t.netPeer === id) && __app.battle.player.netPeer === __net.selfId, guestId));
   await pages.host.evaluate(id => __net.kick(id), guestId);
   await pages.guest.waitForFunction(() => __net.state === 'idle' && !__app.battle); check('kick closes guest battle', true);
@@ -227,38 +229,66 @@ try {
   await pages.host.evaluate(() => __net.leave());
   await pages.host.evaluate(() => __app.startBattle({ mapId: 'summer_sandal', mode: 'DM', bots: 1, timeLimit: 10 }));
   check('offline regression', await pages.host.evaluate(() => __app.battle?.state === 'play' && !__app.battle.cfg.net));
-  await pages.host.bringToFront();
-  await pages.host.evaluate(() => { __app.manual = true; __input.enabled = true; __app.battle.bots.length = 0; __app.settings.set('dGod', true); __app.tick(90); });
-  await pages.host.mouse.click(400, 225); await pages.host.waitForFunction(() => __input.mouse.locked);
-  await pages.host.keyboard.press('v'); await pages.host.evaluate(() => __app.tick(1));
+  await pages.host.waitForFunction(() => __input.enabled && !document.querySelector('.modal-back'));
+  await pages.host.evaluate(() => { __app.manual = true; __app.battle.bots.length = 0; __app.settings.set('dGod', true); __app.tick(90); });
+  await sendMouse(pages.host, 'click', { x: 400, y: 225 }); await pages.host.waitForFunction(() => __input.mouse.locked);
+  await sendKey(pages.host, 'press', 'KeyV'); await pages.host.evaluate(() => __app.tick(1));
   check('V switches to mouse controls', await pages.host.evaluate(() => __app.settings.get('cMode') === 'mouse'));
   const turretBefore = await pages.host.evaluate(() => ({ yaw: __app.battle.player.turretYaw, gun: __app.battle.player.gunPitch, orbit: __app.battle.tcam.oYaw }));
-  await pages.host.mouse.down({ button: 'right' }); await pages.host.mouse.move(550, 180); await pages.host.keyboard.down('a');
-  await pages.host.evaluate(() => __app.tick(30)); await pages.host.keyboard.up('a');
+  await sendMouse(pages.host, 'mousedown', { button: 2, buttons: 2 });
+  await sendMouse(pages.host, 'mousemove', { buttons: 2, x: 550, y: 180, movementX: 150, movementY: -45 });
+  await sendKey(pages.host, 'keydown', 'KeyA');
+  await pages.host.evaluate(() => __app.tick(30)); await sendKey(pages.host, 'keyup', 'KeyA');
   const locked = await pages.host.evaluate(() => ({ buttons: __input.mouse.buttons, yaw: __app.battle.player.turretYaw, gun: __app.battle.player.gunPitch,
     orbit: __app.battle.tcam.oYaw, locked: __app.battle.turretLocked }));
   check('RMB freezes turret rotation and gun elevation while the camera turns', locked.buttons === 2 && locked.locked && Math.abs(locked.yaw - turretBefore.yaw) < .00001 && Math.abs(locked.gun - turretBefore.gun) < .00001 && Math.abs(locked.orbit - turretBefore.orbit) > .001, { before: turretBefore, after: locked });
-  await pages.host.mouse.up({ button: 'right' }); await pages.host.mouse.down({ button: 'middle' });
+  await sendMouse(pages.host, 'mouseup', { button: 2, buttons: 0 });
+  await sendMouse(pages.host, 'mousedown', { button: 1, buttons: 4 });
   await pages.host.evaluate(() => __app.tick(90));
   const focus = await pages.host.evaluate(() => ({ fov: __app.battle.cam.fov, base: __app.settings.get('fov'), sniper: __app.battle.tcam.sniper,
     focused: __app.battle.tcam.focusAim, buttons: __input.mouse.buttons, distance: __app.battle.tcam.curDist }));
   check('MMB focuses third-person FOV without entering sniper view', focus.buttons === 4 && focus.focused && !focus.sniper && focus.fov < focus.base - 10 && focus.distance > 1, focus);
-  await pages.host.mouse.up({ button: 'middle' }); await pages.host.evaluate(() => __app.tick(90));
+  await sendMouse(pages.host, 'mouseup', { button: 1, buttons: 0 }); await pages.host.evaluate(() => __app.tick(90));
   check('releasing MMB restores FOV', await pages.host.evaluate(fov => __app.battle.cam.fov > fov + 10 && !__app.battle.tcam.focusAim, focus.fov));
-  await pages.host.keyboard.press('Escape'); await pages.host.waitForFunction(() => !!__app.hud.menuWin);
+  await sendKey(pages.host, 'press', 'Escape');
+  await pages.host.waitForFunction(() => !!__app.hud.menuWin && !document.pointerLockElement && !__input.mouse.locked);
   check('one Escape opens menu and releases cursor', await pages.host.evaluate(() => !!__app.hud.menuWin && !__input.mouse.locked && __input.mouse.buttons === 0));
-  await pages.host.getByRole('button', { name: 'Продолжить', exact: true }).click();
+  await clickButton(pages.host, 'Продолжить');
   await pages.host.waitForFunction(() => __input.mouse.locked);
-  check('resume explicitly recaptures cursor', true);
-  await pages.host.evaluate(() => {
-    __input.down.add('KeyW'); __input.mouse.buttons = 7; __input.mouse.dx = 99; window.dispatchEvent(new Event('blur'));
+  check('resume explicitly recaptures cursor', await pages.host.evaluate(() => !__app.hud.menuWin && document.pointerLockElement === __app.canvas && __input.mouse.locked));
+  await sendKey(pages.host, 'keydown', 'KeyW');
+  await sendMouse(pages.host, 'mousedown', { button: 0, buttons: 1 });
+  await sendMouse(pages.host, 'mousedown', { button: 2, buttons: 3 });
+  await sendMouse(pages.host, 'mousedown', { button: 1, buttons: 7 });
+  await sendMouse(pages.host, 'mousemove', { buttons: 7, movementX: 99, movementY: -3 });
+  const blur = await pages.host.evaluate(() => {
+    __app.canvas.dispatchEvent(new WheelEvent('wheel', { deltaY: 1, bubbles: true, cancelable: true }));
+    const held = __input.down.has('KeyW') && __input.mouse.buttons === 7 && __input.mouse.dx === 99 && __input.mouse.dy === -3 && __input.mouse.wheel === 1;
+    window.dispatchEvent(new Event('blur'));
+    return { held, cleared: !__input.down.size && !__input.pressed.size && !__input.released.size && !__input.mouse.buttons && !__input.mouse.dx && !__input.mouse.dy && !__input.mouse.wheel };
   });
-  check('blur clears keyboard and all mouse state', await pages.host.evaluate(() => !__input.down.size && !__input.mouse.buttons && !__input.mouse.dx));
+  check('blur clears keyboard and all mouse state', blur.held && blur.cleared, blur);
+  await sendKey(pages.host, 'keyup', 'KeyW');
+  await sendKey(pages.host, 'keydown', 'KeyW');
+  await sendMouse(pages.host, 'mousedown', { button: 2, buttons: 2 });
+  await sendMouse(pages.host, 'mousemove', { buttons: 2, movementX: 42 });
+  // API-level loss bypasses input.exitLock(), so onUnlock must treat it as unexpected.
+  const lossBefore = await pages.host.evaluate(() => {
+    const held = document.pointerLockElement === __app.canvas && __input.mouse.locked && __input.down.has('KeyW') && __input.mouse.buttons === 2 && __input.mouse.dx === 42;
+    document.exitPointerLock(); return held;
+  });
+  await pages.host.waitForFunction(() => !!__app.hud.menuWin && !document.pointerLockElement && !__input.mouse.locked);
+  check('unexpected pointer lock loss opens menu and clears held input', lossBefore && await pages.host.evaluate(() => !!__app.hud.menuWin && !__input.down.size && !__input.mouse.buttons && !__input.mouse.dx));
+  await sendKey(pages.host, 'keyup', 'KeyW');
+  await clickButton(pages.host, 'Продолжить');
+  await pages.host.waitForFunction(() => __input.mouse.locked);
   const plates = await pages.host.evaluate(() => {
     const b = __app.battle, p = b.player; p.effects.da = 20; __app.tick(1);
-    const own = __app.hud.plates.get(p); return { own: !!own && !own.effects.get('da').classList.contains('hidden'), count: __app.hud.plates.size };
+    const own = __app.hud.plates.get(p), da = __app.hud.sups.find(s => s.id === 'da');
+    return { own: !!own, active: !!da?.e.classList.contains('act'),
+      hints: document.querySelectorAll('.capture-hint,.control-hint').length };
   });
-  check('active supplies have overhead icons on own tank', plates.own, plates);
+  check('own supplies are highlighted on the panel without overhead icons or capture hints', !plates.own && plates.active && plates.hints === 0, plates);
   const botIcons = await pages.host.evaluate(() => {
     const b = __app.battle, t = b.tanks.find(t => !t.isPlayer);
     const spawn = b.map.spawns.find(s => s.type === 'dm') || b.map.spawns[0];
@@ -277,7 +307,7 @@ try {
   });
   check('bot supply icons work without names/HP and disappear on expiry', botIcons.visible && botIcons.expiredHidden, botIcons);
   await shot('controls');
-  await pages.host.keyboard.press('v'); await pages.host.evaluate(() => __app.tick(1));
+  await sendKey(pages.host, 'press', 'KeyV'); await pages.host.evaluate(() => __app.tick(1));
   check('V switches back to original controls', await pages.host.evaluate(() => __app.settings.get('cMode') === 'keyboard'));
   check('console and asset requests', !report.errors.length && !report.missing.length, { errors: report.errors, missing: report.missing });
   report.ok = report.checks.every(c => c.pass);

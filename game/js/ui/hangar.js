@@ -86,9 +86,9 @@ export class HangarScreen {
     this.loadEl.textContent = 'Загрузка ангара…'; this.loadEl.classList.remove('hidden');
     const h = this.h;
     this.initP = h.init(R.qName).then(() => {
-      if (h !== this.h) return;
+      if (h !== this.h || h.disposed) return;
       this.loadEl.classList.add('hidden'); this.updatePreview(); this.renderList();
-    }).catch(e => { console.error(e); this.loadEl.textContent = 'Не удалось загрузить ангар: ' + e.message; });
+    }).catch(e => { if (h !== this.h || h.disposed) return; console.error(e); this.loadEl.textContent = 'Не удалось загрузить ангар: ' + e.message; });
     return this.initP;
   }
   rebuild3D() { if (!this.h) return; this.h.dispose(); this.h = null; this.initP = null; if (this.visible) this.ensure3D(); }
@@ -197,5 +197,5 @@ export class HangarScreen {
         .map(([k, v]) => el('span', {}, el('i', {}, k), el('b', {}, String(v))))));
     if (this.h && this.h.ready) this.h.setTank(this.man, L).catch(e => console.warn('hangar tank', e));
   }
-  dispose() { this.offP && this.offP(); this.h && this.h.dispose(); }
+  dispose() { this.offP && this.offP(); this.h && this.h.dispose(); this.h = null; this.initP = null; }
 }

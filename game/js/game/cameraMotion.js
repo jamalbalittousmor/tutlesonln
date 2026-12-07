@@ -1,10 +1,11 @@
 // Numeric camera response, independent of rendering and the input device.
-export const CAMERA_DEFAULTS = Object.freeze({ speedFov: 5, accelFov: 1.2, fovResponse: 3,
-  bumpScale: 0.0025, bumpLimit: 0.065, spring: 14, focusZoom: 1.45, focusResponse: 12 });
+export const CAMERA_DEFAULTS = Object.freeze({ speedFov: 8, accelFov: 2, fovResponse: 3,
+  bumpScale: 0.0025, bumpLimit: 0.065, spring: 14, focusZoom: 1.75, focusResponse: 12 });
 const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
 export class CameraMotion {
   constructor(tuning = CAMERA_DEFAULTS) { this.tuning = { ...CAMERA_DEFAULTS, ...tuning }; this.reset(); }
-  reset() { this.lastSpeed = null; this.lastVertical = null; this.fov = 0; this.offset = 0; this.velocity = 0; }
+  reset() { this.lastSpeed = null; this.lastVertical = null; this.fov = 0; this.offset = 0; this.velocity = 0; this.kick = 0; this.kickVelocity = 0; }
+  impulse(strength) { this.kickVelocity = clamp(this.kickVelocity + strength * 6, 0, 5); }
   step(dt, { speed = 0, vertical = 0, maxSpeed = 10, grounded = 0, active = true, aim = 0, fovStrength = 1, rideStrength = 1 } = {}) {
     if (!(dt > 0) || ![speed, vertical, maxSpeed].every(Number.isFinite)) return;
     if (dt > 0.25) { this.reset(); return; }
@@ -22,5 +23,8 @@ export class CameraMotion {
     this.offset = target + (delta + j * dt) * decay;
     this.velocity = (this.velocity - t.spring * j * dt) * decay;
     this.offset = clamp(this.offset, -t.bumpLimit, t.bumpLimit);
+    const spring = 16, jolt = this.kickVelocity + spring * this.kick, fade = Math.exp(-spring * dt);
+    this.kick = clamp((this.kick + jolt * dt) * fade, 0, .14);
+    this.kickVelocity = (this.kickVelocity - spring * jolt * dt) * fade;
   }
 }

@@ -53,7 +53,7 @@ export function hookLitMaterials() {
     Object.defineProperty(P, 'onBeforeCompile', {
       configurable: true,
       get() { return this.__obc || attachOnly; },
-      set(fn) { this.__userObc = fn; this.__obc = (sh, r) => { attachOnly(sh); fn && fn.call(this, sh, r); }; },
+      set(fn) { this.__userObc = fn; this.__obc = (sh, r) => { attachOnly.call(this, sh); fn && fn.call(this, sh, r); }; },
     });
     void desc;
     // three keys programs by onBeforeCompile.toString(): keep the user's hook as the key, not the shared wrapper
@@ -61,6 +61,7 @@ export function hookLitMaterials() {
   }
 }
 function attachOnly(sh) {
+  if (this?.transparent && !this?.alphaTest) sh.fragmentShader = '#define NO_SSAO\n' + sh.fragmentShader;
   sh.uniforms.tSSAO = SSAO.tSSAO; sh.uniforms.ssaoTexel = SSAO.ssaoTexel; sh.uniforms.ssaoOn = SSAO.ssaoOn;
   sh.uniforms.ssaoStrength = SSAO.ssaoStrength; sh.uniforms.ssaoDirect = SSAO.ssaoDirect;
 }
@@ -86,21 +87,41 @@ void main() {
   vec3 n = normalize(vN); if (!gl_FrontFacing) n = -n;
   gl_FragColor = vec4(n * 0.5 + 0.5, 1.0);
 }`;
-const _plain = new Map();
+let _plain = new WeakMap();
+const normalMaterials = new Set();
+function disposeNormalMaterial(m) {
+  if (!normalMaterials.delete(m)) return;
+  m.uniforms.map.value = null; // The texture belongs to the source material / asset cache.
+  m.dispose();
+}
+function sourceMaterialDisposed(event) {
+  const src = event.target, m = _plain.get(src);
+  src.removeEventListener('dispose', sourceMaterialDisposed);
+  _plain.delete(src);
+  if (m) disposeNormalMaterial(m);
+}
 function normalMat(src) {
   const cut = src.alphaTest > 0 ? src.alphaTest : (src.alphaToCoverage || src.transparent ? 0.5 : 0);
   const map = cut > 0 && src.map ? src.map : null;
-  const key = (map ? map.uuid : '-') + '|' + cut.toFixed(2) + '|' + src.side;
-  let m = _plain.get(key);
+  let m = _plain.get(src);
   if (!m) {
     m = new THREE.ShaderMaterial({
       uniforms: { map: { value: map }, alphaCut: { value: cut }, useMap: { value: map ? 1 : 0 }, uvTransform: { value: new THREE.Matrix3() } },
       vertexShader: NVS, fragmentShader: NFS, side: src.side, blending: THREE.NoBlending,
     });
-    _plain.set(key, m);
+    _plain.set(src, m); normalMaterials.add(m);
+    // One shared listener: the strong normal-material set must not retain src.
+    src.addEventListener('dispose', sourceMaterialDisposed);
   }
   if (map) { map.updateMatrix && map.matrixAutoUpdate && map.updateMatrix(); m.uniforms.uvTransform.value.copy(map.matrix); }
+  m.uniforms.map.value = map; m.uniforms.alphaCut.value = cut; m.uniforms.useMap.value = map ? 1 : 0;
   return m;
+}
+export function clearAOMaterials() {
+  for (const m of normalMaterials) disposeNormalMaterial(m);
+  _plain = new WeakMap();
+  // Sources may outlive a clear. Their shared listener retains neither src nor m,
+  // and addEventListener deduplicates it if a later render creates a new normal material.
 }
 export function aoExcluded(o, m) {
   if (!m || o.userData.noAO || o.isPoints || o.isLine || o.isLine2 || o.isSprite) return true;

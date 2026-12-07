@@ -4,7 +4,7 @@ import * as THREE from 'three';
 import { getJSON, getTexture, getImage } from '../core/assets.js';
 import { loadPropMesh } from './models.js';
 import { toMatrix, toVec, toQuat } from '../core/util.js';
-import { TQ, tuneMaterial, withDetail } from './texquality.js';
+import { TQ, tuneMaterial, withDetail, cutoutTexture } from './texquality.js';
 
 let _sharedSpriteGeo = null;
 
@@ -43,18 +43,37 @@ export function propMaterial(texPath, color, quality, opts = {}) {
     tex = getTexture(texPath);
     params.map = tex;
     if (/\.png$/i.test(texPath)) {
+      tex = cutoutTexture(tex); params.map = tex;
       cutout = true; params.alphaTest = 0.5; params.side = THREE.DoubleSide;
-      // PNG props are mostly overlays (road marks, fences, cracks, grass edges) lying on other surfaces:
-      // pull them towards the camera in depth so they never flicker against what they lie on
-      params.polygonOffset = true; params.polygonOffsetFactor = -1; params.polygonOffsetUnits = -2;
-      if (TQ.alphaToCoverage) params.alphaToCoverage = true;
+      // Match cutout coverage in the colour, normal and shadow passes.
+      params.shadowSide = THREE.DoubleSide;
     }
   } else params.color = color ? new THREE.Color(color[0], color[1], color[2]) : new THREE.Color(0.6, 0.6, 0.6);
   if (opts.transparent) { params.transparent = true; params.opacity = opts.opacity; params.depthWrite = false; params.polygonOffset = true; params.polygonOffsetFactor = -1; params.polygonOffsetUnits = -2; }
   const m = lit ? new THREE.MeshStandardMaterial({ ...params, roughness: 0.92, metalness: 0.0, envMapIntensity: 0.6 }) : new THREE.MeshBasicMaterial(params);
   m.userData.cutout = cutout;
+  if (cutout || opts.transparent) m.defines = { NO_SSAO: 1 };
   if (lit && tex) withDetail(m);
   return tuneMaterial(m);
+}
+
+// Opposite coplanar faces in imported 3DS smoothing groups can cancel their vertex normals.
+// Keep valid smoothing; fall back to the face normal only for zero / reversed normals.
+export function repairPropNormals(pos, nrm) {
+  let repaired = 0;
+  for (let i = 0; i < pos.length; i += 9) {
+    const ax = pos[i + 3] - pos[i], ay = pos[i + 4] - pos[i + 1], az = pos[i + 5] - pos[i + 2];
+    const bx = pos[i + 6] - pos[i], by = pos[i + 7] - pos[i + 1], bz = pos[i + 8] - pos[i + 2];
+    let fx = ay * bz - az * by, fy = az * bx - ax * bz, fz = ax * by - ay * bx;
+    const len = Math.hypot(fx, fy, fz);
+    if (len < 1e-12) continue; // Degenerate triangles do not cover any pixels.
+    fx /= len; fy /= len; fz /= len;
+    for (let j = i; j < i + 9; j += 3) {
+      if (nrm[j] * fx + nrm[j + 1] * fy + nrm[j + 2] * fz > 1e-6) continue;
+      nrm[j] = fx; nrm[j + 1] = fy; nrm[j + 2] = fz; repaired++;
+    }
+  }
+  return repaired;
 }
 
 export async function buildMap(meta, { quality = 'high', onProgress = () => {} } = {}) {
@@ -68,8 +87,17 @@ export async function buildMap(meta, { quality = 'high', onProgress = () => {} }
   });
   const meshes = new Map();
   const jobs = [];
+  // Start PNG image loads alongside mesh I/O. Preparation runs synchronously
+  // once each image is ready; getTexture caches by path and options.
+  const textureJobs = new Set();
+  const preloadTexture = path => {
+    if (/\.png$/i.test(path)) textureJobs.add(cutoutTexture(getTexture(path)).userData.ready);
+  };
   types.forEach(t => {
+    if (t?.sprite) textureJobs.add(getImage('lib/' + t.dir + '/' + t.sprite).catch(() => null));
     if (t && t.mesh) {
+      const override = t.tex && t.texName && t.tex[t.texName];
+      for (const path of new Set(Object.values(t.mats || {}).filter(Boolean))) preloadTexture('lib/' + t.dir + '/' + (override || path));
       const k = t.dir + '/' + t.mesh;
       if (!meshes.has(k)) { meshes.set(k, null); jobs.push(loadPropMesh(t.dir, t.mesh, t.mats).then(p => meshes.set(k, p)).catch(e => { console.warn('prop', k, e); meshes.set(k, []); })); }
     }
@@ -135,6 +163,7 @@ export async function buildMap(meta, { quality = 'high', onProgress = () => {} }
       uv.set(part.uv, ou);
       o += P.length; ou += part.uv.length;
     }
+    repairPropNormals(pos, nrm);
     const g = new THREE.BufferGeometry();
     g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
     g.setAttribute('normal', new THREE.BufferAttribute(nrm, 3));
@@ -142,6 +171,7 @@ export async function buildMap(meta, { quality = 'high', onProgress = () => {} }
     g.computeBoundingBox(); g.computeBoundingSphere();
     bounds.union(g.boundingBox);
     const mat = propMaterial(b.tex, b.color, quality, b.transparency > 0.05 ? { transparent: true, opacity: 1 - b.transparency } : {});
+    if (mat.userData.cutout) textureJobs.add(mat.map.userData.ready);
     const mesh = new THREE.Mesh(g, mat);
     mesh.name = key;
     mesh.castShadow = quality !== 'classic' && !(b.transparency > 0.05);
@@ -164,13 +194,34 @@ export async function buildMap(meta, { quality = 'high', onProgress = () => {} }
     const mm = new THREE.Matrix4();
     s.list.forEach((p, i) => { mm.makeScale(w, h, 1); mm.setPosition(p); im3.setMatrixAt(i, mm); });
     im3.frustumCulled = false;
+    im3.userData.noAO = true; // Normal prepass cannot reproduce the billboard vertex shader.
     im3.name = 'sprites:' + path;
     group.add(im3);
   }
   onProgress(0.9);
 
   // ---- collision
-  const triList = [];
+  const colliders = buildMapCollision(data);
+  const spawns = data.spawns.map(s => ({ type: s[0], pos: toVec(s[1], s[2], s[3]), yaw: s[4] }));
+  const bonusRegions = data.bonuses.map(b => {
+    const a = toVec(b.min[0], b.min[1], b.min[2]), c = toVec(b.max[0], b.max[1], b.max[2]);
+    return { types: b.t, box: new THREE.Box3(a.clone().min(c), a.clone().max(c)) };
+  });
+  const flags = data.flags ? { red: toVec(...data.flags.red), blue: toVec(...data.flags.blue) } : null;
+  if (bounds.isEmpty()) bounds.set(new THREE.Vector3(-50, -5, -50), new THREE.Vector3(50, 20, 50));
+  await Promise.all(textureJobs);
+  // Non-matte PNGs resolve to the original cached texture instead of a pixel copy.
+  for (const mesh of group.children) {
+    const mat = mesh.material;
+    if (mat?.userData.cutout && mat.map?.userData.ready) mat.map = await mat.map.userData.ready;
+  }
+  onProgress(1);
+  return { group, colliders, spawns, bonusRegions, flags, bounds, meta };
+}
+
+// Geometry-only path also used by the chassis bench, without textures or WebGL.
+export function buildMapCollision(data) {
+  const triList = [], M = new THREE.Matrix4();
   const corner = new THREE.Vector3();
   for (const pl of data.planes) {
     const [w, l, x, y, z, rx, ry, rz] = pl;
@@ -185,13 +236,5 @@ export async function buildMap(meta, { quality = 'high', onProgress = () => {} }
   const boxes = data.boxes.map(b => ({
     center: toVec(b[3], b[4], b[5]), half: new THREE.Vector3(Math.abs(b[0]) / 200, Math.abs(b[2]) / 200, Math.abs(b[1]) / 200), quat: toQuat(b[6], b[7], b[8]),
   }));
-  const spawns = data.spawns.map(s => ({ type: s[0], pos: toVec(s[1], s[2], s[3]), yaw: s[4] }));
-  const bonusRegions = data.bonuses.map(b => {
-    const a = toVec(b.min[0], b.min[1], b.min[2]), c = toVec(b.max[0], b.max[1], b.max[2]);
-    return { types: b.t, box: new THREE.Box3(a.clone().min(c), a.clone().max(c)) };
-  });
-  const flags = data.flags ? { red: toVec(...data.flags.red), blue: toVec(...data.flags.blue) } : null;
-  if (bounds.isEmpty()) bounds.set(new THREE.Vector3(-50, -5, -50), new THREE.Vector3(50, 20, 50));
-  onProgress(1);
-  return { group, colliders: { tris: new Float32Array(triList), boxes }, spawns, bonusRegions, flags, bounds, meta };
+  return { tris: new Float32Array(triList), boxes };
 }

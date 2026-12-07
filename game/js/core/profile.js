@@ -1,6 +1,7 @@
 // Local player profile (v3 sandbox): name, cosmetic rank (chosen in «Отладка»), current tank (any hull / turret / M0–M3 / paint),
 // simple career counters. v9: cosmetic experience (XP from battle score raises the rank); no crystals, purchases or supply stock — everything is open.
 import { Emitter } from './util.js';
+import './storageVersion.js';
 import { RANKS, STATS, HULLS, TURRETS, rankOf } from '../data/stats.js';
 
 const KEY = 'tanki2011.profile.v3', OLD = 'tanki2011.profile.v1';

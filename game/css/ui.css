@@ -505,9 +505,8 @@ table.grid tr.me td.nm-c { color: var(--acc); font-weight: 700; }
 #netlobby .nl-hint-tight { margin: 0 0 8px 0; }
 #net-host-warn { position: fixed; top: 10px; left: 50%; transform: translateX(-50%); background: #7a3d00; color: #ffd9a0; padding: 6px 12px; border-radius: 6px; z-index: 9999; font: 13px system-ui; }
 /* Input status and supply effects use the same icons as the supply bar. */
-#hud .capture-hint { position: absolute; left: 50%; top: 30%; transform: translateX(-50%); z-index: 5; pointer-events: auto; cursor: pointer; border: 1px solid #a1ba7b88; border-radius: 9px; background: #10180fe8; color: #e1ecd3; padding: 14px 22px; font: 14px/1.5 var(--font); box-shadow: 0 6px 24px #0005; }
-#hud .capture-hint small { display: block; font-size: 11px; color: #b0bda4; margin-top: 4px; }
-#hud .control-hint { position: absolute; left: 18px; bottom: 114px; font-size: 11px; color: #d0dcc2; text-shadow: 0 1px 3px #000; pointer-events: none; }
+#hud .sup.act { border-color: #ffb35e; box-shadow: inset 0 0 0 1px #ffb35e, 0 0 8px #dc8b2f40; }
+#hud .sup.act::after { content: '●'; position: absolute; top: 3px; right: 5px; color: #ffba71; font-size: 9px; }
 #hud .plate-effects { display: flex; gap: 4px; justify-content: center; margin-bottom: 4px; }
 #hud .plate-effect { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 5px; border: 1px solid currentColor; background: #111b18dd; box-shadow: 0 1px 5px #0008; }
 #hud .plate-effect.da { color: #73baff; }

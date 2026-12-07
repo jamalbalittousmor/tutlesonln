@@ -53,7 +53,7 @@ export class BattleSync {
       on(battle, 'damage', (t, d, src, wid, o) => session.sendEvent({ kind: 'damage', id: t.netId, src: src?.netId, d: num(d), wid, dot: !!o.dot, p: o.point ? xyz(o.point) : null }));
       on(battle, 'kill', (v, k, w) => session.sendEvent({ kind: 'kill', id: v.netId, src: k?.netId, wid: w }));
       on(battle, 'flag', (action, team, t) => session.sendEvent({ kind: 'flag', action, team, id: t?.netId }));
-      on(battle, 'pickup', (t, type) => session.sendEvent({ kind: 'pickup', id: t.netId, bonus: type }));
+      on(battle, 'pickup', (t, type, box) => session.sendEvent({ kind: 'pickup', id: t.netId, bonus: type, boxId: box?.netId, p: box ? xyz(box.pos) : undefined }));
     } else {
       for (const t of battle.tanks) this.prepareBody(t);
       on(session, 'snapshot', s => this.receive(s));
@@ -258,18 +258,56 @@ export class BattleSync {
   }
   effect(e) {
     if (!e || this.disposed) return; const b = this.b, t = this.find(e.id), src = this.find(e.src);
-    if (e.kind === 'impact') { b.impact(vec(e.p), vec(e.n), e.weapon, { fxMod: e.mod }); return; }
+    if (e.kind === 'impact') {
+      const point = vec(e.p), normal = vec(e.n), onTank = e.tank === true;
+      if (e.bounce === true) {
+        b.fx.spawn('fx/ricochet/m' + e.mod + '/explosion.png', { pos: point.clone().addScaledVector(normal, 0.2), size: 1.1, life: 0.25, fade: false });
+        audio.play('bounce', { pos: point, vol: 0.6 }); return;
+      }
+      if (onTank) b.fx.tankHit(point, normal.clone().negate(), 0.2);
+      b.impact(point, normal, e.weapon, { fxMod: e.mod }, onTank); return;
+    }
     if (e.kind === 'shot') {
       const p = vec(e.p), d = vec(e.d); if (t) t.kick = 1;
-      b.fx.muzzleSmoke(p, d, 1); b.fx.flash(p, 0xffc070, 18, 0.1, 10);
-      b.fx.spawn('proc:glow', { pos: p, size: 1.5, life: 0.1, color: [2, 1.5, 0.8] });
-      if (e.weapon === 'railgun' || e.weapon === 'shaft') b.fx.spawn('proc:beam', { pos: p, axis: vec(e.end).sub(p), size: 0.3, life: 0.45, color: [0.7, 1, 2] });
+      if (t?.isPlayer) b.tcam.addShake(Math.min(.7, .12 + (t.ts.recoil || 0) * .11));
+      const mod = Math.max(0, Math.min(3, (e.mod ?? t?.weapon?.fxMod ?? 0) | 0));
+      const original = name => 'fx/' + e.weapon + '/m' + mod + '/' + name + '.png';
+      const pack = id => b.fx.has(id + '/m' + mod) ? 'pack:' + id + '/m' + mod : (b.fx.has(id) ? 'pack:' + id : null);
+      if (e.weapon === 'smoky' || e.weapon === 'thunder') {
+        const thunder = e.weapon === 'thunder';
+        b.fx.spawn(original('shot'), { pos: p, axis: d.clone().multiplyScalar(thunder ? 2.6 : 2), size: thunder ? 1.5 : 0.75, life: 0.09, fade: false, frame: 0 });
+        b.fx.muzzleSmoke(p, d, thunder ? 1.4 : 1); b.fx.flash(p, 0xffc070, thunder ? 220 : 140, thunder ? .19 : .15, 12);
+        b.fx.spawn('proc:glow', { pos: p.clone().addScaledVector(d, 0.4), size: thunder ? 2.6 : 1.8, life: 0.07, color: [2.2, 1.6, 0.9] });
+      } else if (e.weapon === 'twins' || e.weapon === 'ricochet') {
+        const twins = e.weapon === 'twins';
+        b.fx.spawn(original('charge'), { pos: p.clone().addScaledVector(d, twins ? 0.3 : 0.35), size: twins ? 1.3 : 1.6, life: twins ? 0.16 : 0.18, fade: false });
+        b.fx.flash(p, twins ? 0x88aaff : 0xffaa44, twins ? 14 : 10, twins ? .07 : .08, twins ? 9 : 8);
+      } else if (e.weapon === 'railgun') {
+        const beam = pack('rail/beam'), axis = vec(e.end).sub(p);
+        b.fx.spawn(beam || 'proc:beam', { pos: p, axis, size: beam ? 0.9 : 0.75, life: 0.8, frame: 0, color: beam ? [1.2, 1.2, 1.3] : [0.45, 0.7, 1.5], fadeStart: 0.15 });
+        b.fx.spawn('proc:beam', { pos: p, axis, size: 0.18, life: 0.45, color: [1.6, 1.8, 2.4], fadeStart: 0.2 });
+        b.fx.spawn('proc:glow', { pos: p, size: 1.6, life: 0.2, color: [0.8, 0.9, 1.6] });
+        b.fx.flash(p, 0x99ccff, 30, 0.15, 14);
+      } else if (e.weapon === 'shaft') {
+        const trail = pack('shaft/trail'), muzzle = pack('shaft/muzzle');
+        b.fx.spawn(original('shot'), { pos: p.clone().addScaledVector(d, 0.4), size: 1.6, life: 0.12, fade: false, frame: 0 });
+        b.fx.spawn(trail || 'proc:beam', { pos: p, axis: vec(e.end).sub(p), size: trail ? 0.35 : 0.12, life: trail ? 0.45 : 0.3, frame: 0, color: trail ? [1.3, 1.1, 1] : [1.6, 0.5, 0.25], fadeStart: 0.1 });
+        if (muzzle) b.fx.spawn(muzzle, { pos: p.clone().addScaledVector(d, 0.6), axis: d.clone().multiplyScalar(1.8), size: 1.1, life: 0.12, fade: false });
+        b.fx.flash(p, 0xff5533, 25, 0.12, 12); b.fx.muzzleSmoke(p, d, 0.8);
+      }
       audio.play(({ railgun: 'railShot', shaft: 'shaftShot' })[e.weapon] || e.weapon, { pos: p, vol: 0.8 }); return;
     }
-    if (e.kind === 'damage' && t) { b.emit('damage', t, e.d, src, e.wid, { dot: e.dot, point: e.p ? vec(e.p) : null }); return; }
+    if (e.kind === 'damage' && t) { if (t.isPlayer && !e.dot) b.tcam.addShake(Math.min(.9, e.d / 35)); b.emit('damage', t, e.d, src, e.wid, { dot: e.dot, point: e.p ? vec(e.p) : null }); return; }
     if (e.kind === 'kill' && t) { b.fx.bigExplosion(t.centerWorld(new THREE.Vector3())); audio.play('tankBoom', { pos: t.curPos, vol: 1 }); b.feed({ who: src || t, target: src && src !== t ? t : null, kind: src && src !== t ? 'kill' : 'self', weapon: e.wid, text: 'самоуничтожился' }); b.emit('kill', t, src, e.wid); if (t.isPlayer) b.emit('death', t, src); }
     if (e.kind === 'flag') { b.feed({ who: t, text: ({ take: 'взял флаг', lose: 'потерял флаг', return: 'вернул флаг', capture: 'захватил флаг' })[e.action] }); audio.play(({ take: 'flagTake', lose: 'flagLost', return: 'flagReturn', capture: 'flagCapture' })[e.action], { ui: true, vol: 0.8 }); }
-    if (e.kind === 'pickup' && t?.isPlayer) audio.play('pickup', { ui: true, vol: 0.8 });
+    if (e.kind === 'pickup') {
+      if (t?.isPlayer) audio.play('pickup', { ui: true, vol: 0.8 });
+      if (e.p) {
+        const box = this.boxes.get(e.boxId);
+        if (box) { b.scene.remove(box.group); b.bonuses.boxes = b.bonuses.boxes.filter(x => x !== box); this.boxes.delete(e.boxId); }
+        b.bonuses.pickupVisual(e.bonus, vec(e.p));
+      }
+    }
   }
   dispose() {
     if (this.disposed) return; this.disposed = true; for (const off of this.off) off(); this.off = [];

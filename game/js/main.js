@@ -120,7 +120,7 @@ window.__input = input; // отладка: состояние ввода (тес
     DETAIL_U.value = g.gLit ? (g.gDetail || 0) : 0;
     this.appliedGfx = g;
     if (!initial && before) {
-      const heavy = ['gLit', 'gTexUp', 'gTankStyle'].some(k => before[k] !== g[k]);
+      const heavy = ['gLit', 'gTexUp', 'gTankStyle', 'gPBR'].some(k => before[k] !== g[k]);
       if (this.battle) {
         this.battle.applyGfx(g);
         if (heavy) toast('Материалы и текстуры обновятся в следующем бою');

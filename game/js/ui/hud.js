@@ -6,7 +6,7 @@ import { el, clamp, fmtTime, fmtNum, lerp } from '../core/util.js';
 import { rankIcon, icon } from './icons.js';
 import { net } from '../net/session.js';
 import { openNetGarage } from './netgarage.js';
-import { openWindow, openHelp, anyWindowOpen } from './windows.js';
+import { openWindow, openHelp } from './windows.js';
 import { input } from '../core/input.js';
 import { settings } from '../core/settings.js';
 import { audio } from '../core/audio.js';
@@ -49,8 +49,6 @@ export class Hud {
     // right: kill feed; left: chat
     this.feedEl = E('feed'); this.chatEl = E('chat'); this.centerEl = E('center');
     this.hintEl = E('hint-msg hidden');
-    this.captureHint = el('button', { class: 'capture-hint hidden', type: 'button', onclick: () => this.app.focusGame() }, 'Нажмите, чтобы управлять танком', el('small', {}, 'Esc — меню · V — сменить управление'));
-    this.controlHint = E('control-hint');
     // bottom: own tank status (HP / weapon / effects) + supplies
     this.hpFill = el('i'); this.hpTxt = el('span', { class: 'v' }); this.enFill = el('i');
     this.effEl = E('effs');
@@ -66,7 +64,7 @@ export class Hud {
     this.pausedEl = E('paused hidden', 'Пауза', el('small', {}, 'Нажмите P, чтобы продолжить'));
     this.statsEl = E('stats-tab hidden'); this.debugEl = el('div', { id: 'debug', class: 'hidden' });
     root.append(this.flash, this.scopeEl, this.snipeEl, this.platesEl, this.numsEl, this.crossEl, this.markEl, this.hitEl, this.dirEl, this.topEl, this.feedEl, this.centerEl,
-      this.hintEl, this.captureHint, this.controlHint, this.chatEl, this.bottomEl, this.fpsEl, this.deadEl, this.pausedEl, this.statsEl, this.debugEl);
+      this.hintEl, this.chatEl, this.bottomEl, this.fpsEl, this.deadEl, this.pausedEl, this.statsEl, this.debugEl);
     this.nums = []; this.numPool = [];
     this.fpsT = 0; this.fpsN = 0; this.fps = 60;
     this.flashV = 0; this.centerT = 0; this.hitT = 0;
@@ -303,9 +301,6 @@ export class Hud {
     const b = this.b; if (!b || b.state === 'loading') return;
     const now = performance.now();
     const p = b.player;
-    this.captureHint.classList.toggle('hidden', input.mouse.locked || anyWindowOpen() || this.chatOpen || this.app.mode !== 'battle');
-    const controlText = b.turretLocked ? 'Башня зафиксирована · отпустите ПКМ' : b.tcam.focusAim ? 'Точное прицеливание · отпустите СКМ' : b.tcam.mouseStyle ? 'Мышь · V — управление 2011 · СКМ — прицел' : 'Управление 2011 · V — мышь';
-    if (this.controlHint.textContent !== controlText) this.controlHint.textContent = controlText;
     // fps
     this.fpsT += dt; this.fpsN++;
     if (this.fpsT >= 0.5) { this.fps = this.fpsN / this.fpsT; this.fpsT = 0; this.fpsN = 0; }
@@ -480,8 +475,7 @@ export class Hud {
     const seen = new Set();
     const scope = b.player.weapon && b.player.weapon.scoping;
     if (showName || showHp || showEffects) for (const t of b.tanks) {
-      if (t.left || !t.alive || !t.root.visible) continue;
-      if (t.isPlayer && (scope || b.tcam.sniper || !showEffects)) continue;
+      if (t.isPlayer || t.left || !t.alive || !t.root.visible) continue;
       _v.copy(t.root.position); _v.y += (t.height || 2.2) + 0.5;
       const d = cam.position.distanceTo(_v);
       const ally = b.isAlly(b.player, t);

@@ -16,9 +16,11 @@ import { Bonuses, parachuteMaterials } from './bonuses.js';
 import { Flags, OTHER } from './ctf.js';
 import { NavGrid } from './nav.js';
 import { Bot, BOT_NAMES } from './ai.js';
-import { TankCamera, ZOOMS } from './camera.js';
+import { TankCamera, ZOOMS, viewDir } from './camera.js';
+import { steeringPoint, barrelAngles } from './aiming.js';
 import { loadTuning } from '../core/content.js';
 import { CAMERA_DEFAULTS } from './cameraMotion.js';
+import { clearAOMaterials } from '../gfx/ssao.js';
 import * as S from '../data/stats.js';
 import { audio } from '../core/audio.js';
 import { input } from '../core/input.js';
@@ -243,16 +245,14 @@ export class Battle extends Emitter {
     if (!(lit && res > 0)) { sun.castShadow = false; return; }
     sun.castShadow = true;
     if (sun.shadow.mapSize.x !== res) { sun.shadow.mapSize.set(res, res); if (sun.shadow.map) { sun.shadow.map.dispose(); sun.shadow.map = null; } }
-    const E = this.shadowExtent = Math.max(20, g.gShadowDist || 60);
-    Object.assign(sun.shadow.camera, { left: -E, right: E, top: E, bottom: -E, near: 1, far: 700 });
+    // gShadowDist is total coverage, not a half extent. One map, same pixel budget.
+    const E = this.shadowExtent = Math.max(15, (g.gShadowDist || 60) * .5);
+    Object.assign(sun.shadow.camera, { left: -E, right: E, top: E, bottom: -E, near: 100, far: 500 });
     const texel = (2 * E) / res;
     // v7: small normal bias keeps contact shadows under tanks/props (0.065 detached them -> 'no shadows')
-    sun.shadow.bias = -0.00015; sun.shadow.normalBias = Math.max(0.01, Math.min(0.04, texel * 0.4));
-    const L = this.light || {};
-    sun.shadow.intensity = L.shadowI ?? 1; sun.shadow.radius = 1; sun.shadow.blurSamples = 8;
-    const soft = (g.gShadowSoftness ?? 1) * (L.shadowSoft || 1);
-    if (g.gShadowSoft === 'vsm') { sun.shadow.radius = 2 + 4 * soft; sun.shadow.blurSamples = 16; sun.shadow.bias = -0.00025; }
-    else if (g.gShadowSoft !== 'hard') sun.shadow.radius = Math.min(6, 1.2 + 1.6 * soft);
+    sun.shadow.bias = -0.00004; sun.shadow.normalBias = Math.max(0.008, Math.min(0.02, texel * 0.25));
+    sun.shadow.intensity = this.light?.shadowI ?? 1;
+    sun.shadow.radius = 1; // fixed PCF footprint for hard; PCFSoft ignores it
     sun.shadow.camera.updateProjectionMatrix();
   }
   // distance haze in the colour of the horizon (the 2011 client had none)
@@ -496,32 +496,38 @@ export class Battle extends Emitter {
       this.damage(t, base * f, attacker, weaponId, { point: c, dir, impulse: impulse * f, splash: true });
     }
   }
-  impact(point, normal, kind, weapon) {
-    if (this.netSync?.host) this.emit('netEffect', { kind: 'impact', p: point.toArray(), n: normal.toArray(), weapon: kind, mod: weapon?.fxMod || 0 });
+  impact(point, normal, kind, weapon, onTank = false) {
+    if (kind === 'rail') kind = 'railgun';
+    if (this.netSync?.host) this.emit('netEffect', { kind: 'impact', p: point.toArray(), n: normal.toArray(), weapon: kind, mod: weapon?.fxMod || 0, tank: onTank });
     const fx = this.fx, mod = weapon ? weapon.fxMod : 0;
     const p = point.clone().addScaledVector(normal, 0.3);
     if (kind === 'smoky') {
-      if (fx.has('smoky/explosion')) fx.spawn('pack:smoky/explosion', { pos: p, size: 3.6, life: 0.5, fade: false, rot: rand(0, 6.28) });
-      else fx.spawn('fx/smoky/m' + mod + '/explosion.png', { pos: p, size: 3.4, life: 0.5, fade: false });
+      fx.spawn('fx/smoky/m' + mod + '/explosion.png', { pos: p, size: 3.4, life: 0.5, fade: false });
       this.sparks(point, normal, 6, [3, 1.8, 0.7]);
-      fx.scorch(point, normal, 1.6, fx.has('smoky/mark') ? 'smoky/mark' : null); fx.flash(p, 0xffaa55, 58, 0.16, 14);
+      if (!onTank) fx.scorch(point, normal, 1.6, fx.has('smoky/mark') ? 'smoky/mark' : null);
+      fx.flash(p, 0xffaa55, 58, 0.16, 14);
       audio.play('smokyHit', { pos: point, vol: 0.7 });
     } else if (kind === 'thunder') {
       fx.spawn('fx/thunder/m' + mod + '/explosion.png', { pos: p.clone().addScaledVector(UP, 0.6), size: 7.5, life: 0.9, fade: false });
       for (let i = 0; i < 6; i++) fx.spawn('proc:smoke', { pos: p.clone().add(new THREE.Vector3(rand(-0.8, 0.8), rand(0, 0.8), rand(-0.8, 0.8))), vel: new THREE.Vector3(rand(-1, 1), rand(0.8, 2.2), rand(-1, 1)), size: rand(2, 3.2), grow: 1.4, life: rand(1.4, 2.4), rot: rand(0, 6), spin: rand(-0.5, 0.5), color: [0.16, 0.15, 0.14], alpha: 0.7, drag: 0.9, fadeStart: 0.2 }, false);
       this.sparks(point, normal, 12, [3, 1.6, 0.6]);
-      fx.scorch(point, normal, 3.4, fx.has('smoky/mark') ? 'smoky/mark' : null); fx.flash(p, 0xff9944, 144, 0.32, 29);
+      if (!onTank) fx.scorch(point, normal, 3.4, fx.has('smoky/mark') ? 'smoky/mark' : null);
+      fx.flash(p, 0xff9944, 144, 0.32, 29);
       audio.play('thunderHit', { pos: point, vol: 1 });
-    } else if (kind === 'rail') {
+    } else if (kind === 'twins' || kind === 'ricochet') {
+      fx.spawn('fx/' + kind + '/m' + mod + '/explosion.png', { pos: p, size: 2.6, life: kind === 'twins' ? .4 : .45, fade: false });
+      fx.flash(p, kind === 'twins' ? 0x88aaff : 0xffaa55, 12, .12, 9);
+      audio.play(kind + 'Hit', { pos: point, vol: .8 });
+    } else if (kind === 'railgun') {
       fx.spawn('proc:glow', { pos: p, size: 1.6, life: 0.35, color: [1.2, 1.4, 2.4] });
       this.sparks(point, normal, 8, [1.6, 2.2, 3.2]);
-      fx.scorch(point, normal, 0.9);
+      if (!onTank) fx.scorch(point, normal, 0.9);
     } else if (kind === 'shaft') {
-      if (fx.has('shaft/explosion')) fx.spawn('pack:shaft/explosion', { pos: p, size: 4.2, life: 13 / 30, fade: false });
-      else fx.spawn('fx/shaft/m' + mod + '/explosion.png', { pos: p, size: 3.8, life: 0.45, fade: false });
+      fx.spawn('fx/shaft/m' + mod + '/explosion.png', { pos: p, size: 3.8, life: 0.45, fade: false });
       this.sparks(point, normal, 8, [3, 1.2, 0.5]);
       const sm = fx.has('shaft/mark/m' + Math.min(3, mod)) ? 'shaft/mark/m' + Math.min(3, mod) : null;
-      fx.scorch(point, normal, 1.4, sm); fx.flash(p, 0xff7744, 68, 0.18, 16);
+      if (!onTank) fx.scorch(point, normal, 1.4, sm);
+      fx.flash(p, 0xff7744, 68, 0.18, 16);
       audio.play('shaftHit', { pos: point, vol: 0.75 });
     }
   }
@@ -836,13 +842,12 @@ export class Battle extends Emitter {
       inp.aimPitch = null;
       if (mouseStyle) {
         this.orbitInput(dt);
-        this.aimLock = (this.aimLock || new THREE.Vector3()).copy(this.aimPoint || t.root.position);
+        this.updateAimTarget();
         if (tur !== 0) inp.center = false;
         if (tur === 0 && !inp.center && this.aimPoint) {
-          const piv = t.turretPivot.getWorldPosition(_v);
-          const dx = this.aimLock.x - piv.x, dz = this.aimLock.z - piv.z;
-          if (dx * dx + dz * dz > 0.36) inp.turretTo = Math.atan2(-dx, -dz);
-          inp.gunPitch = clamp(this.aimPrefer || 0, -GUN_DOWN, GUN_UP);
+          const angles = barrelAngles(this.aimSteering, t.worldMuzzle(0), t.curQuat);
+          inp.turretTo = angles.yaw;
+          inp.gunPitch = clamp(angles.pitch, -GUN_DOWN, GUN_UP);
         }
       }
     }
@@ -866,22 +871,26 @@ export class Battle extends Emitter {
     if (mouse.wheel) tc.zoomStep(-mouse.wheel);
     if (input.hit('zoom') && this.player.alive) tc.toggleSniper();
   }
-  // after the camera moved: the world point under the crosshair, the gun's preferred elevation, the gun marker
-  updateAim() {
+  updateAimTarget() {
     const t = this.player, tc = this.tcam;
-    if (!t || !t.alive || !t.body) { this.gunMarker = null; return; }
-    const V = tc.view, from = tc.focus;
-    const h = this.physics.cast(from, V, 1500, { exclude: t.body });
+    if (!t?.alive || !t.body) return;
+    const scope = !!t.weapon.scoping;
+    const V = scope ? t.weapon.scopeDir(new THREE.Vector3()) : tc.mouseStyle ? viewDir(tc.oYaw, tc.oPitch, new THREE.Vector3()) : tc.view;
+    const from = scope ? t.weapon.eyePos(new THREE.Vector3()) : tc.mouseStyle ? this.cam.position : tc.focus;
+    const h = this.physics.cast(from, V, 1500, { exclude: t.body, shot: true });
     this.aimPoint = (this.aimPoint || new THREE.Vector3());
     if (h) this.aimPoint.copy(h.point); else this.aimPoint.copy(from).addScaledVector(V, 1500);
     this.aimTarget = h && h.owner && h.owner.tank && h.owner.tank !== t ? h.owner.tank : null;
-    // preferred barrel elevation (mouse style): angle to the aim point in the barrel's vertical plane
-    if (tc.mouseStyle && !t.weapon.scoping) {
-      const m = t.worldMuzzle(0, _w), fwd = t.turretDir(_v), right = t.turretRight(_v2);
-      const up = _q2v.crossVectors(right, fwd).normalize();
-      const d = _v3.subVectors(this.aimLock || this.aimPoint, m).normalize();
-      this.aimPrefer = Math.atan2(d.dot(up), d.dot(fwd));
-    } else this.aimPrefer = 0;
+    const pivot = t.turretPivot.getWorldPosition(new THREE.Vector3()), muzzle = t.worldMuzzle(0);
+    this.aimSteering ||= new THREE.Vector3();
+    steeringPoint(from, V, h?.point, pivot, pivot.distanceTo(muzzle), this.aimSteering);
+    this.aimPrefer = barrelAngles(this.aimSteering, muzzle, t.curQuat).pitch;
+  }
+  // Gun marker uses the exact same obstruction and shot geometry as the weapon.
+  updateAim() {
+    const t = this.player;
+    if (!t?.alive || !t.body) { this.gunMarker = null; return; }
+    this.updateAimTarget();
     // gun marker: where the shot would go right now (with the auto-aim), refreshed every 2nd frame
     if ((this.frameNo & 1) === 0 || !this.gunMarker) this.gunMarker = t.weapon.predict ? t.weapon.predict() : null;
   }
@@ -1011,7 +1020,7 @@ export class Battle extends Emitter {
     if (this.scene) this.scene.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.material) { for (const m of [].concat(o.material)) { m.dispose(); } } });
     if (this.skyBox) { this.skyBox.dispose(); this.skyBox = null; }
     if (this._warmKeep) { for (const m of this._warmKeep) m.dispose(); this._warmKeep = null; this._warmPlane && this._warmPlane.dispose(); this._warmLine && this._warmLine.dispose(); }
-    releaseMapTextures(); clearSkins();
+    clearAOMaterials(); releaseMapTextures(); clearSkins();
     this._h = {};
   }
 }

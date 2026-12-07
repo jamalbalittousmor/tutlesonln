@@ -9,7 +9,7 @@ const _n = new THREE.Vector3(), UPV = new THREE.Vector3(0, 1, 0);
 
 const VS = `
 attribute vec3 iPos; attribute vec2 iSize; attribute float iFrame; attribute float iRot; attribute vec4 iColor; attribute vec3 iAxis;
-uniform float uFrames; uniform vec2 uGrid;
+uniform float uFrames; uniform vec2 uGrid; uniform float uAxisVAspect;
 varying vec2 vUv; varying vec4 vColor;
 void main() {
   vec3 camR = vec3(viewMatrix[0][0], viewMatrix[1][0], viewMatrix[2][0]);
@@ -26,9 +26,15 @@ void main() {
     vec2 p = vec2(position.x * c - position.y * s, position.x * s + position.y * c) * iSize;
     wp = iPos + camR * p.x + camU * p.y;
   }
+  vec2 spriteUv = uv;
+  // Only Isida shafts run along texture V; repeat at the texture's own aspect.
+  if (dot(iAxis, iAxis) > 1e-8 && uAxisVAspect > 0.0) {
+    float tiles = max(1.0, length(iAxis) * uAxisVAspect / max(iSize.y, 0.001));
+    spriteUv = vec2(uv.y, (1.0 - uv.x) * tiles);
+  }
   float f = floor(iFrame + 0.001);
   float col = mod(f, uGrid.x), row = floor(f / uGrid.x);
-  vUv = vec2((uv.x + col) / uGrid.x, (uv.y + (uGrid.y - 1.0 - row)) / uGrid.y);
+  vUv = vec2((spriteUv.x + col) / uGrid.x, (spriteUv.y + (uGrid.y - 1.0 - row)) / uGrid.y);
   vColor = iColor;
   vec4 mv = viewMatrix * vec4(wp, 1.0);
   gl_Position = projectionMatrix * mv;
@@ -55,7 +61,7 @@ class Batch {
     g.setAttribute('iRot', this.aRot); g.setAttribute('iColor', this.aColor); g.setAttribute('iAxis', this.aAxis);
     g.instanceCount = 0;
     this.mat = new THREE.ShaderMaterial({
-      uniforms: { map: { value: tex }, uFrames: { value: frames }, uGrid: { value: new THREE.Vector2(frames, 1) }, uSoft: { value: 0 } }, vertexShader: VS, fragmentShader: FS,
+      uniforms: { map: { value: tex }, uFrames: { value: frames }, uGrid: { value: new THREE.Vector2(frames, 1) }, uAxisVAspect: { value: 0 }, uSoft: { value: 0 } }, vertexShader: VS, fragmentShader: FS,
       transparent: true, depthWrite: false, blending: additive ? THREE.AdditiveBlending : THREE.NormalBlending,
     });
     this.mesh = new THREE.Mesh(g, this.mat); this.mesh.frustumCulled = false; this.mesh.renderOrder = additive ? 20 : 10;
@@ -63,9 +69,10 @@ class Batch {
     this.geo = g;
   }
   setFrames(n, cols = n, rows = 1) { this.frames = n; this.mat.uniforms.uFrames.value = n; this.mat.uniforms.uGrid.value.set(cols, rows); }
-  add(p) { if (this.list.length < this.max) this.list.push(p); return p; }
+  add(p) { if (this.list.length < this.max) this.list.push(p); else p.t = p.life; return p; }
   update(dt) {
     const L = this.list; let n = 0;
+    if (!L.length && !this.geo.instanceCount) return;
     for (let i = 0; i < L.length; i++) {
       const p = L[i];
       p.t += dt;
@@ -86,10 +93,12 @@ class Batch {
     }
     L.length = n;
     this.geo.instanceCount = n;
-    for (const a of [this.aPos, this.aSize, this.aFrame, this.aRot, this.aColor, this.aAxis]) { a.needsUpdate = true; a.clearUpdateRanges?.(); }
+    for (const a of [this.aPos, this.aSize, this.aFrame, this.aRot, this.aColor, this.aAxis]) {
+      a.clearUpdateRanges(); if (n) { a.addUpdateRange(0, n * a.itemSize); a.needsUpdate = true; }
+    }
   }
   clear() { this.list.length = 0; this.geo.instanceCount = 0; }
-  dispose(scene) { scene.remove(this.mesh); this.geo.dispose(); this.mat.dispose(); }
+  dispose(scene) { scene.remove(this.mesh); this.geo.dispose(); if (this.ownsTexture) this.mat.uniforms.map.value.dispose(); this.mat.dispose(); }
 }
 
 // procedural textures for effects that have no original sprite (railgun, isida, smoke, sparks)
@@ -132,6 +141,7 @@ export class FX {
     this.lit = quality !== 'classic';
     if (this.lit) for (let i = 0; i < 12; i++) { const l = new THREE.PointLight(0xffaa66, 0, 12, 2); l.userData = { t: 0, life: 0, i0: 0 }; scene.add(l); this.lights.push(l); }
     this.extra = [];
+    this.flames = new Map();
     this.density = 1; this.decalsOn = true;
     this.packReady = loadFxPack();
   }
@@ -139,7 +149,12 @@ export class FX {
   pick(id, fallback) { return PACK[id] ? 'pack:' + id : fallback; }
   has(id) { return !!PACK[id]; }
   info(id) { return PACK[id] || null; }
-  configure(g) { this.dynLights = !!g.gDynLights; this.density = { low: 0.45, medium: 0.75, high: 1 }[g.gFx] ?? 1; this.decalsOn = g.gDecals !== false; }
+  configure(g) {
+    this.dynLights = !!g.gDynLights; this.density = { low: 0.45, medium: 0.75, high: 1 }[g.gFx] ?? 1; this.decalsOn = g.gDecals !== false;
+    if (!this.dynLights) for (const l of this.lights) {
+      l.intensity = 0; l.userData.t = l.userData.life; l.userData.owner = null; l.userData.fresh = false;
+    }
+  }
   // original sprite strip: path relative to orig/
   async preload(paths) {
     await this.packReady;
@@ -152,20 +167,30 @@ export class FX {
     let tex, ready;
     if (path.startsWith('proc:')) { tex = PROC[path.slice(5)](); ready = Promise.resolve(); b = new Batch(this.scene, tex, 1, additive); }
     else if (path.startsWith('pack:')) {
-      const e = PACK[path.slice(5)];
+      const id = path.slice(5), e = PACK[id];
+      const vertical = /^isida\/(?:heal|damage)_shaft(?:\/m[0-3])?$/.test(id);
       tex = new THREE.Texture(); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4;
-      tex.wrapS = e && e.wrap ? THREE.RepeatWrapping : THREE.ClampToEdgeWrapping; tex.wrapT = THREE.ClampToEdgeWrapping;
+      tex.wrapS = e && e.wrap ? THREE.RepeatWrapping : THREE.ClampToEdgeWrapping;
+      tex.wrapT = vertical && e?.wrap ? THREE.RepeatWrapping : THREE.ClampToEdgeWrapping;
       b = new Batch(this.scene, tex, 1, additive);
       if (e) { b.setFrames(e.frames, e.cols, e.rows); b.aspect = e.aspect; b.fps = e.fps; }
+      if (vertical && e?.wrap) b.mat.uniforms.uAxisVAspect.value = e.aspect || 1;
       ready = e ? loadRaw('assets/fx/' + e.file).then(im => { tex.image = im; tex.needsUpdate = true; }).catch(err => console.warn(err.message)) : Promise.resolve();
     }
     else {
       tex = getTexture(path, { repeat: false });
       tex.wrapS = tex.wrapT = THREE.ClampToEdgeWrapping;
       b = new Batch(this.scene, tex, 1, additive);
-      ready = getImage(path).then(im => { b.setFrames(Math.max(1, Math.round(im.width / im.height))); }).catch(() => {});
+      // These originals are whole images, including the wide Smoky muzzle and
+      // Ricochet trail. Imported frame counts / width-to-height guesses split them.
+      const single = /^fx\/(?:(?:smoky|thunder|shaft|twins|ricochet)\/m[0-3]\/shot|ricochet\/m[0-3]\/fade)\.png$/.test(path);
+      ready = getImage(path).then(im => {
+        const frames = single ? 1 : Math.max(1, Math.round(im.width / im.height));
+        b.setFrames(frames); b.aspect = im.width / (frames * im.height);
+      }).catch(() => {});
     }
     b.ready = ready;
+    b.ownsTexture = path.startsWith('proc:') || path.startsWith('pack:');
     this.batches.set(key, b);
     return b;
   }
@@ -175,14 +200,20 @@ export class FX {
     if (this.density < 1 && (path === 'proc:smoke' || path === 'proc:spark' || path === 'proc:chunk') && Math.random() > this.density) return p;
     const b = this.sheet(path, additive);
     p.t = 0; p.pos = p.pos.clone(); if (p.vel) p.vel = p.vel.clone(); if (p.axis) p.axis = p.axis.clone();
-    return b.add(p);
+    b.add(p);
+    if (p.lightGroup && this.lit && p.t < p.life) {
+      let group = this.flames.get(p.lightGroup);
+      if (!group) { group = { particles: [], owners: [{}, {}] }; this.flames.set(p.lightGroup, group); }
+      group.particles.push(p);
+    }
+    return p;
   }
   // short light burst; with owner the same light is reused every call (continuous sources: flamethrower, isida)
   flash(pos, color = 0xffaa55, intensity = 30, life = 0.12, dist = 14, owner = null) {
-    if (!this.lit || this.dynLights === false) return;
+    if (!this.lit || this.dynLights === false || !this.lights.length) return;
     let l = owner ? this.lights.find(x => x.userData.owner === owner && x.userData.t < x.userData.life) : null;
     if (!l) l = this.lights.find(x => x.userData.t >= x.userData.life) || this.lights.reduce((a, b) => (a.userData.t / a.userData.life > b.userData.t / b.userData.life ? a : b));
-    l.position.copy(pos); l.color.set(color); l.distance = dist; l.userData.t = 0; l.userData.life = life; l.userData.i0 = intensity; l.intensity = intensity; l.userData.owner = owner;
+    l.position.copy(pos); l.color.set(color); l.distance = dist; l.userData.t = 0; l.userData.life = life; l.userData.i0 = intensity; l.intensity = intensity; l.userData.owner = owner; l.userData.fresh = true;
   }
   // v4: a material like the scorch decals' (shader warm-up)
   decalMaterial() { const tex = this._scorchTex || (this._scorchTex = PROC.scorch()); return new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4, opacity: 0.85 }); }
@@ -266,8 +297,24 @@ export class FX {
   }
   update(dt) {
     for (const b of this.batches.values()) b.update(dt);
+    // Two centroids per flame stream share the existing twelve-light pool. No light
+    // per particle, and the stream continues illuminating after the trigger is released.
+    for (const [key, group] of this.flames) {
+      group.particles = group.particles.filter(p => p.t < p.life);
+      if (!group.particles.length) { this.flames.delete(key); continue; }
+      for (let band = 0; band < 2; band++) {
+        const center = new THREE.Vector3(); let weight = 0;
+        for (const p of group.particles) {
+          const age = p.t / p.life; if ((age < .45 ? 0 : 1) !== band) continue;
+          const w = Math.min(1, (1 - age) / .4); center.addScaledVector(p.pos, w); weight += w;
+        }
+        if (weight > .01) this.flash(center.divideScalar(weight), band ? 0xffa044 : 0xff7424,
+          (band ? 130 : 160) * Math.min(1, weight / 8), .12, 12, group.owners[band]);
+      }
+    }
     for (const l of this.lights) {
-      const u = l.userData; if (u.t >= u.life) { l.intensity = 0; continue; }
+      const u = l.userData; if (this.dynLights === false || u.t >= u.life) { l.intensity = 0; continue; }
+      if (u.fresh) { u.fresh = false; continue; }
       u.t += dt; const k = Math.max(0, 1 - u.t / u.life);
       // v7: continuous sources (owner) hold full power until refreshed; bursts fade with an ease-out (brighter peak)
       l.intensity = u.i0 * (u.owner ? Math.min(1, k * 2.5) : k * k * (3 - 2 * k));
@@ -279,12 +326,19 @@ export class FX {
     }
     for (let i = this.extra.length - 1; i >= 0; i--) { const e = this.extra[i]; if (e.update(dt) === false) { e.dispose && e.dispose(); this.extra.splice(i, 1); } }
   }
-  clear() { for (const b of this.batches.values()) b.clear(); }
+  clear() {
+    for (const b of this.batches.values()) b.clear();
+    this.flames.clear(); for (const e of this.extra) e.dispose?.(); this.extra.length = 0;
+    for (const l of this.lights) { l.intensity = 0; l.userData.t = l.userData.life; l.userData.owner = null; }
+  }
   dispose() {
+    this.clear();
     for (const b of this.batches.values()) b.dispose(this.scene);
     for (const l of this.lights) this.scene.remove(l);
     for (const d of [...this.decals, ...(this._decalPool || [])]) { this.scene.remove(d.m); d.m.material.dispose(); }
     this.decals.length = 0; this._decalPool = [];
     this.batches.clear();
+    this._decalGeo?.dispose(); this._scorchTex?.dispose();
+    for (const texture of Object.values(this._marks || {})) texture.dispose();
   }
 }

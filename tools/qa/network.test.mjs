@@ -1285,9 +1285,24 @@ test('camera has no idle bob, bounds its response, suppresses motion while aimin
   const camera = new CameraMotion();
   for (let i = 0; i < 120; i++) camera.step(1 / 60, { grounded: 1 });
   assert.equal(camera.offset, 0); assert.equal(camera.fov, 0);
-  for (let i = 0; i < 120; i++) camera.step(1 / 60, { speed: 10, maxSpeed: 10, vertical: i % 2 ? 2 : -2, grounded: 1 });
-  assert.ok(camera.fov > 4 && camera.fov <= 6.2); assert.ok(Math.abs(camera.offset) <= .065);
+  // Sustained acceleration, including overspeed, must saturate both FOV contributions.
+  for (let i = 0; i < 120; i++) {
+    camera.step(1 / 60, { speed: 10 + i / 6, maxSpeed: 10, grounded: 1 });
+    assert.ok(camera.fov >= 0 && camera.fov <= 10, `FOV exceeds the acceleration limit: ${camera.fov}`);
+  }
+  assert.ok(camera.fov > 9.9, 'acceleration should allow a boost above the steady 8 degree limit');
+  let peakOffset = 0;
+  for (let i = 0; i < 120; i++) {
+    camera.step(1 / 60, { speed: 10, maxSpeed: 10, vertical: i % 2 ? 2 : -2, grounded: 1 });
+    peakOffset = Math.max(peakOffset, Math.abs(camera.offset));
+    assert.ok(camera.fov >= 0 && camera.fov <= 10, `FOV exceeds the acceleration limit: ${camera.fov}`);
+    assert.ok(Math.abs(camera.offset) <= .065);
+  }
+  assert.ok(camera.fov > 7.9 && camera.fov <= 8.01, 'steady speed should approach the current 8 degree FOV boost');
+  assert.ok(peakOffset > .001, 'the bump fixture must produce motion before testing decay');
+  const movingFov = camera.fov;
   for (let i = 0; i < 240; i++) camera.step(1 / 60, { speed: 10, grounded: 1, aim: 1 });
-  assert.ok(camera.fov < .001); assert.ok(Math.abs(camera.offset) < .00001);
+  assert.ok(camera.fov < .001 && camera.fov < movingFov * .001, 'aiming must decay an existing FOV boost');
+  assert.ok(Math.abs(camera.offset) < .00001 && Math.abs(camera.offset) < peakOffset * .001, 'suspension motion must decay after the bumps stop');
   camera.step(1, { speed: 1000, vertical: 1000, grounded: 1 }); assert.equal(camera.fov, 0); assert.equal(camera.offset, 0);
 });

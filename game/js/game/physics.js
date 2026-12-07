@@ -29,7 +29,15 @@ export class Physics {
     const tris = col.tris;
     if (tris.length) {
       const idx = new Uint32Array(tris.length / 3); for (let i = 0; i < idx.length; i++) idx[i] = i;
-      let desc = RAPIER.ColliderDesc.trimesh(tris, idx);
+      // T-059: weld duplicated vertices and fix internal edges so coplanar prop pieces
+      // behave as one floor instead of a pile of independent triangles.
+      const flags = RAPIER.TriMeshFlags.FIX_INTERNAL_EDGES |
+        RAPIER.TriMeshFlags.MERGE_DUPLICATE_VERTICES |
+        RAPIER.TriMeshFlags.DELETE_DEGENERATE_TRIANGLES |
+        RAPIER.TriMeshFlags.DELETE_DUPLICATE_TRIANGLES;
+      let desc;
+      try { desc = RAPIER.ColliderDesc.trimesh(tris, idx, flags); }
+      catch (e) { console.warn('trimesh flags rejected, using plain trimesh', e); desc = RAPIER.ColliderDesc.trimesh(tris, idx); }
       desc.setCollisionGroups(groups(G_STATIC, 0xffff)).setFriction(0.6);
       this.mapMesh = this.world.createCollider(desc, this.staticBody);
       this.owners.set(this.mapMesh.handle, { kind: 'static' });

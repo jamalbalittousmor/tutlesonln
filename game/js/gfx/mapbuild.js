@@ -47,12 +47,16 @@ export function propMaterial(texPath, color, quality, opts = {}) {
       cutout = true; params.alphaTest = 0.5; params.side = THREE.DoubleSide;
       // Match cutout coverage in the colour, normal and shadow passes.
       params.shadowSide = THREE.DoubleSide;
+      // T-059: a tiny depth bias keeps a cutout fence from fighting a wall it almost touches.
+      // It is much smaller than the removed global offset, so the contact shadow stays put.
+      params.polygonOffset = true; params.polygonOffsetFactor = -1; params.polygonOffsetUnits = -1;
     }
   } else params.color = color ? new THREE.Color(color[0], color[1], color[2]) : new THREE.Color(0.6, 0.6, 0.6);
   if (opts.transparent) { params.transparent = true; params.opacity = opts.opacity; params.depthWrite = false; params.polygonOffset = true; params.polygonOffsetFactor = -1; params.polygonOffsetUnits = -2; }
   const m = lit ? new THREE.MeshStandardMaterial({ ...params, roughness: 0.92, metalness: 0.0, envMapIntensity: 0.6 }) : new THREE.MeshBasicMaterial(params);
   m.userData.cutout = cutout;
   if (cutout || opts.transparent) m.defines = { NO_SSAO: 1 };
+  if ((cutout || opts.transparent) && TQ.alphaToCoverage) m.alphaToCoverage = true;
   if (lit && tex) withDetail(m);
   return tuneMaterial(m);
 }
@@ -174,6 +178,7 @@ export async function buildMap(meta, { quality = 'high', onProgress = () => {} }
     if (mat.userData.cutout) textureJobs.add(mat.map.userData.ready);
     const mesh = new THREE.Mesh(g, mat);
     mesh.name = key;
+    mesh.userData.prop = { tex: b.tex, color: b.color, transparency: b.transparency };
     mesh.castShadow = quality !== 'classic' && !(b.transparency > 0.05);
     mesh.receiveShadow = quality !== 'classic';
     mesh.matrixAutoUpdate = false;
@@ -195,6 +200,7 @@ export async function buildMap(meta, { quality = 'high', onProgress = () => {} }
     s.list.forEach((p, i) => { mm.makeScale(w, h, 1); mm.setPosition(p); im3.setMatrixAt(i, mm); });
     im3.frustumCulled = false;
     im3.userData.noAO = true; // Normal prepass cannot reproduce the billboard vertex shader.
+    im3.userData.spritePath = path;
     im3.name = 'sprites:' + path;
     group.add(im3);
   }
@@ -216,15 +222,48 @@ export async function buildMap(meta, { quality = 'high', onProgress = () => {} }
     if (mat?.userData.cutout && mat.map?.userData.ready) mat.map = await mat.map.userData.ready;
   }
   onProgress(1);
-  return { group, colliders, spawns, bonusRegions, flags, bounds, meta };
+  // T-059: graphics settings can swap lit/unlit materials without rebuilding the map.
+  const rebuildMaterials = (nextQuality) => {
+    const nextLit = nextQuality !== 'classic';
+    for (const mesh of group.children) {
+      const p = mesh.userData.prop;
+      if (p) {
+        const old = mesh.material;
+        mesh.material = propMaterial(p.tex, p.color, nextQuality,
+          p.transparency > 0.05 ? { transparent: true, opacity: 1 - p.transparency } : {});
+        mesh.castShadow = nextLit && !(p.transparency > 0.05);
+        mesh.receiveShadow = nextLit;
+        old?.dispose?.();
+      } else if (mesh.userData.spritePath) {
+        const old = mesh.material;
+        const tex = getTexture(mesh.userData.spritePath, { repeat: false });
+        mesh.material = tuneMaterial(billboardMaterial(tex, nextLit));
+        if (TQ.alphaToCoverage) mesh.material.alphaToCoverage = true;
+        old?.dispose?.();
+      }
+    }
+  };
+  return { group, colliders, spawns, bonusRegions, flags, bounds, meta, rebuildMaterials };
 }
 
 // Geometry-only path also used by the chassis bench, without textures or WebGL.
 export function buildMapCollision(data) {
   const triList = [], M = new THREE.Matrix4();
   const corner = new THREE.Vector3();
+  const boxes = data.boxes.map(b => ({
+    center: toVec(b[3], b[4], b[5]), half: new THREE.Vector3(Math.abs(b[0]) / 200, Math.abs(b[2]) / 200, Math.abs(b[1]) / 200), quat: toQuat(b[6], b[7], b[8]),
+  }));
+  // T-059: a large upward-facing plane is a floor, not a zero-thickness sheet.
+  // Give it a thin box so a tank landing at speed cannot tunnel between prop pieces.
   for (const pl of data.planes) {
     const [w, l, x, y, z, rx, ry, rz] = pl;
+    const q = toQuat(rx, ry, rz);
+    const normal = new THREE.Vector3(0, 0, 1).applyQuaternion(q);
+    if (normal.y > 0.95 && Math.abs(w * l) > 10000) {
+      const center = toVec(x, y, z).addScaledVector(normal, -0.08);
+      boxes.push({ center, half: new THREE.Vector3(Math.abs(w) * 0.005, Math.abs(l) * 0.005, 0.08), quat: q });
+      continue;
+    }
     toMatrix(x, y, z, rx, ry, rz, M);
     const c = [[-w / 2, -l / 2], [w / 2, -l / 2], [w / 2, l / 2], [-w / 2, l / 2]].map(([a, b]) => corner.set(a, b, 0).applyMatrix4(M).toArray());
     triList.push(...c[0], ...c[1], ...c[2], ...c[0], ...c[2], ...c[3]);
@@ -233,8 +272,5 @@ export function buildMapCollision(data) {
     toMatrix(t[9], t[10], t[11], t[12], t[13], t[14], M);
     for (let k = 0; k < 3; k++) triList.push(...corner.set(t[k * 3], t[k * 3 + 1], t[k * 3 + 2]).applyMatrix4(M).toArray());
   }
-  const boxes = data.boxes.map(b => ({
-    center: toVec(b[3], b[4], b[5]), half: new THREE.Vector3(Math.abs(b[0]) / 200, Math.abs(b[2]) / 200, Math.abs(b[1]) / 200), quat: toQuat(b[6], b[7], b[8]),
-  }));
   return { tris: new Float32Array(triList), boxes };
 }

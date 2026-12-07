@@ -226,9 +226,13 @@ export class Battle extends Emitter {
       else scene.background = L.horizon.clone();
     } catch (e) { console.warn('sky', e); scene.background = new THREE.Color(0x9fb8c8); }
     this.sunDir = L.dir.clone();
-    const sun = this.sun = new THREE.DirectionalLight(lit ? L.sunColor : 0xfff3e2, lit ? L.sunI : 1.6);
+    // T-059: near cascade (sharp) + far cascade (deliberately blocky, no hard cutoff at 60 m).
+    const farOn = lit && (g.gShadows | 0) > 0 && g.gShadowFar !== false;
+    const sun = this.sun = new THREE.DirectionalLight(lit ? L.sunColor : 0xfff3e2, lit ? L.sunI * (farOn ? 0.65 : 1) : 1.6);
+    const sunFar = this.sunFar = new THREE.DirectionalLight(lit ? L.sunColor : 0xffffff, lit && farOn ? L.sunI * 0.35 : 0);
+    sunFar.castShadow = false;
     this.setupShadows(g);
-    scene.add(sun, sun.target);
+    scene.add(sun, sun.target, sunFar, sunFar.target);
     const env = lit && !!(this.skyBox && this.skyBox.envRT);
     this.hemi = new THREE.HemisphereLight(L.hemiSky, L.hemiGround, lit ? (env ? L.hemiEnv : L.hemiNoEnv) : 1.25);
     scene.add(this.hemi);
@@ -242,18 +246,39 @@ export class Battle extends Emitter {
     const sun = this.sun; if (!sun) return;
     const lit = this.quality !== 'classic';
     const res = this.app.R.q.shadows | 0;
-    if (!(lit && res > 0)) { sun.castShadow = false; return; }
+    if (!(lit && res > 0)) {
+      sun.castShadow = false;
+      if (this.sunFar) this.sunFar.castShadow = false;
+      return;
+    }
     sun.castShadow = true;
     if (sun.shadow.mapSize.x !== res) { sun.shadow.mapSize.set(res, res); if (sun.shadow.map) { sun.shadow.map.dispose(); sun.shadow.map = null; } }
-    // gShadowDist is total coverage, not a half extent. One map, same pixel budget.
+    // gShadowDist is total coverage, not a half extent. The near map keeps contact detail.
     const E = this.shadowExtent = Math.max(15, (g.gShadowDist || 60) * .5);
     Object.assign(sun.shadow.camera, { left: -E, right: E, top: E, bottom: -E, near: 100, far: 500 });
     const texel = (2 * E) / res;
-    // v7: small normal bias keeps contact shadows under tanks/props (0.065 detached them -> 'no shadows')
     sun.shadow.bias = -0.00004; sun.shadow.normalBias = Math.max(0.008, Math.min(0.02, texel * 0.25));
     sun.shadow.intensity = this.light?.shadowI ?? 1;
-    sun.shadow.radius = 1; // fixed PCF footprint for hard; PCFSoft ignores it
+    sun.shadow.radius = 1;
     sun.shadow.camera.updateProjectionMatrix();
+
+    // Far cascade: low resolution (512–1024) over 240–360 m. Its edges are intentionally
+    // blocky, but there is no visible wall where the near map ends.
+    const far = this.sunFar;
+    const farOn = far && g.gShadowFar !== false;
+    if (far) {
+      far.castShadow = !!farOn;
+      if (!farOn) return;
+      const farRes = Math.max(512, Math.min(1024, res >> 1));
+      if (far.shadow.mapSize.x !== farRes) { far.shadow.mapSize.set(farRes, farRes); if (far.shadow.map) { far.shadow.map.dispose(); far.shadow.map = null; } }
+      const farE = this.shadowFarExtent = Math.max(120, (g.gShadowDist || 60) * 3);
+      Object.assign(far.shadow.camera, { left: -farE, right: farE, top: farE, bottom: -farE, near: 80, far: 1200 });
+      const farTexel = (2 * farE) / farRes;
+      far.shadow.bias = -0.00008; far.shadow.normalBias = Math.max(0.02, Math.min(0.08, farTexel * 0.25));
+      far.shadow.intensity = this.light?.shadowI ?? 1;
+      far.shadow.radius = 1;
+      far.shadow.camera.updateProjectionMatrix();
+    }
   }
   // distance haze in the colour of the horizon (the 2011 client had none)
   setupFog(g) {
@@ -268,23 +293,58 @@ export class Battle extends Emitter {
     else scene.fog = new THREE.Fog(fogCol, Math.max(110, diag * 0.6) / k, Math.max(650, diag * 2.8) / k);
   }
   // graphics settings changed during the battle: everything that can change live does
-  applyGfx(g) {
+  applyGfx(g, before = null, keys = []) {
     const scene = this.scene; if (!scene || this.disposed) return;
     const lit = this.quality !== 'classic';
-    tuneScene(scene);
+    const changed = k => !before || before[k] !== g[k];
     if (this.skyBox) {
+      this.skyBox.wantEnv = lit && g.gEnv !== false;
       this.skyBox.setVisible(g.gSky !== false || this.skyId === 'proc');
-      if (lit) {
-        if (g.gEnv && !this.skyBox.envRT) { this.skyBox.wantEnv = true; this.skyBox.bakeEnv(); }
-        scene.environment = g.gEnv && this.skyBox.envRT ? this.skyBox.envRT.texture : null;
-      }
+      if (this.skyBox.wantEnv && !this.skyBox.envRT) this.skyBox.bakeEnv();
+      scene.environment = this.skyBox.wantEnv && this.skyBox.envRT ? this.skyBox.envRT.texture : null;
     }
-    if (this.hemi && lit && this.light) this.hemi.intensity = scene.environment ? this.light.hemiEnv : this.light.hemiNoEnv;
+    this.applyLighting(g);
+    tuneScene(scene);
+    if (this.fx) { this.fx.setLit(lit); this.fx.configure(g); }
+    // T-059: materials are rebuilt from the cached geometry/textures, not from a battle restart.
+    const mapChanged = changed('gLit') || changed('gTexUp');
+    if (mapChanged) this.map?.rebuildMaterials?.(this.quality);
+    const skinChanged = changed('gTankStyle') || changed('gPBR') || changed('gLit');
+    const texChanged = changed('gTexUp');
+    if (skinChanged || texChanged) for (const t of this.tanks) {
+      if (texChanged) t.refreshSkin();
+      else t.refreshMaterials();
+    }
+    if (changed('gLit')) {
+      this.bonuses?.refreshMaterials?.(lit);
+      this.flags?.refreshMaterials?.(lit);
+    }
     const fogBefore = !!scene.fog;
     this.setupFog(g);
     this.setupShadows(g);
-    if (this.fx) this.fx.configure(g);
-    if (fogBefore !== !!scene.fog) this.app.R.invalidate(scene);
+    tuneScene(scene);
+    if (fogBefore !== !!scene.fog || keys.length) this.app.R.invalidate(scene);
+  }
+  // Keep sun/hemi/exposure consistent when gLit or gEnv changes in place.
+  applyLighting(g = this.app.R.g) {
+    const scene = this.scene, L = this.light; if (!scene || !L) return;
+    const lit = this.quality !== 'classic';
+    const env = lit && g.gEnv !== false && !!this.skyBox?.envRT;
+    const farOn = lit && (g.gShadows | 0) > 0 && g.gShadowFar !== false;
+    if (this.sun) {
+      this.sun.color.copy(lit ? L.sunColor : new THREE.Color(0xfff3e2));
+      this.sun.intensity = lit ? L.sunI * (farOn ? 0.65 : 1) : 1.6;
+    }
+    if (this.sunFar) {
+      this.sunFar.color.copy(lit ? L.sunColor : new THREE.Color(0xffffff));
+      this.sunFar.intensity = lit && farOn ? L.sunI * 0.35 : 0;
+    }
+    if (this.hemi) {
+      this.hemi.color.copy(lit ? L.hemiSky : new THREE.Color(0xbcd2e8));
+      this.hemi.groundColor.copy(lit ? L.hemiGround : new THREE.Color(0x605a50));
+      this.hemi.intensity = lit ? (env ? L.hemiEnv : L.hemiNoEnv) : 1.25;
+    }
+    scene.userData.exposure = lit ? L.exposure : 1;
   }
 
   async createTanks(onProgress) {
@@ -568,7 +628,8 @@ export class Battle extends Emitter {
       victim.body.applyTorqueImpulse({ x: rand(-1, 1) * m * 0.8, y: rand(-1, 1) * m * 0.4, z: rand(-1, 1) * m * 0.8 }, true);
     }
     const c = victim.centerWorld(new THREE.Vector3());
-    this.fx.bigExplosion(c);
+    const ground = this.physics.cast(c.clone().setY(c.y + 3), new THREE.Vector3(0, -1, 0), 8, { staticOnly: true });
+    this.fx.bigExplosion(c, ground);
     victim.smoke = 2.6;
     audio.play('tankBoom', { pos: c, vol: 1 });
     if (this.player && this.player.alive && this.player.curPos.distanceTo(c) < 25) this.tcam.shake = Math.max(this.tcam.shake, 0.6 * (1 - this.player.curPos.distanceTo(c) / 25));
@@ -703,6 +764,7 @@ export class Battle extends Emitter {
     if (this.spaceSpin && this.skyBox) { this.skySpin = (this.skySpin || 0) + dt * 0.01; this.skyBox.spin(this.skySpin); }
     this.updateCamera(dt);
     this.updateAim();
+    this.updateScreenFx();
     this.outlines.update(dt);
     if (this.skyBox) this.skyBox.follow(this.cam);
     this.updateAudio(dt);
@@ -720,7 +782,20 @@ export class Battle extends Emitter {
     if (this.skyBox) this.skyBox.follow(this.cam);
     this.updateCamera(dt);
     this.updateAim();
+    this.updateScreenFx();
     this.outlines.update(dt);
+  }
+  // Screen-space speed/nitro cue; pure presentation, no effect on physics or aim.
+  updateScreenFx() {
+    const R = this.app?.R; if (!R) return;
+    const p = this.player; let ratio = 0, nitro = 0;
+    if (p && p.alive && p.body) {
+      const v = p.body.linvel();
+      ratio = clamp(Math.hypot(v.x, v.z) / Math.max(4, p.hs.speed), 0, 1);
+      if (p.effects.nitro > 0) nitro = settings.get('cNitroFx') ?? 0.7;
+    }
+    R.speedFx = ratio * ratio * (settings.get('cSpeedFx') ?? 0.55);
+    R.nitroFx = nitro;
   }
 
   step(h) {
@@ -792,7 +867,14 @@ export class Battle extends Emitter {
         if (this.netSession) this.netSession.request('supply', ids[i]);
         else if (!this.bonuses.useSupply(t, ids[i])) audio.play('dry', { ui: true, vol: 0.4 });
       }
-      if (input.hit('dropFlag') && this.flags) { if (this.netSession) this.netSession.request('dropFlag'); else this.flags.dropBy(t); }
+      // F is contextual: drop the carried flag, otherwise toggle the player's headlights.
+      if (input.hit('headlights')) {
+        if (this.flags && t.flag) { if (this.netSession) this.netSession.request('dropFlag'); else this.flags.dropBy(t); }
+        else if (t.isPlayer && settings.get('pHeadlights') !== false) {
+          t.setHeadlights(!t.headlights);
+          this.centerMessage(t.headlights ? 'Фары включены' : 'Фары выключены', '#d8f06a', 1.6);
+        }
+      }
     }
     const cu = input.is('camUp'), cd = input.is('camDown');
     if (cu || cd) { if (this.tcam.mouseStyle) this.tcam.oPitch = clamp(this.tcam.oPitch - (cu ? 1 : -1) * dt * 0.9, -1.2, 0.5); else this.tcam.changeHeight((cu ? 1 : -1) * dt * 1.1); }
@@ -913,22 +995,27 @@ export class Battle extends Emitter {
     if (tc.mode === 'scope' && !(t.weapon && t.weapon.scoping)) tc.mode = 'follow';
     tc.fovBase = settings.get('fov');
     tc.update(dt, t, false);
-    // shadow frustum follows the camera focus; snapped to whole shadow-map texels in light space (no shimmering)
+    // Shadow frustums follow the camera focus; each is snapped to its own texel grid.
     if (this.sun) {
       const focus = _w.copy(tc.mode === 'free' ? this.cam.position : t.root.position);
       const E = this.shadowExtent || 40;
       if (tc.mode !== 'scope') focus.addScaledVector(this.cam.getWorldDirection(_v).setY(0).normalize(), E * 0.4);
-      if (this.sun.castShadow) {
-        const texel = (E * 2) / this.sun.shadow.mapSize.x;
-        const m = this._lightM || (this._lightM = new THREE.Matrix4()), mi = this._lightMI || (this._lightMI = new THREE.Matrix4());
-        m.lookAt(_v.set(0, 0, 0), _v2.copy(this.sunDir).negate(), UP); mi.copy(m).invert();
-        focus.applyMatrix4(mi);
-        focus.x = Math.round(focus.x / texel) * texel; focus.y = Math.round(focus.y / texel) * texel;
-        focus.applyMatrix4(m);
-      }
-      this.sun.target.position.copy(focus);
-      this.sun.position.copy(focus).addScaledVector(this.sunDir, 300);
+      this.updateShadowLight(this.sun, E, focus);
+      if (this.sunFar?.castShadow) this.updateShadowLight(this.sunFar, this.shadowFarExtent || 180, focus);
     }
+  }
+  updateShadowLight(light, extent, focus) {
+    if (!light?.castShadow) return;
+    const texel = (extent * 2) / light.shadow.mapSize.x;
+    const m = light.userData._m || (light.userData._m = new THREE.Matrix4());
+    const mi = light.userData._mi || (light.userData._mi = new THREE.Matrix4());
+    m.lookAt(_v.set(0, 0, 0), _v2.copy(this.sunDir).negate(), UP); mi.copy(m).invert();
+    const p = light.userData._focus || (light.userData._focus = new THREE.Vector3());
+    p.copy(focus).applyMatrix4(mi);
+    p.x = Math.round(p.x / texel) * texel; p.y = Math.round(p.y / texel) * texel;
+    p.applyMatrix4(m);
+    light.target.position.copy(p);
+    light.position.copy(p).addScaledVector(this.sunDir, 400);
   }
   updateAudio(dt) {
     const cam = this.cam;

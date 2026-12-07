@@ -10,6 +10,7 @@ const BIND = {
   fire: ['Space'],
   sup1: ['Digit1', 'Numpad1'], sup2: ['Digit2'], sup3: ['Digit3'], sup4: ['Digit4'], sup5: ['Digit5'],
   dropFlag: ['KeyF'],
+  headlights: ['KeyF'],
   camUp: ['KeyQ', 'PageUp', 'BracketLeft'],
   camDown: ['KeyE', 'PageDown', 'BracketRight'],
   stats: ['Tab'],

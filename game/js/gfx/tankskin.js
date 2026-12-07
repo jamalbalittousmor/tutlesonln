@@ -82,7 +82,9 @@ export function composeSkin(lightmap, details, paintFile, opts = {}) {
         N[i] = Math.round((vx * 0.5 + 0.5) * 255); N[i + 1] = Math.round((vy * 0.5 + 0.5) * 255); N[i + 2] = Math.round((vz * 0.5 + 0.5) * 255); N[i + 3] = 255;
         // roughness (green channel): crevices and details rougher, open painted panels a bit smoother
         const lu = lum[y * W + x], da = detA ? detA[y * W + x] : 0;
-        const r = Math.min(0.98, Math.max(0.72, 0.84 + (0.5 - lu) * 0.2 + da * 0.08));
+        // Keep every painted panel fairly rough: the old 0.72 floor produced a mirror-like
+        // grazing highlight on the long top edge, which read as a white cardboard stripe.
+        const r = Math.min(0.99, Math.max(0.88, 0.92 + (0.5 - lu) * 0.1 + da * 0.04));
         Rr[i] = Rr[i + 1] = Rr[i + 2] = Math.round(r * 255); Rr[i + 3] = 255;
       }
       nx.putImageData(nid, 0, 0); rx.putImageData(rid, 0, 0);
@@ -101,11 +103,13 @@ export function tankMaterial(tex, quality) {
   if (quality === 'classic' || !SKIN.lit) return new THREE.MeshBasicMaterial({ map: tex });
   const nm = tex.userData.normalMap, rm = tex.userData.roughnessMap;
   const mode = SKIN.pbr || 'full';
-  if (SKIN.style === 'classic' || mode === 'classic' || !nm) return new THREE.MeshStandardMaterial({ map: tex, roughness: 0.82, metalness: 0.0, envMapIntensity: 0.45 });
-  if (mode === 'limited') return new THREE.MeshStandardMaterial({ map: tex, normalMap: nm, normalScale: new THREE.Vector2(0.7, -0.7), roughness: 0.8, metalness: 0.04, envMapIntensity: 0.5 });
+  // T-059: the old 0.4–0.5 environment term produced a wide white sheen on flat hulls.
+  // Keep a faint sky response for shape, but let the paint read as painted steel, not foil.
+  if (SKIN.style === 'classic' || mode === 'classic' || !nm) return new THREE.MeshStandardMaterial({ map: tex, roughness: 0.9, metalness: 0.0, envMapIntensity: 0.12 });
+  if (mode === 'limited') return new THREE.MeshStandardMaterial({ map: tex, normalMap: nm, normalScale: new THREE.Vector2(0.7, -0.7), roughness: 0.9, metalness: 0.01, envMapIntensity: 0.14 });
   return new THREE.MeshStandardMaterial({
     map: tex, normalMap: nm, normalScale: new THREE.Vector2(0.45, -0.45), roughnessMap: rm, roughness: 1.0,
-    metalness: 0.025, envMapIntensity: 0.4,
+    metalness: 0.008, envMapIntensity: 0.12,
   });
 }
 

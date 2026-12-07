@@ -2,6 +2,7 @@
 import * as THREE from 'three';
 import { loadTankPart } from '../gfx/models.js';
 import { composeSkin, tankMaterial } from '../gfx/tankskin.js';
+import { tuneMaterial } from '../gfx/texquality.js';
 import { clamp, approach, wrapAngle, DEG, lerp } from '../core/util.js';
 import { RAPIER } from './physics.js';
 import { loadTuning } from '../core/content.js';
@@ -9,6 +10,16 @@ import { loadTuning } from '../core/content.js';
 const _v = new THREE.Vector3(), _v2 = new THREE.Vector3(), _v3 = new THREE.Vector3(), _q = new THREE.Quaternion();
 const _pv = new THREE.Vector3(), _pw = new THREE.Vector3(), _pd = new THREE.Vector3(), _pf = new THREE.Vector3(), _pr = new THREE.Vector3(), _pp = new THREE.Vector3();
 const _pe = new THREE.Vector3(), _pq = new THREE.Vector3(), _pl = new THREE.Vector3(), _pt = new THREE.Vector3();
+const DOWN = new THREE.Vector3(0, -1, 0), Z_AXIS = new THREE.Vector3(0, 0, 1);
+let contactTex = null;
+function contactShadowTexture() {
+  if (contactTex) return contactTex;
+  const c = document.createElement('canvas'); c.width = c.height = 64;
+  const x = c.getContext('2d'); const g = x.createRadialGradient(32, 32, 4, 32, 32, 31);
+  g.addColorStop(0, 'rgba(0,0,0,0.62)'); g.addColorStop(0.45, 'rgba(0,0,0,0.36)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+  x.fillStyle = g; x.fillRect(0, 0, 64, 64);
+  contactTex = new THREE.CanvasTexture(c); contactTex.colorSpace = THREE.SRGBColorSpace; return contactTex;
+}
 // chassis profiles from TanksTestingTool config.xml (2010): Wasp has its own, all other hulls share one (here tuned a bit:
 // in-place drive 1 → 1.5, inner-track drag 1 → 0.6, lateral grip on the move 2 → 1.2 — the TTT generic profile made heavy
 // hulls turn very sluggishly); drive = ½·Двигатель per ray (N)
@@ -92,7 +103,8 @@ export class Tank {
     const paint = (man.paints.find(p => p.id === L.paint) || man.holidayPaints.find(p => p.id === L.paint) || man.paints[0]).file;
     const [hs, ts] = await Promise.all([composeSkin(hm.lightmap, hm.details, paint), composeSkin(tm.lightmap, tm.details, paint)]);
     this.hullPart = hp; this.turretPart = tp;
-    this.hullMat = tankMaterial(hs, quality); this.turretMat = tankMaterial(ts, quality);
+    this.hullTex = hs; this.turretTex = ts; this.paintFile = paint;
+    this.hullMat = tuneMaterial(tankMaterial(hs, quality)); this.turretMat = tuneMaterial(tankMaterial(ts, quality));
     this.hullMesh = new THREE.Mesh(hp.geometry, this.hullMat);
     this.turretMesh = new THREE.Mesh(tp.geometry, this.turretMat);
     // Query-only mesh: turret hits do not alter chassis collisions or mass.
@@ -102,8 +114,72 @@ export class Tank {
     this.turretPivot.add(this.turretMesh);
     this.turretPivot.add(this.barrel);
     this.root.add(this.hullMesh, this.turretPivot);
+    // T-059: a warm spot from the front plate; only the local player, no shadow map.
+    this.headlights = false;
+    this.headlight = null;
+    if (this.isPlayer) {
+      this.headlight = new THREE.SpotLight(0xffe0b0, 0, 45, 0.55, 0.5, 1.3);
+      this.headlight.castShadow = false;
+      const hb = hp.bbox;
+      this.headlight.position.set(0, hb.min.y + (hb.max.y - hb.min.y) * 0.52, hb.min.z + 0.25);
+      this.headlight.target.position.set(0, hb.min.y + (hb.max.y - hb.min.y) * 0.32, hb.min.z - 30);
+      this.root.add(this.headlight, this.headlight.target);
+    }
     this.prepareChassis(hp);
     this.height = hp.bbox.max.y + (tp.bbox.max.y - tp.bbox.min.y);
+    // T-059: a soft contact patch under the hull. It keeps the tank attached to the
+    // ground inside a large shadow, where the sun shadow map alone has no contrast.
+    const mat = new THREE.MeshBasicMaterial({ map: contactShadowTexture(), transparent: true, opacity: 0.34,
+      depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
+    // Per-tank geometry: Battle.dispose() disposes scene geometries; a shared module-level
+    // plane would be disposed after the first battle and reused by the next one.
+    this.contactShadow = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), mat);
+    this.contactShadow.name = 'contact:' + this.name; this.contactShadow.visible = false;
+    this.contactShadow.userData.noAO = true; this.contactShadow.renderOrder = 2;
+    this.contactShadow.castShadow = this.contactShadow.receiveShadow = false;
+    this.contactShadow.frustumCulled = false;
+    this.battle.scene.add(this.contactShadow);
+    this.contactT = 0;
+  }
+
+  // T-059: live material swap for gLit/gTankStyle/gPBR and a fresh skin for gTexUp.
+  refreshMaterials() {
+    const hm = this.hullMat, tm = this.turretMat;
+    this.hullMat = tuneMaterial(tankMaterial(this.hullTex, this.battle.quality));
+    this.turretMat = tuneMaterial(tankMaterial(this.turretTex, this.battle.quality));
+    this.hullMesh.material = this.hullMat; this.turretMesh.material = this.turretMat;
+    hm?.dispose?.(); tm?.dispose?.();
+    if (!this.alive) this.setBurnt(true);
+  }
+  async refreshSkin() {
+    const gen = this._skinGen = (this._skinGen || 0) + 1;
+    try {
+      const [hs, ts] = await Promise.all([
+        composeSkin(this.hullMeta.lightmap, this.hullMeta.details, this.paintFile),
+        composeSkin(this.turretMeta.lightmap, this.turretMeta.details, this.paintFile),
+      ]);
+      if (gen !== this._skinGen || this.battle.disposed) return;
+      this.hullTex = hs; this.turretTex = ts; this.refreshMaterials();
+    } catch (e) { console.warn('tank skin refresh', e); }
+  }
+  setHeadlights(on) {
+    this.headlights = !!on;
+    if (this.headlight) this.headlight.intensity = this.headlights ? 34 : 0;
+  }
+  updateContactShadow(dt) {
+    const m = this.contactShadow;
+    if (!m) return;
+    if (this.battle.quality === 'classic' || !this.alive || !this.root.visible) { m.visible = false; return; }
+    this.contactT -= dt; if (this.contactT > 0) return;
+    this.contactT = 0.08;
+    _v.copy(this.root.position); _v.y += 1.2;
+    const hit = this.battle.physics.cast(_v, DOWN, 12, { staticOnly: true, exclude: this.body });
+    if (!hit || hit.normal.y < 0.2) { m.visible = false; return; }
+    m.visible = true;
+    m.position.copy(hit.point).addScaledVector(hit.normal, 0.035);
+    m.quaternion.setFromUnitVectors(Z_AXIS, hit.normal);
+    const r = (this.radius || 2.5) * 1.15;
+    m.scale.set(r * 2, r * 2, 1);
   }
 
   // Shared by the game and the numeric chassis bench; uses the original model helpers.
@@ -143,6 +219,7 @@ export class Tank {
     this.turretPivot.position.copy(this.hullPart.mount);
     this.setBurnt(false);
     this.root.visible = true;
+    this.setHeadlights(false);
     this.selfDestructAt = 0;
     this.activeTime = 0;
     this.spawnTime = this.battle.time;
@@ -371,7 +448,9 @@ export class Tank {
     if (!this.body) return;
     this.root.position.lerpVectors(this.prevPos, this.curPos, alpha);
     this.root.quaternion.slerpQuaternions(this.prevQuat, this.curQuat, alpha);
+    this.updateContactShadow(dt);
     this.turretPivot.rotation.y = this.turretYaw;
+    if (this.headlight) this.headlight.intensity = this.headlights ? 34 : 0;
     for (const k in this.effects) if (this.effects[k] > 0) this.effects[k] = Math.max(0, this.effects[k] - dt);
     if (this.kick > 0) { this.kick = Math.max(0, this.kick - dt * PHYS.kickRecover); this.turretMesh.position.z = this.kick * this.kick * 0.14; }
     if (this.ghost > 0 && this.alive) {

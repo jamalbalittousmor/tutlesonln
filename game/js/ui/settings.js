@@ -2,24 +2,19 @@
 // (graphics through settings 'changeMany' → App.applySettings), works from the menu and from the battle (Esc).
 import { el, fmtNum } from '../core/util.js';
 import { settings, GFX_PRESETS, GFX_KEYS } from '../core/settings.js';
-import { openWindow, confirmBox, toast, openHelp } from './windows.js';
+import { openWindow, confirmBox, openHelp } from './windows.js';
 import { rankIcon } from './icons.js';
 import * as S from '../data/stats.js';
 import { audio } from '../core/audio.js';
 
 const pct = (x) => Math.round(x * 100) + '%';
-const HEAVY = new Set(['gLit', 'gTexUp', 'gTankStyle', 'gPBR']);
 
 export function openSettings(app, tab = 'gfx') {
   const rows = [];
   const refreshers = [];
   const refresh = () => { for (const f of refreshers) f(); };
   // Manual quality edits save «Свои»; colour edits keep the active quality preset.
-  const setG = (k, v) => {
-    settings.setGfx(k, v);
-    if (HEAVY.has(k) && app.battle) toast('Это изменение полностью применится в следующем бою');
-    refresh();
-  };
+  const setG = (k, v) => { settings.setGfx(k, v); refresh(); };
   const val = (k) => (k[0] === 'g' && GFX_KEYS.includes(k) ? app.effectiveGfx()[k] : settings.get(k));
   const setV = (k, v) => { if (k[0] === 'g' && GFX_KEYS.includes(k)) setG(k, v); else { settings.set(k, v); refresh(); } };
 
@@ -72,9 +67,10 @@ export function openSettings(app, tab = 'gfx') {
     seg('gPBR', 'Модель материалов (PBR)', [['auto', 'авто'], ['classic', 'классика'], ['limited', 'упрощённая'], ['full', 'полная']], 'полная: рельеф + шероховатость; упрощённая: только рельеф; авто — по пресету'),
     head('Свет и тени'),
     toggle('gLit', 'Освещение', 'выключено — плоская картинка как во Flash-клиенте'),
-    seg('gShadows', 'Тени', [[0, 'выкл'], [512, '512'], [1024, '1K'], [2048, '2K']], 'разрешение карты теней; 512 быстрее, 2K чётче'),
-    slider('gShadowDist', 'Область теней вокруг камеры', 30, 120, 5, (x) => x + ' м', 'меньше область — чётче тени при том же разрешении'),
+    seg('gShadows', 'Тени', [[0, 'выкл'], [512, '512'], [1024, '1K'], [2048, '2K'], [4096, '4K']], 'разрешение карты теней; 512 быстрее, 4K чётче'),
+    slider('gShadowDist', 'Область теней вокруг камеры', 30, 160, 5, (x) => x + ' м', 'меньше область — чётче тени при том же разрешении'),
     seg('gShadowSoft', 'Края теней', [['hard', 'чёткие'], ['soft', 'мягкие']], 'чёткие — более узкая граница; мягкие — более плавный переход'),
+    toggle('gShadowFar', 'Дальние тени', 'грубый каскад за пределами области; выключите, если видите переход'),
     seg('gAO', 'Затенение (AO)', [['off', 'выкл'], ['sao', 'SAO'], ['gtao', 'GTAO']], 'тени в углах и под объектами'),
     slider('gAOStrength', 'Сила затенения', 0, 1, 0.05, pct),
     toggle('gEnv', 'Отражения неба', 'металл и блики отражают небо карты'),
@@ -107,7 +103,10 @@ export function openSettings(app, tab = 'gfx') {
     toggle('camFollowPitch', 'Камера повторяет наклон танка', 'клавиатурный режим'),
     slider('pCamShake', 'Тряска камеры', 0, 1.5, 0.05, pct),
     slider('cSpeedFov', 'Угол обзора на скорости', 0, 1, 0.05, pct, 'плавное расширение до 10°; 0 — выключить'),
+    slider('cSpeedFx', 'Экранный эффект скорости', 0, 1, 0.05, pct, 'radial blur на скорости; 0 — выключить'),
+    slider('cNitroFx', 'Эффект нитро', 0, 1, 0.05, pct, 'усиление FOV и экранный «свист» при ускорении'),
     slider('cRideMotion', 'Реакция камеры на неровности', 0, 1, 0.05, pct, 'короткое затухающее смещение, без раскачивания горизонта'),
+    toggle('pHeadlights', 'Фары танка (F)', 'тёплый свет из переда танка; удобно на ночных картах'),
     el('div', { class: 'srow' }, el('div', { class: 'sl' }, el('div', { class: 'st' }, 'Клавиши'), el('div', { class: 'sh' }, 'полный список управления')), el('div', { class: 'sc' }, el('button', { class: 'btn', onclick: () => openHelp() }, 'Показать'))),
   ];
   // ---------------------------------------------------------------- sound
@@ -130,6 +129,7 @@ export function openSettings(app, tab = 'gfx') {
     seg('pAutoAim', 'Автодоводка снаряда', [['orig', 'как в 2011'], ['off', 'выкл']], 'режим клавиатуры: в момент выстрела снаряд сам доворачивает на танк над или под стволом; прицел и башня не двигаются. В режиме мыши доводки нет'),
     toggle('pCrosshair', 'Точка прицеливания', 'режим мыши: точка, куда смотрит камера; кружок — куда смотрит ствол'),
     toggle('pBarrelMark', 'Метка ствола', 'режим клавиатуры: кружок там, куда направлен ствол (без доводки)'),
+    toggle('pRangeFinder', 'Дальномер у маркера', 'показывать дистанцию до цели рядом с меткой ствола'),
     toggle('pHitMarkers', 'Отметка попадания'),
     toggle('pDmgNumbers', 'Цифры урона'),
     seg('pOutlines', 'Контуры танков', [['contour', 'контур'], ['xray', 'контур + сквозь стены'], ['off', 'выкл']], 'красный — противник, зелёный — союзник'),

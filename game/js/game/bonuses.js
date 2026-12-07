@@ -76,8 +76,10 @@ export class Bonuses {
     await loadBox();
     this.boxW = boxSize;
     const lit = this.b.quality !== 'classic';
+    this.tex = new Map(); this.lit = lit;
     for (const k of Object.keys(TEX)) {
       const tex = getTexture('lib/bonus/' + (this.ny ? NY12[k] : TEX[k]) + '.jpg');
+      this.tex.set(k, tex);
       this.mats.set(k, lit ? new THREE.MeshStandardMaterial({ map: tex, roughness: 0.7, metalness: 0.1 }) : new THREE.MeshBasicMaterial({ map: tex }));
     }
     await Promise.all([...this.mats.values()].map(m => m.map.userData.ready));
@@ -162,7 +164,7 @@ export class Bonuses {
     const chute = makeParachute(this.boxW, b.quality !== 'classic'); g.add(chute);
     const pos = new THREE.Vector3(x, ground + 16, z);
     g.position.copy(pos); b.scene.add(g);
-    this.boxes.push({ type, region, pos, ground, group: g, chute, speed: 2.6, t: 0, landed: false, phase: rand(0, 6), taken: false });
+    this.boxes.push({ type, region, pos, ground, group: g, box, chute, speed: 2.6, t: 0, landed: false, phase: rand(0, 6), taken: false });
   }
   // сеть: клиент строит те же ящики, что у хоста (позиция известна, рандома нет)
   addAt(type, pos) {
@@ -171,7 +173,7 @@ export class Bonuses {
     const box = new THREE.Mesh(boxGeo, this.mats.get(type) || this.mats.get('medkit'));
     box.castShadow = true; box.receiveShadow = true;
     g.add(box); g.position.copy(pos); b.scene.add(g);
-    const x = { type, region: null, pos: pos.clone(), ground: pos.y, group: g, chute: null, speed: 0, t: 0, landed: true, landT: 99, phase: 0, taken: false };
+    const x = { type, region: null, pos: pos.clone(), ground: pos.y, group: g, box, chute: null, speed: 0, t: 0, landed: true, landT: 99, phase: 0, taken: false };
     this.boxes.push(x);
     return x;
   }
@@ -198,9 +200,12 @@ export class Bonuses {
   pickupVisual(type, pos) {
     const source = this.mats.get(type); if (!source) return;
     const material = source.clone(); material.transparent = true; material.depthWrite = false;
+    material.side = THREE.DoubleSide;
     material.defines = { ...(material.defines || {}), NO_SSAO: 1 };
-    const mesh = new THREE.Mesh(boxGeo, material); mesh.position.copy(pos); mesh.userData.noAO = true;
-    const startY = pos.y; let time = 0; this.b.scene.add(mesh);
+    const mesh = new THREE.Mesh(boxGeo, material);
+    mesh.position.copy(pos); mesh.position.y += 0.05;
+    mesh.userData.noAO = true; mesh.frustumCulled = false; mesh.renderOrder = 5;
+    const startY = mesh.position.y; let time = 0; this.b.scene.add(mesh);
     this.b.fx.extra.push({ update: dt => {
       time += dt; const k = Math.min(1, time / 2.2);
       mesh.position.y = startY + 6 * (1 - Math.pow(1 - k, 1.3)); mesh.rotation.y += dt * 1.4;
@@ -236,7 +241,7 @@ export class Bonuses {
     g.position.copy(h.point);
     const n = h.normal; g.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), n);
     b.scene.add(g);
-    const mine = { owner: t, team: t.team, pos: h.point.clone(), group: g, lamp, armT: 1.2, t: 0 };
+    const mine = { owner: t, team: t.team, pos: h.point.clone(), normal: h.normal.clone(), group: g, mesh: m, lamp, armT: 1.2, t: 0 };
     this.mines.push(mine);
     const mine4 = this.mines.filter(x => x.owner === t); if (mine4.length > 4) this.removeMine(mine4[0]);
     audio.play('mineSet', { pos: h.point, vol: 0.8 });
@@ -260,7 +265,7 @@ export class Bonuses {
           b.damage(t, 100, m.owner, 'mine', { point: m.pos, dir: new THREE.Vector3(0, 1, 0), impulse: 4.5 });
           if (b.fx.has('mine/main')) b.fx.spawn('pack:mine/main', { pos: m.pos.clone().add(new THREE.Vector3(0, 1.6, 0)), size: 6.5, life: 25 / 30, fade: false });
           else b.fx.spawn('fx/thunder/m0/explosion.png', { pos: m.pos.clone().add(new THREE.Vector3(0, 1.2, 0)), size: 5, life: 0.8, fade: false });
-          b.fx.scorch(m.pos.clone(), new THREE.Vector3(0, 1, 0), 3, b.fx.has('smoky/mark') ? 'smoky/mark' : null);
+          b.fx.scorch(m.pos.clone(), (m.normal || new THREE.Vector3(0, 1, 0)).clone(), 3, b.fx.has('smoky/mark') ? 'smoky/mark' : null);
           b.fx.flash(m.pos, 0xff8844, 102, 0.3, 23);
           audio.play('mineBoom', { pos: m.pos, vol: 1 });
           this.removeMine(m, true);
@@ -268,6 +273,21 @@ export class Bonuses {
         }
       }
     }
+  }
+  // T-059: gLit/gTexUp changes are applied without rebuilding the battle.
+  refreshMaterials(lit) {
+    if (!this.tex) return;
+    this.lit = lit;
+    for (const [k, tex] of this.tex) {
+      const old = this.mats.get(k);
+      this.mats.set(k, lit ? new THREE.MeshStandardMaterial({ map: tex, roughness: 0.7, metalness: 0.1 }) : new THREE.MeshBasicMaterial({ map: tex }));
+      old?.dispose?.();
+    }
+    const oldMine = this.mineMat;
+    this.mineMat = lit ? new THREE.MeshStandardMaterial({ color: 0x3a3d36, roughness: 0.5, metalness: 0.6 }) : new THREE.MeshLambertMaterial({ color: 0x3a3d36 });
+    oldMine?.dispose?.();
+    for (const x of this.boxes) if (x.box) x.box.material = this.mats.get(x.type) || this.mats.get('medkit');
+    for (const m of this.mines) if (m.mesh) m.mesh.material = this.mineMat;
   }
   clear() { for (const x of this.boxes) this.b.scene.remove(x.group); this.boxes.length = 0; for (const m of this.mines) this.b.scene.remove(m.group); this.mines.length = 0; this.goldTimer = -1; }
 }

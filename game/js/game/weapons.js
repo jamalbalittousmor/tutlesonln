@@ -8,6 +8,8 @@ import { settings } from '../core/settings.js';
 const UPV = new THREE.Vector3(0, 1, 0);
 
 const UP = new THREE.Vector3(0, 1, 0);
+// T-059: light follows the actual flame colour; M3 Firebird is the blue/cyan one.
+const FLAME_LIGHT = [0xff7424, 0xff8a2a, 0xffb04a, 0x6fc8ff];
 const _a = new THREE.Vector3(), _b = new THREE.Vector3(), _c = new THREE.Vector3(), _d = new THREE.Vector3();
 const randIn = (r) => rand(r[0], r[1]);
 
@@ -275,6 +277,7 @@ export class Projectiles {
         p.pos.addScaledVector(p.dir, seg); p.dist += seg; remain -= seg;
         if (p.dist >= p.maxDist) { p.dead = true; p.onExpire && p.onExpire(p); }
       }
+      if (p.light && !p.dead) b.fx.flash(p.pos, p.light.color, p.light.intensity, 0.1, p.light.dist, p);
       if (p.dead) { if (p.vis) for (const v of p.vis) v.life = v.t; this.list.splice(i, 1); }
     }
   }
@@ -338,7 +341,8 @@ class Ricochet extends Weapon {
     audio.play('ricochet', { pos: muzzle, vol: settings.get('bgShots') || t.isPlayer ? 0.8 : 0 });
     this.recoil(dir, s.recoil);
     this.networkShot(muzzle, dir);
-    const p = { pos: origin.clone(), dir: dir.clone(), speed: s.speed, dist: 0, maxDist: s.range[1], radius: s.radius, ownerBody: t.body, owner: t, bounces: s.bounces, bounce: 0 };
+    const p = { pos: origin.clone(), dir: dir.clone(), speed: s.speed, dist: 0, maxDist: s.range[1], radius: s.radius, ownerBody: t.body, owner: t, bounces: s.bounces, bounce: 0,
+      light: { color: 0xffaa44, intensity: 7, dist: 6 } };
     const vis = b.fx.spawn(this.fx('shot'), { pos: p.pos, size: 1.0, life: 99, fade: false, frame: 0, update: (q) => q.pos.copy(p.pos) });
     const trail = b.fx.spawn(this.fx('fade'), { pos: p.pos, axis: p.dir.clone().multiplyScalar(-2.4), size: 0.5, life: 99, fade: false, frame: 0, update: (q) => { q.pos.copy(p.pos); q.axis.copy(p.dir).multiplyScalar(-Math.min(2.4, p.dist + 0.01)); } });
     p.vis = [vis, trail];
@@ -421,7 +425,8 @@ class Stream extends Weapon {
       const life = Math.max(0.12, Math.min(this.reach, 20) / speed) * rand(0.85, 1.05);
       b.fx.spawn(this.fx('fireball'), { pos: muzzle.clone().addScaledVector(fwd, 0.2), vel: v, size: 0.55,
         grow: this.cold ? 5.5 : 6.5, life, rot: rand(0, 6.3), spin: rand(-2, 2), fadeStart: 0.55,
-        alpha: this.cold ? 0.8 : 1, lightGroup: this.cold ? null : this });
+        alpha: this.cold ? 0.8 : 1, lightGroup: this.cold ? null : this,
+        lightColor: this.cold ? 0x88ccff : FLAME_LIGHT[Math.min(3, this.fxMod | 0)] });
     }
     // muzzle tongue (pack) and a steady flickering light that travels with the jet
     this._mz = (this._mz || 0) - dt;

@@ -4,11 +4,11 @@ import './storageVersion.js';
 const KEY = 'tanki2011.settings.v3';
 export const COLOR_KEYS = ['gTone', 'gExposure', 'gSaturation', 'gContrast', 'gVignette'];
 export const QUALITY_KEYS = ['gScale', 'gMSAA', 'gPostAA', 'gAniso', 'gMipBias', 'gTexUp', 'gShadows', 'gShadowDist',
-  'gShadowSoft', 'gAO', 'gAOStrength', 'gBloom', 'gBloomStrength', 'gSharpen', 'gEnv', 'gFog',
+  'gShadowSoft', 'gShadowFar', 'gAO', 'gAOStrength', 'gBloom', 'gBloomStrength', 'gSharpen', 'gEnv', 'gFog',
   'gDynLights', 'gTankStyle', 'gFx', 'gDecals', 'gSky', 'gLit', 'gDetail', 'gPBR'];
 export const GFX_KEYS = [...QUALITY_KEYS, ...COLOR_KEYS];
 const BASE_QUALITY = { gLit: true, gScale: 1, gMSAA: 2, gPostAA: 'off', gAniso: 8, gMipBias: 0,
-  gTexUp: 0, gShadows: 1024, gShadowDist: 60, gShadowSoft: 'soft',
+  gTexUp: 0, gShadows: 1024, gShadowDist: 60, gShadowSoft: 'soft', gShadowFar: true,
   gAO: 'off', gAOStrength: 0.5, gBloom: false, gBloomStrength: 0.2, gSharpen: 0.15,
   gEnv: false, gFog: 'light', gDynLights: true, gTankStyle: 'modern', gPBR: 'limited',
   gFx: 'medium', gDecals: true, gSky: true, gDetail: 0.2 };
@@ -24,11 +24,12 @@ export const GFX_PRESETS = {
 };
 export const DEFAULTS = {
   ...GFX_PRESETS.high.v, gPreset: 'high', gFpsLimit: 0,
-  gTone: 'neutral', gExposure: 1, gSaturation: 1, gContrast: 1, gVignette: 0,
+  gTone: 'off', gToneTouched: false, gExposure: 1, gSaturation: 1, gContrast: 1, gVignette: 0,
   fov: 90, showFps: true, cMode: 'mouse', cSens: 1, cInvertY: false, cCamDist: 9,
   invertReverse: false, camFollowPitch: false, cSteerSmooth: 0.5,
-  cFocusZoom: 1.75, cSpeedFov: 1, cRideMotion: 0.65, pCamShake: 1,
+  cFocusZoom: 1.75, cSpeedFov: 1, cSpeedFx: 0.55, cNitroFx: 0.7, cRideMotion: 0.65, pCamShake: 1,
   pAutoAim: 'orig', pDmgNumbers: true, pHitMarkers: true, pCrosshair: true, pBarrelMark: true,
+  pRangeFinder: true, pHeadlights: true,
   pOutlines: 'contour', pNameplates: true, pHpBars: true, pSupplyIcons: true, pBotChat: false,
   pKillFeed: true, pRanks: true, shaftLaser: true,
   volume: 0.42, vSfx: 1, vEngine: 0.7, vUi: 0.8, bgShots: true, sHitSound: true, sReverb: false,
@@ -45,6 +46,9 @@ export class Settings extends Emitter {
     try { saved = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch { saved = {}; }
     if (!saved || typeof saved !== 'object' || Array.isArray(saved)) saved = {};
     this.v = { ...structuredClone(DEFAULTS), ...saved };
+    // T-059: tone mapping is opt-in. Old saves without an explicit user choice keep the
+    // neutral default from T-058; force only that default to off and keep old AgX/ACES picks.
+    if (!saved.gToneTouched && (!saved.gTone || saved.gTone === 'neutral')) this.v.gTone = 'off';
     const hasQuality = QUALITY_KEYS.some(k => Object.hasOwn(saved, k));
     if ((!Object.hasOwn(saved, 'gPreset') && hasQuality) || (!GFX_PRESETS[this.v.gPreset] && this.v.gPreset !== 'custom')) {
       this.v.gPreset = 'custom';
@@ -65,6 +69,7 @@ export class Settings extends Emitter {
     this.save(); this.emit('change', '*'); this.emit('changeMany', keys);
   }
   setGfx(k, val) {
+    if (k === 'gTone') { this.setMany({ gTone: val, gToneTouched: true }); return; }
     if (COLOR_KEYS.includes(k)) { this.set(k, val); return; }
     this.custom = { ...quality(this.v), [k]: val }; this.setMany({ [k]: val, gPreset: 'custom' });
   }

@@ -5,7 +5,7 @@ import * as THREE from 'three';
 import { getTexture, getImage } from '../core/assets.js';
 import { rand } from '../core/util.js';
 
-const _n = new THREE.Vector3(), UPV = new THREE.Vector3(0, 1, 0);
+const _n = new THREE.Vector3(), UPV = new THREE.Vector3(0, 1, 0), ZAXIS = new THREE.Vector3(0, 0, 1);
 
 const VS = `
 attribute vec3 iPos; attribute vec2 iSize; attribute float iFrame; attribute float iRot; attribute vec4 iColor; attribute vec3 iAxis;
@@ -139,7 +139,7 @@ export class FX {
     this.lights = [];
     this.decals = [];
     this.lit = quality !== 'classic';
-    if (this.lit) for (let i = 0; i < 12; i++) { const l = new THREE.PointLight(0xffaa66, 0, 12, 2); l.userData = { t: 0, life: 0, i0: 0 }; scene.add(l); this.lights.push(l); }
+    if (this.lit) this.ensureLights();
     this.extra = [];
     this.flames = new Map();
     this.density = 1; this.decalsOn = true;
@@ -149,6 +149,16 @@ export class FX {
   pick(id, fallback) { return PACK[id] ? 'pack:' + id : fallback; }
   has(id) { return !!PACK[id]; }
   info(id) { return PACK[id] || null; }
+  ensureLights() {
+    if (this.lights.length) return;
+    for (let i = 0; i < 12; i++) { const l = new THREE.PointLight(0xffaa66, 0, 12, 2); l.userData = { t: 0, life: 0, i0: 0 }; this.scene.add(l); this.lights.push(l); }
+  }
+  // T-059: gLit can be toggled in battle; create/zero the pool without rebuilding the battle.
+  setLit(lit) {
+    this.lit = !!lit;
+    if (this.lit) { this.ensureLights(); return; }
+    for (const l of this.lights) { l.intensity = 0; l.userData.t = l.userData.life; l.userData.owner = null; l.userData.fresh = false; }
+  }
   configure(g) {
     this.dynLights = !!g.gDynLights; this.density = { low: 0.45, medium: 0.75, high: 1 }[g.gFx] ?? 1; this.decalsOn = g.gDecals !== false;
     if (!this.dynLights) for (const l of this.lights) {
@@ -203,7 +213,8 @@ export class FX {
     b.add(p);
     if (p.lightGroup && this.lit && p.t < p.life) {
       let group = this.flames.get(p.lightGroup);
-      if (!group) { group = { particles: [], owners: [{}, {}] }; this.flames.set(p.lightGroup, group); }
+      if (!group) { group = { particles: [], owners: [{}, {}], color: null }; this.flames.set(p.lightGroup, group); }
+      if (!group.color && p.lightColor != null) group.color = new THREE.Color(p.lightColor);
       group.particles.push(p);
     }
     return p;
@@ -225,7 +236,8 @@ export class FX {
   }
   // scorch mark on a surface; meshes are pooled (no allocations / shader churn per shot)
   scorch(pos, normal, size = 2, mark = null) {
-    if (this.decalsOn === false) return;
+    if (this.decalsOn === false || !pos || !normal || normal.lengthSq() < 1e-8) return;
+    normal = normal.clone().normalize();
     if (!this._decalGeo) this._decalGeo = new THREE.PlaneGeometry(1, 1);
     let d = this.decals.length >= 40 ? this.decals.shift() : (this._decalPool && this._decalPool.pop());
     if (!d) {
@@ -238,7 +250,12 @@ export class FX {
     m.material.opacity = mark ? 0.95 : 0.85;
     m.visible = true; m.scale.set(size, size, 1);
     m.position.copy(pos).addScaledVector(normal, 0.03);
-    m.lookAt(_n.copy(pos).add(normal)); m.rotateZ(Math.random() * 6.28); m.updateMatrix();
+    // The pooled decal has matrixAutoUpdate=false; lookAt() would use its stale
+    // matrixWorld and could tilt the decal off the surface. Build the orientation
+    // directly from the surface normal (plane's +Z), then spin around that normal.
+    m.quaternion.setFromUnitVectors(ZAXIS, normal);
+    m.rotateZ(Math.random() * 6.28);
+    m.updateMatrix();
     d.t = 0; d.base = m.material.opacity; this.decals.push(d);
   }
   // a shell / beam lands on a tank: hot metal sparks, a white-hot core and dark fragments (k = damage / max HP)
@@ -266,7 +283,7 @@ export class FX {
     }
   }
   // generic explosion (tank destroyed)
-  bigExplosion(pos) {
+  bigExplosion(pos, ground = null) {
     if (PACK['tank/explosion']) {
       this.spawn('pack:tank/explosion', { pos: pos.clone().add(new THREE.Vector3(0, 1.4, 0)), size: 10, life: 32 / 30, fade: false, rot: rand(0, 6.28) });
       this.spawn('pack:tank/explosion', { pos: pos.clone().add(new THREE.Vector3(rand(-0.8, 0.8), 2.2, rand(-0.8, 0.8))), size: 7, life: 1.2, fadeStart: 0.8, rot: rand(0, 6.28) });
@@ -288,7 +305,10 @@ export class FX {
       this.spawn('proc:chunk', { pos: pos.clone().add(new THREE.Vector3(0, 0.8, 0)), vel: v, size: rand(0.12, 0.34), grav: 16, rot: rand(0, 6.3), spin: rand(-10, 10), life: rand(1.0, 1.8), color: [0.12, 0.11, 0.1], alpha: 1, fadeStart: 0.8 }, false);
     }
     this.flash(pos.clone().add(new THREE.Vector3(0, 2, 0)), 0xff8833, 160, 0.7, 34);
-    if (this.decalsOn !== false) this.scorch(pos.clone().add(new THREE.Vector3(0, 0.05, 0)), UPV, 5, PACK['smoky/mark'] ? 'smoky/mark' : null);
+    // Only a real static surface gets a decal; a tank in the air must not leave a floating mark.
+    if (this.decalsOn !== false && ground && ground.point && ground.normal && ground.normal.lengthSq() > 1e-8) {
+      this.scorch(ground.point, ground.normal, 3.8, PACK['smoky/mark'] ? 'smoky/mark' : null);
+    }
   }
   // track dust behind a moving tank (pack 'dust'); k = 0..1 by speed
   dust(pos, k = 1, color = [0.62, 0.56, 0.47]) {
@@ -308,8 +328,11 @@ export class FX {
           const age = p.t / p.life; if ((age < .45 ? 0 : 1) !== band) continue;
           const w = Math.min(1, (1 - age) / .4); center.addScaledVector(p.pos, w); weight += w;
         }
-        if (weight > .01) this.flash(center.divideScalar(weight), band ? 0xffa044 : 0xff7424,
-          (band ? 130 : 160) * Math.min(1, weight / 8), .12, 12, group.owners[band]);
+        if (weight > .01) {
+          const color = group.color ? group.color.clone().multiplyScalar(band ? 1.12 : 1) : new THREE.Color(band ? 0xffa044 : 0xff7424);
+          this.flash(center.divideScalar(weight), color,
+            (band ? 130 : 160) * Math.min(1, weight / 8), .12, 12, group.owners[band]);
+        }
       }
     }
     for (const l of this.lights) {
@@ -330,6 +353,9 @@ export class FX {
     for (const b of this.batches.values()) b.clear();
     this.flames.clear(); for (const e of this.extra) e.dispose?.(); this.extra.length = 0;
     for (const l of this.lights) { l.intensity = 0; l.userData.t = l.userData.life; l.userData.owner = null; }
+    // Decals used to survive round restarts and pile up; hide them and return them to the pool.
+    for (const d of this.decals) { d.m.visible = false; (this._decalPool || (this._decalPool = [])).push(d); }
+    this.decals.length = 0;
   }
   dispose() {
     this.clear();

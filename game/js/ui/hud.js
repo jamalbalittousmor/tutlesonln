@@ -431,7 +431,7 @@ export class Hud {
       const en = p.weapon ? clamp(p.weapon.energy(), 0, 1) : 1;
       const q = Math.round(en * 100);
       if (q !== this._rlq) { this._rlq = q; this.markRl.setAttribute('stroke-dasharray', q + ' 100'); this.markEl.classList.toggle('ready', q >= 100); }
-      const dt2 = mouse && gm.tank && gm.dist != null ? Math.round(gm.dist) + ' м' : '';
+      const dt2 = mouse && gm.tank && gm.dist != null && settings.get('pRangeFinder') !== false ? Math.round(gm.dist) + ' м' : '';
       if (dt2 !== this._mdist) { this._mdist = dt2; this.markDist.textContent = dt2; }
     }
     // hit marker sits on the crosshair (mouse) or on the gun marker (keyboard)

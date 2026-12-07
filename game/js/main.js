@@ -120,12 +120,9 @@ window.__input = input; // отладка: состояние ввода (тес
     DETAIL_U.value = g.gLit ? (g.gDetail || 0) : 0;
     this.appliedGfx = g;
     if (!initial && before) {
-      const heavy = ['gLit', 'gTexUp', 'gTankStyle', 'gPBR'].some(k => before[k] !== g[k]);
-      if (this.battle) {
-        this.battle.applyGfx(g);
-        if (heavy) toast('Материалы и текстуры обновятся в следующем бою');
-      }
-      if (this.hangar && (heavy || before.gShadows !== g.gShadows || before.gEnv !== g.gEnv)) this.hangar.rebuild3D();
+      // T-059: no deferred "next battle" settings. Every option is applied in place.
+      if (this.battle) this.battle.applyGfx(g, before, keys);
+      if (this.hangar && (before.gLit !== g.gLit || before.gShadows !== g.gShadows || before.gEnv !== g.gEnv)) this.hangar.rebuild3D();
     }
     this.applyViewport();
   }

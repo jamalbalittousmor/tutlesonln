@@ -23,14 +23,28 @@ const FinalShader = {
   uniforms: {
     tDiffuse: { value: null }, texel: { value: new THREE.Vector2(1 / 1280, 1 / 720) },
     sharp: { value: 0 }, sat: { value: 1 }, con: { value: 1 }, vig: { value: 0 }, frame: { value: 0 },
+    speed: { value: 0 }, nitro: { value: 0 },
   },
   vertexShader: /* glsl */`varying vec2 vUv; void main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
   fragmentShader: /* glsl */`
-    uniform sampler2D tDiffuse; uniform vec2 texel; uniform float sharp, sat, con, vig, frame;
+    uniform sampler2D tDiffuse; uniform vec2 texel; uniform float sharp, sat, con, vig, frame, speed, nitro;
     varying vec2 vUv;
     void main() {
       vec4 src = texture2D(tDiffuse, vUv);
       vec3 c = src.rgb;
+      // T-059: speed/nitro radial smear. It is a screen-space cue only; the simulation and
+      // the aim angles are untouched. Seven taps keep it cheap on integrated GPUs.
+      if (speed > 0.001) {
+        vec2 sd = vUv - 0.5;
+        vec3 acc = c; float wsum = 1.0;
+        for (int i = 1; i < 8; i++) {
+          float t = float(i) / 7.0;
+          vec2 uv = vUv - sd * t * (0.010 + 0.026 * nitro) * speed;
+          float w = 1.0 - t;
+          acc += texture2D(tDiffuse, uv).rgb * w; wsum += w;
+        }
+        c = acc / wsum;
+      }
       if (sharp > 0.001) {
         // AMD FidelityFX CAS (contrast adaptive sharpening), 5-tap version
         vec3 a = texture2D(tDiffuse, vUv + vec2(0.0, -texel.y)).rgb;
@@ -48,6 +62,14 @@ const FinalShader = {
       c = (c - 0.5) * con + 0.5;
       vec2 q = vUv - 0.5;
       c *= 1.0 - vig * smoothstep(0.18, 0.75, dot(q, q) * 1.9);
+      // Nitro: faint radial streaks and a touch of edge brightness, like the old arcade speed cue.
+      if (nitro > 0.001) {
+        float r = length(q) * 2.0;
+        float ang = atan(q.y, q.x);
+        float streak = smoothstep(0.55, 1.0, sin(ang * 22.0 + frame * 0.7) * 0.5 + 0.5);
+        c += vec3(0.10, 0.14, 0.18) * streak * nitro * smoothstep(0.25, 0.9, r) * speed;
+        c *= 1.0 + 0.08 * nitro * smoothstep(0.2, 0.8, r);
+      }
       // blue-noise-ish dither against banding in the sky gradients
       float n = fract(52.9829189 * fract(dot(gl_FragCoord.xy + frame * 7.0, vec2(0.06711056, 0.00583715))));
       c += (n - 0.5) / 255.0;
@@ -61,7 +83,7 @@ export class Renderer {
     installShaderPatches(); installSSAOChunks(); hookLitMaterials();
     this.r = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance', stencil: false });
     this.r.outputColorSpace = THREE.SRGBColorSpace;
-    this.r.toneMapping = THREE.NeutralToneMapping;
+    this.r.toneMapping = THREE.NoToneMapping;
     this.r.shadowMap.enabled = true;
     this.r.shadowMap.type = THREE.PCFSoftShadowMap;
     this.maxAniso = this.r.capabilities.getMaxAnisotropy();
@@ -76,6 +98,7 @@ export class Renderer {
     this.g = {}; this.qName = 'lit'; this.q = { shadows: 2048 };
     this.composer = null; this.scene = null; this.camera = null;
     this.size = new THREE.Vector2(); this.extraScale = 1; this.frameNo = 0;
+    this.speedFx = 0; this.nitroFx = 0;
     this.passes = {};
   }
   recentLosses(ms = 30000) { const t = performance.now(); return this.losses.filter(x => t - x < ms).length; }
@@ -86,13 +109,13 @@ export class Renderer {
     const oldScale = this.extraScale;
     this.g = { ...g }; this.extraScale = extraScale;
     this.qName = g.gLit ? 'lit' : 'classic';
-    this.q = { shadows: g.gLit ? Math.min(2048, g.gShadows | 0) : 0 };
+    this.q = { shadows: g.gLit ? Math.min(4096, g.gShadows | 0) : 0 };
     const sm = this.r.shadowMap;
     sm.enabled = this.q.shadows > 0;
     // At radius 1, PCF has the narrower edge; PCFSoft interpolates it and ignores radius in r180.
     const type = g.gShadowSoft === 'hard' ? THREE.PCFShadowMap : THREE.PCFSoftShadowMap;
     if (sm.type !== type) { sm.type = type; this.shadowTypeChanged = true; }
-    this.r.toneMapping = TONE[g.gTone] ?? THREE.NeutralToneMapping;
+    this.r.toneMapping = TONE[g.gTone] ?? THREE.NoToneMapping;
     const postKeys = ['gScale', 'gMSAA', 'gPostAA', 'gLit', 'gAO', 'gAOStrength', 'gBloom', 'gBloomStrength',
       'gSharpen', 'gVignette', 'gSaturation', 'gContrast'];
     if (oldScale !== extraScale || postKeys.some(k => prev[k] !== g[k])) this._rebuild = true;
@@ -105,7 +128,8 @@ export class Renderer {
   get usePost() {
     const g = this.g;
     return (g.gMSAA | 0) > 0 || (g.gPostAA && g.gPostAA !== 'off') || (g.gLit && (g.gAO !== 'off' || g.gBloom)) ||
-      g.gSharpen > 0.001 || g.gVignette > 0.001 || Math.abs((g.gSaturation ?? 1) - 1) > 0.001 || Math.abs((g.gContrast ?? 1) - 1) > 0.001;
+      g.gSharpen > 0.001 || g.gVignette > 0.001 || Math.abs((g.gSaturation ?? 1) - 1) > 0.001 || Math.abs((g.gContrast ?? 1) - 1) > 0.001 ||
+      (this.speedFx || 0) > 0.001 || (this.nitroFx || 0) > 0.001;
   }
 
   _dispose() {
@@ -152,11 +176,13 @@ export class Renderer {
     c.addPass(new OutputPass());
     if (g.gPostAA === 'smaa') { const s = new SMAAPass(); c.addPass(s); this.passes.aa = s; }
     else if (g.gPostAA === 'fxaa') { const f = new FXAAPass(); c.addPass(f); this.passes.aa = f; }
-    const needFinal = g.gSharpen > 0.001 || g.gVignette > 0.001 || Math.abs((g.gSaturation ?? 1) - 1) > 0.001 || Math.abs((g.gContrast ?? 1) - 1) > 0.001;
+    const needFinal = g.gSharpen > 0.001 || g.gVignette > 0.001 || Math.abs((g.gSaturation ?? 1) - 1) > 0.001 || Math.abs((g.gContrast ?? 1) - 1) > 0.001 ||
+      (this.speedFx || 0) > 0.001 || (this.nitroFx || 0) > 0.001;
     if (needFinal) {
       const f = new ShaderPass(FinalShader);
       const u = f.material.uniforms;
       u.texel.value.set(1 / W, 1 / H); u.sharp.value = g.gSharpen || 0; u.sat.value = g.gSaturation ?? 1; u.con.value = g.gContrast ?? 1; u.vig.value = g.gVignette || 0;
+      u.speed.value = this.speedFx || 0; u.nitro.value = this.nitroFx || 0;
       c.addPass(f); this.passes.final = f;
     }
     this.composer = c;
@@ -174,8 +200,15 @@ export class Renderer {
     if (this.shadowTypeChanged) { this.shadowTypeChanged = false; this.invalidate(scene); }
     this.frameNo++;
     if (this.composer) {
-      if (this.passes.final) this.passes.final.material.uniforms.frame.value = this.frameNo % 64;
+      if (this.passes.final) {
+        const u = this.passes.final.material.uniforms;
+        u.frame.value = this.frameNo % 64;
+        u.speed.value = this.speedFx || 0; u.nitro.value = this.nitroFx || 0;
+      }
       this.composer.render();
+    } else if ((this.speedFx || 0) > 0.001 || (this.nitroFx || 0) > 0.001) {
+      // the screen-space cue needs the final pass; rebuild once when it starts
+      this._rebuild = true;
     } else this.r.render(scene, camera);
   }
   // force all materials of a scene to recompile (shadow type / mip bias changed)

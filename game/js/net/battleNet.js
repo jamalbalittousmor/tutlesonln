@@ -89,7 +89,12 @@ export class BattleSync {
   }
   destroy(t) {
     const b = this.b; if (t.body) b.physics.removeBody(t.body, t.colliders); t.body = null; t.weapon?.dispose();
-    b.scene.remove(t.root); t.hullMat?.dispose(); t.turretMat?.dispose(); b.tanks = b.tanks.filter(x => x !== t);
+    b.scene.remove(t.root);
+    if (t.contactShadow) {
+      b.scene.remove(t.contactShadow);
+      t.contactShadow.geometry.dispose(); t.contactShadow.material.dispose(); t.contactShadow = null;
+    }
+    t.hullMat?.dispose(); t.turretMat?.dispose(); b.tanks = b.tanks.filter(x => x !== t);
     b.engines.get(t)?.stop(); b.engines.delete(t); t.left = true;
   }
   async request(peer, kind, payload) {
@@ -210,7 +215,7 @@ export class BattleSync {
     }, (m, data) => { assignVec(m.group.position, data.p); m.group.quaternion.fromArray(data.q); }, m => { b.scene.remove(m.group); m.lamp.material.dispose(); });
     this.syncObjects(s.projectiles || [], this.projectiles, data => {
       const pos = vec(data.p), sprite = b.fx.spawn('fx/' + data.weapon + '/m' + data.mod + '/shot.png', { pos, size: 1, life: 99, fade: false, frame: 0 });
-      return { sprite, pos };
+      return { sprite, pos, weapon: data.weapon };
     }, (p, data) => { p.pos.fromArray(data.p); p.sprite?.pos.copy(p.pos); p.dir = vec(data.d); p.speed = data.speed; p.age = 0; }, p => { if (p.sprite) p.sprite.life = p.sprite.t; });
   }
   syncObjects(list, map, create, update, remove) {
@@ -242,6 +247,7 @@ export class BattleSync {
       }
     }
     for (const other of b.tanks) {
+      other.updateContactShadow?.(dt);
       const w = other.weapon; if (w) w.frame(dt);
       const loopKey = ({ firebird: 'flame', freeze: 'frost', isida: 'isida' })[other.loadout.turret];
       if (loopKey && w.active && other.alive) {
@@ -250,7 +256,11 @@ export class BattleSync {
       } else if (this.streamSounds.has(other)) { this.streamSounds.get(other).stop(); this.streamSounds.delete(other); }
       if (other.kick > 0) { other.kick = Math.max(0, other.kick - dt * 6); other.turretMesh.position.z = other.kick * other.kick * 0.14; }
     }
-    for (const p of this.projectiles.values()) { p.age += dt; if (p.sprite && p.age < 0.12) p.sprite.pos.addScaledVector(p.dir, p.speed * dt); }
+    for (const p of this.projectiles.values()) {
+      p.age += dt;
+      if (p.sprite && p.age < 0.12) p.sprite.pos.addScaledVector(p.dir, p.speed * dt);
+      if (p.weapon === 'ricochet') b.fx.flash(p.pos, 0xffaa44, 7, 0.1, 6, p);
+    }
     if (b.flags) for (const f of Object.values(b.flags.f)) if (f.carrier) {
       const mount = f.carrier.turretPart.flagMount.clone(); f.carrier.turretPivot.localToWorld(mount); f.mesh.position.copy(mount);
     }

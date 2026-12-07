@@ -11,6 +11,7 @@
 //     (direct sun partially, see SSAO.direct). Unlit, transparent and additive materials never see AO.
 import * as THREE from 'three';
 import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
+import { Pass } from 'three/addons/postprocessing/Pass.js';
 
 export const SSAO = {
   tSSAO: { value: null },
@@ -18,6 +19,9 @@ export const SSAO = {
   ssaoOn: { value: 0 },
   ssaoStrength: { value: 0.8 },
   ssaoDirect: { value: 0.35 },
+  tContact: { value: null },
+  contactOn: { value: 0 },
+  contactStrength: { value: 0.65 },
 };
 
 // --------------------------------------------------------------- global shader patch (lit materials)
@@ -27,7 +31,8 @@ export function installSSAOChunks() {
   const C = THREE.ShaderChunk;
   C.aomap_pars_fragment = C.aomap_pars_fragment + `
 #ifndef NO_SSAO
-uniform sampler2D tSSAO; uniform vec2 ssaoTexel; uniform float ssaoOn, ssaoStrength, ssaoDirect;
+uniform sampler2D tSSAO, tContact; uniform vec2 ssaoTexel;
+uniform float ssaoOn, ssaoStrength, ssaoDirect, contactOn, contactStrength;
 #endif`;
   C.aomap_fragment = C.aomap_fragment + `
 #ifndef NO_SSAO
@@ -37,6 +42,11 @@ uniform sampler2D tSSAO; uniform vec2 ssaoTexel; uniform float ssaoOn, ssaoStren
     reflectedLight.indirectDiffuse *= sao;
     reflectedLight.indirectSpecular *= sao;
     reflectedLight.directDiffuse *= mix(1.0, sao, ssaoDirect);
+  }
+  if (contactOn > 0.5) {
+    float contact = mix(1.0, texture2D(tContact, gl_FragCoord.xy * ssaoTexel).r, contactStrength);
+    reflectedLight.indirectDiffuse *= contact;
+    reflectedLight.indirectSpecular *= contact;
   }
 #endif`;
 }
@@ -64,6 +74,8 @@ function attachOnly(sh) {
   if (this?.transparent && !this?.alphaTest) sh.fragmentShader = '#define NO_SSAO\n' + sh.fragmentShader;
   sh.uniforms.tSSAO = SSAO.tSSAO; sh.uniforms.ssaoTexel = SSAO.ssaoTexel; sh.uniforms.ssaoOn = SSAO.ssaoOn;
   sh.uniforms.ssaoStrength = SSAO.ssaoStrength; sh.uniforms.ssaoDirect = SSAO.ssaoDirect;
+  sh.uniforms.tContact = SSAO.tContact; sh.uniforms.contactOn = SSAO.contactOn;
+  sh.uniforms.contactStrength = SSAO.contactStrength;
 }
 
 // --------------------------------------------------------------- alpha-aware normal prepass material
@@ -88,6 +100,7 @@ void main() {
   gl_FragColor = vec4(n * 0.5 + 0.5, 1.0);
 }`;
 let _plain = new WeakMap();
+const omittedNormal = new THREE.MeshBasicMaterial({ visible: false });
 const normalMaterials = new Set();
 function disposeNormalMaterial(m) {
   if (!normalMaterials.delete(m)) return;
@@ -115,6 +128,7 @@ function normalMat(src) {
   }
   if (map) { map.updateMatrix && map.matrixAutoUpdate && map.updateMatrix(); m.uniforms.uvTransform.value.copy(map.matrix); }
   m.uniforms.map.value = map; m.uniforms.alphaCut.value = cut; m.uniforms.useMap.value = map ? 1 : 0;
+  m.side = src.side;
   return m;
 }
 export function clearAOMaterials() {
@@ -126,10 +140,59 @@ export function clearAOMaterials() {
 export function aoExcluded(o, m) {
   if (!m || o.userData.noAO || o.isPoints || o.isLine || o.isLine2 || o.isSprite) return true;
   if (m.isShaderMaterial && !m.userData.aoNormal) return true; // effects, outlines, sky
-  if (m.blending === THREE.AdditiveBlending || m.colorWrite === false || m.visible === false) return true;
+  if (m.blending === THREE.AdditiveBlending || m.colorWrite === false || m.visible === false || m.depthWrite === false) return true;
   if (m.opacity < 0.98) return true;                          // fading / ghost / transparent props
   if (m.transparent && m.depthWrite === false) return true;   // decals, rings, glass
   return false;
+}
+
+// Shared alpha-aware geometry buffer for AO, contact occlusion and SSGI.
+// Restore both renderer and scene state even when compiling a material fails.
+export function renderNormalDepth(renderer, scene, camera, target, swaps = [], color = 0x7777ff) {
+  swaps.length = 0;
+  const bg = scene.background, fog = scene.fog, env = scene.environment, override = scene.overrideMaterial;
+  const oldTarget = renderer.getRenderTarget(), oldColor = renderer.getClearColor(new THREE.Color());
+  const ca = renderer.getClearAlpha(), ac = renderer.autoClear;
+  const sm = renderer.shadowMap.autoUpdate, sn = renderer.shadowMap.needsUpdate;
+  try {
+    scene.traverseVisible(o => {
+      if (!o.isMesh && !o.isPoints && !o.isLine && !o.isSprite) return;
+      const mats = o.material;
+      if (Array.isArray(mats)) {
+        swaps.push(o, mats); o.material = mats.map(m => aoExcluded(o, m) ? omittedNormal : normalMat(m)); return;
+      }
+      if (aoExcluded(o, mats)) { swaps.push(o, mats); o.material = omittedNormal; return; }
+      swaps.push(o, mats); o.material = normalMat(mats);
+    });
+    scene.background = null; scene.fog = null; scene.environment = null; scene.overrideMaterial = null;
+    renderer.shadowMap.autoUpdate = false; renderer.shadowMap.needsUpdate = false;
+    renderer.setRenderTarget(target); renderer.autoClear = false;
+    renderer.setClearColor(color, 0); renderer.clear();
+    renderer.render(scene, camera);
+  } finally {
+    renderer.shadowMap.autoUpdate = sm; renderer.shadowMap.needsUpdate = sn;
+    renderer.autoClear = ac; renderer.setClearColor(oldColor, ca); renderer.setRenderTarget(oldTarget);
+    scene.background = bg; scene.fog = fog; scene.environment = env; scene.overrideMaterial = override;
+    for (let i = 0; i < swaps.length; i += 2) {
+      swaps[i].material = swaps[i + 1];
+    }
+    swaps.length = 0;
+  }
+}
+
+export class NormalDepthPass extends Pass {
+  constructor(scene, camera, scale = 0.5) {
+    super(); this.scene = scene; this.camera = camera; this.scale = scale; this.needsSwap = false;
+    this.normalRenderTarget = new THREE.WebGLRenderTarget(1, 1, {
+      minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter,
+      depthTexture: new THREE.DepthTexture(1, 1, THREE.UnsignedIntType),
+    });
+    this.depthTexture = this.normalRenderTarget.depthTexture;
+    this.normalTexture = this.normalRenderTarget.texture; this._swap = [];
+  }
+  setSize(w, h) { this.normalRenderTarget.setSize(Math.max(1, Math.round(w * this.scale)), Math.max(1, Math.round(h * this.scale))); }
+  render(renderer) { renderNormalDepth(renderer, this.scene, this.camera, this.normalRenderTarget, this._swap); }
+  dispose() { this.normalRenderTarget.dispose(); }
 }
 
 export class AOPrePass extends GTAOPass {
@@ -143,35 +206,17 @@ export class AOPrePass extends GTAOPass {
   // replaces scene.overrideMaterial: per-object normal material that keeps alpha cut-outs, skips non-opaque
   _renderOverride(renderer, overrideMaterial, renderTarget, clearColor, clearAlpha) {
     if (overrideMaterial !== this.normalMaterial) return super._renderOverride(renderer, overrideMaterial, renderTarget, clearColor, clearAlpha);
-    const sw = this._swap; sw.length = 0;
-    this.scene.traverseVisible((o) => {
-      if (!o.isMesh && !o.isPoints && !o.isLine && !o.isSprite) return;
-      const mats = o.material;
-      if (Array.isArray(mats)) {
-        if (mats.some(m => aoExcluded(o, m))) { o.visible = false; sw.push(o, null); return; }
-        sw.push(o, mats); o.material = mats.map(normalMat); return;
-      }
-      if (aoExcluded(o, mats)) { o.visible = false; sw.push(o, null); return; }
-      sw.push(o, mats); o.material = normalMat(mats);
-    });
-    const bg = this.scene.background, fog = this.scene.fog, env = this.scene.environment;
-    this.scene.background = null; this.scene.fog = null;
-    renderer.getClearColor(this._originalClearColor);
-    const ca = renderer.getClearAlpha(), ac = renderer.autoClear;
-    const sm = renderer.shadowMap.autoUpdate; renderer.shadowMap.autoUpdate = false;
-    renderer.setRenderTarget(renderTarget); renderer.autoClear = false;
-    renderer.setClearColor(clearColor); renderer.setClearAlpha(clearAlpha || 0); renderer.clear();
-    renderer.render(this.scene, this.camera);
-    renderer.shadowMap.autoUpdate = sm;
-    renderer.autoClear = ac; renderer.setClearColor(this._originalClearColor); renderer.setClearAlpha(ca);
-    this.scene.background = bg; this.scene.fog = fog; this.scene.environment = env;
-    for (let i = 0; i < sw.length; i += 2) { const o = sw[i], m = sw[i + 1]; if (m === null) o.visible = true; else o.material = m; }
-    sw.length = 0;
+    renderNormalDepth(renderer, this.scene, this.camera, renderTarget, this._swap, clearColor);
   }
   _overrideVisibility() {}
   _restoreVisibility() {}
   render(renderer, writeBuffer, readBuffer, dt, mask) {
     super.render(renderer, writeBuffer, readBuffer, dt, mask);
     SSAO.tSSAO.value = this.pdRenderTarget.texture;
+  }
+  dispose() {
+    // r180 GTAOPass.dispose omits these two owned materials.
+    super.dispose(); this.gtaoMaterial.dispose(); this.blendMaterial.dispose();
+    if (SSAO.tSSAO.value === this.pdRenderTarget.texture) { SSAO.tSSAO.value = null; SSAO.ssaoOn.value = 0; }
   }
 }

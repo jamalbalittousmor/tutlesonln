@@ -1,5 +1,5 @@
 // Numeric camera response, independent of rendering and the input device.
-export const CAMERA_DEFAULTS = Object.freeze({ speedFov: 8, accelFov: 2, fovResponse: 3, nitroFov: 6,
+export const CAMERA_DEFAULTS = Object.freeze({ speedFov: 8, accelFov: 2, fovResponse: 3, nitroFov: 3,
   bumpScale: 0.0025, bumpLimit: 0.065, spring: 14, focusZoom: 1.75, focusResponse: 12 });
 const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
 export class CameraMotion {

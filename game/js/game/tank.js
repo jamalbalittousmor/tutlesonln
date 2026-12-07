@@ -59,6 +59,16 @@ function chassisBox(b, clearance = .3) {
   return { ...b, vertices: new Float32Array(points.flatMap(p => p.toArray())) };
 }
 
+// Inverse effective mass of a normal impulse at a point, including body rotation.
+function pointInvMass(body, point, normal) {
+  if (!body || !body.isDynamic()) return 0;
+  const com = body.worldCom(), inertia = body.effectiveWorldInvInertia();
+  const x = point.x - com.x, y = point.y - com.y, z = point.z - com.z;
+  const a = y * normal.z - z * normal.y, b = z * normal.x - x * normal.z, c = x * normal.y - y * normal.x;
+  return body.invMass() + a * (inertia.m11 * a + inertia.m12 * b + inertia.m13 * c) +
+    b * (inertia.m21 * a + inertia.m22 * b + inertia.m23 * c) + c * (inertia.m31 * a + inertia.m32 * b + inertia.m33 * c);
+}
+
 export class Tank {
   constructor(battle, opts) {
     this.battle = battle;
@@ -169,7 +179,8 @@ export class Tank {
   updateContactShadow(dt) {
     const m = this.contactShadow;
     if (!m) return;
-    if (this.battle.quality === 'classic' || !this.alive || !this.root.visible) { m.visible = false; return; }
+    if (this.battle.quality === 'classic' || !this.alive || !this.root.visible ||
+        this.battle.app?.R?.g?.gContactShadows === true) { m.visible = false; this.contactT = 0; return; }
     this.contactT -= dt; if (this.contactT > 0) return;
     this.contactT = 0.08;
     _v.copy(this.root.position); _v.y += 1.2;
@@ -192,8 +203,41 @@ export class Tank {
     this.shape = { boxes, half: this.halfSize, mass: this.hs.mass, comY: 0.45 };
     this.radius = Math.hypot(this.halfSize.x, this.halfSize.z);
     this.chassis = CHASSIS[this.loadout.hull] || CHASSIS.base;
+    // Keep the original stiffness/damping (.35 m nominal compression), but derive
+    // each ray's neutral length from the model's visual support plane. Static ray
+    // loads must also balance around the local COM (X=Z=0), not the mean helper
+    // position: imported tracks are not necessarily centred or symmetric.
+    this.suspension = Object.fromEntries(['left', 'right'].map(side => [side,
+      hp.suspension[side].map(s => ({ ...s, origin: s.origin.clone() }))]));
+    const springs = [...this.suspension.left, ...this.suspension.right], count = springs.length;
+    const mx = springs.reduce((v, s) => v + s.origin.x, 0) / count;
+    const mz = springs.reduce((v, s) => v + s.origin.z, 0) / count;
+    let xx = 0, xz = 0, zz = 0;
+    for (const s of springs) {
+      const x = s.origin.x - mx, z = s.origin.z - mz;
+      xx += x * x / count; xz += x * z / count; zz += z * z / count;
+    }
+    const det = xx * zz - xz * xz;
+    const ax = det > 1e-8 ? (-mx * zz + mz * xz) / det : 0;
+    const az = det > 1e-8 ? (-mz * xx + mx * xz) / det : 0;
+    for (const s of springs) {
+      s.staticWeight = 1 + ax * (s.origin.x - mx) + az * (s.origin.z - mz);
+      s.neutralLength = s.origin.y - bb.min.y + .35 * s.staticWeight;
+    }
+    // Full-compression stops act at real low track vertices, not at the raised
+    // collision helpers. The 5 cm strip is the T-060 visual error budget.
+    const vertices = hp.geometry.attributes.position, seen = new Set();
+    const width = Math.max(Math.abs(bb.min.x), Math.abs(bb.max.x));
+    this.stopPoints = [];
+    for (let i = 0; i < vertices.count; i++) {
+      const p = new THREE.Vector3().fromBufferAttribute(vertices, i);
+      if (p.y > bb.min.y + .05 || Math.abs(p.x) < width * .55) continue;
+      const key = p.toArray().join(',');
+      if (!seen.has(key)) { seen.add(key); this.stopPoints.push(p); }
+    }
+    this.stopLift = Math.max(...springs.map(s => s.origin.y - bb.min.y));
     // rank of every suspension ray from the front of its track (the original indexes spL0..4 / spR0..4 front to back)
-    for (const side of [hp.suspension.left, hp.suspension.right]) {
+    for (const side of [this.suspension.left, this.suspension.right]) {
       const order = side.map((s, i) => [s.origin.z, i]).sort((a, b) => a[0] - b[0]);
       order.forEach(([, i], r) => { side[i].rank = r; });
     }
@@ -263,7 +307,7 @@ export class Tank {
     const pos = _v.set(t.x, t.y, t.z); const q = _q.set(r.x, r.y, r.z, r.w);
     const up = _v2.set(0, 1, 0).applyQuaternion(q);
     const hs = this.hs; const mass = hs.mass;
-    const S = this.hullPart.suspension;
+    const S = this.suspension;
     const lv = b.linvel(), av = b.angvel();
     const vel = _pv.set(lv.x, lv.y, lv.z), angv = _pw.set(av.x, av.y, av.z);
     this.velocity.copy(vel);
@@ -299,15 +343,14 @@ export class Tank {
         const s = list[i];
         const o = s.origin.clone().applyQuaternion(q).add(pos);
         const L = s.length;
-        const hit = ph.cast(o, down, L, { exclude: b });
-        this.contacts.push({ o, hit, L });
+        const hit = ph.castSupport(o, down, L, s.origin.y - this.hullPart.bbox.min.y, b);
+        this.contacts.push({ o, hit, L, neutralLength: s.neutralLength });
         if (!hit) { s._c = 0; continue; }
-        // A real side face at a seam is a chassis obstacle, not a suspension support.
-        // A zero normal means the ray started inside a collider (Rapier solid
-        // cast): that is a floor/step contact, not a side face — keep the spring.
-        if (hit.normal.lengthSq() > 1e-8 && (hit.normal.dot(up) <= .2 || hit.normal.y <= 0)) { s._c = 0; continue; }
+        // castSupport returns a measured top normal, including recovered hits.
+        // Unknown/zero normals and side/underside faces are never support.
+        if (hit.normal.lengthSq() < 1e-8 || hit.normal.dot(up) <= .2 || hit.normal.y <= 0) { s._c = 0; continue; }
         if (side === 0) nL++; else nR++;
-        const c = L - hit.dist; s._c = c;
+        const c = s.neutralLength - hit.dist; s._c = c;
         // velocity of the contact point
         const rel = _pr.subVectors(hit.point, pos);
         const pv = _pp.crossVectors(angv, rel).add(vel);
@@ -351,7 +394,10 @@ export class Tank {
           const over = drive > 0 ? vf - vl2 : -vf - vl2 * (hs.speedBack || 1);
           if (over > 0) drive *= Math.max(0, 0.1 - over / (0.04 * vmax + 0.05) * 0.1);
         }
-        let fx = up.x * N, fy = up.y * N, fz = up.z * N;
+        // The measured support normal carries the load. Applying it along hull
+        // up added an unintended tangential brake/drive whenever the hull pitched
+        // relative to its floor, including the geometry-balanced preload case.
+        let fx = nrm.x * N, fy = nrm.y * N, fz = nrm.z * N;
         if (vm > 0.001) {
           const VS = P.small;
           let f = mu3 * N * vl / vm; if (vl > -VS && vl < VS) f *= Math.abs(vl) / VS;
@@ -401,6 +447,7 @@ export class Tank {
         b.applyImpulse(tangent.multiplyScalar(-mass),true);
       }
     }
+    this.limitSuspension(dt, pos, q, up);
     // ---------- turret: constant angular speed, no acceleration (as in the original)
     const ts = this.ts;
     const rot = ts.rot * DEG * (1 - 0.5 * this.freeze) * (this.weapon && this.weapon.scoping ? 0.45 : 1);
@@ -426,6 +473,52 @@ export class Tank {
     // physics state history for interpolation
     this.prevPos.copy(this.curPos); this.prevQuat.copy(this.curQuat);
     this.curPos.set(t.x, t.y, t.z); this.curQuat.set(r.x, r.y, r.z, r.w);
+  }
+
+  // Unilateral full-compression constraint. Normal impulses are applied before
+  // integration, after the ordinary springs/drive. No position or render offset
+  // is changed. Each candidate vertex is queried on the actual support, so a
+  // neighbouring platform cannot extend its plane over a gap or cliff.
+  limitSuspension(dt, pos, quat, up) {
+    this.stopImpulse = 0;
+    if (up.y <= Math.SQRT1_2) return; // no floor constraint when sideways/inverted
+    const body = this.body, ph = this.battle.physics, stops = [];
+    const gravityStep = this.battle.gravity * dt * ph.gravityPositionFraction;
+    for (const local of this.stopPoints) {
+      const point = local.clone().applyQuaternion(quat).add(pos);
+      const velocity = body.velocityAtPoint(point);
+      // A plane is only a cheap activation test; never use extrapolated support
+      // for the constraint itself. Include all spring impulses already applied.
+      const threatened = this.contacts.some(c => {
+        if (!c.hit || c.hit.normal.y <= Math.SQRT1_2 || c.hit.normal.dot(up) <= Math.SQRT1_2) return false;
+        const n = c.hit.normal, p = c.hit.point;
+        const gap = (point.x - p.x) * n.x + (point.y - p.y) * n.y + (point.z - p.z) * n.z;
+        return gap + dt * (velocity.x * n.x + velocity.y * n.y + velocity.z * n.z - gravityStep * n.y) < 0;
+      });
+      if (!threatened) continue;
+      const hit = ph.castSupport(point, up.clone().negate(), .35, this.stopLift, body);
+      if (!hit || hit.normal.y <= Math.SQRT1_2 || hit.normal.dot(up) <= Math.SQRT1_2) continue;
+      const other = hit.collider.parent();
+      const inv = pointInvMass(body, point, hit.normal) + pointInvMass(other, hit.point, hit.normal);
+      if (inv <= 0) continue;
+      const gap = Math.max(0, hit.dist * hit.normal.dot(up));
+      // A dynamic support receives the opposite impulse and shares gravity;
+      // static floors need the measured Rapier gravity-position correction.
+      const target = -gap / dt + (other?.isDynamic() ? 0 : gravityStep * hit.normal.y);
+      stops.push({ point, hit, other, inv, target });
+    }
+    // One deterministic sweep per possible track vertex resolves the three
+    // coupled translation/pitch/roll degrees of freedom; Rapier settings stay put.
+    for (let sweep = 0; sweep < this.stopPoints.length; sweep++) for (const s of stops) {
+      const n = s.hit.normal, v = body.velocityAtPoint(s.point), w = s.other?.velocityAtPoint(s.hit.point);
+      const normalSpeed = (v.x - (w?.x || 0)) * n.x + (v.y - (w?.y || 0)) * n.y + (v.z - (w?.z || 0)) * n.z;
+      const impulse = Math.max(0, (s.target - normalSpeed) / s.inv);
+      if (!impulse) continue;
+      const push = { x: n.x * impulse, y: n.y * impulse, z: n.z * impulse };
+      body.applyImpulseAtPoint(push, s.point, true);
+      if (s.other?.isDynamic()) s.other.applyImpulseAtPoint({ x: -push.x, y: -push.y, z: -push.z }, s.hit.point, true);
+      this.stopImpulse += impulse;
+    }
   }
 
   // after world.step: refresh current state for interpolation

@@ -11,7 +11,8 @@ import { SMAAPass } from 'three/addons/postprocessing/SMAAPass.js';
 import { FXAAPass } from 'three/addons/postprocessing/FXAAPass.js';
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 import { installShaderPatches } from './texquality.js';
-import { AOPrePass, SSAO, installSSAOChunks, hookLitMaterials } from './ssao.js';
+import { AOPrePass, NormalDepthPass, SSAO, installSSAOChunks, hookLitMaterials } from './ssao.js';
+import { ContactOcclusionPass, DiffuseBouncePass, SceneLayerPass } from './screenLighting.js';
 
 export const TONE = {
   off: THREE.NoToneMapping, neutral: THREE.NeutralToneMapping, agx: THREE.AgXToneMapping,
@@ -32,19 +33,6 @@ const FinalShader = {
     void main() {
       vec4 src = texture2D(tDiffuse, vUv);
       vec3 c = src.rgb;
-      // T-059: speed/nitro radial smear. It is a screen-space cue only; the simulation and
-      // the aim angles are untouched. Seven taps keep it cheap on integrated GPUs.
-      if (speed > 0.001) {
-        vec2 sd = vUv - 0.5;
-        vec3 acc = c; float wsum = 1.0;
-        for (int i = 1; i < 8; i++) {
-          float t = float(i) / 7.0;
-          vec2 uv = vUv - sd * t * (0.010 + 0.026 * nitro) * speed;
-          float w = 1.0 - t;
-          acc += texture2D(tDiffuse, uv).rgb * w; wsum += w;
-        }
-        c = acc / wsum;
-      }
       if (sharp > 0.001) {
         // AMD FidelityFX CAS (contrast adaptive sharpening), 5-tap version
         vec3 a = texture2D(tDiffuse, vUv + vec2(0.0, -texel.y)).rgb;
@@ -62,14 +50,10 @@ const FinalShader = {
       c = (c - 0.5) * con + 0.5;
       vec2 q = vUv - 0.5;
       c *= 1.0 - vig * smoothstep(0.18, 0.75, dot(q, q) * 1.9);
-      // Nitro: faint radial streaks and a touch of edge brightness, like the old arcade speed cue.
-      if (nitro > 0.001) {
-        float r = length(q) * 2.0;
-        float ang = atan(q.y, q.x);
-        float streak = smoothstep(0.55, 1.0, sin(ang * 22.0 + frame * 0.7) * 0.5 + 0.5);
-        c += vec3(0.10, 0.14, 0.18) * streak * nitro * smoothstep(0.25, 0.9, r) * speed;
-        c *= 1.0 + 0.08 * nitro * smoothstep(0.2, 0.8, r);
-      }
+      // T-060: a stationary peripheral cue. No UV displacement, blur, rotating
+      // patterns or flashing; the reticle and the central half remain unchanged.
+      float edge = smoothstep(0.55, 1.0, max(abs(q.x), abs(q.y)) * 2.0);
+      c += vec3(0.16, 0.36, 0.54) * edge * (0.018 * speed + 0.05 * nitro);
       // blue-noise-ish dither against banding in the sky gradients
       float n = fract(52.9829189 * fract(dot(gl_FragCoord.xy + frame * 7.0, vec2(0.06711056, 0.00583715))));
       c += (n - 0.5) / 255.0;
@@ -117,7 +101,7 @@ export class Renderer {
     if (sm.type !== type) { sm.type = type; this.shadowTypeChanged = true; }
     this.r.toneMapping = TONE[g.gTone] ?? THREE.NoToneMapping;
     const postKeys = ['gScale', 'gMSAA', 'gPostAA', 'gLit', 'gAO', 'gAOStrength', 'gBloom', 'gBloomStrength',
-      'gSharpen', 'gVignette', 'gSaturation', 'gContrast'];
+      'gContactShadows', 'gGI', 'gSharpen', 'gVignette', 'gSaturation', 'gContrast'];
     if (oldScale !== extraScale || postKeys.some(k => prev[k] !== g[k])) this._rebuild = true;
     return prev;
   }
@@ -127,7 +111,8 @@ export class Renderer {
   }
   get usePost() {
     const g = this.g;
-    return (g.gMSAA | 0) > 0 || (g.gPostAA && g.gPostAA !== 'off') || (g.gLit && (g.gAO !== 'off' || g.gBloom)) ||
+    return (g.gMSAA | 0) > 0 || (g.gPostAA && g.gPostAA !== 'off') ||
+      (g.gLit && (g.gAO === 'gtao' || g.gAO === 'sao' || g.gBloom || g.gContactShadows || g.gGI === 'ssgi')) ||
       g.gSharpen > 0.001 || g.gVignette > 0.001 || Math.abs((g.gSaturation ?? 1) - 1) > 0.001 || Math.abs((g.gContrast ?? 1) - 1) > 0.001 ||
       (this.speedFx || 0) > 0.001 || (this.nitroFx || 0) > 0.001;
   }
@@ -135,10 +120,16 @@ export class Renderer {
   _dispose() {
     if (this.composer) {
       for (const p of this.composer.passes) p.dispose && p.dispose();
-      this.composer.renderTarget1.dispose(); this.composer.renderTarget2.dispose();
+      this.composer.dispose();
       this.composer = null;
     }
-    this.passes = {}; SSAO.ssaoOn.value = 0;
+    this.passes = {}; SSAO.ssaoOn.value = 0; SSAO.tSSAO.value = null;
+    SSAO.contactOn.value = 0; SSAO.tContact.value = null;
+  }
+  releaseScene(scene) {
+    if (scene !== this.scene) return;
+    this._dispose(); this.scene = null; this.camera = null; this.size.set(0, 0);
+    this.speedFx = 0; this.nitroFx = 0; this._rebuild = true;
   }
   _build(scene, camera) {
     this._dispose();
@@ -151,9 +142,11 @@ export class Renderer {
     if (!this.usePost) return;
     const W = Math.max(1, Math.round(w * pr)), H = Math.max(1, Math.round(h * pr));
     const samples = Math.min(this.maxSamples, g.gMSAA | 0);
-    const rt = new THREE.WebGLRenderTarget(W, H, { type: THREE.HalfFloatType, samples });
+    const rt = new THREE.WebGLRenderTarget(w, h, { type: THREE.HalfFloatType, samples });
     const c = new EffectComposer(this.r, rt);
-    c.setPixelRatio(pr); c.setSize(w, h);
+    c.setSize(w, h);
+    SSAO.ssaoTexel.value.set(1 / W, 1 / H);
+    let geometry = null;
     // v7: AO is computed BEFORE the scene (alpha-aware prepass) and applied inside lit materials (gfx/ssao.js).
     // 'gtao' = full quality (0.6 res, 12 samples), 'sao' (legacy name) = fast (0.45 res, 8 samples).
     if (g.gLit && (g.gAO === 'gtao' || g.gAO === 'sao')) {
@@ -164,11 +157,24 @@ export class Renderer {
       const k = g.gAOStrength ?? 0.7;
       ao.updateGtaoMaterial({ radius: 1.4 + 1.4 * k, distanceExponent: 1.3, thickness: 2.0, scale: 1.0 + 0.5 * k, samples: fast ? 8 : 12, distanceFallOff: 1.0 });
       ao.updatePdMaterial({ lumaPhi: 10, depthPhi: 2, normalPhi: 3, radius: fast ? 4 : 5, rings: 2, samples: fast ? 6 : 8 });
-      c.addPass(ao); this.passes.ao = ao;
+      c.addPass(ao); this.passes.ao = ao; geometry = ao;
       SSAO.ssaoTexel.value.set(1 / W, 1 / H); SSAO.ssaoStrength.value = Math.min(1, 0.55 + 0.5 * k); SSAO.ssaoDirect.value = 0;
       SSAO.ssaoOn.value = 1;
     }
-    c.addPass(new RenderPass(scene, camera));
+    if (g.gLit && (g.gContactShadows || g.gGI === 'ssgi')) {
+      if (!geometry) { geometry = new NormalDepthPass(scene, camera); c.addPass(geometry); }
+      this.passes.geometry = geometry;
+      if (g.gContactShadows) {
+        const contact = new ContactOcclusionPass(geometry, camera, g.gContactStrength ?? 0.65);
+        c.addPass(contact); this.passes.contact = contact;
+      }
+    }
+    c.addPass(g.gLit && g.gGI === 'ssgi' ? new SceneLayerPass(scene, camera) : new RenderPass(scene, camera));
+    if (g.gLit && g.gGI === 'ssgi') {
+      const gi = new DiffuseBouncePass(geometry, camera, g.gGIStrength ?? 0.35);
+      c.addPass(gi); this.passes.gi = gi;
+      c.addPass(new SceneLayerPass(scene, camera, true));
+    }
     if (g.gLit && g.gBloom) {
       const b = new UnrealBloomPass(new THREE.Vector2(w, h), g.gBloomStrength ?? 0.3, 0.45, 0.92);
       c.addPass(b); this.passes.bloom = b;
@@ -178,12 +184,14 @@ export class Renderer {
     else if (g.gPostAA === 'fxaa') { const f = new FXAAPass(); c.addPass(f); this.passes.aa = f; }
     const needFinal = g.gSharpen > 0.001 || g.gVignette > 0.001 || Math.abs((g.gSaturation ?? 1) - 1) > 0.001 || Math.abs((g.gContrast ?? 1) - 1) > 0.001 ||
       (this.speedFx || 0) > 0.001 || (this.nitroFx || 0) > 0.001;
-    if (needFinal) {
+    // Keep the final pass available when movement begins after a still frame.
+    // Disabled passes cost no draw calls and do not require a composer rebuild.
+    {
       const f = new ShaderPass(FinalShader);
       const u = f.material.uniforms;
       u.texel.value.set(1 / W, 1 / H); u.sharp.value = g.gSharpen || 0; u.sat.value = g.gSaturation ?? 1; u.con.value = g.gContrast ?? 1; u.vig.value = g.gVignette || 0;
       u.speed.value = this.speedFx || 0; u.nitro.value = this.nitroFx || 0;
-      c.addPass(f); this.passes.final = f;
+      f.enabled = needFinal; c.addPass(f); this.passes.final = f;
     }
     this.composer = c;
   }
@@ -193,7 +201,7 @@ export class Renderer {
     if (!w || !h) return;
     const exp = (scene.userData.exposure || 1) * (this.g.gExposure || 1);
     if (this.r.toneMappingExposure !== exp) this.r.toneMappingExposure = exp;
-    if (this._rebuild || !this.size.x || scene !== this.scene || camera !== this.camera || w !== this.size.x || h !== this.size.y) {
+    if (this._rebuild || !this.size.x || scene !== this.scene || camera !== this.camera || w !== this.size.x || h !== this.size.y || !!this.composer !== !!this.usePost) {
       camera.aspect = w / Math.max(1, h); camera.updateProjectionMatrix();
       this._build(scene, camera);
     }
@@ -202,13 +210,16 @@ export class Renderer {
     if (this.composer) {
       if (this.passes.final) {
         const u = this.passes.final.material.uniforms;
+        const g = this.g;
+        this.passes.final.enabled = g.gSharpen > 0.001 || g.gVignette > 0.001 ||
+          Math.abs((g.gSaturation ?? 1) - 1) > 0.001 || Math.abs((g.gContrast ?? 1) - 1) > 0.001 ||
+          (this.speedFx || 0) > 0.001 || (this.nitroFx || 0) > 0.001;
         u.frame.value = this.frameNo % 64;
         u.speed.value = this.speedFx || 0; u.nitro.value = this.nitroFx || 0;
       }
+      if (this.passes.contact) this.passes.contact.strength = Math.max(0, Math.min(1, this.g.gContactStrength ?? 0.65));
+      if (this.passes.gi) this.passes.gi.strength = Math.max(0, Math.min(1, this.g.gGIStrength ?? 0.35));
       this.composer.render();
-    } else if ((this.speedFx || 0) > 0.001 || (this.nitroFx || 0) > 0.001) {
-      // the screen-space cue needs the final pass; rebuild once when it starts
-      this._rebuild = true;
     } else this.r.render(scene, camera);
   }
   // force all materials of a scene to recompile (shadow type / mip bias changed)

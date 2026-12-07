@@ -246,9 +246,44 @@ export async function buildMap(meta, { quality = 'high', onProgress = () => {} }
   return { group, colliders, spawns, bonusRegions, flags, bounds, meta, rebuildMaterials };
 }
 
+// Merge only rectangles on the same plane, with the same orientation and a
+// complete shared span. A bounding rectangle across a gap or an L-shaped union
+// is deliberately forbidden. This keeps the exact floor area while reducing
+// the number of broad-phase objects introduced by the thick floor colliders.
+function mergeFloorBoxes(floors) {
+  const groups = new Map(), epsilon = 1e-6;
+  for (const b of floors) {
+    const inverse = b.quat.clone().invert(), center = b.center.clone().applyQuaternion(inverse);
+    const key = [...b.quat.toArray(), center.y].map(v => v.toFixed(6)).join(',');
+    if (!groups.has(key)) groups.set(key, { quat: b.quat, y: center.y, halfY: b.half.y, rects: [] });
+    groups.get(key).rects.push({ x0: center.x - b.half.x, x1: center.x + b.half.x,
+      z0: center.z - b.half.z, z1: center.z + b.half.z });
+  }
+  const result = [];
+  const same = (a, b) => Math.abs(a - b) < epsilon;
+  for (const { quat, y, halfY, rects } of groups.values()) {
+    let changed;
+    do {
+      changed = false;
+      for (let i = 0; i < rects.length; i++) for (let j = i + 1; j < rects.length; j++) {
+        const a = rects[i], b = rects[j];
+        const xMerge = same(a.z0, b.z0) && same(a.z1, b.z1) && a.x1 >= b.x0 - epsilon && b.x1 >= a.x0 - epsilon;
+        const zMerge = same(a.x0, b.x0) && same(a.x1, b.x1) && a.z1 >= b.z0 - epsilon && b.z1 >= a.z0 - epsilon;
+        if (!xMerge && !zMerge) continue;
+        Object.assign(a, { x0: Math.min(a.x0, b.x0), x1: Math.max(a.x1, b.x1),
+          z0: Math.min(a.z0, b.z0), z1: Math.max(a.z1, b.z1) });
+        rects.splice(j--, 1); changed = true;
+      }
+    } while (changed);
+    for (const r of rects) result.push({ center: new THREE.Vector3((r.x0 + r.x1) / 2, y, (r.z0 + r.z1) / 2).applyQuaternion(quat),
+      half: new THREE.Vector3((r.x1 - r.x0) / 2, halfY, (r.z1 - r.z0) / 2), quat });
+  }
+  return result;
+}
+
 // Geometry-only path also used by the chassis bench, without textures or WebGL.
 export function buildMapCollision(data) {
-  const triList = [], M = new THREE.Matrix4();
+  const triList = [], floors = [], M = new THREE.Matrix4();
   const corner = new THREE.Vector3();
   const boxes = data.boxes.map(b => ({
     center: toVec(b[3], b[4], b[5]), half: new THREE.Vector3(Math.abs(b[0]) / 200, Math.abs(b[2]) / 200, Math.abs(b[1]) / 200), quat: toQuat(b[6], b[7], b[8]),
@@ -258,10 +293,11 @@ export function buildMapCollision(data) {
   for (const pl of data.planes) {
     const [w, l, x, y, z, rx, ry, rz] = pl;
     const q = toQuat(rx, ry, rz);
-    const normal = new THREE.Vector3(0, 0, 1).applyQuaternion(q);
+    // toQuat already converts the TO frame to Y-up game coordinates.
+    const normal = new THREE.Vector3(0, 1, 0).applyQuaternion(q);
     if (normal.y > 0.95 && Math.abs(w * l) > 10000) {
       const center = toVec(x, y, z).addScaledVector(normal, -0.08);
-      boxes.push({ center, half: new THREE.Vector3(Math.abs(w) * 0.005, Math.abs(l) * 0.005, 0.08), quat: q });
+      floors.push({ center, half: new THREE.Vector3(Math.abs(w) * 0.005, 0.08, Math.abs(l) * 0.005), quat: q });
       continue;
     }
     toMatrix(x, y, z, rx, ry, rz, M);
@@ -272,5 +308,7 @@ export function buildMapCollision(data) {
     toMatrix(t[9], t[10], t[11], t[12], t[13], t[14], M);
     for (let k = 0; k < 3; k++) triList.push(...corner.set(t[k * 3], t[k * 3 + 1], t[k * 3 + 2]).applyMatrix4(M).toArray());
   }
-  return { tris: new Float32Array(triList), boxes };
+  boxes.push(...mergeFloorBoxes(floors));
+  return { tris: new Float32Array(triList), boxes,
+    counts: { sourceBoxes: data.boxes.length, floorPieces: floors.length, mergedFloors: boxes.length - data.boxes.length } };
 }

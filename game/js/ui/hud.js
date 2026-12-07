@@ -13,13 +13,14 @@ import { audio } from '../core/audio.js';
 import * as S from '../data/stats.js';
 import { MODE_RU } from '../game/battle.js';
 import { ZOOMS } from '../game/camera.js';
+import { projectGunDirection } from '../game/aiming.js';
 
 const SUP = ['medkit', 'da', 'dd', 'nitro', 'mine'];
 const SUP_RU = { medkit: 'Аптечка', da: 'Двойная защита', dd: 'Двойной урон', nitro: 'Ускорение', mine: 'Мина' };
 const EFFECT_RU = { da: 'Защита ×2', dd: 'Урон ×2', nitro: 'Ускорение' };
 export const WEAPON_RU = { smoky: 'Смоки', smoky_xt: 'Смоки XT', firebird: 'Огнемёт', twins: 'Твинс', railgun: 'Рельса', isida: 'Изида', thunder: 'Гром',
   freeze: 'Фриз', ricochet: 'Рикошет', shaft: 'Шафт', mine: 'мина', fall: 'падение', self: 'самоуничтожение', pumpkin: 'Тыква', snowman: 'Снеговик' };
-const _v = new THREE.Vector3(), _f = new THREE.Vector3();
+const _v = new THREE.Vector3(), _f = new THREE.Vector3(), _aim = new THREE.Vector2();
 
 export class Hud {
   constructor(app, root) {
@@ -32,12 +33,12 @@ export class Hud {
       E('chg', el('i')), E('lbl'));
     this.platesEl = E('plates');
     this.numsEl = E('nums');
-    // aim: crosshair (screen centre), gun marker (where the shell would go) with the reload ring, hit marker, damage arcs
-    // WoT mode: a small dot where the camera aims + the gun marker (where the barrel really points: exactly where the shot
-    // goes); keyboard (2011) mode: only a discreet barrel marker. Neither ever jumps to a target.
+    // Camera aim dot + barrel circle with reload/status. Stable projects the real
+    // barrel direction; geometry projects the unsmoothed collision point. The
+    // stable circle is an angular indicator, not a predicted impact position.
     this.crossEl = el('div', { class: 'cross hidden', html: '<svg viewBox="-12 -12 24 24" width="24" height="24"><circle r="4.5" class="o" fill="none"/><circle r="1.6" class="d"/></svg>' });
-    this.markEl = el('div', { class: 'gunmark hidden', html: '<svg viewBox="-40 -40 80 80" width="80" height="80"><circle class="rl" r="21" fill="none" stroke-width="3" pathLength="100" stroke-dasharray="100 100" transform="rotate(-90)"/><circle class="ring" r="16" fill="none" stroke-width="1.6"/><g class="ticks" stroke-width="1.8" stroke-linecap="round"><path d="M0 -24V-29M0 24V29M-24 0H-29M24 0H29"/></g><circle class="dot" r="1.4"/></svg><b class="dist"></b>' });
-    this.markRing = this.markEl.querySelector('.ring'); this.markRl = this.markEl.querySelector('.rl'); this.markDist = this.markEl.querySelector('.dist');
+    this.markEl = el('div', { class: 'gunmark hidden', html: '<svg viewBox="-40 -40 80 80" width="80" height="80"><circle class="rl" r="21" fill="none" stroke-width="3" pathLength="100" stroke-dasharray="100 100" transform="rotate(-90)"/><circle class="ring" r="16" fill="none" stroke-width="1.6"/><g class="ticks" stroke-width="1.8" stroke-linecap="round"><path d="M0 -24V-29M0 24V29M-24 0H-29M24 0H29"/></g><circle class="dot" r="1.4"/></svg>' });
+    this.markRing = this.markEl.querySelector('.ring'); this.markRl = this.markEl.querySelector('.rl');
     // WoT sniper view: light scope overlay with the zoom factor
     this.snipeEl = E('snipe hidden', el('div', { class: 'vign' }), el('div', { class: 'grid', html: '<svg viewBox="-300 -40 600 80" width="600" height="80"><g stroke="rgba(255,255,255,.55)" stroke-width="1" fill="none"><path d="M-300 0H-40M40 0H300"/><path d="M-200 -5V5M-120 -4V4M-80 -3V3M80 -3V3M120 -4V4M200 -5V5"/></g></svg>' }), el('b', { class: 'z' }));
     this.snipeZ = this.snipeEl.querySelector('.z');
@@ -402,8 +403,15 @@ export class Hud {
     const r = this._rect;
     return { x: r.ox + (_v.x * 0.5 + 0.5) * r.w, y: r.oy + (-_v.y * 0.5 + 0.5) * r.h };
   }
+  directionToScreen(direction) {
+    const ndc = projectGunDirection(direction, this.b.cam, _aim);
+    if (!ndc || Math.abs(ndc.x) > 1 || Math.abs(ndc.y) > 1) return null;
+    const r = this._rect;
+    return { x: r.ox + (ndc.x * 0.5 + 0.5) * r.w, y: r.oy + (-ndc.y * 0.5 + 0.5) * r.h };
+  }
   updateAim(dt, scoping) {
     const b = this.b, p = b.player, tc = b.tcam;
+    b.cam.updateWorldMatrix(true, false); // manual ticks can draw HUD before renderer updates the camera
     const rect = this.app.R.canvas.getBoundingClientRect(), root = this.root.getBoundingClientRect();
     this._rect = { ox: rect.left - root.left, oy: rect.top - root.top, w: rect.width, h: rect.height };
     const active = p.alive && b.state === 'play' && tc.mode !== 'free' && tc.mode !== 'fixed' && tc.mode !== 'swoop' && !scoping;
@@ -418,21 +426,27 @@ export class Hud {
     this.snipeEl.classList.toggle('hidden', !sn);
     if (sn) { const z = '×' + ZOOMS[tc.zoomI]; if (this.snipeZ.textContent !== z) this.snipeZ.textContent = z; }
     // gun marker
-    const gm = b.gunMarker;
+    const gm = b.gunMarker, stable = settings.get('pGunMarker') !== 'geometry';
     let sp = null;
-    const showMark = active && gm && gm.point && (mouse || settings.get('pBarrelMark') !== false);
-    if (showMark) sp = this.toScreen(gm.point, 0);
+    if (active && p.weapon) {
+      // Never infer direction from a blocked hit: safeOrigin may return a point
+      // behind the muzzle. barrelDir also includes the real manual gun pitch.
+      if (stable) sp = this.directionToScreen(p.weapon.barrelDir(p.turretDir(_f)));
+      else if (gm?.point) sp = this.toScreen(gm.point, 0);
+    }
     this.markEl.classList.toggle('hidden', !sp);
     if (sp) {
       this.markEl.style.transform = `translate(${sp.x.toFixed(1)}px,${sp.y.toFixed(1)}px)`;
-      const ally = gm.tank && !b.canDamage(p, gm.tank);
-      const cls = (mouse ? 'wot' : 'kb') + (gm.tank ? (ally ? ' ally' : ' lock') : gm.blocked ? ' block' : '');
-      if (cls !== this._mk) { this._mk = cls; this.markEl.className = 'gunmark ' + cls; }
+      const tank = !gm?.blocked && gm?.tank, ally = tank && !b.canDamage(p, tank);
+      const cls = (mouse ? 'wot' : 'kb') + (stable ? ' stable' : ' geometry') + (gm?.blocked ? ' block' : tank ? (ally ? ' ally' : ' lock') : '');
+      if (cls !== this._mk) {
+        this._mk = cls; this.markEl.className = 'gunmark ' + cls;
+        this.markEl.title = gm?.blocked ? 'Ствол перекрыт препятствием' : tank ? (ally ? 'Союзник на линии ствола' : 'Цель на линии ствола') : stable ? 'Направление ствола' : 'Пересечение луча ствола';
+      }
       const en = p.weapon ? clamp(p.weapon.energy(), 0, 1) : 1;
       const q = Math.round(en * 100);
-      if (q !== this._rlq) { this._rlq = q; this.markRl.setAttribute('stroke-dasharray', q + ' 100'); this.markEl.classList.toggle('ready', q >= 100); }
-      const dt2 = mouse && gm.tank && gm.dist != null && settings.get('pRangeFinder') !== false ? Math.round(gm.dist) + ' м' : '';
-      if (dt2 !== this._mdist) { this._mdist = dt2; this.markDist.textContent = dt2; }
+      if (q !== this._rlq) { this._rlq = q; this.markRl.setAttribute('stroke-dasharray', q + ' 100'); }
+      this.markEl.classList.toggle('ready', q >= 100);
     }
     // hit marker sits on the crosshair (mouse) or on the gun marker (keyboard)
     if (this.hitT > 0) {

@@ -306,6 +306,7 @@ export class Hangar {
 }
 
 function clearScene(h) {
+  h.R?.releaseScene?.(h.scene);
   if (h.model) { h.turn.remove(h.model.group); disposeModel(h.model); h.model = null; }
   if (h.skyBox) { h.skyBox.dispose(); h.skyBox = null; }
   h.scene.environment = null;

@@ -20,6 +20,7 @@ export class Physics {
     this.staticBody = this.world.createRigidBody(RAPIER.RigidBodyDesc.fixed());
     this.debug = { tris: null, boxes: [] };
     this.ray = new RAPIER.Ray({ x: 0, y: 0, z: 0 }, { x: 0, y: -1, z: 0 });
+    this.supportOrigin = new THREE.Vector3();
   }
   setGravity(g) { this.world.gravity = { x: 0, y: -g, z: 0 }; }
   // Semi-implicit solver substeps: sum(i/n)/n = (n+1)/(2n).
@@ -63,6 +64,18 @@ export class Physics {
     const result = hit ? { dist: t, point: new THREE.Vector3(origin.x + dir.x * t, origin.y + dir.y * t, origin.z + dir.z * t), normal: new THREE.Vector3(hit.normal.x, hit.normal.y, hit.normal.z), collider: hit.collider, owner: this.owners.get(hit.collider.handle) } : null;
     if (!opts.shot || opts.staticOnly) return result;
     return this.turretHits(origin, dir, result ? Math.min(max, result.dist) : max, opts)[0] || result;
+  }
+  // Suspension only: start at most one model-derived origin-to-track distance
+  // higher, retaining the original ray endpoint. This finds a real top normal
+  // when the ordinary origin is inside a box or slightly below a triangle.
+  // Shot/visibility casts keep their original inside-solid and owner semantics.
+  castSupport(origin, down, max, lift, exclude) {
+    const start = this.supportOrigin.copy(origin).addScaledVector(down, -lift);
+    const hit = this.cast(start, down, max + lift, { exclude });
+    if (!hit || hit.normal.y <= 0 || hit.normal.dot(down) >= -.2) return null;
+    hit.dist -= lift;
+    hit.recovered = hit.dist < 0;
+    return hit;
   }
   turretHits(origin, dir, max, opts) {
     if (opts.staticOnly || (opts.mask && !(opts.mask & G_TANK))) return [];

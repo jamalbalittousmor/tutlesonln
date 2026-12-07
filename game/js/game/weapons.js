@@ -102,14 +102,14 @@ class Weapon {
       const d = this.barrelDir(fwd);
       const h = b.physics.cast(muzzle, d, R, { exclude: t.body, shot: true });
       const tk = h && h.owner && h.owner.tank;
-      return { point: h ? h.point.clone() : muzzle.clone().addScaledVector(d, R), tank: tk && tk !== t && tk.alive ? tk : null, short: true, dist: h ? h.dist : R };
+      return { point: h ? h.point.clone() : muzzle.clone().addScaledVector(d, R), tank: tk && tk !== t && tk.alive ? tk : null, short: true };
     }
     const { origin, blocked } = safeOrigin(t, muzzle, b.physics);
-    if (blocked) return { point: blocked.point.clone(), tank: null, blocked: true, dist: 0 };
+    if (blocked) return { point: blocked.point.clone(), tank: null, blocked: true };
     const dir = this.barrelDir(fwd);
     const h = b.physics.cast(origin, dir, s.maxDist, { exclude: t.body, shot: true });
     const tk = h && h.owner && h.owner.tank;
-    return { point: h ? h.point.clone() : origin.clone().addScaledVector(dir, Math.min(s.maxDist, 300)), tank: tk && tk !== t && tk.alive ? tk : null, dist: h ? h.dist : null };
+    return { point: h ? h.point.clone() : origin.clone().addScaledVector(dir, Math.min(s.maxDist, 300)), tank: tk && tk !== t && tk.alive ? tk : null };
   }
   // «Отладка → без перезарядки» (player only): reload capped at 0.12 s, magazine / fuel kept full
   noReload() {

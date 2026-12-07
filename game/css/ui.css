@@ -329,7 +329,8 @@ kbd { display: inline-flex; align-items: center; justify-content: center; min-wi
 .gunmark.ally .ring, .gunmark.ally .ticks { stroke: #63e07a; }
 .gunmark.block .ring { stroke: #a7adad; stroke-dasharray: 4 4; }
 .gunmark.block .ticks { stroke: #a7adad; }
-.gunmark .dist { position: absolute; left: 50%; top: 66px; transform: translateX(-50%); font: 600 11px/1 var(--font, sans-serif); color: #fff; text-shadow: 0 0 3px #000, 0 0 2px #000; white-space: nowrap; letter-spacing: .02em; }
+.gunmark.block .dot { fill: #a7adad; }
+.gunmark.kb.block .ring { stroke: #a7adad; stroke-dasharray: 4 4; }
 .gunmark.kb { transform-origin: 0 0; }
 .gunmark.kb .ticks, .gunmark.kb .dot { display: none; }
 .gunmark.kb .ring { r: 7px; stroke: rgba(255,255,255,.7); stroke-width: 1.4; }

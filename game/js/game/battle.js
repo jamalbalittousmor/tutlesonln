@@ -17,9 +17,10 @@ import { Flags, OTHER } from './ctf.js';
 import { NavGrid } from './nav.js';
 import { Bot, BOT_NAMES } from './ai.js';
 import { TankCamera, ZOOMS, viewDir } from './camera.js';
-import { steeringPoint, barrelAngles } from './aiming.js';
+import { steeringPoint, stableSteeringPoint, barrelAngles } from './aiming.js';
 import { loadTuning } from '../core/content.js';
 import { CAMERA_DEFAULTS } from './cameraMotion.js';
+import { ScreenMotion } from './screenMotion.js';
 import { clearAOMaterials } from '../gfx/ssao.js';
 import * as S from '../data/stats.js';
 import { audio } from '../core/audio.js';
@@ -304,7 +305,6 @@ export class Battle extends Emitter {
       scene.environment = this.skyBox.wantEnv && this.skyBox.envRT ? this.skyBox.envRT.texture : null;
     }
     this.applyLighting(g);
-    tuneScene(scene);
     if (this.fx) { this.fx.setLit(lit); this.fx.configure(g); }
     // T-059: materials are rebuilt from the cached geometry/textures, not from a battle restart.
     const mapChanged = changed('gLit') || changed('gTexUp');
@@ -323,7 +323,10 @@ export class Battle extends Emitter {
     this.setupFog(g);
     this.setupShadows(g);
     tuneScene(scene);
-    if (fogBefore !== !!scene.fog || keys.length) this.app.R.invalidate(scene);
+    // Uniform-only edits (exposure/GI strength/colour) must not invalidate every
+    // material on the map. Texture defines are handled by tuneMaterial, and the
+    // renderer detects fog/environment/light and shadow-program variants.
+    if (fogBefore !== !!scene.fog || changed('gLit')) this.app.R.invalidate(scene);
   }
   // Keep sun/hemi/exposure consistent when gLit or gEnv changes in place.
   applyLighting(g = this.app.R.g) {
@@ -764,7 +767,7 @@ export class Battle extends Emitter {
     if (this.spaceSpin && this.skyBox) { this.skySpin = (this.skySpin || 0) + dt * 0.01; this.skyBox.spin(this.skySpin); }
     this.updateCamera(dt);
     this.updateAim();
-    this.updateScreenFx();
+    this.updateScreenFx(dt);
     this.outlines.update(dt);
     if (this.skyBox) this.skyBox.follow(this.cam);
     this.updateAudio(dt);
@@ -782,20 +785,25 @@ export class Battle extends Emitter {
     if (this.skyBox) this.skyBox.follow(this.cam);
     this.updateCamera(dt);
     this.updateAim();
-    this.updateScreenFx();
+    this.updateScreenFx(dt);
     this.outlines.update(dt);
   }
   // Screen-space speed/nitro cue; pure presentation, no effect on physics or aim.
-  updateScreenFx() {
+  updateScreenFx(dt = STEP) {
     const R = this.app?.R; if (!R) return;
-    const p = this.player; let ratio = 0, nitro = 0;
+    const p = this.player; let speed = 0, nitro = 0;
     if (p && p.alive && p.body) {
       const v = p.body.linvel();
-      ratio = clamp(Math.hypot(v.x, v.z) / Math.max(4, p.hs.speed), 0, 1);
-      if (p.effects.nitro > 0) nitro = settings.get('cNitroFx') ?? 0.7;
+      speed = Math.hypot(v.x, v.z);
+      if (p.effects.nitro > 0) nitro = settings.get('cNitroFx') ?? 0.35;
     }
-    R.speedFx = ratio * ratio * (settings.get('cSpeedFx') ?? 0.55);
-    R.nitroFx = nitro;
+    this.screenMotion ||= new ScreenMotion();
+    const aim = p?.weapon?.scoping || this.tcam?.sniper ? 1 : this.tcam?.focusBlend || 0;
+    this.screenMotion.step(dt, { speed, maxSpeed: p?.hs?.speed || 10,
+      speedStrength: settings.get('cSpeedFx') ?? 0.2, nitroStrength: nitro,
+      active: !!p?.alive && this.tcam?.mode === 'follow', aim });
+    R.speedFx = this.screenMotion.speed; R.nitroFx = this.screenMotion.nitro;
+    if (settings.get('cNitroFx') === 0) { this.screenMotion.nitro = 0; R.nitroFx = 0; }
   }
 
   step(h) {
@@ -896,6 +904,7 @@ export class Battle extends Emitter {
     if (!input.enabled || (this.netSession && !this.netSession.localJoined) || !t.alive || this.state !== 'play' || this.chatOpen || tc.mode === 'free') {
       inp.throttle = 0; inp.steer = 0; inp.turret = 0; inp.fire = false; inp.aimPitch = null; inp.turretTo = null; inp.gunPitch = null;
       inp.center = false; this.steerS = 0; tc.focusAim = false; this.turretLocked = false;
+      this.aimDepthState = null;
       if (input.enabled && tc.mode === 'free') this.freeCamInput(dt);
       else if (input.enabled && !t.alive && tc.mouseStyle) this.orbitInput(dt);
       return;
@@ -924,7 +933,7 @@ export class Battle extends Emitter {
       inp.aimPitch = null;
       if (mouseStyle) {
         this.orbitInput(dt);
-        this.updateAimTarget();
+        this.updateAimTarget(dt, true);
         if (tur !== 0) inp.center = false;
         if (tur === 0 && !inp.center && this.aimPoint) {
           const angles = barrelAngles(this.aimSteering, t.worldMuzzle(0), t.curQuat);
@@ -953,9 +962,9 @@ export class Battle extends Emitter {
     if (mouse.wheel) tc.zoomStep(-mouse.wheel);
     if (input.hit('zoom') && this.player.alive) tc.toggleSniper();
   }
-  updateAimTarget() {
+  updateAimTarget(dt = 0, advanceDepth = false) {
     const t = this.player, tc = this.tcam;
-    if (!t?.alive || !t.body) return;
+    if (!t?.alive || !t.body) { this.aimDepthState = null; return; }
     const scope = !!t.weapon.scoping;
     const V = scope ? t.weapon.scopeDir(new THREE.Vector3()) : tc.mouseStyle ? viewDir(tc.oYaw, tc.oPitch, new THREE.Vector3()) : tc.view;
     const from = scope ? t.weapon.eyePos(new THREE.Vector3()) : tc.mouseStyle ? this.cam.position : tc.focus;
@@ -965,7 +974,21 @@ export class Battle extends Emitter {
     this.aimTarget = h && h.owner && h.owner.tank && h.owner.tank !== t ? h.owner.tank : null;
     const pivot = t.turretPivot.getWorldPosition(new THREE.Vector3()), muzzle = t.worldMuzzle(0);
     this.aimSteering ||= new THREE.Vector3();
-    steeringPoint(from, V, h?.point, pivot, pivot.distanceTo(muzzle), this.aimSteering);
+    const stateKey = `${t.id}:${tc.mouseStyle}:${tc.sniper}:${tc.mode}:${scope}:${settings.get('pGunMarker')}`;
+    if (stateKey !== this.aimDepthKey || this.aimDepthPosition?.distanceToSquared(t.curPos) > 36) this.aimDepthState = null;
+    this.aimDepthKey = stateKey;
+    this.aimDepthPosition ||= new THREE.Vector3(); this.aimDepthPosition.copy(t.curPos);
+    const stable = settings.get('pGunMarker') !== 'geometry' && tc.mouseStyle && !scope &&
+      !this.turretLocked && !t.input.center && !t.input.turret;
+    if (stable) {
+      const result = stableSteeringPoint(from, V, h?.point, pivot, pivot.distanceTo(muzzle),
+        this.aimDepthState, advanceDepth ? dt : 0);
+      this.aimSteering.copy(result.point);
+      if (advanceDepth) this.aimDepthState = result.state;
+    } else {
+      steeringPoint(from, V, h?.point, pivot, pivot.distanceTo(muzzle), this.aimSteering);
+      this.aimDepthState = null;
+    }
     this.aimPrefer = barrelAngles(this.aimSteering, muzzle, t.curQuat).pitch;
   }
   // Gun marker uses the exact same obstruction and shot geometry as the weapon.
@@ -973,8 +996,9 @@ export class Battle extends Emitter {
     const t = this.player;
     if (!t?.alive || !t.body) { this.gunMarker = null; return; }
     this.updateAimTarget();
-    // gun marker: where the shot would go right now (with the auto-aim), refreshed every 2nd frame
-    if ((this.frameNo & 1) === 0 || !this.gunMarker) this.gunMarker = t.weapon.predict ? t.weapon.predict() : null;
+    // The collision sample is current; HUD projects either this exact point or
+    // the actual barrel direction, without modifying the shot or its auto-aim.
+    this.gunMarker = t.weapon.predict ? t.weapon.predict() : null;
   }
   freeCamInput(dt) {
     const f = this.tcam.free, sp = (input.down.has('ShiftLeft') ? 60 : 18) * dt;
@@ -1098,13 +1122,18 @@ export class Battle extends Emitter {
     if (this.disposed) return;
     this.netSync?.dispose();
     this.disposed = true;
+    this.app?.R?.releaseScene?.(this.scene);
     for (const e of this.engines.values()) e.stop(); this.engines.clear();
     if (this.turretSnd) { this.turretSnd.stop(); this.turretSnd = null; }
     for (const t of this.tanks) t.weapon && t.weapon.dispose();
     this.outlines && this.outlines.dispose();
     if (this.fx) this.fx.dispose();
     if (this.physics) this.physics.dispose();
-    if (this.scene) this.scene.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.material) { for (const m of [].concat(o.material)) { m.dispose(); } } });
+    if (this.scene) this.scene.traverse(o => {
+      if (o.geometry) o.geometry.dispose();
+      if (o.material) for (const m of [].concat(o.material)) m.dispose();
+      if (o.isLight && o.shadow) o.shadow.dispose();
+    });
     if (this.skyBox) { this.skyBox.dispose(); this.skyBox = null; }
     if (this._warmKeep) { for (const m of this._warmKeep) m.dispose(); this._warmKeep = null; this._warmPlane && this._warmPlane.dispose(); this._warmLine && this._warmLine.dispose(); }
     clearAOMaterials(); releaseMapTextures(); clearSkins();

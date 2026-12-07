@@ -4,12 +4,14 @@ import './storageVersion.js';
 const KEY = 'tanki2011.settings.v3';
 export const COLOR_KEYS = ['gTone', 'gExposure', 'gSaturation', 'gContrast', 'gVignette'];
 export const QUALITY_KEYS = ['gScale', 'gMSAA', 'gPostAA', 'gAniso', 'gMipBias', 'gTexUp', 'gShadows', 'gShadowDist',
-  'gShadowSoft', 'gShadowFar', 'gAO', 'gAOStrength', 'gBloom', 'gBloomStrength', 'gSharpen', 'gEnv', 'gFog',
+  'gShadowSoft', 'gShadowFar', 'gAO', 'gAOStrength', 'gContactShadows', 'gContactStrength', 'gGI', 'gGIStrength',
+  'gBloom', 'gBloomStrength', 'gSharpen', 'gEnv', 'gFog',
   'gDynLights', 'gTankStyle', 'gFx', 'gDecals', 'gSky', 'gLit', 'gDetail', 'gPBR'];
 export const GFX_KEYS = [...QUALITY_KEYS, ...COLOR_KEYS];
 const BASE_QUALITY = { gLit: true, gScale: 1, gMSAA: 2, gPostAA: 'off', gAniso: 8, gMipBias: 0,
   gTexUp: 0, gShadows: 1024, gShadowDist: 60, gShadowSoft: 'soft', gShadowFar: true,
   gAO: 'off', gAOStrength: 0.5, gBloom: false, gBloomStrength: 0.2, gSharpen: 0.15,
+  gContactShadows: false, gContactStrength: 0.65, gGI: 'off', gGIStrength: 0.35,
   gEnv: false, gFog: 'light', gDynLights: true, gTankStyle: 'modern', gPBR: 'limited',
   gFx: 'medium', gDecals: true, gSky: true, gDetail: 0.2 };
 export const GFX_PRESETS = {
@@ -17,19 +19,19 @@ export const GFX_PRESETS = {
     v: { ...BASE_QUALITY, gLit: false, gShadows: 0, gDynLights: false, gFog: 'off', gTankStyle: 'classic', gPBR: 'classic', gDetail: 0, gSharpen: 0 } },
   medium: { label: 'Средние', desc: 'Тени 1K, сглаживание 2×, свет от оружия', v: { ...BASE_QUALITY } },
   high: { label: 'Высокие', desc: 'Тени 2K, сглаживание 4×, затенение и текстуры 2×',
-    v: { ...BASE_QUALITY, gShadows: 2048, gMSAA: 4, gAniso: 16, gTexUp: 2, gAO: 'gtao', gEnv: true, gPBR: 'full', gFx: 'high', gDetail: 0.35 } },
+    v: { ...BASE_QUALITY, gShadows: 2048, gMSAA: 4, gAniso: 16, gTexUp: 2, gAO: 'gtao', gContactShadows: true, gEnv: true, gPBR: 'full', gFx: 'high', gDetail: 0.35 } },
   ultra: { label: 'Ультра', desc: 'Суперсэмплинг 125%, сглаживание 8×, мягкие тени 2K',
     v: { ...BASE_QUALITY, gScale: 1.25, gMSAA: 8, gShadows: 2048, gAniso: 16,
-      gTexUp: 2, gAO: 'gtao', gEnv: true, gPBR: 'full', gFx: 'high', gDetail: 0.4 } },
+      gTexUp: 2, gAO: 'gtao', gContactShadows: true, gEnv: true, gPBR: 'full', gFx: 'high', gDetail: 0.4 } },
 };
 export const DEFAULTS = {
   ...GFX_PRESETS.high.v, gPreset: 'high', gFpsLimit: 0,
   gTone: 'off', gToneTouched: false, gExposure: 1, gSaturation: 1, gContrast: 1, gVignette: 0,
   fov: 90, showFps: true, cMode: 'mouse', cSens: 1, cInvertY: false, cCamDist: 9,
   invertReverse: false, camFollowPitch: false, cSteerSmooth: 0.5,
-  cFocusZoom: 1.75, cSpeedFov: 1, cSpeedFx: 0.55, cNitroFx: 0.7, cRideMotion: 0.65, pCamShake: 1,
-  pAutoAim: 'orig', pDmgNumbers: true, pHitMarkers: true, pCrosshair: true, pBarrelMark: true,
-  pRangeFinder: true, pHeadlights: true,
+  cFocusZoom: 1.75, cSpeedFov: 1, cSpeedFx: 0.2, cNitroFx: 0.35, cNitroFov: 0, cRideMotion: 0.65, pCamShake: 1,
+  pAutoAim: 'orig', pDmgNumbers: true, pHitMarkers: true, pCrosshair: true,
+  pGunMarker: 'stable', pHeadlights: true,
   pOutlines: 'contour', pNameplates: true, pHpBars: true, pSupplyIcons: true, pBotChat: false,
   pKillFeed: true, pRanks: true, shaftLaser: true,
   volume: 0.42, vSfx: 1, vEngine: 0.7, vUi: 0.8, bgShots: true, sHitSound: true, sReverb: false,
@@ -45,7 +47,10 @@ export class Settings extends Emitter {
     super(); let saved;
     try { saved = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch { saved = {}; }
     if (!saved || typeof saved !== 'object' || Array.isArray(saved)) saved = {};
+    // Retired options are not retained in memory or written back on the next save.
+    saved = Object.fromEntries(Object.entries(saved).filter(([k]) => Object.hasOwn(DEFAULTS, k) || k === 'customQuality'));
     this.v = { ...structuredClone(DEFAULTS), ...saved };
+    if (!['stable', 'geometry'].includes(this.v.pGunMarker)) this.v.pGunMarker = 'stable';
     // T-059: tone mapping is opt-in. Old saves without an explicit user choice keep the
     // neutral default from T-058; force only that default to off and keep old AgX/ACES picks.
     if (!saved.gToneTouched && (!saved.gTone || saved.gTone === 'neutral')) this.v.gTone = 'off';

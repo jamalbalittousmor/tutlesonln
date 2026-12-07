@@ -21,6 +21,9 @@ export function installShaderPatches() {
 // apply anisotropy + LOD bias to one material (call again after the settings change, then needsUpdate)
 export function tuneMaterial(m) {
   if (!m) return m;
+  if (m.alphaTest > 0 && m.alphaToCoverage !== !!TQ.alphaToCoverage) {
+    m.alphaToCoverage = !!TQ.alphaToCoverage; m.needsUpdate = true;
+  }
   const bias = m.alphaTest > 0 ? 0 : TQ.bias, previousBias = m.defines?.MIP_BIAS;
   const had = m.defines && 'MIP_BIAS' in m.defines;
   if (Math.abs(bias) > 0.01) { m.defines = { ...(m.defines || {}), MIP_BIAS: bias.toFixed(2) }; }

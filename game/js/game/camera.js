@@ -139,7 +139,7 @@ export class TankCamera {
     this.motion.step(dt, { speed: Math.hypot(velocity.x, velocity.z), vertical: velocity.y, maxSpeed: tank.hs.speed,
       grounded: tank.grounded, active: tank.alive && this.mode === 'follow' && !this.sniper,
       aim: this.focusBlend, fovStrength: settings.get('cSpeedFov') ?? 1, rideStrength: settings.get('cRideMotion') ?? 0.65,
-      nitro: tank.effects?.nitro > 0 ? (settings.get('cNitroFx') ?? 0.7) : 0 });
+      nitro: tank.effects?.nitro > 0 ? (settings.get('cNitroFov') ?? 0) : 0 });
     if (this.mode === 'scope') {
       // Shaft: eye just above the muzzle, looking along the scope direction
       const w = tank.weapon;

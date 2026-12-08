@@ -3,8 +3,30 @@ import assert from 'node:assert/strict';
 import { register } from 'node:module';
 register('./game-loader.mjs', { parentURL: import.meta.url });
 const T = await import('../../game/lib/three/three.module.js');
-const { renderNormalDepth, clearAOMaterials } = await import('../../game/js/gfx/ssao.js');
+const { renderNormalDepth, clearAOMaterials, hookLitMaterials } = await import('../../game/js/gfx/ssao.js');
 const { SceneLayerPass } = await import('../../game/js/gfx/screenLighting.js');
+
+test('transparent, explicit opt-out and cloned materials compile with one AO exclusion', () => {
+  hookLitMaterials();
+  for (const flags of [undefined,false,0,1,true]) {
+    const m=new T.MeshStandardMaterial({transparent:true});
+    if(flags!==undefined)m.defines={NO_SSAO:flags};
+    const sh={fragmentShader:'void main(){}',uniforms:{}};
+    m.onBeforeCompile(sh);
+    const explicit=flags!==undefined&&flags!==false ? '#define NO_SSAO '+flags+'\n' : '';
+    assert.equal((explicit+sh.fragmentShader).match(/#define NO_SSAO\b/g)?.length,1);
+    const clone=m.clone(), compiled={fragmentShader:'void main(){}',uniforms:{}};clone.onBeforeCompile(compiled);
+    const cloneFlag=clone.defines?.NO_SSAO;
+    const cloneExplicit=cloneFlag!==undefined&&cloneFlag!==false ? '#define NO_SSAO '+cloneFlag+'\n' : '';
+    assert.equal((cloneExplicit+compiled.fragmentShader).match(/#define NO_SSAO\b/g)?.length,1);
+    m.dispose();clone.dispose();
+  }
+  const m=new T.MeshStandardMaterial(), original=m.customProgramCacheKey();m.transparent=true;
+  assert.notEqual(m.customProgramCacheKey(),original,'new program after a fading material is introduced');
+  m.alphaTest=.5;
+  const sh={fragmentShader:'void main(){}',uniforms:{}};m.onBeforeCompile(sh);assert.ok(!sh.fragmentShader.includes('#define NO_SSAO'));
+  m.dispose();
+});
 
 function renderer(onRender) {
   const r = {

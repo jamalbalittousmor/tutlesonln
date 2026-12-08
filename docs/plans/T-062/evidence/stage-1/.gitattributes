@@ -1,0 +1,4 @@
+*.json -text
+*.tap -text
+*.webp binary
+*.zip binary

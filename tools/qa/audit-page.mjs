@@ -105,7 +105,7 @@ export async function load(mapId, bots = 0, classic = false) {
   const result = { mapId, bots, classic, appLoadMs: playAt - started, assetsAfterPlayMs: resourceAt - playAt,
     firstReadyRenderMs: firstAt - resourceAt, readyMs: firstAt - started,
     internalLoadTimes: b.loadTimes, warmMs: b.warmMs, spans: [...state.spans],
-    casts: state.casts, navCasts: state.navCasts, nav: { n: b.nav.n, kept: b.nav.kept.length, ms: b.nav.buildMs },
+    casts: state.casts, navCasts: state.navCasts, nav: { n: b.nav?.n ?? 0, kept: b.nav?.kept.length ?? 0, ms: b.nav?.buildMs ?? 0 },
     textureCount: tex.length, texturesWithoutImageAtPlay: notReady, missingTextures: tex.filter(t => t.userData.missing).length,
     colliders: b.physics.world.colliders.len(), memory: memory() };
   return result;
@@ -203,35 +203,55 @@ export function pickupStart(style) {
     gDynLights: style !== 'classic', gMSAA: style === 'classic' ? 0 : 2,
     gGI: style === 'gi' ? 'ssgi' : 'off' });
   bridgePose();
+  pickupWatch();
+  placePickup('armorup');
+  advance(1);
+  return pickupState();
+}
+// Used with independent pages too: the guest watches the effect from a real network event.
+export function pickupWatch() {
+  const b = app.battle;
+  pickupEnd();
+  const events = [];
+  const off = b.on('pickup', (tank, type) => events.push({ tick: b.netTick, type, player: tank === b.player }));
+  state.pickup = { before: new Set(b.scene.children), mesh: null, box: null, events, off, elapsed: 0 };
+}
+export function placePickup(type) {
   const b = app.battle, p = b.player;
   b.bonuses.clear(); b.fx.clear(); b.bonuses.timer = 1e6;
-  const region = b.map.bonusRegions.find(r => r.types.includes('armorup'));
-  if (!region) throw Error('No armor region');
-  b.bonuses.drop('armorup', region);
+  const region = b.map.bonusRegions.find(r => r.types.includes(type));
+  if (!region) throw Error('No pickup region for ' + type);
+  b.bonuses.drop(type, region);
   const box = b.bonuses.boxes.at(-1);
   box.pos.copy(p.root.position); box.pos.y += .1; box.ground = box.pos.y; box.landed = true; box.landT = 0;
   box.group.position.copy(box.pos);
-  const before = new Set(b.scene.children), events = [];
-  const off = b.on('pickup', (tank, type) => events.push({ tick: b.netTick, type, player: tank === p }));
-  b.frame(STEP); input.endFrame();
-  const mesh = b.scene.children.find(o => !before.has(o) && o.isMesh && o.userData.noAO);
-  state.pickup = { mesh, box, events, off, elapsed: STEP };
-  return pickupState();
+  state.pickup.box = box;
+  return box.pos.toArray();
 }
 export function advance(frames) {
   for (let i = 0; i < frames; i++) { app.battle.frame(STEP); input.endFrame(); }
   if (state.pickup) state.pickup.elapsed += frames * STEP;
   return state.pickup ? pickupState() : null;
 }
+export async function advanceNetwork(frames) {
+  for(let left=frames;left>0;left-=4) {
+    advance(Math.min(left,4));
+    // A real channel flushes between snapshots. One synchronous multi-second loop
+    // deliberately hits the transport's volatile backpressure and drops later samples.
+    await delay(0);
+  }
+}
 export function pickupState() {
-  const { mesh, box, elapsed, events } = state.pickup;
-  return { elapsed, events, taken: box.taken, originalRemoved: !box.group.parent,
-    extra: app.battle.fx.extra.length, meshExists: !!mesh, attached: !!mesh?.parent,
+  const p = state.pickup, { box, elapsed, events } = p;
+  const meshes = app.battle.scene.children.filter(o => !p.before.has(o) && o.isMesh && o.userData.noAO && o.renderOrder === 5);
+  const mesh = p.mesh ||= meshes[0];
+  return { elapsed, events, taken: box?.taken, originalRemoved: box ? !box.group.parent : undefined,
+    extra: app.battle.fx.extra.length, meshes: meshes.length, meshExists: !!mesh, attached: !!mesh?.parent,
     pos: mesh?.position.toArray(), opacity: mesh?.material.opacity, rotation: mesh?.rotation.y,
     textureReady: !!mesh?.material.map?.image, textureMissing: !!mesh?.material.map?.userData.missing };
 }
 export function pickupVisibility() {
-  const { mesh } = state.pickup;
+  pickupState(); const { mesh } = state.pickup;
   if (!mesh?.parent) return { attached: false, changedPixels: 0 };
   renderMetrics(); const visible = canvasPixels();
   mesh.visible = false; renderMetrics(); const hidden = canvasPixels(); mesh.visible = true;
@@ -243,6 +263,12 @@ export function pickupVisibility() {
   return { attached: true, changedPixels: changed, maxAbs: max, comparison: 'same actual frame with only the animated mesh hidden' };
 }
 export function pickupEnd() { state.pickup?.off(); state.pickup = null; }
+export function navState() {
+  const b = app.battle;
+  return { bots: b.bots.length, replicas: b.tanks.filter(t => !t.isPlayer && !t.netPeer).length,
+    nav: !!b.nav, navReady: !!b.nav?.ready, navCalls: state.spans.filter(x => x.name === 'NavGrid.build').length,
+    navCasts: state.navCasts, timeToPlayMs: b.loadTimes.total };
+}
 
 export function pickupShaderControl() {
   const m = state.pickup?.mesh?.material;

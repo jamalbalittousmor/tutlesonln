@@ -24,7 +24,8 @@ globalThis.document = { addEventListener() {}, createElement: () => ({ getContex
 
 const { FX, loadFxPack, fxPack } = await import('../../game/js/gfx/effects.js');
 const { createWeapon, Projectiles } = await import('../../game/js/game/weapons.js');
-const { BattleSync } = await import('../../game/js/net/battleNet.js');
+const { BattleSync, makeSnapshot } = await import('../../game/js/net/battleNet.js');
+const { validSnapshot } = await import('../../game/js/net/snapshot.js');
 const { validEvent } = await import('../../game/js/net/protocol.js');
 await loadFxPack();
 const dt = 1 / 60, gfx = { gDynLights: true, gFx: 'high', gDecals: false };
@@ -56,6 +57,39 @@ function target(enemy = true) {
 }
 const live = fx => [...fx.batches.values()].flatMap(b => b.list);
 const paths = fx => [...fx.batches.keys()].map(k => k.replace(/\+$/, ''));
+
+test('all 36 weapon variants produce valid snapshots through charge, release and idle, including short reload tuning', () => {
+  for(const id of stats.TURRETS)for(let mod=0;mod<4;mod++)for(const short of [false,true]){
+    const {b,tank,w,fx}=fixture(id,mod), zero=new T.Vector3();
+    Object.assign(tank,{name:'QA',team:null,rankIdx:12,loadout:{hull:'hornet',hullMod:3,turret:id,turretMod:mod,paint:'colormap',skin:null},
+      curPos:zero,curQuat:new T.Quaternion(),velocity:zero,body:{linvel:()=>zero,angvel:()=>zero},turretYaw:0,gunPitch:0,hp:100,maxHp:100,
+      root:{visible:true},spawnTime:0,deadTime:0,respawnAt:0,selfDestructAt:0,stats:{kills:0,deaths:0,score:0,flags:0,returns:0,damage:0},
+      effects:{dd:0,da:0,nitro:0},supplyCd:{},freeze:0,burn:0,aimYaw:()=>0,input:{throttle:0,steer:0,turret:0,fire:false}});
+    Object.assign(b,{netTick:0,time:0,roundStart:0,roundNo:1,restartAt:0,netBoxNo:0,netMineNo:0,netProjectileNo:0,state:'play',paused:false,timeLeft:null,score:{red:0,blue:0},bonuses:{boxes:[],mines:[]}});
+    if(short)w.s={...w.s,reload:.037};
+    try {
+      for(let i=0;i<1000;i++){
+        tank.input.fire=i<150 || i>=300&&i<330; b.netTick++; b.time+=dt;
+        w.step(dt,tank.input.fire); w.frame(dt); b.projectiles.step(dt);fx.update(dt);
+        assert.ok(Number.isFinite(w.energy()),`${id} m${mod} finite energy at ${i}`);
+        assert.ok(validSnapshot(makeSnapshot(b,{},i+1)),`${id} m${mod} short=${short} tick=${i} reload=${w.reload}`);
+      }
+    }finally{w.dispose();fx.dispose();}
+  }
+});
+
+test('Rail countdown zero crossing keeps its firing tick and charge does not shorten for tuned cycles',()=>{
+  const {w,fx,b}=fixture('railgun',3);
+  try{
+    w.reload=dt*.25;w.step(dt,true);
+    assert.equal(w.reload,0);assert.equal(w.charge,-1,'finishing a timer does not start a new charge in the same tick');
+    w.step(dt,true);assert.equal(w.charge,0);w.s={...w.s,reload:.02,charge:.1};
+    for(let i=0;i<5;i++)w.step(dt,true);
+    assert.equal(b.events.length,0,'no early shot');
+    for(let i=0;i<3;i++)w.step(dt,true);
+    assert.equal(b.events.length,1);assert.equal(w.reload,0);assert.ok(Number.isFinite(w.energy()));
+  }finally{w.dispose();fx.dispose();}
+});
 
 test('original single images keep the full UV and aspect; strips still animate', async () => {
   const fx = effects();

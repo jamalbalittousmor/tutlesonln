@@ -1,0 +1,1813 @@
+{
+  "label": "t062-stage1-final",
+  "focus": "stage1",
+  "revision": "22c66bfb46ab323e484818f0360f6a8c4d59a2f9",
+  "started": "2026-12-08T19:01:46.411Z",
+  "node": "v22.14.0",
+  "os": {
+    "platform": "win32",
+    "release": "10.0.19041",
+    "cpu": "Intel(R) Core(TM) i5-3330 CPU @ 3.00GHz",
+    "cores": 4
+  },
+  "viewport": [
+    800,
+    450
+  ],
+  "dpr": 1,
+  "seed": 6201,
+  "sourceHashes": {
+    "game/assets/tuning/camera.json": "718a260658bd3ecce31ea32545e92d2483da585285f46868c5c9e179619d074d",
+    "game/assets/tuning/physics.json": "9819d53f1c4e826e69452b255235fc8c746f9963f761eee442c6afd1ece88eeb",
+    "game/js/core/assets.js": "0cd6d5ab617d33f9f6d60dd2a944025971801d974c6a2a211c53054093e3958f",
+    "game/js/core/audio.js": "03a5aa9d93992f610e20f213be91a1cf9aa78d645c138a7905482ee8f31bef2a",
+    "game/js/core/content.js": "49280a56d56ca8a0a246244f89fa86fd3c9d16f93fa35978f4e20046d30414ff",
+    "game/js/core/input.js": "cc7e676669a67009072757b2dd8eafe1a77acfed66a23e0595c916150909be58",
+    "game/js/core/profile.js": "dc7ca31af1c77f1f4cb3c5eb2e056e0ca9ae4f6c3534cb2bbbc1e90aaa24d1f1",
+    "game/js/core/settings.js": "41ba3267844d0078acae7870ec1081c1863e09595faa3d2764114b50a97aafa9",
+    "game/js/core/storageVersion.js": "32d63d7303cbd59f579c9a32ae5953d01062fa12832d4ab67ef895fc9062df1b",
+    "game/js/core/util.js": "a81d000b5ea71a5e726b34f7803e29d4a2f7c9a8689dc03e9d0178da33a1bbe5",
+    "game/js/data/stats.js": "3a467a47bdc40f94f45b6e8bae67632c997e26949aab855cfa4ea46d4dc2eecd",
+    "game/js/data/stats2012.js": "e06cd82ac38736e57d4027c0cc6c699858600b1cae0969e45a539fb20b6cc54e",
+    "game/js/game/ai.js": "c0eea00d15a529e461eba490e346862dd8c0652c28242aae67471cd449c6e4ab",
+    "game/js/game/aiming.js": "2aaa8d80c8a4b3b31d2b910514ef46b18be70a8c51eef47a21f1fbbdd1f2eda5",
+    "game/js/game/battle.js": "a4493fa1de33faa4750b9e0ee1d8cb760f7f23a4e35d12bafd23da43fe3912d6",
+    "game/js/game/bonuses.js": "e2e858bbfe4abf7e2909c1eddbc8679a8bfaaabc9889d5eb1cdf496b2f4a6c7a",
+    "game/js/game/camera.js": "a8bc7f9f31906cfb6db5bf311f699df90ec12d1b06205bfb67e429c301c521f1",
+    "game/js/game/cameraMotion.js": "ab08fc3edb6d2386e05f8f5128a72202709cc9fe2aa5bf9039548df70f3ded8f",
+    "game/js/game/ctf.js": "d42149a2c471cd6a5999b4b24226c0ca82b5cacc0efd493ad12950bf9650335a",
+    "game/js/game/nav.js": "8248cf9c53671f98bb9cc4a6310d834addf499e1c7b8baa6ab05650931665251",
+    "game/js/game/physics.js": "16d5843f40018f4978afebb4dc5eed6102cf85e6b46db349fd4fb1cb08f9a7c9",
+    "game/js/game/screenMotion.js": "f01f05e4df830432f1969cf9fd0f557eaa3aa93ae447ee5e4ce799277f9d83fc",
+    "game/js/game/tank.js": "8c68e36e6f6b9dc5deba6f9e86568b2b50e792b8b5a5b94d3163aa5a2dd04a71",
+    "game/js/game/weapons.js": "45660d17a32d33accf4531aeacd26fbbac10659c0d40bd0fe144734419aa8689",
+    "game/js/gfx/effects.js": "871204f41642c711ac523cbfe4934484a76e26160b980e69dd359599dfb5d8f9",
+    "game/js/gfx/hangar.js": "433617e51bf3c9693f50bc5e708c12e8ab1e9c9d39b9bbe6ad176cc9378277fa",
+    "game/js/gfx/mapbuild.js": "2f9d136f158bdda74839ba38a1961d88b0698bc97ab3093366f67734041c1122",
+    "game/js/gfx/models.js": "a761eb8ba6c5c3a133669ad0f3d4e85627b287f18985190143dbc5c93e1b08ff",
+    "game/js/gfx/outline.js": "adecbea69eb10eee721b5d6a2231b646225f89431dea7535a0fa477ef622736a",
+    "game/js/gfx/parser3ds.js": "a109851528b0e57739cc5e6cec961dff4c29862025e2ec5dacacfa858be96632",
+    "game/js/gfx/renderer.js": "cb855f361a8960b9194b34cde070e8560a83afb874610eda0fdc19c23685b72d",
+    "game/js/gfx/screenLighting.js": "f7df2c40addee73c50597c99b0209fed62248efc3f91914c7fc7b787bd5254bb",
+    "game/js/gfx/sky.js": "c7b1d1c246f7195749666ea0d9412a7e40a3923b4eb717194de49a0ff4d9183f",
+    "game/js/gfx/ssao.js": "08d6b7ca868371a74fa9cd4cdfdf78f2586f3b1d4376e4d848c8e1ed9e71df52",
+    "game/js/gfx/tankskin.js": "527b4b7cdaa5a093daeaeb91ce5fbb90a296508c94dc205ec92778de3723e1d8",
+    "game/js/gfx/texquality.js": "5bf631dd788ae089e829fc1cc4cb4c321631272e5c7020cc12e8233408e0204c",
+    "game/js/gfx/thumbs.js": "dc609f6695451bf47ef84e9a012036c935bba34770931ac2876948f91394d4ac",
+    "game/js/gfx/tod.js": "c86f1f9e1bdc2b2ed9fadaa4a263770904cc1d6b7c83f24fb83f6a45f47143d2",
+    "game/js/main.js": "5ff9e90ad5ac6dd8d134cab209223e3a5d06df1399a9f9da6fe8c5ce0904d068",
+    "game/js/net/battleNet.js": "c5c51b6c987e652a1cdb8d565452d5a15900ae26a7f49dd795f4a8b95c6d298c",
+    "game/js/net/controller.js": "4b4f392a825aa4dae1e017185b1ff9b4d37a5aa0d834f696b76ca4b431d66a82",
+    "game/js/net/protocol.js": "b17581ca134ce9ed72c11833ab86622d0b8d4730edb26f883da5351c14121db5",
+    "game/js/net/resume.js": "b473a00a9a95d805c713cbf396c008dad4f3961d634b3be5b99143d7059c0198",
+    "game/js/net/roomRules.js": "2f26f1fc730b1340381f3da2dbc5d2dd555ec42411472e1427784b8e95a08e2e",
+    "game/js/net/session.js": "6708ce3b875b29f607a759db2142c204660359516154cf76484da950e111d4a5",
+    "game/js/net/snapshot.js": "fb429d79b1a7f87c4cce28b09287c879c0843ebcb09b299a2089add8ba3af600",
+    "game/js/net/transport.js": "6e08cab0a4a151b52909212a825bd7ab9fad2cec1dbd057364d9dc63b9e16958",
+    "game/js/ui/hangar.js": "8a158be618b6cb2ae71df69b041e22e6eb750d51ae855dd442e14ac43c4cb9af",
+    "game/js/ui/hud.js": "d420585ac7152d56db5fc9d8599e3139877448c58002178249809b88cae54d78",
+    "game/js/ui/icons.js": "fa12161819142494cb9faaa4bf75501172a1dff1f1c2669a3f5f52a58c995e40",
+    "game/js/ui/netgarage.js": "f9ff592e6f79fc39be116935a1b7b3f7fbc35e6ad472c34a8401c1339b806acf",
+    "game/js/ui/netlobby.js": "a841b44b167ae8c5c96aa15692f0df17891f238d4a2e46b41821bd0cb4e106dd",
+    "game/js/ui/play.js": "eafa889e59623a809f04f12621b3370afa4d8afba8befa7e3653b586a58a50ec",
+    "game/js/ui/settings.js": "e2f644ab17bc9094e194fb092d765ce53c0f0bb05cf01576daaaa1fa3557692f",
+    "game/js/ui/shell.js": "0c14b0d17d44b576fce1cbee634cce30f75e3499eed8b51ad596ec35b2e3eecc",
+    "game/js/ui/windows.js": "0b86301ef8461404daf6312de3f0cd3f84a87fcc535d7be0216a911bf7d80457",
+    "tools/qa/audit-page.mjs": "537056073438d854953c1a5e6c16a8c08faeea2f4e696dc76814bc6b5f2407a7",
+    "tools/qa/audit-baseline.mjs": "4da9bafd694e4cd07be1d247746190d8a78c94a5c19f34991e49cc7d71aa3552",
+    "tools/qa/browserHarness.mjs": "15f89671f62b31b8c9a2389ef6d968d0a4eaf84f02ecd052cb33ff0d346dbfe2"
+  },
+  "safety": {
+    "headless": true,
+    "personalProfile": false,
+    "nativeInput": false,
+    "sound": false,
+    "maxPages": 2,
+    "renderSamplesPerVariant": 10,
+    "pauseBetweenSamplesMs": 80,
+    "browserClosed": true,
+    "serverClosed": true
+  },
+  "errors": [],
+  "warnings": [],
+  "errorStages": [],
+  "missing": [],
+  "requestFailures": [],
+  "harnessErrors": [],
+  "observations": [
+    {
+      "name": "environment",
+      "data": {
+        "renderer": "ANGLE (NVIDIA, NVIDIA GeForce GTX 760 (0x00001187) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "vendor": "Google Inc. (NVIDIA)",
+        "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "maxSamples": 8,
+        "timerQuery": true,
+        "harnessLocked": true,
+        "fullscreenBlocked": true,
+        "manual": true,
+        "audioVolume": 0,
+        "memory": {
+          "geometries": 0,
+          "textures": 0,
+          "programs": 0,
+          "jsHeapUsed": 12894730
+        }
+      }
+    },
+    {
+      "name": "load",
+      "data": {
+        "map": "summer_2042",
+        "bots": 0,
+        "classic": true,
+        "readyMs": 2440,
+        "navMs": 0,
+        "navCasts": 0,
+        "texturesWithoutImageAtPlay": 0
+      }
+    },
+    {
+      "name": "load",
+      "data": {
+        "map": "summer_2042",
+        "bots": 0,
+        "classic": true,
+        "readyMs": 489.40000009536743,
+        "navMs": 0,
+        "navCasts": 0,
+        "texturesWithoutImageAtPlay": 102
+      }
+    },
+    {
+      "name": "load",
+      "data": {
+        "map": "summer_2042",
+        "bots": 0,
+        "classic": true,
+        "readyMs": 384.5,
+        "navMs": 0,
+        "navCasts": 0,
+        "texturesWithoutImageAtPlay": 102
+      }
+    },
+    {
+      "name": "load",
+      "data": {
+        "map": "summer_2042",
+        "bots": 0,
+        "classic": false,
+        "readyMs": 1689.7000000476837,
+        "navMs": 0,
+        "navCasts": 0,
+        "texturesWithoutImageAtPlay": 102
+      }
+    },
+    {
+      "name": "sun-stage1",
+      "data": {
+        "initial": {
+          "intended": [
+            -0.6989687232810249,
+            0.5877852522924731,
+            0.40737110975419927
+          ],
+          "sun": [
+            -0.6989687232810249,
+            0.5877852522924731,
+            0.40737110975419927
+          ],
+          "far": [
+            -0.6989687232810249,
+            0.5877852522924731,
+            0.40737110975419927
+          ],
+          "shadows": 0,
+          "sunIntensity": 3.75,
+          "farIntensity": 0
+        },
+        "restored": {
+          "intended": [
+            -0.6989687232810249,
+            0.5877852522924731,
+            0.40737110975419927
+          ],
+          "sun": [
+            -0.6989687232810249,
+            0.5877852522924731,
+            0.40737110975419927
+          ],
+          "far": [
+            -0.6989687232810249,
+            0.5877852522924731,
+            0.40737110975419927
+          ],
+          "shadows": 0,
+          "sunIntensity": 3.75,
+          "farIntensity": 0
+        },
+        "diff": {
+          "meanAbs": 9.259259259259259e-7,
+          "maxAbs": 1,
+          "changedPixels": 0,
+          "lumaDelta": 0.0000019866666666666666
+        }
+      }
+    },
+    {
+      "name": "pickup-stage1",
+      "data": {
+        "style": "classic",
+        "pixels": {
+          "attached": true,
+          "changedPixels": 4089,
+          "maxAbs": 195,
+          "comparison": "same actual frame with only the animated mesh hidden"
+        },
+        "peak": {
+          "elapsed": 1.0999999999999999,
+          "events": [
+            {
+              "tick": 181,
+              "type": "armorup",
+              "player": true
+            }
+          ],
+          "taken": true,
+          "originalRemoved": true,
+          "extra": 1,
+          "meshes": 1,
+          "meshExists": true,
+          "attached": true,
+          "pos": [
+            -17.500003814697266,
+            12.726602834429832,
+            -17.499948501586914
+          ],
+          "opacity": 0.7499999999999996,
+          "rotation": 1.5400000000000016,
+          "textureReady": true,
+          "textureMissing": false
+        }
+      }
+    },
+    {
+      "name": "pickup-stage1",
+      "data": {
+        "style": "lit",
+        "pixels": {
+          "attached": true,
+          "changedPixels": 4148,
+          "maxAbs": 170,
+          "comparison": "same actual frame with only the animated mesh hidden"
+        },
+        "peak": {
+          "elapsed": 1.0999999999999999,
+          "events": [
+            {
+              "tick": 404,
+              "type": "armorup",
+              "player": true
+            }
+          ],
+          "taken": true,
+          "originalRemoved": true,
+          "extra": 1,
+          "meshes": 1,
+          "meshExists": true,
+          "attached": true,
+          "pos": [
+            -17.500003814697266,
+            12.726602834429832,
+            -17.499948501586914
+          ],
+          "opacity": 0.7499999999999996,
+          "rotation": 1.5400000000000016,
+          "textureReady": true,
+          "textureMissing": false
+        }
+      }
+    },
+    {
+      "name": "pickup-stage1",
+      "data": {
+        "style": "gi",
+        "pixels": {
+          "attached": true,
+          "changedPixels": 4148,
+          "maxAbs": 169,
+          "comparison": "same actual frame with only the animated mesh hidden"
+        },
+        "peak": {
+          "elapsed": 1.0999999999999999,
+          "events": [
+            {
+              "tick": 627,
+              "type": "armorup",
+              "player": true
+            }
+          ],
+          "taken": true,
+          "originalRemoved": true,
+          "extra": 1,
+          "meshes": 1,
+          "meshExists": true,
+          "attached": true,
+          "pos": [
+            -17.500003814697266,
+            12.726602834429832,
+            -17.499948501586914
+          ],
+          "opacity": 0.7499999999999996,
+          "rotation": 1.5400000000000016,
+          "textureReady": true,
+          "textureMissing": false
+        }
+      }
+    },
+    {
+      "name": "reload-stage1",
+      "data": {
+        "turret": "ricochet",
+        "frames": 150,
+        "invalid": 0,
+        "minReload": 0,
+        "observations": [
+          {
+            "frame": 150,
+            "reload": 0,
+            "valid": true
+          }
+        ]
+      }
+    },
+    {
+      "name": "reload-stage1",
+      "data": {
+        "turret": "railgun",
+        "frames": 360,
+        "invalid": 0,
+        "minReload": 0,
+        "observations": [
+          {
+            "frame": 360,
+            "reload": 0,
+            "valid": true
+          }
+        ]
+      }
+    },
+    {
+      "name": "local-nav",
+      "data": {
+        "host": {
+          "bots": 1,
+          "replicas": 1,
+          "nav": true,
+          "navReady": true,
+          "navCalls": 1,
+          "navCasts": 437244,
+          "timeToPlayMs": 2755
+        },
+        "guest": {
+          "bots": 0,
+          "replicas": 1,
+          "nav": false,
+          "navReady": false,
+          "navCalls": 0,
+          "navCasts": 0,
+          "timeToPlayMs": 2017
+        }
+      }
+    },
+    {
+      "name": "host-before-pickup-wait",
+      "data": {
+        "effect": {
+          "elapsed": 1.1,
+          "events": [
+            {
+              "tick": 121,
+              "type": "armorup",
+              "player": true
+            }
+          ],
+          "taken": true,
+          "originalRemoved": true,
+          "extra": 1,
+          "meshes": 1,
+          "meshExists": true,
+          "attached": true,
+          "pos": [
+            -17.500003814697266,
+            12.726602834429832,
+            -17.499948501586914
+          ],
+          "opacity": 0.7499999999999996,
+          "rotation": 1.5400000000000016,
+          "textureReady": true,
+          "textureMissing": false
+        },
+        "frame": 96,
+        "paused": false,
+        "uiPaused": false,
+        "tanks": [
+          {
+            "id": "to2011-demo-v2-local-L-3XCFT5PR",
+            "p": [
+              -17.5,
+              9.01303482055664,
+              -17.499996185302734
+            ],
+            "ghost": 0,
+            "da": 28.91666666666673
+          },
+          {
+            "id": "bot:0",
+            "p": [
+              -72.00883483886719,
+              6.022416591644287,
+              6.8608927726745605
+            ],
+            "ghost": 0,
+            "da": 0
+          },
+          {
+            "id": "to2011-demo-v2-local-guest-XEX32UCYF36JBH49EQYR",
+            "p": [
+              59.54823303222656,
+              6.013025760650635,
+              9.481803894042969
+            ],
+            "ghost": 1.4000000000000057,
+            "da": 0
+          }
+        ],
+        "seq": 24
+      }
+    },
+    {
+      "name": "local-reload",
+      "data": {
+        "from": 190,
+        "done": {
+          "armed": true,
+          "reload": 0,
+          "tick": 434,
+          "frames": 46
+        },
+        "end": {
+          "tick": 434,
+          "reload": 0
+        }
+      }
+    }
+  ],
+  "shots": [
+    {
+      "name": "sun-no-shadows-initial",
+      "file": "sun-no-shadows-initial.png",
+      "metrics": {
+        "calls": 98,
+        "triangles": 11609,
+        "memory": {
+          "geometries": 124,
+          "textures": 129,
+          "programs": 18,
+          "jsHeapUsed": 35418259
+        },
+        "targets": [],
+        "passes": [],
+        "size": [
+          800,
+          450
+        ],
+        "graphics": {
+          "gScale": 1,
+          "gMSAA": 0,
+          "gPostAA": "off",
+          "gAniso": 1,
+          "gMipBias": 0,
+          "gTexUp": 0,
+          "gShadows": 0,
+          "gShadowDist": 60,
+          "gShadowSoft": "soft",
+          "gShadowFar": false,
+          "gAO": "off",
+          "gAOStrength": 0.5,
+          "gContactShadows": false,
+          "gContactStrength": 0.65,
+          "gGI": "off",
+          "gGIStrength": 0.35,
+          "gBloom": false,
+          "gBloomStrength": 0.2,
+          "gSharpen": 0,
+          "gEnv": false,
+          "gFog": "off",
+          "gDynLights": true,
+          "gTankStyle": "modern",
+          "gFx": "low",
+          "gDecals": true,
+          "gSky": true,
+          "gLit": true,
+          "gDetail": 0,
+          "gPBR": "full",
+          "gTone": "off",
+          "gExposure": 1,
+          "gSaturation": 1,
+          "gContrast": 1,
+          "gVignette": 0
+        },
+        "position": [
+          -17.500003814697266,
+          9.013360023498535,
+          -17.499948501586914
+        ],
+        "camera": [
+          -10,
+          15,
+          -7
+        ],
+        "fov": 55
+      }
+    },
+    {
+      "name": "sun-shadows-on",
+      "file": "sun-shadows-on.png",
+      "metrics": {
+        "calls": 179,
+        "triangles": 22955,
+        "memory": {
+          "geometries": 124,
+          "textures": 130,
+          "programs": 23,
+          "jsHeapUsed": 45087122
+        },
+        "targets": [],
+        "passes": [],
+        "size": [
+          800,
+          450
+        ],
+        "graphics": {
+          "gScale": 1,
+          "gMSAA": 0,
+          "gPostAA": "off",
+          "gAniso": 1,
+          "gMipBias": 0,
+          "gTexUp": 0,
+          "gShadows": 1024,
+          "gShadowDist": 60,
+          "gShadowSoft": "soft",
+          "gShadowFar": false,
+          "gAO": "off",
+          "gAOStrength": 0.5,
+          "gContactShadows": false,
+          "gContactStrength": 0.65,
+          "gGI": "off",
+          "gGIStrength": 0.35,
+          "gBloom": false,
+          "gBloomStrength": 0.2,
+          "gSharpen": 0,
+          "gEnv": false,
+          "gFog": "off",
+          "gDynLights": true,
+          "gTankStyle": "modern",
+          "gFx": "low",
+          "gDecals": true,
+          "gSky": true,
+          "gLit": true,
+          "gDetail": 0,
+          "gPBR": "full",
+          "gTone": "off",
+          "gExposure": 1,
+          "gSaturation": 1,
+          "gContrast": 1,
+          "gVignette": 0
+        },
+        "position": [
+          -17.500003814697266,
+          9.013360023498535,
+          -17.499948501586914
+        ],
+        "camera": [
+          -10,
+          15,
+          -7
+        ],
+        "fov": 55
+      }
+    },
+    {
+      "name": "sun-no-shadows-return",
+      "file": "sun-no-shadows-return.png",
+      "metrics": {
+        "calls": 98,
+        "triangles": 11609,
+        "memory": {
+          "geometries": 124,
+          "textures": 130,
+          "programs": 23,
+          "jsHeapUsed": 48463052
+        },
+        "targets": [],
+        "passes": [],
+        "size": [
+          800,
+          450
+        ],
+        "graphics": {
+          "gScale": 1,
+          "gMSAA": 0,
+          "gPostAA": "off",
+          "gAniso": 1,
+          "gMipBias": 0,
+          "gTexUp": 0,
+          "gShadows": 0,
+          "gShadowDist": 60,
+          "gShadowSoft": "soft",
+          "gShadowFar": false,
+          "gAO": "off",
+          "gAOStrength": 0.5,
+          "gContactShadows": false,
+          "gContactStrength": 0.65,
+          "gGI": "off",
+          "gGIStrength": 0.35,
+          "gBloom": false,
+          "gBloomStrength": 0.2,
+          "gSharpen": 0,
+          "gEnv": false,
+          "gFog": "off",
+          "gDynLights": true,
+          "gTankStyle": "modern",
+          "gFx": "low",
+          "gDecals": true,
+          "gSky": true,
+          "gLit": true,
+          "gDetail": 0,
+          "gPBR": "full",
+          "gTone": "off",
+          "gExposure": 1,
+          "gSaturation": 1,
+          "gContrast": 1,
+          "gVignette": 0
+        },
+        "position": [
+          -17.500003814697266,
+          9.013360023498535,
+          -17.499948501586914
+        ],
+        "camera": [
+          -10,
+          15,
+          -7
+        ],
+        "fov": 55
+      }
+    },
+    {
+      "name": "pickup-classic-peak",
+      "file": "pickup-classic-peak.png",
+      "metrics": {
+        "calls": 99,
+        "triangles": 11631,
+        "memory": {
+          "geometries": 125,
+          "textures": 131,
+          "programs": 18,
+          "jsHeapUsed": 50982470
+        },
+        "targets": [],
+        "passes": [],
+        "size": [
+          800,
+          450
+        ],
+        "graphics": {
+          "gScale": 1,
+          "gMSAA": 0,
+          "gPostAA": "off",
+          "gAniso": 1,
+          "gMipBias": 0,
+          "gTexUp": 0,
+          "gShadows": 0,
+          "gShadowDist": 60,
+          "gShadowSoft": "soft",
+          "gShadowFar": false,
+          "gAO": "off",
+          "gAOStrength": 0.5,
+          "gContactShadows": false,
+          "gContactStrength": 0.65,
+          "gGI": "off",
+          "gGIStrength": 0.35,
+          "gBloom": false,
+          "gBloomStrength": 0.2,
+          "gSharpen": 0,
+          "gEnv": false,
+          "gFog": "off",
+          "gDynLights": false,
+          "gTankStyle": "classic",
+          "gFx": "low",
+          "gDecals": true,
+          "gSky": true,
+          "gLit": false,
+          "gDetail": 0,
+          "gPBR": "full",
+          "gTone": "off",
+          "gExposure": 1,
+          "gSaturation": 1,
+          "gContrast": 1,
+          "gVignette": 0
+        },
+        "position": [
+          -17.5,
+          9.01303482055664,
+          -17.499996185302734
+        ],
+        "camera": [
+          -10,
+          15,
+          -7
+        ],
+        "fov": 55
+      }
+    },
+    {
+      "name": "pickup-lit-peak",
+      "file": "pickup-lit-peak.png",
+      "metrics": {
+        "calls": 101,
+        "triangles": 11634,
+        "memory": {
+          "geometries": 126,
+          "textures": 133,
+          "programs": 23,
+          "jsHeapUsed": 59010104
+        },
+        "targets": [
+          {
+            "name": "composer.1",
+            "width": 800,
+            "height": 450,
+            "samples": 2,
+            "type": 1016,
+            "depth": true,
+            "hasDepthTexture": false
+          },
+          {
+            "name": "composer.2",
+            "width": 800,
+            "height": 450,
+            "samples": 2,
+            "type": 1016,
+            "depth": true,
+            "hasDepthTexture": false
+          }
+        ],
+        "passes": [
+          {
+            "name": "RenderPass",
+            "enabled": true
+          },
+          {
+            "name": "OutputPass",
+            "enabled": true
+          },
+          {
+            "name": "ShaderPass",
+            "enabled": false
+          }
+        ],
+        "size": [
+          800,
+          450
+        ],
+        "graphics": {
+          "gScale": 1,
+          "gMSAA": 2,
+          "gPostAA": "off",
+          "gAniso": 1,
+          "gMipBias": 0,
+          "gTexUp": 0,
+          "gShadows": 0,
+          "gShadowDist": 60,
+          "gShadowSoft": "soft",
+          "gShadowFar": false,
+          "gAO": "off",
+          "gAOStrength": 0.5,
+          "gContactShadows": false,
+          "gContactStrength": 0.65,
+          "gGI": "off",
+          "gGIStrength": 0.35,
+          "gBloom": false,
+          "gBloomStrength": 0.2,
+          "gSharpen": 0,
+          "gEnv": false,
+          "gFog": "off",
+          "gDynLights": true,
+          "gTankStyle": "modern",
+          "gFx": "low",
+          "gDecals": true,
+          "gSky": true,
+          "gLit": true,
+          "gDetail": 0,
+          "gPBR": "full",
+          "gTone": "off",
+          "gExposure": 1,
+          "gSaturation": 1,
+          "gContrast": 1,
+          "gVignette": 0
+        },
+        "position": [
+          -17.5,
+          9.01303482055664,
+          -17.499996185302734
+        ],
+        "camera": [
+          -10,
+          15,
+          -7
+        ],
+        "fov": 55
+      }
+    },
+    {
+      "name": "pickup-gi-peak",
+      "file": "pickup-gi-peak.png",
+      "metrics": {
+        "calls": 191,
+        "triangles": 23187,
+        "memory": {
+          "geometries": 126,
+          "textures": 136,
+          "programs": 27,
+          "jsHeapUsed": 59962800
+        },
+        "targets": [
+          {
+            "name": "composer.1",
+            "width": 800,
+            "height": 450,
+            "samples": 2,
+            "type": 1016,
+            "depth": true,
+            "hasDepthTexture": false
+          },
+          {
+            "name": "composer.2",
+            "width": 800,
+            "height": 450,
+            "samples": 2,
+            "type": 1016,
+            "depth": true,
+            "hasDepthTexture": false
+          },
+          {
+            "name": "NormalDepthPass.normalRenderTarget",
+            "width": 400,
+            "height": 225,
+            "samples": 0,
+            "type": 1009,
+            "depth": true,
+            "hasDepthTexture": true
+          },
+          {
+            "name": "DiffuseBouncePass.raw",
+            "width": 400,
+            "height": 225,
+            "samples": 0,
+            "type": 1016,
+            "depth": false,
+            "hasDepthTexture": false
+          }
+        ],
+        "passes": [
+          {
+            "name": "NormalDepthPass",
+            "enabled": true
+          },
+          {
+            "name": "SceneLayerPass",
+            "enabled": true
+          },
+          {
+            "name": "DiffuseBouncePass",
+            "enabled": true
+          },
+          {
+            "name": "SceneLayerPass",
+            "enabled": true
+          },
+          {
+            "name": "OutputPass",
+            "enabled": true
+          },
+          {
+            "name": "ShaderPass",
+            "enabled": false
+          }
+        ],
+        "size": [
+          800,
+          450
+        ],
+        "graphics": {
+          "gScale": 1,
+          "gMSAA": 2,
+          "gPostAA": "off",
+          "gAniso": 1,
+          "gMipBias": 0,
+          "gTexUp": 0,
+          "gShadows": 0,
+          "gShadowDist": 60,
+          "gShadowSoft": "soft",
+          "gShadowFar": false,
+          "gAO": "off",
+          "gAOStrength": 0.5,
+          "gContactShadows": false,
+          "gContactStrength": 0.65,
+          "gGI": "ssgi",
+          "gGIStrength": 0.35,
+          "gBloom": false,
+          "gBloomStrength": 0.2,
+          "gSharpen": 0,
+          "gEnv": false,
+          "gFog": "off",
+          "gDynLights": true,
+          "gTankStyle": "modern",
+          "gFx": "low",
+          "gDecals": true,
+          "gSky": true,
+          "gLit": true,
+          "gDetail": 0,
+          "gPBR": "full",
+          "gTone": "off",
+          "gExposure": 1,
+          "gSaturation": 1,
+          "gContrast": 1,
+          "gVignette": 0
+        },
+        "position": [
+          -17.5,
+          9.01303482055664,
+          -17.499996185302734
+        ],
+        "camera": [
+          -10,
+          15,
+          -7
+        ],
+        "fov": 55
+      }
+    },
+    {
+      "name": "pickup-host-peak",
+      "file": "pickup-host-peak.png",
+      "metrics": {
+        "calls": 103,
+        "triangles": 11694,
+        "memory": {
+          "geometries": 122,
+          "textures": 125,
+          "programs": 26,
+          "jsHeapUsed": 66494921
+        },
+        "targets": [
+          {
+            "name": "composer.1",
+            "width": 800,
+            "height": 450,
+            "samples": 2,
+            "type": 1016,
+            "depth": true,
+            "hasDepthTexture": false
+          },
+          {
+            "name": "composer.2",
+            "width": 800,
+            "height": 450,
+            "samples": 2,
+            "type": 1016,
+            "depth": true,
+            "hasDepthTexture": false
+          }
+        ],
+        "passes": [
+          {
+            "name": "RenderPass",
+            "enabled": true
+          },
+          {
+            "name": "OutputPass",
+            "enabled": true
+          },
+          {
+            "name": "ShaderPass",
+            "enabled": false
+          }
+        ],
+        "size": [
+          800,
+          450
+        ],
+        "graphics": {
+          "gScale": 1,
+          "gMSAA": 2,
+          "gPostAA": "off",
+          "gAniso": 1,
+          "gMipBias": 0,
+          "gTexUp": 0,
+          "gShadows": 0,
+          "gShadowDist": 60,
+          "gShadowSoft": "soft",
+          "gShadowFar": false,
+          "gAO": "off",
+          "gAOStrength": 0.5,
+          "gContactShadows": false,
+          "gContactStrength": 0.65,
+          "gGI": "off",
+          "gGIStrength": 0.35,
+          "gBloom": false,
+          "gBloomStrength": 0.2,
+          "gSharpen": 0,
+          "gEnv": false,
+          "gFog": "off",
+          "gDynLights": true,
+          "gTankStyle": "modern",
+          "gFx": "low",
+          "gDecals": true,
+          "gSky": true,
+          "gLit": true,
+          "gDetail": 0,
+          "gPBR": "full",
+          "gTone": "off",
+          "gExposure": 1,
+          "gSaturation": 1,
+          "gContrast": 1,
+          "gVignette": 0
+        },
+        "position": [
+          -17.5,
+          9.01303482055664,
+          -17.499996185302734
+        ],
+        "camera": [
+          -10,
+          15,
+          -7
+        ],
+        "fov": 55
+      }
+    },
+    {
+      "name": "pickup-guest-peak",
+      "file": "pickup-guest-peak.png",
+      "metrics": {
+        "calls": 115,
+        "triangles": 13236,
+        "memory": {
+          "geometries": 133,
+          "textures": 137,
+          "programs": 19,
+          "jsHeapUsed": 38497545
+        },
+        "targets": [
+          {
+            "name": "composer.1",
+            "width": 800,
+            "height": 450,
+            "samples": 2,
+            "type": 1016,
+            "depth": true,
+            "hasDepthTexture": false
+          },
+          {
+            "name": "composer.2",
+            "width": 800,
+            "height": 450,
+            "samples": 2,
+            "type": 1016,
+            "depth": true,
+            "hasDepthTexture": false
+          }
+        ],
+        "passes": [
+          {
+            "name": "RenderPass",
+            "enabled": true
+          },
+          {
+            "name": "OutputPass",
+            "enabled": true
+          },
+          {
+            "name": "ShaderPass",
+            "enabled": false
+          }
+        ],
+        "size": [
+          800,
+          450
+        ],
+        "graphics": {
+          "gScale": 1,
+          "gMSAA": 2,
+          "gPostAA": "off",
+          "gAniso": 1,
+          "gMipBias": 0,
+          "gTexUp": 0,
+          "gShadows": 0,
+          "gShadowDist": 60,
+          "gShadowSoft": "soft",
+          "gShadowFar": false,
+          "gAO": "off",
+          "gAOStrength": 0.5,
+          "gContactShadows": false,
+          "gContactStrength": 0.65,
+          "gGI": "off",
+          "gGIStrength": 0.35,
+          "gBloom": false,
+          "gBloomStrength": 0.2,
+          "gSharpen": 0,
+          "gEnv": false,
+          "gFog": "off",
+          "gDynLights": true,
+          "gTankStyle": "modern",
+          "gFx": "low",
+          "gDecals": true,
+          "gSky": true,
+          "gLit": true,
+          "gDetail": 0,
+          "gPBR": "full",
+          "gTone": "off",
+          "gExposure": 1,
+          "gSaturation": 1,
+          "gContrast": 1,
+          "gVignette": 0
+        },
+        "position": [
+          59.548004150390625,
+          6.013021469116211,
+          9.482003211975098
+        ],
+        "camera": [
+          -10,
+          15,
+          -7
+        ],
+        "fov": 55
+      }
+    }
+  ],
+  "loads": [
+    {
+      "mapId": "summer_2042",
+      "bots": 0,
+      "classic": true,
+      "appLoadMs": 1997.3999998569489,
+      "assetsAfterPlayMs": 1.2999999523162842,
+      "firstReadyRenderMs": 441.30000019073486,
+      "readyMs": 2440,
+      "internalLoadTimes": {
+        "Загрузка карты": 429,
+        "Небо и освещение": 1156,
+        "Танки": 62,
+        "Эффекты": 89,
+        "Шейдеры": 138,
+        "total": 1995
+      },
+      "warmMs": 137,
+      "spans": [
+        {
+          "name": "Battle.setupSky",
+          "ms": 941.7000000476837
+        },
+        {
+          "name": "Physics.addMap",
+          "ms": 118.89999985694885
+        },
+        {
+          "name": "Tank.build",
+          "ms": 60.200000047683716
+        },
+        {
+          "name": "Battle.warmShaders",
+          "ms": 137.5
+        }
+      ],
+      "casts": 2,
+      "navCasts": 0,
+      "nav": {
+        "n": 0,
+        "kept": 0,
+        "ms": 0
+      },
+      "textureCount": 131,
+      "texturesWithoutImageAtPlay": 0,
+      "missingTextures": 0,
+      "colliders": 1414,
+      "memory": {
+        "geometries": 122,
+        "textures": 122,
+        "programs": 10,
+        "jsHeapUsed": 25878327
+      }
+    },
+    {
+      "mapId": "summer_2042",
+      "bots": 0,
+      "classic": true,
+      "appLoadMs": 193.79999995231628,
+      "assetsAfterPlayMs": 6.700000047683716,
+      "firstReadyRenderMs": 288.90000009536743,
+      "readyMs": 489.40000009536743,
+      "internalLoadTimes": {
+        "Загрузка карты": 140,
+        "Небо и освещение": 25,
+        "Танки": 6,
+        "Эффекты": 2,
+        "Шейдеры": 20,
+        "total": 193
+      },
+      "warmMs": 20,
+      "spans": [
+        {
+          "name": "Battle.setupSky",
+          "ms": 2.6999998092651367
+        },
+        {
+          "name": "Physics.addMap",
+          "ms": 20.5
+        },
+        {
+          "name": "Tank.build",
+          "ms": 5.700000047683716
+        },
+        {
+          "name": "Battle.warmShaders",
+          "ms": 20.299999952316284
+        }
+      ],
+      "casts": 2,
+      "navCasts": 0,
+      "nav": {
+        "n": 0,
+        "kept": 0,
+        "ms": 0
+      },
+      "textureCount": 131,
+      "texturesWithoutImageAtPlay": 102,
+      "missingTextures": 0,
+      "colliders": 1414,
+      "memory": {
+        "geometries": 122,
+        "textures": 122,
+        "programs": 10,
+        "jsHeapUsed": 34032837
+      }
+    },
+    {
+      "mapId": "summer_2042",
+      "bots": 0,
+      "classic": true,
+      "appLoadMs": 115.30000019073486,
+      "assetsAfterPlayMs": 3.5,
+      "firstReadyRenderMs": 265.69999980926514,
+      "readyMs": 384.5,
+      "internalLoadTimes": {
+        "Загрузка карты": 66,
+        "Небо и освещение": 23,
+        "Танки": 6,
+        "Эффекты": 1,
+        "Шейдеры": 19,
+        "total": 115
+      },
+      "warmMs": 19,
+      "spans": [
+        {
+          "name": "Battle.setupSky",
+          "ms": 1.9000000953674316
+        },
+        {
+          "name": "Physics.addMap",
+          "ms": 19
+        },
+        {
+          "name": "Tank.build",
+          "ms": 5.700000047683716
+        },
+        {
+          "name": "Battle.warmShaders",
+          "ms": 19
+        }
+      ],
+      "casts": 2,
+      "navCasts": 0,
+      "nav": {
+        "n": 0,
+        "kept": 0,
+        "ms": 0
+      },
+      "textureCount": 131,
+      "texturesWithoutImageAtPlay": 102,
+      "missingTextures": 0,
+      "colliders": 1414,
+      "memory": {
+        "geometries": 122,
+        "textures": 122,
+        "programs": 10,
+        "jsHeapUsed": 36869219
+      }
+    },
+    {
+      "mapId": "summer_2042",
+      "bots": 0,
+      "classic": false,
+      "appLoadMs": 1447.9000000953674,
+      "assetsAfterPlayMs": 6.799999952316284,
+      "firstReadyRenderMs": 235,
+      "readyMs": 1689.7000000476837,
+      "internalLoadTimes": {
+        "Загрузка карты": 98,
+        "Небо и освещение": 23,
+        "Танки": 98,
+        "Эффекты": 2,
+        "Шейдеры": 1227,
+        "total": 1447
+      },
+      "warmMs": 1227,
+      "spans": [
+        {
+          "name": "Battle.setupSky",
+          "ms": 1.9000000953674316
+        },
+        {
+          "name": "Physics.addMap",
+          "ms": 18.90000009536743
+        },
+        {
+          "name": "Tank.build",
+          "ms": 97.20000004768372
+        },
+        {
+          "name": "Battle.warmShaders",
+          "ms": 1227.2000000476837
+        }
+      ],
+      "casts": 2,
+      "navCasts": 0,
+      "nav": {
+        "n": 0,
+        "kept": 0,
+        "ms": 0
+      },
+      "textureCount": 135,
+      "texturesWithoutImageAtPlay": 102,
+      "missingTextures": 0,
+      "colliders": 1414,
+      "memory": {
+        "geometries": 122,
+        "textures": 127,
+        "programs": 18,
+        "jsHeapUsed": 41416887
+      }
+    }
+  ],
+  "renders": [],
+  "launchArgs": [
+    "--mute-audio",
+    "--disable-background-networking",
+    "--disable-component-update",
+    "--disable-sync",
+    "--num-raster-threads=1"
+  ],
+  "browserVersion": "158.0.8127.108",
+  "environment": {
+    "renderer": "ANGLE (NVIDIA, NVIDIA GeForce GTX 760 (0x00001187) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "vendor": "Google Inc. (NVIDIA)",
+    "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "maxSamples": 8,
+    "timerQuery": true,
+    "harnessLocked": true,
+    "fullscreenBlocked": true,
+    "manual": true,
+    "audioVolume": 0,
+    "memory": {
+      "geometries": 0,
+      "textures": 0,
+      "programs": 0,
+      "jsHeapUsed": 12894730
+    }
+  },
+  "software": false,
+  "lightDirection": {
+    "initial": {
+      "intended": [
+        -0.6989687232810249,
+        0.5877852522924731,
+        0.40737110975419927
+      ],
+      "sun": [
+        -0.6989687232810249,
+        0.5877852522924731,
+        0.40737110975419927
+      ],
+      "far": [
+        -0.6989687232810249,
+        0.5877852522924731,
+        0.40737110975419927
+      ],
+      "shadows": 0,
+      "sunIntensity": 3.75,
+      "farIntensity": 0
+    },
+    "restored": {
+      "intended": [
+        -0.6989687232810249,
+        0.5877852522924731,
+        0.40737110975419927
+      ],
+      "sun": [
+        -0.6989687232810249,
+        0.5877852522924731,
+        0.40737110975419927
+      ],
+      "far": [
+        -0.6989687232810249,
+        0.5877852522924731,
+        0.40737110975419927
+      ],
+      "shadows": 0,
+      "sunIntensity": 3.75,
+      "farIntensity": 0
+    },
+    "diff": {
+      "meanAbs": 9.259259259259259e-7,
+      "maxAbs": 1,
+      "changedPixels": 0,
+      "lumaDelta": 0.0000019866666666666666
+    }
+  },
+  "pickups": [
+    {
+      "style": "classic",
+      "peak": {
+        "elapsed": 1.0999999999999999,
+        "events": [
+          {
+            "tick": 181,
+            "type": "armorup",
+            "player": true
+          }
+        ],
+        "taken": true,
+        "originalRemoved": true,
+        "extra": 1,
+        "meshes": 1,
+        "meshExists": true,
+        "attached": true,
+        "pos": [
+          -17.500003814697266,
+          12.726602834429832,
+          -17.499948501586914
+        ],
+        "opacity": 0.7499999999999996,
+        "rotation": 1.5400000000000016,
+        "textureReady": true,
+        "textureMissing": false
+      },
+      "pixels": {
+        "attached": true,
+        "changedPixels": 4089,
+        "maxAbs": 195,
+        "comparison": "same actual frame with only the animated mesh hidden"
+      },
+      "end": {
+        "elapsed": 2.216666666666667,
+        "events": [
+          {
+            "tick": 181,
+            "type": "armorup",
+            "player": true
+          }
+        ],
+        "taken": true,
+        "originalRemoved": true,
+        "extra": 0,
+        "meshes": 0,
+        "meshExists": true,
+        "attached": false,
+        "pos": [
+          -17.500003814697266,
+          15.163360023498536,
+          -17.499948501586914
+        ],
+        "opacity": 0,
+        "rotation": 3.103333333333341,
+        "textureReady": true,
+        "textureMissing": false
+      }
+    },
+    {
+      "style": "lit",
+      "peak": {
+        "elapsed": 1.0999999999999999,
+        "events": [
+          {
+            "tick": 404,
+            "type": "armorup",
+            "player": true
+          }
+        ],
+        "taken": true,
+        "originalRemoved": true,
+        "extra": 1,
+        "meshes": 1,
+        "meshExists": true,
+        "attached": true,
+        "pos": [
+          -17.500003814697266,
+          12.726602834429832,
+          -17.499948501586914
+        ],
+        "opacity": 0.7499999999999996,
+        "rotation": 1.5400000000000016,
+        "textureReady": true,
+        "textureMissing": false
+      },
+      "pixels": {
+        "attached": true,
+        "changedPixels": 4148,
+        "maxAbs": 170,
+        "comparison": "same actual frame with only the animated mesh hidden"
+      },
+      "end": {
+        "elapsed": 2.216666666666667,
+        "events": [
+          {
+            "tick": 404,
+            "type": "armorup",
+            "player": true
+          }
+        ],
+        "taken": true,
+        "originalRemoved": true,
+        "extra": 0,
+        "meshes": 0,
+        "meshExists": true,
+        "attached": false,
+        "pos": [
+          -17.500003814697266,
+          15.163360023498536,
+          -17.499948501586914
+        ],
+        "opacity": 0,
+        "rotation": 3.103333333333341,
+        "textureReady": true,
+        "textureMissing": false
+      }
+    },
+    {
+      "style": "gi",
+      "peak": {
+        "elapsed": 1.0999999999999999,
+        "events": [
+          {
+            "tick": 627,
+            "type": "armorup",
+            "player": true
+          }
+        ],
+        "taken": true,
+        "originalRemoved": true,
+        "extra": 1,
+        "meshes": 1,
+        "meshExists": true,
+        "attached": true,
+        "pos": [
+          -17.500003814697266,
+          12.726602834429832,
+          -17.499948501586914
+        ],
+        "opacity": 0.7499999999999996,
+        "rotation": 1.5400000000000016,
+        "textureReady": true,
+        "textureMissing": false
+      },
+      "pixels": {
+        "attached": true,
+        "changedPixels": 4148,
+        "maxAbs": 169,
+        "comparison": "same actual frame with only the animated mesh hidden"
+      },
+      "end": {
+        "elapsed": 2.216666666666667,
+        "events": [
+          {
+            "tick": 627,
+            "type": "armorup",
+            "player": true
+          }
+        ],
+        "taken": true,
+        "originalRemoved": true,
+        "extra": 0,
+        "meshes": 0,
+        "meshExists": true,
+        "attached": false,
+        "pos": [
+          -17.500003814697266,
+          15.163360023498536,
+          -17.499948501586914
+        ],
+        "opacity": 0,
+        "rotation": 3.103333333333341,
+        "textureReady": true,
+        "textureMissing": false
+      }
+    }
+  ],
+  "reload": [
+    {
+      "turret": "ricochet",
+      "frames": 150,
+      "invalid": 0,
+      "minReload": 0,
+      "observations": [
+        {
+          "frame": 150,
+          "reload": 0,
+          "valid": true
+        }
+      ]
+    },
+    {
+      "turret": "railgun",
+      "frames": 360,
+      "invalid": 0,
+      "minReload": 0,
+      "observations": [
+        {
+          "frame": 360,
+          "reload": 0,
+          "valid": true
+        }
+      ]
+    }
+  ],
+  "localNav": {
+    "host": {
+      "bots": 1,
+      "replicas": 1,
+      "nav": true,
+      "navReady": true,
+      "navCalls": 1,
+      "navCasts": 437244,
+      "timeToPlayMs": 2755
+    },
+    "guest": {
+      "bots": 0,
+      "replicas": 1,
+      "nav": false,
+      "navReady": false,
+      "navCalls": 0,
+      "navCasts": 0,
+      "timeToPlayMs": 2017
+    }
+  },
+  "localPickup": {
+    "host": {
+      "peak": {
+        "elapsed": 1.1,
+        "events": [
+          {
+            "tick": 121,
+            "type": "armorup",
+            "player": true
+          }
+        ],
+        "taken": true,
+        "originalRemoved": true,
+        "extra": 1,
+        "meshes": 1,
+        "meshExists": true,
+        "attached": true,
+        "pos": [
+          -17.500003814697266,
+          12.726602834429832,
+          -17.499948501586914
+        ],
+        "opacity": 0.7499999999999996,
+        "rotation": 1.5400000000000016,
+        "textureReady": true,
+        "textureMissing": false
+      },
+      "pixels": {
+        "attached": true,
+        "changedPixels": 4148,
+        "maxAbs": 170,
+        "comparison": "same actual frame with only the animated mesh hidden"
+      },
+      "end": {
+        "elapsed": 2.216666666666667,
+        "events": [
+          {
+            "tick": 121,
+            "type": "armorup",
+            "player": true
+          }
+        ],
+        "taken": true,
+        "originalRemoved": true,
+        "extra": 0,
+        "meshes": 0,
+        "meshExists": true,
+        "attached": false,
+        "pos": [
+          -17.500003814697266,
+          15.163360023498536,
+          -17.499948501586914
+        ],
+        "opacity": 0,
+        "rotation": 3.103333333333341,
+        "textureReady": true,
+        "textureMissing": false
+      }
+    },
+    "guest": {
+      "peak": {
+        "elapsed": 1.1,
+        "events": [],
+        "extra": 1,
+        "meshes": 1,
+        "meshExists": true,
+        "attached": true,
+        "pos": [
+          -17.5,
+          12.726242810931296,
+          -17.5
+        ],
+        "opacity": 0.7499999999999996,
+        "rotation": 1.5400000000000016,
+        "textureReady": true,
+        "textureMissing": false
+      },
+      "pixels": {
+        "attached": true,
+        "changedPixels": 7490,
+        "maxAbs": 172,
+        "comparison": "same actual frame with only the animated mesh hidden"
+      },
+      "end": {
+        "elapsed": 2.216666666666667,
+        "events": [],
+        "extra": 0,
+        "meshes": 0,
+        "meshExists": true,
+        "attached": false,
+        "pos": [
+          -17.5,
+          15.163,
+          -17.5
+        ],
+        "opacity": 0,
+        "rotation": 3.103333333333341,
+        "textureReady": true,
+        "textureMissing": false
+      }
+    }
+  },
+  "localReload": {
+    "from": 190,
+    "done": {
+      "armed": true,
+      "reload": 0,
+      "tick": 434,
+      "frames": 46
+    },
+    "end": {
+      "tick": 434,
+      "reload": 0
+    }
+  },
+  "finalEnvironment": {
+    "renderer": "ANGLE (NVIDIA, NVIDIA GeForce GTX 760 (0x00001187) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "vendor": "Google Inc. (NVIDIA)",
+    "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "maxSamples": 8,
+    "timerQuery": true,
+    "harnessLocked": true,
+    "fullscreenBlocked": true,
+    "manual": true,
+    "audioVolume": 0,
+    "memory": {
+      "geometries": 2,
+      "textures": 15,
+      "programs": 11,
+      "jsHeapUsed": 69199115
+    }
+  },
+  "finished": "2026-12-08T19:02:09.586Z",
+  "captureComplete": true,
+  "runtimeClean": true
+}

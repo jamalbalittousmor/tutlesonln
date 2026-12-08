@@ -67,11 +67,19 @@ export function hookLitMaterials() {
     });
     void desc;
     // three keys programs by onBeforeCompile.toString(): keep the user's hook as the key, not the shared wrapper
-    if (!Object.prototype.hasOwnProperty.call(P, 'customProgramCacheKey')) P.customProgramCacheKey = function () { return this.__userObc ? this.__userObc.toString() : ''; };
+    if (!Object.prototype.hasOwnProperty.call(P, 'customProgramCacheKey')) P.customProgramCacheKey = function () {
+      // The injection changes shader source even when the user's hook is unchanged.
+      return (autoOptOut(this) ? 'ao:off|' : 'ao:base|') + (this.__userObc ? this.__userObc.toString() : '');
+    };
   }
 }
+function autoOptOut(material) {
+  // Match Three's generateDefines: an explicit false is not emitted (r180).
+  const flag = material?.defines?.NO_SSAO;
+  return !!material?.transparent && !(material.alphaTest > 0) && (flag === undefined || flag === false);
+}
 function attachOnly(sh) {
-  if (this?.transparent && !this?.alphaTest) sh.fragmentShader = '#define NO_SSAO\n' + sh.fragmentShader;
+  if (autoOptOut(this)) sh.fragmentShader = '#define NO_SSAO\n' + sh.fragmentShader;
   sh.uniforms.tSSAO = SSAO.tSSAO; sh.uniforms.ssaoTexel = SSAO.ssaoTexel; sh.uniforms.ssaoOn = SSAO.ssaoOn;
   sh.uniforms.ssaoStrength = SSAO.ssaoStrength; sh.uniforms.ssaoDirect = SSAO.ssaoDirect;
   sh.uniforms.tContact = SSAO.tContact; sh.uniforms.contactOn = SSAO.contactOn;

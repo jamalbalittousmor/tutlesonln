@@ -63,6 +63,12 @@ class Weapon {
   fx(name) { return 'fx/' + this.fxDir + '/m' + this.fxMod + '/' + name + '.png'; }
   get fxDir() { return this.id; }
   reset() { this.reload = 0; this.prevFire = false; this.stopLoops && this.stopLoops(); }
+  // Returns whether this tick entered with a running timer (Rail still waits one tick).
+  coolDown(dt) {
+    if (!(this.reload > 0)) return false;
+    this.reload = Math.max(0, this.reload - dt);
+    return true;
+  }
   // original sprite strips this weapon uses (preloaded before the battle starts)
   fxFiles() { return [...(this.fxNames || []).map(n => this.fx(n)), ...(this.packFx ? this.packFx().map(id => this.b.fx.has(id) ? 'pack:' + id : null) : [])]; }
   // pack effect id with this weapon's modification (m0…m3) when the pack has it
@@ -168,16 +174,21 @@ class Railgun extends Weapon {
   packFx() { return ['rail/beam', 'rail/charge1', 'rail/charge2', 'rail/charge3'].map(id => this.pfx(id)).filter(Boolean); }
   reset() { super.reset(); this.charge = -1; this.stopLoops(); }
   stopLoops() { if (this.snd) { this.snd.stop(0.04); this.snd = null; } }
-  energy() { return this.charge >= 0 ? 0 : clamp(1 - this.reload / (this.s.reload - this.s.charge), 0, 1); }
+  get reloadAfterShot() { return Math.max(0, this.s.reload - this.s.charge); }
+  energy() {
+    if (this.charge >= 0) return 0;
+    const duration = this.reloadAfterShot;
+    return duration > 0 ? clamp(1 - this.reload / duration, 0, 1) : 1;
+  }
   step(dt, fire) {
     const s = this.s;
     if (this.charge >= 0) {
       this.charge += dt;
       if (!this.t.alive) { this.charge = -1; this.stopLoops(); return; }
-      if (this.charge >= s.charge) { this.charge = -1; this.shoot(); this.reload = s.reload - s.charge; this.snd = null; }
+      if (this.charge >= s.charge) { this.charge = -1; this.shoot(); this.reload = this.reloadAfterShot; this.snd = null; }
       return;
     }
-    if (this.reload > 0) { this.reload -= dt; return; }
+    if (this.coolDown(dt)) return;
     if (fire && this.t.alive) {
       this.charge = 0;
       const vol = settings.get('bgShots') || this.t.isPlayer ? 1 : 0;
@@ -324,7 +335,7 @@ class Ricochet extends Weapon {
   step(dt, fire) {
     const s = this.s;
     this.ammo = Math.min(s.shots, this.ammo + dt * s.shots / s.tankReload);
-    if (this.reload > 0) this.reload -= dt;
+    this.coolDown(dt);
     if (fire && this.reload <= 0 && this.t.alive) {
       if (this.ammo >= 1) { this.ammo -= 1; this.shoot(); this.reload = s.reload; }
       else if (!this.prevFire && this.t.isPlayer) audio.play('dry', { ui: true });

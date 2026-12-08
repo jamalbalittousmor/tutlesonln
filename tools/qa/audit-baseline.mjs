@@ -21,7 +21,8 @@ const studyBlocks = {
   cadence: ['liveCadence'],
 };
 const study = Object.hasOwn(studyBlocks, focus);
-if (!study && !['full', 'visual', 'lighting'].includes(focus)) throw Error('Unknown focus');
+const stage1 = ['stage1','stage1net'].includes(focus);
+if (!study && !stage1 && !['full', 'visual', 'lighting'].includes(focus)) throw Error('Unknown focus');
 if (!/^[a-zA-Z0-9_-]+$/.test(label)) throw Error('Invalid label');
 const out = path.join(root, 'qa/out/t061', label);
 if (fs.existsSync(path.join(out, 'report.json'))) throw Error('Choose a new label; existing evidence is immutable.');
@@ -71,10 +72,11 @@ const server = http.createServer((req, res) => {
   } catch { res.writeHead(500); res.end(); }
 });
 let browser, page, watchdog;
-async function call(method, ...args) { return page.evaluate(async ({ method, args }) => await window.qa[method](...args), { method, args }); }
-async function shot(name) {
+const qa = (pg, method, ...args) => pg.evaluate(async ({ method, args }) => await window.qa[method](...args), { method, args });
+async function call(method, ...args) { return qa(page, method, ...args); }
+async function shot(name, pg = page) {
   stage = name;
-  const { png, metrics } = await call('capture', name), file = `${name}.png`;
+  const { png, metrics } = await qa(pg, 'capture', name), file = `${name}.png`;
   fs.writeFileSync(path.join(out, file), Buffer.from(png, 'base64'));
   report.shots.push({ name, file, metrics }); save(); return metrics;
 }
@@ -82,6 +84,88 @@ async function load(map, bots = 0, classic = false) {
   const result = await call('load', map, bots, classic); report.loads.push(result);
   note('load', { map, bots, classic, readyMs: result.readyMs, navMs: result.nav.ms, navCasts: result.navCasts,
     texturesWithoutImageAtPlay: result.texturesWithoutImageAtPlay });
+}
+function insist(condition, message) { if (!condition) throw Error(message); }
+async function stageOne(context, init) {
+  if(focus!=='stage1net') {
+  stage = 'stage1-nav';
+  for (let i=0;i<3;i++) await load('summer_2042',0,true);
+  insist(report.loads.every(x=>x.navCasts===0 && !x.spans.some(s=>s.name==='NavGrid.build')), 'Nav built without bots');
+  stage = 'stage1-sun';
+  await load('summer_2042'); await call('bridgePose');
+  const initial=await call('lightDirections'); await shot('sun-no-shadows-initial');
+  await call('graphics',{gShadows:1024}); await shot('sun-shadows-on');
+  await call('graphics',{gShadows:0}); await shot('sun-no-shadows-return');
+  const restored=await call('lightDirections'), diff=await call('compare','sun-no-shadows-initial','sun-no-shadows-return');
+  note('sun-stage1',report.lightDirection={initial,restored,diff});
+  insist(initial.sun.every((x,i)=>Math.abs(x-initial.intended[i])<1e-6) && diff.changedPixels===0,'Sun depends on shadow history');
+  report.pickups=[];
+  for(const style of ['classic','lit','gi']) {
+    await call('pickupStart',style); const peak=await call('advance',65), pixels=await call('pickupVisibility');
+    await shot('pickup-'+style+'-peak'); const end=await call('advance',67); await call('pickupEnd');
+    report.pickups.push({style,peak,pixels,end}); note('pickup-stage1',{style,pixels,peak});
+    insist(peak.events.length===1 && peak.taken && peak.originalRemoved && pixels.changedPixels>1000 && !end.attached,'Offline pickup: '+style);
+  }
+  report.reload=[];
+  for(const turret of ['ricochet','railgun']) {
+    stage='reload-'+turret; await call('graphics'); await call('equip',turret); await call('beginShot'); await call('advance',turret==='railgun'?70:10);
+    const r=await call('snapshotSequence',turret==='railgun'?360:150);report.reload.push(r);note('reload-stage1', r);
+    insist(!r.invalid && r.minReload===0,'Invalid weapon snapshot: '+turret);
+  }
+  await page.evaluate(()=>__app.leaveBattle(true,true,true));
+  }
+  stage='stage1-local-session';
+  // Open the guest only for the local transport portion; no simultaneous automatic renders.
+  const guest=await context.newPage(); report.safety.maxPages=2;
+  await init(guest,'guest');
+  for(const pg of [page,guest]) {
+    await pg.evaluate(async()=>{window.qa ||= await import('/__qa/audit-page.mjs'); qa.graphics({gMSAA:2}); __app.goNet();});
+    const env=await qa(pg,'info'); insist(env.manual && env.fullscreenBlocked && env.harnessLocked && env.audioVolume===0,'Network harness safety');
+  }
+  const code=await page.evaluate(async()=>{
+    __net.setIdentity({name:'QA host',loadout:{hull:'hornet',hullMod:3,turret:'ricochet',turretMod:3,paint:'colormap',skin:null},rank:12});
+    await __net.host('QA host',{transport:'local',mapId:'summer_2042',mode:'DM',bots:1,timeLimit:10,supplies:'all'}); return __net.code;
+  });
+  await guest.evaluate(code=>__net.join(code,'QA guest'),code);
+  await page.waitForFunction(()=>__net.players.size===2);
+  await page.evaluate(()=>__net.startMatch());
+  const playing=pg=>pg.waitForFunction(()=>__app.battle?.netSync && __net.localJoined && __app.battle.state==='play');
+  await playing(page);
+  await guest.evaluate(()=>__net.enterMatch()); await playing(guest);
+  const hostNav=await call('navState'), guestNav=await qa(guest,'navState');
+  note('local-nav',report.localNav={host:hostNav,guest:guestNav});
+  insist(hostNav.bots===1 && hostNav.navReady && guestNav.bots===0 && guestNav.replicas===1 && !guestNav.nav && !guestNav.navCalls && !guestNav.navCasts,'Nav ownership for local network');
+  await page.evaluate(async()=>{const b=__app.battle; b.bonuses.timer=1e6; b.cfg.gold=false; await qa.advanceNetwork(30); b.bots.length=0; qa.bridgePose();});
+  await call('pickupWatch'); await qa(guest,'pickupWatch'); await call('placePickup','armorup');
+  await call('advanceNetwork',66);
+  note('host-before-pickup-wait',await page.evaluate(()=>({effect:qa.pickupState(),frame:__app.battle.frameNo, paused:__app.battle.paused,uiPaused:__app.battle.uiPaused,tanks:__app.battle.tanks.map(t=>({id:t.netId,p:t.root.position.toArray(),ghost:t.ghost,da:t.effects.da})),seq:__app.battle.netSync.seq})));
+  try { await guest.waitForFunction(()=>qa.pickupState().meshes===1 && __net.activeSnapshot?.tanks.some(t=>t.effects.da>0),null,{timeout:5000}); }
+  catch(e){note('guest-pickup-timeout',await guest.evaluate(()=>({effect:qa.pickupState(),state:__net.state,joined:__net.localJoined,entering:__net.entering,snapshot:__net.activeSnapshot})));throw e;}
+  const view=await page.evaluate(()=>({eye:__app.battle.cam.position.toArray(), at:__app.battle.tcam.focus.toArray(),fov:__app.battle.cam.fov}));
+  await qa(guest,'camera',view.eye,view.at,view.fov);
+  await qa(guest,'advance',66);
+  report.localPickup={};
+  for(const [role,pg] of [['host',page],['guest',guest]]) {
+    const peak=await qa(pg,'pickupState'), pixels=await qa(pg,'pickupVisibility');
+    await shot('pickup-'+role+'-peak',pg);
+    const end=await qa(pg,'advance',67); report.localPickup[role]={peak,pixels,end}; save();
+    insist(peak.meshes===1 && pixels.changedPixels>1000 && !end.attached,'Network pickup: '+role+' '+JSON.stringify(pixels));
+  }
+  insist(report.localPickup.host.peak.events.length===1 && report.localPickup.guest.peak.events.length===0,'Pickup ran as gameplay on the guest');
+  // Use the ordinary host weapon and snapshot pipeline through at least one full reload.
+  const from=await guest.evaluate(()=>__net.activeSnapshot.tick);
+  const done=await page.evaluate(async()=>{
+    const b=__app.battle, w=b.player.weapon, seq=b.netSync.seq;
+    if(w.id!=='ricochet') throw Error('Expected Ricochet on the wire, got '+w.id);
+    qa.beginShot(); const armed=w.reload>0;
+    await qa.advanceNetwork(180);
+    return {armed,reload:w.reload,tick:b.netTick,frames:b.netSync.seq-seq};
+  });
+  await guest.waitForFunction(tick=>__net.activeSnapshot.tick>=tick-4,done.tick);
+  const end=await guest.evaluate(()=>({tick:__net.activeSnapshot.tick,reload:__net.activeSnapshot.tanks.find(t=>t.id===__net.hostId)?.w.reload ?? __net.activeSnapshot.tanks.find(t=>t.card.peerId===__net.hostId)?.w.reload}));
+  note('local-reload',report.localReload={from,done,end});
+  insist(done.armed && done.frames>20 && done.reload===0 && end.reload===0 && end.tick>from,'Reload did not replicate');
+  await guest.evaluate(()=>__net.leave()); await guest.close(); await page.evaluate(()=>__net.leave());
 }
 try {
   await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
@@ -92,6 +176,10 @@ try {
   report.browserVersion = browser.version();
   watchdog = setTimeout(() => { report.harnessErrors.push('12-minute watchdog'); save(); browser?.close().catch(() => {}); }, 12 * 60 * 1000);
   const context = await browser.newContext({ viewport: { width: 800, height: 450 }, deviceScaleFactor: 1, reducedMotion: 'reduce' });
+  if (stage1) {
+    const origin=`http://127.0.0.1:${server.address().port}/`;
+    await context.route('**/*',route=>route.request().url().startsWith(origin)?route.continue():route.abort());
+  }
   await installBrowserHarness(context);
   await context.addInitScript(() => {
     Object.defineProperty(Element.prototype, 'requestFullscreen', { value: () => Promise.reject(new DOMException('Disabled in QA', 'NotAllowedError')), writable: false, configurable: false });
@@ -108,19 +196,24 @@ try {
       equip: { hull: 'hornet', hullMod: 3, turret: 'smoky', turretMod: 3, paint: 'colormap', skin: null },
       stats: { battles: 0, wins: 0, kills: 0, deaths: 0, playTime: 0, best: 0 } }));
   });
-  page = await context.newPage(); page.setDefaultTimeout(60000);
-  page.on('console', m => { if (m.type() === 'error') { report.errors.push(m.text()); report.errorStages.push({ stage, message: m.text() }); } else if (m.type() === 'warning') report.warnings.push(m.text()); });
-  page.on('pageerror', e => report.errors.push(e.stack || String(e)));
-  page.on('response', r => { if (r.status() >= 400) report.missing.push({ url: r.url(), status: r.status() }); });
-  page.on('requestfailed', r => report.requestFailures.push({ url: r.url(), error: r.failure()?.errorText }));
-  await page.goto(`http://127.0.0.1:${server.address().port}/`);
-  await page.waitForFunction(() => window.__app?.play && __app.man);
-  await page.evaluate(async () => { window.qa = await import('/__qa/audit-page.mjs'); });
+  const init = async pg => {
+    pg.setDefaultTimeout(20000);
+    pg.on('console', m => { if (m.type() === 'error') { report.errors.push(m.text()); report.errorStages.push({ stage, message: m.text() }); } else if (m.type() === 'warning') report.warnings.push(m.text()); });
+    pg.on('pageerror', e => report.errors.push(e.stack || String(e)));
+    pg.on('response', r => { if (r.status() >= 400) report.missing.push({ url: r.url(), status: r.status() }); });
+    pg.on('requestfailed', r => report.requestFailures.push({ url: r.url(), error: r.failure()?.errorText }));
+    await pg.goto(`http://127.0.0.1:${server.address().port}/`);
+    await pg.waitForFunction(() => window.__app?.play && __app.man);
+    await pg.evaluate(async () => { window.qa = await import('/__qa/audit-page.mjs'); });
+  };
+  page = await context.newPage(); await init(page);
   report.environment = await call('info');
   report.software = /swiftshader|llvmpipe|software|basic render/i.test(report.environment.renderer);
   note('environment', report.environment);
   if (!report.environment.harnessLocked || !report.environment.fullscreenBlocked || !report.environment.manual) throw Error('Safety invariant failed');
-  if(study) {
+  if(stage1) {
+    await stageOne(context,init);
+  } else if(study) {
     // Sequential; no visible browser, external navigation, native input or screenshots while timing.
     delete report.safety.renderSamplesPerVariant; delete report.safety.pauseBetweenSamplesMs;
     if (focus === 'cadence') await page.addScriptTag({path:path.join(root, 'tools/qa/frame-recorder.js')});

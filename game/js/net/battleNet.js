@@ -138,7 +138,18 @@ export class BattleSync {
   afterFrame(dt) {
     this.commitReplacements(); if (!this.host) return;
     this.snapAcc += dt;
-    if (this.snapAcc >= 1 / SNAP_HZ) { this.snapAcc %= 1 / SNAP_HZ; this.session.sendSnapshot(makeSnapshot(this.b, this.session, ++this.seq)); this.session.updateSummary(this.b.score, this.b.timeLeft, this.b.state === 'play'); }
+    if (this.snapAcc >= 1 / SNAP_HZ) {
+      this.snapAcc %= 1 / SNAP_HZ;
+      const snapshot = makeSnapshot(this.b, this.session, ++this.seq);
+      if (validSnapshot(snapshot)) {
+        this.badSnapshot = false;
+        this.session.sendSnapshot(snapshot);
+      } else if (!this.badSnapshot) {
+        this.badSnapshot = true;
+        console.error('Host produced an invalid battle snapshot; not sent', snapshot.seq);
+      }
+      this.session.updateSummary(this.b.score, this.b.timeLeft, this.b.state === 'play');
+    }
   }
   receive(s) {
     if (!validSnapshot(s) || this.disposed) return;

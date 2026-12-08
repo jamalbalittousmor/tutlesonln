@@ -161,13 +161,11 @@ export class Battle extends Emitter {
     // ---- sky + lighting
     onProgress(0.56, 'Небо и освещение');
     await this.setupSky();
-    // ---- physics + navigation graph for bots
+    // ---- physics (navigation is only used by authoritative bot controllers)
     this.gravity = this.theme === 'space' ? 4 : 10;
     this.physics = new Physics(this.gravity);
     this.physics.addMap(map.colliders);
     this.killY = map.bounds.min.y - 40;
-    this.nav = new NavGrid();
-    await this.nav.build(this.physics, map.bounds, map.spawns, P(0.6, 0.8, 'Подготовка ботов'));
     // ---- effects, bonuses, flags
     this.fx = new FX(scene, man, this.quality);
     this.fx.configure(this.app.R.g);
@@ -184,8 +182,14 @@ export class Battle extends Emitter {
     this.cam = new THREE.PerspectiveCamera(settings.get('fov'), 16 / 9, CAM_NEAR, CAM_FAR);
     this.tcam = new TankCamera(this, this.cam);
     // ---- tanks
-    onProgress(0.82, 'Танки');
-    await this.createTanks((p) => onProgress(0.82 + 0.14 * p, 'Танки'));
+    onProgress(0.60, 'Танки');
+    await this.createTanks(P(0.60, 0.75, 'Танки'));
+    // No spawn or simulation step has run yet. NavGrid queries static geometry only.
+    if (this.bots.length) {
+      onProgress(0.75, 'Подготовка ботов');
+      this.nav = new NavGrid();
+      await this.nav.build(this.physics, map.bounds, map.spawns, P(0.75, 0.96, 'Подготовка ботов'));
+    }
     // sprite strips of every weapon present in this battle
     onProgress(0.97, 'Эффекты');
     const wfx = new Set(); for (const t of this.tanks) for (const f of t.weapon.fxFiles()) if (f) wfx.add(f);
@@ -231,6 +235,9 @@ export class Battle extends Emitter {
     const farOn = lit && (g.gShadows | 0) > 0 && g.gShadowFar !== false;
     const sun = this.sun = new THREE.DirectionalLight(lit ? L.sunColor : 0xfff3e2, lit ? L.sunI * (farOn ? 0.65 : 1) : 1.6);
     const sunFar = this.sunFar = new THREE.DirectionalLight(lit ? L.sunColor : 0xffffff, lit && farOn ? L.sunI * 0.35 : 0);
+    // Light direction exists regardless of whether a shadow frustum will follow the camera.
+    this.placeSun(sun, sun.target.position);
+    this.placeSun(sunFar, sunFar.target.position);
     sunFar.castShadow = false;
     this.setupShadows(g);
     scene.add(sun, sun.target, sunFar, sunFar.target);
@@ -1038,6 +1045,9 @@ export class Battle extends Emitter {
     p.copy(focus).applyMatrix4(mi);
     p.x = Math.round(p.x / texel) * texel; p.y = Math.round(p.y / texel) * texel;
     p.applyMatrix4(m);
+    this.placeSun(light, p);
+  }
+  placeSun(light, p) {
     light.target.position.copy(p);
     light.position.copy(p).addScaledVector(this.sunDir, 400);
   }

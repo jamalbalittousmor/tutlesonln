@@ -16,10 +16,17 @@ void main() {
   vec3 camU = vec3(viewMatrix[0][1], viewMatrix[1][1], viewMatrix[2][1]);
   vec3 wp;
   if (dot(iAxis, iAxis) > 1e-8) {
-    vec3 toCam = normalize(cameraPosition - iPos);
-    vec3 side = cross(iAxis, toCam);
+    vec3 toCam = cameraPosition - (iPos + iAxis * 0.5);
+    // Plane's +X follows the axis; +Y must make the front normal face the eye.
+    vec3 side = cross(toCam, iAxis);
     float sl = length(side);
-    side = sl > 1e-5 ? side / sl : camU;
+    if (sl < 1e-5) {
+      vec3 axis = normalize(iAxis);
+      side = camU - axis * dot(camU, axis);
+      if (dot(side, side) < 1e-8) side = camR - axis * dot(camR, axis);
+      sl = length(side);
+    }
+    side /= max(sl, 1e-6);
     wp = iPos + iAxis * (position.x + 0.5) + side * position.y * iSize.y;
   } else {
     float c = cos(iRot), s = sin(iRot);

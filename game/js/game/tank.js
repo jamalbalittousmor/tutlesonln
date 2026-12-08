@@ -161,16 +161,16 @@ export class Tank {
     hm?.dispose?.(); tm?.dispose?.();
     if (!this.alive) this.setBurnt(true);
   }
-  async refreshSkin() {
+  refreshSkin() {
     const gen = this._skinGen = (this._skinGen || 0) + 1;
-    try {
+    return this.skinReady = (async () => { try {
       const [hs, ts] = await Promise.all([
         composeSkin(this.hullMeta.lightmap, this.hullMeta.details, this.paintFile),
         composeSkin(this.turretMeta.lightmap, this.turretMeta.details, this.paintFile),
       ]);
       if (gen !== this._skinGen || this.battle.disposed) return;
       this.hullTex = hs; this.turretTex = ts; this.refreshMaterials();
-    } catch (e) { console.warn('tank skin refresh', e); }
+    } catch (e) { console.warn('tank skin refresh', e); } })();
   }
   setHeadlights(on) {
     this.headlights = !!on;

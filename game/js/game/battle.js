@@ -317,7 +317,7 @@ export class Battle extends Emitter {
     const mapChanged = changed('gLit') || changed('gTexUp');
     if (mapChanged) this.map?.rebuildMaterials?.(this.quality);
     const skinChanged = changed('gTankStyle') || changed('gPBR') || changed('gLit');
-    const texChanged = changed('gTexUp');
+    const texChanged = changed('gTexUp') || changed('gTankStyle') || changed('gLit');
     if (skinChanged || texChanged) for (const t of this.tanks) {
       if (texChanged) t.refreshSkin();
       else t.refreshMaterials();

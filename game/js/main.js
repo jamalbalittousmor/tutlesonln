@@ -122,7 +122,7 @@ window.__input = input; // отладка: состояние ввода (тес
     if (!initial && before) {
       // T-059: no deferred "next battle" settings. Every option is applied in place.
       if (this.battle) this.battle.applyGfx(g, before, keys);
-      if (this.hangar && (before.gLit !== g.gLit || before.gShadows !== g.gShadows || before.gEnv !== g.gEnv)) this.hangar.rebuild3D();
+      if (this.hangar && ['gLit','gShadows','gEnv','gTankStyle','gPBR','gTexUp'].some(k=>before[k]!==g[k])) this.hangar.rebuild3D();
     }
     this.applyViewport();
   }

@@ -1,0 +1,1214 @@
+{
+  "label": "t062-stage2-02",
+  "focus": "stage2",
+  "revision": "aa67040977150149518c83e2d6487990676a03d5",
+  "started": "2026-12-08T19:09:35.108Z",
+  "node": "v22.14.0",
+  "os": {
+    "platform": "win32",
+    "release": "10.0.19041",
+    "cpu": "Intel(R) Core(TM) i5-3330 CPU @ 3.00GHz",
+    "cores": 4
+  },
+  "viewport": [
+    800,
+    450
+  ],
+  "dpr": 1,
+  "seed": 6201,
+  "sourceHashes": {
+    "game/assets/tuning/camera.json": "718a260658bd3ecce31ea32545e92d2483da585285f46868c5c9e179619d074d",
+    "game/assets/tuning/physics.json": "9819d53f1c4e826e69452b255235fc8c746f9963f761eee442c6afd1ece88eeb",
+    "game/js/core/assets.js": "0cd6d5ab617d33f9f6d60dd2a944025971801d974c6a2a211c53054093e3958f",
+    "game/js/core/audio.js": "03a5aa9d93992f610e20f213be91a1cf9aa78d645c138a7905482ee8f31bef2a",
+    "game/js/core/content.js": "49280a56d56ca8a0a246244f89fa86fd3c9d16f93fa35978f4e20046d30414ff",
+    "game/js/core/input.js": "cc7e676669a67009072757b2dd8eafe1a77acfed66a23e0595c916150909be58",
+    "game/js/core/profile.js": "dc7ca31af1c77f1f4cb3c5eb2e056e0ca9ae4f6c3534cb2bbbc1e90aaa24d1f1",
+    "game/js/core/settings.js": "41ba3267844d0078acae7870ec1081c1863e09595faa3d2764114b50a97aafa9",
+    "game/js/core/storageVersion.js": "32d63d7303cbd59f579c9a32ae5953d01062fa12832d4ab67ef895fc9062df1b",
+    "game/js/core/util.js": "a81d000b5ea71a5e726b34f7803e29d4a2f7c9a8689dc03e9d0178da33a1bbe5",
+    "game/js/data/stats.js": "3a467a47bdc40f94f45b6e8bae67632c997e26949aab855cfa4ea46d4dc2eecd",
+    "game/js/data/stats2012.js": "e06cd82ac38736e57d4027c0cc6c699858600b1cae0969e45a539fb20b6cc54e",
+    "game/js/game/ai.js": "c0eea00d15a529e461eba490e346862dd8c0652c28242aae67471cd449c6e4ab",
+    "game/js/game/aiming.js": "2aaa8d80c8a4b3b31d2b910514ef46b18be70a8c51eef47a21f1fbbdd1f2eda5",
+    "game/js/game/battle.js": "7e8ffd8d871fa88766e5c429356ebffd9843363ef184e43a2089e6b8ea82abd6",
+    "game/js/game/bonuses.js": "e2e858bbfe4abf7e2909c1eddbc8679a8bfaaabc9889d5eb1cdf496b2f4a6c7a",
+    "game/js/game/camera.js": "a8bc7f9f31906cfb6db5bf311f699df90ec12d1b06205bfb67e429c301c521f1",
+    "game/js/game/cameraMotion.js": "ab08fc3edb6d2386e05f8f5128a72202709cc9fe2aa5bf9039548df70f3ded8f",
+    "game/js/game/ctf.js": "d42149a2c471cd6a5999b4b24226c0ca82b5cacc0efd493ad12950bf9650335a",
+    "game/js/game/nav.js": "8248cf9c53671f98bb9cc4a6310d834addf499e1c7b8baa6ab05650931665251",
+    "game/js/game/physics.js": "16d5843f40018f4978afebb4dc5eed6102cf85e6b46db349fd4fb1cb08f9a7c9",
+    "game/js/game/screenMotion.js": "f01f05e4df830432f1969cf9fd0f557eaa3aa93ae447ee5e4ce799277f9d83fc",
+    "game/js/game/tank.js": "0d7914f20892c9041bcb82cfb62c318b386102658b798eb742d646ddf1f9efbf",
+    "game/js/game/weapons.js": "45660d17a32d33accf4531aeacd26fbbac10659c0d40bd0fe144734419aa8689",
+    "game/js/gfx/effects.js": "a1d1ba39e4e625a50c7667433580b1418525838d9629ffdf7456cea47c023237",
+    "game/js/gfx/hangar.js": "433617e51bf3c9693f50bc5e708c12e8ab1e9c9d39b9bbe6ad176cc9378277fa",
+    "game/js/gfx/mapbuild.js": "2f9d136f158bdda74839ba38a1961d88b0698bc97ab3093366f67734041c1122",
+    "game/js/gfx/models.js": "a761eb8ba6c5c3a133669ad0f3d4e85627b287f18985190143dbc5c93e1b08ff",
+    "game/js/gfx/outline.js": "adecbea69eb10eee721b5d6a2231b646225f89431dea7535a0fa477ef622736a",
+    "game/js/gfx/parser3ds.js": "a109851528b0e57739cc5e6cec961dff4c29862025e2ec5dacacfa858be96632",
+    "game/js/gfx/renderer.js": "766b6d66adf72494a637dcf6eeea0d8af39d957a61abef5f9c96516a61fc3270",
+    "game/js/gfx/screenLighting.js": "f7df2c40addee73c50597c99b0209fed62248efc3f91914c7fc7b787bd5254bb",
+    "game/js/gfx/sky.js": "c7b1d1c246f7195749666ea0d9412a7e40a3923b4eb717194de49a0ff4d9183f",
+    "game/js/gfx/ssao.js": "08d6b7ca868371a74fa9cd4cdfdf78f2586f3b1d4376e4d848c8e1ed9e71df52",
+    "game/js/gfx/tankskin.js": "527b4b7cdaa5a093daeaeb91ce5fbb90a296508c94dc205ec92778de3723e1d8",
+    "game/js/gfx/texquality.js": "5bf631dd788ae089e829fc1cc4cb4c321631272e5c7020cc12e8233408e0204c",
+    "game/js/gfx/thumbs.js": "dc609f6695451bf47ef84e9a012036c935bba34770931ac2876948f91394d4ac",
+    "game/js/gfx/tod.js": "c86f1f9e1bdc2b2ed9fadaa4a263770904cc1d6b7c83f24fb83f6a45f47143d2",
+    "game/js/main.js": "29c945f518a9f7d7844b5abaa914a62839aef8fba24edb498e1f87b2404bef37",
+    "game/js/net/battleNet.js": "c5c51b6c987e652a1cdb8d565452d5a15900ae26a7f49dd795f4a8b95c6d298c",
+    "game/js/net/controller.js": "4b4f392a825aa4dae1e017185b1ff9b4d37a5aa0d834f696b76ca4b431d66a82",
+    "game/js/net/protocol.js": "b17581ca134ce9ed72c11833ab86622d0b8d4730edb26f883da5351c14121db5",
+    "game/js/net/resume.js": "b473a00a9a95d805c713cbf396c008dad4f3961d634b3be5b99143d7059c0198",
+    "game/js/net/roomRules.js": "2f26f1fc730b1340381f3da2dbc5d2dd555ec42411472e1427784b8e95a08e2e",
+    "game/js/net/session.js": "6708ce3b875b29f607a759db2142c204660359516154cf76484da950e111d4a5",
+    "game/js/net/snapshot.js": "fb429d79b1a7f87c4cce28b09287c879c0843ebcb09b299a2089add8ba3af600",
+    "game/js/net/transport.js": "6e08cab0a4a151b52909212a825bd7ab9fad2cec1dbd057364d9dc63b9e16958",
+    "game/js/ui/hangar.js": "8a158be618b6cb2ae71df69b041e22e6eb750d51ae855dd442e14ac43c4cb9af",
+    "game/js/ui/hud.js": "d420585ac7152d56db5fc9d8599e3139877448c58002178249809b88cae54d78",
+    "game/js/ui/icons.js": "fa12161819142494cb9faaa4bf75501172a1dff1f1c2669a3f5f52a58c995e40",
+    "game/js/ui/netgarage.js": "f9ff592e6f79fc39be116935a1b7b3f7fbc35e6ad472c34a8401c1339b806acf",
+    "game/js/ui/netlobby.js": "a841b44b167ae8c5c96aa15692f0df17891f238d4a2e46b41821bd0cb4e106dd",
+    "game/js/ui/play.js": "eafa889e59623a809f04f12621b3370afa4d8afba8befa7e3653b586a58a50ec",
+    "game/js/ui/settings.js": "e2f644ab17bc9094e194fb092d765ce53c0f0bb05cf01576daaaa1fa3557692f",
+    "game/js/ui/shell.js": "0c14b0d17d44b576fce1cbee634cce30f75e3499eed8b51ad596ec35b2e3eecc",
+    "game/js/ui/windows.js": "0b86301ef8461404daf6312de3f0cd3f84a87fcc535d7be0216a911bf7d80457",
+    "tools/qa/audit-page.mjs": "4deca9a426899d46efafdb90a6e3363486ba4eca5e704709a839866e602144d6",
+    "tools/qa/audit-baseline.mjs": "f0fa2845db27321dfbe34f11b1ef6d1b12e23ea6d12269d48087227ca19ef789",
+    "tools/qa/browserHarness.mjs": "15f89671f62b31b8c9a2389ef6d968d0a4eaf84f02ecd052cb33ff0d346dbfe2",
+    "tools/qa/light-study.mjs": "f93b98a69cfef000749c0a50cd252e78c92c2c29606a65279a53c5a85a0e11e7"
+  },
+  "safety": {
+    "headless": true,
+    "personalProfile": false,
+    "nativeInput": false,
+    "sound": false,
+    "maxPages": 1,
+    "browserClosed": true,
+    "serverClosed": true
+  },
+  "errors": [],
+  "warnings": [],
+  "errorStages": [],
+  "missing": [],
+  "requestFailures": [],
+  "harnessErrors": [],
+  "observations": [
+    {
+      "name": "environment",
+      "data": {
+        "renderer": "ANGLE (NVIDIA, NVIDIA GeForce GTX 760 (0x00001187) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "vendor": "Google Inc. (NVIDIA)",
+        "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "maxSamples": 8,
+        "timerQuery": true,
+        "harnessLocked": true,
+        "fullscreenBlocked": true,
+        "manual": true,
+        "audioVolume": 0,
+        "memory": {
+          "geometries": 0,
+          "textures": 0,
+          "programs": 0,
+          "jsHeapUsed": 12945418
+        }
+      }
+    }
+  ],
+  "shots": [],
+  "loads": [],
+  "renders": [],
+  "launchArgs": [
+    "--mute-audio",
+    "--disable-background-networking",
+    "--disable-component-update",
+    "--disable-sync",
+    "--num-raster-threads=1"
+  ],
+  "browserVersion": "158.0.8127.108",
+  "environment": {
+    "renderer": "ANGLE (NVIDIA, NVIDIA GeForce GTX 760 (0x00001187) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "vendor": "Google Inc. (NVIDIA)",
+    "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "maxSamples": 8,
+    "timerQuery": true,
+    "harnessLocked": true,
+    "fullscreenBlocked": true,
+    "manual": true,
+    "audioVolume": 0,
+    "memory": {
+      "geometries": 0,
+      "textures": 0,
+      "programs": 0,
+      "jsHeapUsed": 12945418
+    }
+  },
+  "software": false,
+  "start": {
+    "map": "summer_2042",
+    "roster": [
+      {
+        "hull": "viking",
+        "hullMod": 3,
+        "turret": "thunder",
+        "turretMod": 3,
+        "paint": "colormap",
+        "skin": null
+      },
+      {
+        "hull": "mammoth",
+        "hullMod": 2,
+        "turret": "thunder",
+        "turretMod": 1,
+        "paint": "colormap_11",
+        "skin": null
+      },
+      {
+        "hull": "dictator",
+        "hullMod": 1,
+        "turret": "firebird",
+        "turretMod": 1,
+        "paint": "colormap_29",
+        "skin": null
+      },
+      {
+        "hull": "hunter",
+        "hullMod": 1,
+        "turret": "firebird",
+        "turretMod": 0,
+        "paint": "colormap_1",
+        "skin": null
+      }
+    ],
+    "gfx": {
+      "gScale": 1,
+      "gMSAA": 4,
+      "gPostAA": "off",
+      "gAniso": 16,
+      "gMipBias": 0,
+      "gTexUp": 2,
+      "gShadows": 2048,
+      "gShadowDist": 60,
+      "gShadowSoft": "soft",
+      "gShadowFar": true,
+      "gAO": "gtao",
+      "gAOStrength": 0.5,
+      "gContactShadows": true,
+      "gContactStrength": 0.65,
+      "gGI": "off",
+      "gGIStrength": 0.35,
+      "gBloom": false,
+      "gBloomStrength": 0.2,
+      "gSharpen": 0.15,
+      "gEnv": true,
+      "gFog": "light",
+      "gDynLights": true,
+      "gTankStyle": "modern",
+      "gFx": "high",
+      "gDecals": true,
+      "gSky": true,
+      "gLit": true,
+      "gDetail": 0.35,
+      "gPBR": "full",
+      "gTone": "off",
+      "gExposure": 1,
+      "gSaturation": 1,
+      "gContrast": 1,
+      "gVignette": 0
+    },
+    "seed": 6201,
+    "mapsReady": 138,
+    "missing": 0,
+    "differences": [],
+    "shadowResolution": 2048,
+    "exposure": 1.2,
+    "sceneEnvironment": 0.32,
+    "tankMaterialEnvironment": 0.12,
+    "explicitTankEnv": false
+  },
+  "stageTwo": {
+    "output": {
+      "inputSRGB": [
+        128,
+        128,
+        128,
+        255
+      ],
+      "rows": [
+        {
+          "bg": 0,
+          "alpha": 1,
+          "additive": false,
+          "exposure": 1,
+          "gMSAA": 0,
+          "composer": true,
+          "basic": [
+            128,
+            128,
+            128
+          ],
+          "fx": [
+            128,
+            128,
+            128
+          ],
+          "expected": 128
+        },
+        {
+          "bg": 0,
+          "alpha": 1,
+          "additive": false,
+          "exposure": 1,
+          "gMSAA": 4,
+          "composer": true,
+          "basic": [
+            128,
+            128,
+            128
+          ],
+          "fx": [
+            128,
+            128,
+            128
+          ],
+          "expected": 128
+        },
+        {
+          "bg": 0,
+          "alpha": 1,
+          "additive": false,
+          "exposure": 1,
+          "gMSAA": 0,
+          "composer": true,
+          "basic": [
+            128,
+            128,
+            128
+          ],
+          "fx": [
+            128,
+            128,
+            128
+          ],
+          "expected": 128
+        },
+        {
+          "bg": 0,
+          "alpha": 1,
+          "additive": false,
+          "exposure": 1.8,
+          "gMSAA": 0,
+          "composer": true,
+          "basic": [
+            167,
+            167,
+            167
+          ],
+          "fx": [
+            167,
+            167,
+            167
+          ],
+          "expected": 167
+        },
+        {
+          "bg": 0,
+          "alpha": 1,
+          "additive": false,
+          "exposure": 1.8,
+          "gMSAA": 4,
+          "composer": true,
+          "basic": [
+            167,
+            167,
+            167
+          ],
+          "fx": [
+            167,
+            167,
+            167
+          ],
+          "expected": 167
+        },
+        {
+          "bg": 0,
+          "alpha": 1,
+          "additive": false,
+          "exposure": 1.8,
+          "gMSAA": 0,
+          "composer": true,
+          "basic": [
+            167,
+            167,
+            167
+          ],
+          "fx": [
+            167,
+            167,
+            167
+          ],
+          "expected": 167
+        },
+        {
+          "bg": 0,
+          "alpha": 1,
+          "additive": true,
+          "exposure": 1,
+          "gMSAA": 0,
+          "composer": true,
+          "basic": [
+            128,
+            128,
+            128
+          ],
+          "fx": [
+            128,
+            128,
+            128
+          ],
+          "expected": 128
+        },
+        {
+          "bg": 0,
+          "alpha": 1,
+          "additive": true,
+          "exposure": 1,
+          "gMSAA": 4,
+          "composer": true,
+          "basic": [
+            128,
+            128,
+            128
+          ],
+          "fx": [
+            128,
+            128,
+            128
+          ],
+          "expected": 128
+        },
+        {
+          "bg": 0,
+          "alpha": 1,
+          "additive": true,
+          "exposure": 1,
+          "gMSAA": 0,
+          "composer": true,
+          "basic": [
+            128,
+            128,
+            128
+          ],
+          "fx": [
+            128,
+            128,
+            128
+          ],
+          "expected": 128
+        },
+        {
+          "bg": 0,
+          "alpha": 1,
+          "additive": true,
+          "exposure": 1.8,
+          "gMSAA": 0,
+          "composer": true,
+          "basic": [
+            167,
+            167,
+            167
+          ],
+          "fx": [
+            167,
+            167,
+            167
+          ],
+          "expected": 167
+        },
+        {
+          "bg": 0,
+          "alpha": 1,
+          "additive": true,
+          "exposure": 1.8,
+          "gMSAA": 4,
+          "composer": true,
+          "basic": [
+            167,
+            167,
+            167
+          ],
+          "fx": [
+            167,
+            167,
+            167
+          ],
+          "expected": 167
+        },
+        {
+          "bg": 0,
+          "alpha": 1,
+          "additive": true,
+          "exposure": 1.8,
+          "gMSAA": 0,
+          "composer": true,
+          "basic": [
+            167,
+            167,
+            167
+          ],
+          "fx": [
+            167,
+            167,
+            167
+          ],
+          "expected": 167
+        },
+        {
+          "bg": 0,
+          "alpha": 0.5,
+          "additive": false,
+          "exposure": 1,
+          "gMSAA": 0,
+          "composer": true,
+          "basic": [
+            128,
+            128,
+            128
+          ],
+          "fx": [
+            92,
+            92,
+            92
+          ],
+          "expected": 92
+        },
+        {
+          "bg": 0,
+          "alpha": 0.5,
+          "additive": false,
+          "exposure": 1,
+          "gMSAA": 4,
+          "composer": true,
+          "basic": [
+            128,
+            128,
+            128
+          ],
+          "fx": [
+            92,
+            92,
+            92
+          ],
+          "expected": 92
+        },
+        {
+          "bg": 0,
+          "alpha": 0.5,
+          "additive": false,
+          "exposure": 1,
+          "gMSAA": 0,
+          "composer": true,
+          "basic": [
+            128,
+            128,
+            128
+          ],
+          "fx": [
+            92,
+            92,
+            92
+          ],
+          "expected": 92
+        },
+        {
+          "bg": 0,
+          "alpha": 0.5,
+          "additive": false,
+          "exposure": 1.8,
+          "gMSAA": 0,
+          "composer": true,
+          "basic": [
+            167,
+            167,
+            167
+          ],
+          "fx": [
+            122,
+            122,
+            122
+          ],
+          "expected": 122
+        },
+        {
+          "bg": 0,
+          "alpha": 0.5,
+          "additive": false,
+          "exposure": 1.8,
+          "gMSAA": 4,
+          "composer": true,
+          "basic": [
+            167,
+            167,
+            167
+          ],
+          "fx": [
+            122,
+            122,
+            122
+          ],
+          "expected": 122
+        },
+        {
+          "bg": 0,
+          "alpha": 0.5,
+          "additive": false,
+          "exposure": 1.8,
+          "gMSAA": 0,
+          "composer": true,
+          "basic": [
+            167,
+            167,
+            167
+          ],
+          "fx": [
+            122,
+            122,
+            122
+          ],
+          "expected": 122
+        },
+        {
+          "bg": 0,
+          "alpha": 0.5,
+          "additive": true,
+          "exposure": 1,
+          "gMSAA": 0,
+          "composer": true,
+          "basic": [
+            128,
+            128,
+            128
+          ],
+          "fx": [
+            92,
+            92,
+            92
+          ],
+          "expected": 92
+        },
+        {
+          "bg": 0,
+          "alpha": 0.5,
+          "additive": true,
+          "exposure": 1,
+          "gMSAA": 4,
+          "composer": true,
+          "basic": [
+            128,
+            128,
+            128
+          ],
+          "fx": [
+            92,
+            92,
+            92
+          ],
+          "expected": 92
+        },
+        {
+          "bg": 0,
+          "alpha": 0.5,
+          "additive": true,
+          "exposure": 1,
+          "gMSAA": 0,
+          "composer": true,
+          "basic": [
+            128,
+            128,
+            128
+          ],
+          "fx": [
+            92,
+            92,
+            92
+          ],
+          "expected": 92
+        },
+        {
+          "bg": 0,
+          "alpha": 0.5,
+          "additive": true,
+          "exposure": 1.8,
+          "gMSAA": 0,
+          "composer": true,
+          "basic": [
+            167,
+            167,
+            167
+          ],
+          "fx": [
+            122,
+            122,
+            122
+          ],
+          "expected": 122
+        },
+        {
+          "bg": 0,
+          "alpha": 0.5,
+          "additive": true,
+          "exposure": 1.8,
+          "gMSAA": 4,
+          "composer": true,
+          "basic": [
+            167,
+            167,
+            167
+          ],
+          "fx": [
+            122,
+            122,
+            122
+          ],
+          "expected": 122
+        },
+        {
+          "bg": 0,
+          "alpha": 0.5,
+          "additive": true,
+          "exposure": 1.8,
+          "gMSAA": 0,
+          "composer": true,
+          "basic": [
+            167,
+            167,
+            167
+          ],
+          "fx": [
+            122,
+            122,
+            122
+          ],
+          "expected": 122
+        },
+        {
+          "bg": 128,
+          "alpha": 1,
+          "additive": false,
+          "exposure": 1,
+          "gMSAA": 0,
+          "composer": true,
+          "basic": [
+            128,
+            128,
+            128
+          ],
+          "fx": [
+            128,
+            128,
+            128
+          ],
+          "expected": 128
+        },
+        {
+          "bg": 128,
+          "alpha": 1,
+          "additive": false,
+          "exposure": 1,
+          "gMSAA": 4,
+          "composer": true,
+          "basic": [
+            128,
+            128,
+            128
+          ],
+          "fx": [
+            128,
+            128,
+            128
+          ],
+          "expected": 128
+        },
+        {
+          "bg": 128,
+          "alpha": 1,
+          "additive": false,
+          "exposure": 1,
+          "gMSAA": 0,
+          "composer": true,
+          "basic": [
+            128,
+            128,
+            128
+          ],
+          "fx": [
+            128,
+            128,
+            128
+          ],
+          "expected": 128
+        },
+        {
+          "bg": 128,
+          "alpha": 1,
+          "additive": false,
+          "exposure": 1.8,
+          "gMSAA": 0,
+          "composer": true,
+          "basic": [
+            167,
+            167,
+            167
+          ],
+          "fx": [
+            167,
+            167,
+            167
+          ],
+          "expected": 167
+        },
+        {
+          "bg": 128,
+          "alpha": 1,
+          "additive": false,
+          "exposure": 1.8,
+          "gMSAA": 4,
+          "composer": true,
+          "basic": [
+            167,
+            167,
+            167
+          ],
+          "fx": [
+            167,
+            167,
+            167
+          ],
+          "expected": 167
+        },
+        {
+          "bg": 128,
+          "alpha": 1,
+          "additive": false,
+          "exposure": 1.8,
+          "gMSAA": 0,
+          "composer": true,
+          "basic": [
+            167,
+            167,
+            167
+          ],
+          "fx": [
+            167,
+            167,
+            167
+          ],
+          "expected": 167
+        },
+        {
+          "bg": 128,
+          "alpha": 1,
+          "additive": true,
+          "exposure": 1,
+          "gMSAA": 0,
+          "composer": true,
+          "basic": [
+            128,
+            128,
+            128
+          ],
+          "fx": [
+            175,
+            175,
+            175
+          ],
+          "expected": 176
+        },
+        {
+          "bg": 128,
+          "alpha": 1,
+          "additive": true,
+          "exposure": 1,
+          "gMSAA": 4,
+          "composer": true,
+          "basic": [
+            128,
+            128,
+            128
+          ],
+          "fx": [
+            175,
+            175,
+            175
+          ],
+          "expected": 176
+        },
+        {
+          "bg": 128,
+          "alpha": 1,
+          "additive": true,
+          "exposure": 1,
+          "gMSAA": 0,
+          "composer": true,
+          "basic": [
+            128,
+            128,
+            128
+          ],
+          "fx": [
+            175,
+            175,
+            175
+          ],
+          "expected": 176
+        },
+        {
+          "bg": 128,
+          "alpha": 1,
+          "additive": true,
+          "exposure": 1.8,
+          "gMSAA": 0,
+          "composer": true,
+          "basic": [
+            167,
+            167,
+            167
+          ],
+          "fx": [
+            228,
+            228,
+            228
+          ],
+          "expected": 228
+        },
+        {
+          "bg": 128,
+          "alpha": 1,
+          "additive": true,
+          "exposure": 1.8,
+          "gMSAA": 4,
+          "composer": true,
+          "basic": [
+            167,
+            167,
+            167
+          ],
+          "fx": [
+            228,
+            228,
+            228
+          ],
+          "expected": 228
+        },
+        {
+          "bg": 128,
+          "alpha": 1,
+          "additive": true,
+          "exposure": 1.8,
+          "gMSAA": 0,
+          "composer": true,
+          "basic": [
+            167,
+            167,
+            167
+          ],
+          "fx": [
+            228,
+            228,
+            228
+          ],
+          "expected": 228
+        },
+        {
+          "bg": 128,
+          "alpha": 0.5,
+          "additive": false,
+          "exposure": 1,
+          "gMSAA": 0,
+          "composer": true,
+          "basic": [
+            128,
+            128,
+            128
+          ],
+          "fx": [
+            128,
+            128,
+            128
+          ],
+          "expected": 128
+        },
+        {
+          "bg": 128,
+          "alpha": 0.5,
+          "additive": false,
+          "exposure": 1,
+          "gMSAA": 4,
+          "composer": true,
+          "basic": [
+            128,
+            128,
+            128
+          ],
+          "fx": [
+            128,
+            128,
+            128
+          ],
+          "expected": 128
+        },
+        {
+          "bg": 128,
+          "alpha": 0.5,
+          "additive": false,
+          "exposure": 1,
+          "gMSAA": 0,
+          "composer": true,
+          "basic": [
+            128,
+            128,
+            128
+          ],
+          "fx": [
+            128,
+            128,
+            128
+          ],
+          "expected": 128
+        },
+        {
+          "bg": 128,
+          "alpha": 0.5,
+          "additive": false,
+          "exposure": 1.8,
+          "gMSAA": 0,
+          "composer": true,
+          "basic": [
+            167,
+            167,
+            167
+          ],
+          "fx": [
+            167,
+            167,
+            167
+          ],
+          "expected": 167
+        },
+        {
+          "bg": 128,
+          "alpha": 0.5,
+          "additive": false,
+          "exposure": 1.8,
+          "gMSAA": 4,
+          "composer": true,
+          "basic": [
+            167,
+            167,
+            167
+          ],
+          "fx": [
+            167,
+            167,
+            167
+          ],
+          "expected": 167
+        },
+        {
+          "bg": 128,
+          "alpha": 0.5,
+          "additive": false,
+          "exposure": 1.8,
+          "gMSAA": 0,
+          "composer": true,
+          "basic": [
+            167,
+            167,
+            167
+          ],
+          "fx": [
+            167,
+            167,
+            167
+          ],
+          "expected": 167
+        },
+        {
+          "bg": 128,
+          "alpha": 0.5,
+          "additive": true,
+          "exposure": 1,
+          "gMSAA": 0,
+          "composer": true,
+          "basic": [
+            128,
+            128,
+            128
+          ],
+          "fx": [
+            154,
+            154,
+            154
+          ],
+          "expected": 154
+        },
+        {
+          "bg": 128,
+          "alpha": 0.5,
+          "additive": true,
+          "exposure": 1,
+          "gMSAA": 4,
+          "composer": true,
+          "basic": [
+            128,
+            128,
+            128
+          ],
+          "fx": [
+            154,
+            154,
+            154
+          ],
+          "expected": 154
+        },
+        {
+          "bg": 128,
+          "alpha": 0.5,
+          "additive": true,
+          "exposure": 1,
+          "gMSAA": 0,
+          "composer": true,
+          "basic": [
+            128,
+            128,
+            128
+          ],
+          "fx": [
+            154,
+            154,
+            154
+          ],
+          "expected": 154
+        },
+        {
+          "bg": 128,
+          "alpha": 0.5,
+          "additive": true,
+          "exposure": 1.8,
+          "gMSAA": 0,
+          "composer": true,
+          "basic": [
+            167,
+            167,
+            167
+          ],
+          "fx": [
+            201,
+            201,
+            201
+          ],
+          "expected": 201
+        },
+        {
+          "bg": 128,
+          "alpha": 0.5,
+          "additive": true,
+          "exposure": 1.8,
+          "gMSAA": 4,
+          "composer": true,
+          "basic": [
+            167,
+            167,
+            167
+          ],
+          "fx": [
+            201,
+            201,
+            201
+          ],
+          "expected": 201
+        },
+        {
+          "bg": 128,
+          "alpha": 0.5,
+          "additive": true,
+          "exposure": 1.8,
+          "gMSAA": 0,
+          "composer": true,
+          "basic": [
+            167,
+            167,
+            167
+          ],
+          "fx": [
+            201,
+            201,
+            201
+          ],
+          "expected": 201
+        }
+      ]
+    },
+    "skin": {
+      "liveRetainedModernTexture": false,
+      "freshClassicIsDifferent": false,
+      "changedPixels": 0,
+      "pixels": 123904,
+      "meanRGBAbs": 0
+    },
+    "angles": [
+      {
+        "eye": [
+          4,
+          2,
+          0
+        ],
+        "litChannels": 96069
+      },
+      {
+        "eye": [
+          -4,
+          2,
+          0
+        ],
+        "litChannels": 96069
+      },
+      {
+        "eye": [
+          0,
+          0,
+          3
+        ],
+        "litChannels": 0
+      },
+      {
+        "eye": [
+          0,
+          0,
+          -3
+        ],
+        "litChannels": 0
+      }
+    ]
+  },
+  "finalEnvironment": {
+    "renderer": "ANGLE (NVIDIA, NVIDIA GeForce GTX 760 (0x00001187) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "vendor": "Google Inc. (NVIDIA)",
+    "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "maxSamples": 8,
+    "timerQuery": true,
+    "harnessLocked": true,
+    "fullscreenBlocked": true,
+    "manual": true,
+    "audioVolume": 0,
+    "memory": {
+      "geometries": 7,
+      "textures": 7,
+      "programs": 13,
+      "jsHeapUsed": 68842152
+    }
+  },
+  "finished": "2026-12-08T19:09:44.678Z",
+  "captureComplete": true,
+  "runtimeClean": true
+}

@@ -227,7 +227,7 @@ export async function rail() {
     pack.mat.side=side;pack.mat.needsUpdate=true;
     const again=render();results.push({layer:'FrontSide restored',...stats(none,again)});
     layers(k=>k==='proc:glow+');results.push({layer:'procedural glow only',...stats(none,render())});
-    if(results[1].changed<=10 || results[0].changed!==results[2].changed) throw Error('Strip control not interpretable');
+    if(results[0].changed<=100 || results[1].changed!==0 || results[0].changed!==results[2].changed) throw Error('Front-facing strip regression');
     return {results,images,note:'Non-FX scene and transient muzzle light retained in every frame; no sim steps between variants.', position:b.cam.position.toArray(), shot:{ origin:pack.list[0].pos.toArray(), axis:pack.list[0].axis.toArray(),age:pack.list[0].t }, side, packedImage:!!pack.mat.uniforms.map.value.image};
   } finally {pack.mat.side=side;pack.mat.needsUpdate=true;batches.forEach(([,x],i)=>x.mesh.visible=original[i]);}
 }
@@ -347,14 +347,39 @@ export function outputPaths() {
   batch.mat.uniforms.map.value=tex;batch.update(0);
   const g={...original,gAO:'off',gContactShadows:false,gGI:'off',gBloom:false,gMSAA:0,gSharpen:0,gVignette:0,gContrast:1,gSaturation:1,gPostAA:'off',gTone:'off',gExposure:1};
   const pixel=(a,x)=>[...a.slice((225*800+x)*4,(225*800+x)*4+3)], rows=[];
+  const decode = x => x<=.04045 ? x/12.92 : ((x+.055)/1.055)**2.4;
+  const encode = x => x<=.0031308 ? 12.92*x : 1.055*x**(1/2.4)-.055;
   try {
-    for(const gMSAA of [0,4,0]) {
-      R.configure({...g,gMSAA}); const s=shot(scene,cam);
-      rows.push({gMSAA,composer:!!R.composer,basic:pixel(s.pix,200),fx:pixel(s.pix,600)});
+    for(const bg of [0,128])for(const alpha of [1,.5])for(const additive of [false,true])for(const exposure of [1,1.8])for(const gMSAA of [0,4,0]) {
+      scene.background.setRGB(decode(bg/255),decode(bg/255),decode(bg/255));
+      batch.mat.blending=additive?T.AdditiveBlending:T.NormalBlending;
+      batch.list[0].alpha=alpha; batch.update(0);
+      R.configure({...g,gMSAA,gExposure:exposure}); const s=shot(scene,cam);
+      const lin=decode(128/255),back=decode(bg/255), expected=Math.round(255*encode(exposure*(lin*alpha+(additive?back:back*(1-alpha)))));
+      const fxRGB=pixel(s.pix,600), basic=pixel(s.pix,200);
+      rows.push({bg,alpha,additive,exposure,gMSAA,composer:!!R.composer,basic,fx:fxRGB,expected});
+      if(fxRGB.some(c=>Math.abs(c-Math.min(255,expected))>1) || !R.composer)throw Error('Invalid linear blend/output '+JSON.stringify(rows.at(-1)));
     }
-    if(rows.some(r=>r.basic.some(c=>Math.abs(c-128)>1) || r.composer!==!!r.gMSAA) || rows[0].fx.some((c,i)=>c!==rows[2].fx[i])) throw Error('Invalid output-path control');
-    return {inputSRGB:[128,128,128,255], alpha:1, rows};
+    return {inputSRGB:[128,128,128,255], rows};
   } finally { R.releaseScene(scene); R.configure(original); batch.mat.uniforms.map.value=savedTexture; fx.dispose();material.dispose(); geometry.dispose();tex.dispose(); }
+}
+
+export async function stageTwo() {
+  const output=outputPaths();
+  const skin=await (await import('/__qa/audit-page.mjs')).skinComparison();
+  if(skin.changedPixels!==0 || skin.liveRetainedModernTexture) throw Error('Live/fresh skin differs: '+JSON.stringify(skin));
+  // Probe both camera sides against a known black clear frame. Collinear cases must remain finite.
+  const scene=new T.Scene(),cam=new T.PerspectiveCamera(50,800/450,.1,100),fx=new FX(scene,app.man,'classic');
+  scene.background=new T.Color(0); fx.spawn('proc:beam',{pos:v(0,0,1),axis:v(0,0,-8),size:.5,life:1,fade:false});fx.update(0);
+  const angles=[];
+  try {
+    for(const eye of [[4,2,0],[-4,2,0],[0,0,3],[0,0,-3]]) {
+      cam.position.fromArray(eye);cam.lookAt(0,0,-3);cam.updateMatrixWorld(true);
+      const s=shot(scene,cam),n=s.pix.reduce((n,x,i)=>n+(i%4!==3&&x>5),0);angles.push({eye,litChannels:n});
+    }
+    if(angles[0].litChannels<100 || angles[1].litChannels<100)throw Error('Axis hidden from a side');
+  }finally{app.R.releaseScene(scene);fx.dispose();}
+  return {output,skin,angles};
 }
 
 // Record only actual spawn/flash/scorch calls in Battle.frame. Preloaded but unused assets do not count.

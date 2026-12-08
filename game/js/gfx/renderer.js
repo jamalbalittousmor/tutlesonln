@@ -110,11 +110,9 @@ export class Renderer {
     return Math.min(window.devicePixelRatio || 1, 2) * (g.gScale || 1) * this.extraScale;
   }
   get usePost() {
-    const g = this.g;
-    return (g.gMSAA | 0) > 0 || (g.gPostAA && g.gPostAA !== 'off') ||
-      (g.gLit && (g.gAO === 'gtao' || g.gAO === 'sao' || g.gBloom || g.gContactShadows || g.gGI === 'ssgi')) ||
-      g.gSharpen > 0.001 || g.gVignette > 0.001 || Math.abs((g.gSaturation ?? 1) - 1) > 0.001 || Math.abs((g.gContrast ?? 1) - 1) > 0.001 ||
-      (this.speedFx || 0) > 0.001 || (this.nitroFx || 0) > 0.001;
+    // Even minimum graphics needs one linear blend target followed by one sRGB output.
+    // Encoding individual transparent particles before blending gives a different colour.
+    return true;
   }
 
   _dispose() {
@@ -179,7 +177,12 @@ export class Renderer {
       const b = new UnrealBloomPass(new THREE.Vector2(w, h), g.gBloomStrength ?? 0.3, 0.45, 0.92);
       c.addPass(b); this.passes.bloom = b;
     }
-    c.addPass(new OutputPass());
+    const output = new OutputPass();
+    output.uniforms.unmappedExposure = { value: 1 };
+    output.material.fragmentShader = 'uniform highp float unmappedExposure;\n' + output.material.fragmentShader.replace(
+      'gl_FragColor = texture2D( tDiffuse, vUv );',
+      'gl_FragColor = texture2D( tDiffuse, vUv );\n gl_FragColor.rgb *= unmappedExposure;');
+    this.passes.output = output; c.addPass(output);
     if (g.gPostAA === 'smaa') { const s = new SMAAPass(); c.addPass(s); this.passes.aa = s; }
     else if (g.gPostAA === 'fxaa') { const f = new FXAAPass(); c.addPass(f); this.passes.aa = f; }
     const needFinal = g.gSharpen > 0.001 || g.gVignette > 0.001 || Math.abs((g.gSaturation ?? 1) - 1) > 0.001 || Math.abs((g.gContrast ?? 1) - 1) > 0.001 ||
@@ -199,7 +202,9 @@ export class Renderer {
   render(scene, camera) {
     const w = this.canvas.clientWidth, h = this.canvas.clientHeight;
     if (!w || !h) return;
-    const exp = (scene.userData.exposure || 1) * (this.g.gExposure || 1);
+    const mapped = this.r.toneMapping !== THREE.NoToneMapping;
+    const userExposure = this.g.gExposure ?? 1;
+    const exp = mapped ? (scene.userData.exposure || 1) * userExposure : 1;
     if (this.r.toneMappingExposure !== exp) this.r.toneMappingExposure = exp;
     if (this._rebuild || !this.size.x || scene !== this.scene || camera !== this.camera || w !== this.size.x || h !== this.size.y || !!this.composer !== !!this.usePost) {
       camera.aspect = w / Math.max(1, h); camera.updateProjectionMatrix();
@@ -208,6 +213,7 @@ export class Renderer {
     if (this.shadowTypeChanged) { this.shadowTypeChanged = false; this.invalidate(scene); }
     this.frameNo++;
     if (this.composer) {
+      this.passes.output.uniforms.unmappedExposure.value = mapped ? 1 : userExposure;
       if (this.passes.final) {
         const u = this.passes.final.material.uniforms;
         const g = this.g;

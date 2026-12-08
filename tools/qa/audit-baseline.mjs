@@ -19,6 +19,7 @@ const studyBlocks = {
   bridge: ['underBridge', 'headlamp'], budget: ['drivingPacing', 'lampBudget'], surface: ['outputPaths', 'propFace'],
   arsenal: ['arsenalTrace'],
   cadence: ['liveCadence'],
+  stage2: ['stageTwo'],
 };
 const study = Object.hasOwn(studyBlocks, focus);
 const stage1 = ['stage1','stage1net'].includes(focus);

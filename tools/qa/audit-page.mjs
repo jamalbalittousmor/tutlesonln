@@ -347,6 +347,7 @@ export async function skinComparison() {
   graphics({ gTankStyle: 'modern', gLit: true }); await p.refreshSkin();
   const modern = p.hullTex;
   app.settings.setGfx('gTankStyle', 'classic');
+  await p.skinReady;
   const liveClassic = p.hullTex;
   const freshClassic = await composeSkin(p.hullMeta.lightmap, p.hullMeta.details, p.paintFile);
   const a = liveClassic.image.getContext('2d').getImageData(0, 0, liveClassic.image.width, liveClassic.image.height).data;

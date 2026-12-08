@@ -1,0 +1,738 @@
+TAP version 13
+# Subtest: wall to distant tank releases convergence continuously and finishes exactly at 30/60/144 fps
+    # Subtest: 30
+    ok 1 - 30
+      ---
+      duration_ms: 3.7415
+      ...
+    # Subtest: 60
+    ok 2 - 60
+      ---
+      duration_ms: 0.7401
+      ...
+    # Subtest: 144
+    ok 3 - 144
+      ---
+      duration_ms: 2.0377
+      ...
+    1..3
+ok 1 - wall to distant tank releases convergence continuously and finishes exactly at 30/60/144 fps
+  ---
+  duration_ms: 9.0133
+  ...
+# Subtest: inverse-depth response agrees at equal times across frame rates; clear sky also settles
+ok 2 - inverse-depth response agrees at equal times across frame rates; clear sky also settles
+  ---
+  duration_ms: 1.429
+  ...
+# Subtest: depth stays relative to the pivot, respects the muzzle guard and follows new view direction immediately
+ok 3 - depth stays relative to the pivot, respects the muzzle guard and follows new view direction immediately
+  ---
+  duration_ms: 0.4699
+  ...
+# Subtest: vanishing point uses rotation and projection, never collision depth or camera position
+ok 4 - vanishing point uses rotation and projection, never collision depth or camera position
+  ---
+  duration_ms: 2.4496
+  ...
+# Subtest: view and barrel pass the yaw wrap without a marker jump or a long turret turn
+ok 5 - view and barrel pass the yaw wrap without a marker jump or a long turret turn
+  ---
+  duration_ms: 1.2202
+  ...
+# Subtest: real HUD keeps stable circle fixed while unsmoothed blocked/target status changes
+ok 6 - real HUD keeps stable circle fixed while unsmoothed blocked/target status changes
+  ---
+  duration_ms: 3.5777
+  ...
+# Subtest: geometry HUD projects the real point immediately; both modes keep the keyboard circle and Shaft overlay
+ok 7 - geometry HUD projects the real point immediately; both modes keep the keyboard circle and Shaft overlay
+  ---
+  duration_ms: 1.6906
+  ...
+# Subtest: RMB input still overrides convergence and freezes hull-relative yaw/pitch; MMB stays independent
+ok 8 - RMB input still overrides convergence and freezes hull-relative yaw/pitch; MMB stays independent
+  ---
+  duration_ms: 1.4374
+  ...
+# Subtest: predict removes only HUD distance metadata and retains physical ray distances/ranges
+ok 9 - predict removes only HUD distance metadata and retains physical ray distances/ranges
+  ---
+  duration_ms: 1.494
+  ...
+# Subtest: plane boxes preserve every source top corner under translation, yaw and slope; walls stay triangles
+ok 10 - plane boxes preserve every source top corner under translation, yaw and slope; walls stay triangles
+  ---
+  duration_ms: 5.5649
+  ...
+# Subtest: rest friction uses the measured Rapier gravity contribution to position
+ok 11 - rest friction uses the measured Rapier gravity contribution to position
+  ---
+  duration_ms: 106.4937
+  ...
+# Subtest: all 28 hulls leave the intended clearance below their actual physical colliders
+ok 12 - all 28 hulls leave the intended clearance below their actual physical colliders
+  ---
+  duration_ms: 121.9599
+  ...
+# Subtest: floor consolidation preserves a gap and an L shape while joining complete shared edges
+ok 13 - floor consolidation preserves a gap and an L shape while joining complete shared edges
+  ---
+  duration_ms: 4.6046
+  ...
+# Subtest: support recovery measures top normals and signed distance on solids and triangle floors
+ok 14 - support recovery measures top normals and signed distance on solids and triangle floors
+  ---
+  duration_ms: 4.506
+  ...
+# Subtest: support recovery retains a dynamic owner and rejects side/ceiling/unknown normals
+ok 15 - support recovery retains a dynamic owner and rejects side/ceiling/unknown normals
+  ---
+  duration_ms: 1.8469
+  ...
+# Subtest: full-compression impulses exchange momentum with a dynamic support
+ok 16 - full-compression impulses exchange momentum with a dynamic support
+  ---
+  duration_ms: 11.5701
+  ...
+# Subtest: all 28 model preloads balance weight and torque without leaning below the visual support plane
+ok 17 - all 28 model preloads balance weight and torque without leaning below the visual support plane
+  ---
+  duration_ms: 1591.2252
+  ...
+# Subtest: a pitched hull on a flat floor receives no uncommanded tangential spring force
+ok 18 - a pitched hull on a flat floor receives no uncommanded tangential spring force
+  ---
+  duration_ms: 2.2403
+  ...
+# Subtest: full-compression impulse keeps drops above the floor on real triangles, without coordinate writes
+ok 19 - full-compression impulse keeps drops above the floor on real triangles, without coordinate writes
+  ---
+  duration_ms: 252.2743
+  ...
+# Subtest: full-compression stop releases above gaps and has no force against walls or when inverted
+ok 20 - full-compression stop releases above gaps and has no force against walls or when inverted
+  ---
+  duration_ms: 9.4075
+  ...
+# Subtest: a real side collision cannot engage the track stop or cancel gravity
+ok 21 - a real side collision cannot engage the track stop or cancel gravity
+  ---
+  duration_ms: 18.437
+  ...
+# Subtest: the stop follows a 20 degree floor and releases after driving off a finite platform
+ok 22 - the stop follows a 20 degree floor and releases after driving off a finite platform
+  ---
+  duration_ms: 136.5183
+  ...
+# Subtest: screen contact shadows suppress the blob and switching them off restores the fallback
+ok 23 - screen contact shadows suppress the blob and switching them off restores the fallback
+  ---
+  duration_ms: 2.2334
+  ...
+# Subtest: all 36 weapon variants produce valid snapshots through charge, release and idle, including short reload tuning
+ok 24 - all 36 weapon variants produce valid snapshots through charge, release and idle, including short reload tuning
+  ---
+  duration_ms: 2695.8604
+  ...
+# Subtest: Rail countdown zero crossing keeps its firing tick and charge does not shorten for tuned cycles
+ok 25 - Rail countdown zero crossing keeps its firing tick and charge does not shorten for tuned cycles
+  ---
+  duration_ms: 2.5784
+  ...
+# Subtest: original single images keep the full UV and aspect; strips still animate
+ok 26 - original single images keep the full UV and aspect; strips still animate
+  ---
+  duration_ms: 39.0005
+  ...
+# Subtest: preload covers each used modification of Rail, Shaft and all seven Isida components
+ok 27 - preload covers each used modification of Rail, Shaft and all seven Isida components
+  ---
+  duration_ms: 35.537
+  ...
+# Subtest: Twins hits and Ricochet hits/bounces emit their own weapon and fxMod
+ok 28 - Twins hits and Ricochet hits/bounces emit their own weapon and fxMod
+  ---
+  duration_ms: 9.5345
+  ...
+# Subtest: network shots select original muzzles and matching pack beams, including legacy events and skins
+ok 29 - network shots select original muzzles and matching pack beams, including legacy events and skins
+  ---
+  duration_ms: 41.342
+  ...
+# Subtest: Isida uses mode/mod textures while retaining damage, healing, lock range and spark motion
+ok 30 - Isida uses mode/mod textures while retaining damage, healing, lock range and spark motion
+  ---
+  duration_ms: 13.6162
+  ...
+# Subtest: Isida axis, muzzle and contact opacity stay bounded from 30 to 240 FPS
+ok 31 - Isida axis, muzzle and contact opacity stay bounded from 30 to 240 FPS
+  ---
+  duration_ms: 27.7177
+  ...
+# Subtest: Isida-only axis transform and V wrapping leave rail, trail and ordinary sprites unchanged
+ok 32 - Isida-only axis transform and V wrapping leave rail, trail and ordinary sprites unchanged
+  ---
+  duration_ms: 2.8106
+  ...
+# Subtest: missing pack keeps procedural Isida sparks and network beam fallbacks usable
+ok 33 - missing pack keeps procedural Isida sparks and network beam fallbacks usable
+  ---
+  duration_ms: 3.9889
+  ...
+# Subtest: flame lights retain two centroids and a twelve-light pool; disabling is immediate and reversible
+ok 34 - flame lights retain two centroids and a twelve-light pool; disabling is immediate and reversible
+  ---
+  duration_ms: 2.803
+  ...
+# Subtest: raw callbacks, submitted frames and simulation ticks are independent, hooks restored
+ok 35 - raw callbacks, submitted frames and simulation ticks are independent, hooks restored
+  ---
+  duration_ms: 9.0056
+  ...
+# Subtest: interrupted or manual measurement is not reported as a valid session
+ok 36 - interrupted or manual measurement is not reported as a valid session
+  ---
+  duration_ms: 2.3259
+  ...
+# Subtest: right and middle mouse buttons stay distinct, including combined holds and releases
+ok 37 - right and middle mouse buttons stay distinct, including combined holds and releases
+  ---
+  duration_ms: 1.9984
+  ...
+# Subtest: focus loss clears motion, fire, zoom, wheel and keyboard edges together
+ok 38 - focus loss clears motion, fire, zoom, wheel and keyboard edges together
+  ---
+  duration_ms: 1.9852
+  ...
+# Subtest: UI-disabled input does not retain mouse actions and lock loss distinguishes intentional release
+ok 39 - UI-disabled input does not retain mouse actions and lock loss distinguishes intentional release
+  ---
+  duration_ms: 0.4734
+  ...
+# Subtest: pointer capture requests are single-flight and require the active game
+ok 40 - pointer capture requests are single-flight and require the active game
+  ---
+  duration_ms: 0.5569
+  ...
+# Subtest: a delayed capture cannot steal the cursor from a newly opened dialog
+ok 41 - a delayed capture cannot steal the cursor from a newly opened dialog
+  ---
+  duration_ms: 0.4003
+  ...
+# Subtest: session, protocol and snapshot import without DOM, THREE, profile or renderer dependencies
+ok 42 - session, protocol and snapshot import without DOM, THREE, profile or renderer dependencies
+  ---
+  duration_ms: 24.6549
+  ...
+# Subtest: versioned packets reject malformed, unknown, oversized and non-JSON envelopes
+ok 43 - versioned packets reject malformed, unknown, oversized and non-JSON envelopes
+  ---
+  duration_ms: 0.9962
+  ...
+# Subtest: room codes preserve transport and invitations contain one canonical code
+ok 44 - room codes preserve transport and invitations contain one canonical code
+  ---
+  duration_ms: 10.4758
+  ...
+# Subtest: input sanitization retains controls and discards client-supplied privileges and identities
+ok 45 - input sanitization retains controls and discards client-supplied privileges and identities
+  ---
+  duration_ms: 1.0739
+  ...
+# Subtest: token buckets cap bursts, refill with virtual time and isolate independent buckets
+ok 46 - token buckets cap bursts, refill with virtual time and isolate independent buckets
+  ---
+  duration_ms: 0.4689
+  ...
+# Subtest: lobby validation enforces maps, modes, finite limits, allowed equipment and safe copies
+ok 47 - lobby validation enforces maps, modes, finite limits, allowed equipment and safe copies
+  ---
+  duration_ms: 3.68
+  ...
+# Subtest: all hull/turret M0-M3 numeric stat fields support immutable overrides times multipliers
+ok 48 - all hull/turret M0-M3 numeric stat fields support immutable overrides times multipliers
+  ---
+  duration_ms: 40.2204
+  ...
+# Subtest: tuning rejects unknown and unsafe fields, keeps signed aim angles and owns its arrays
+ok 49 - tuning rejects unknown and unsafe fields, keeps signed aim angles and owns its arrays
+  ---
+  duration_ms: 0.8011
+  ...
+# Subtest: snapshot coordinates are finite rounded JSON values and full replicated state is accepted
+ok 50 - snapshot coordinates are finite rounded JSON values and full replicated state is accepted
+  ---
+  duration_ms: 3.0371
+  ...
+# Subtest: snapshot schema rejects invalid geometry, duplicate IDs and unbounded collections
+ok 51 - snapshot schema rejects invalid geometry, duplicate IDs and unbounded collections
+  ---
+  duration_ms: 5.5924
+  ...
+# Subtest: snapshot schema validates replicated combat, ack, card, CTF, mine and supply fields
+ok 52 - snapshot schema validates replicated combat, ack, card, CTF, mine and supply fields
+  ---
+  duration_ms: 2.9115
+  ...
+# Subtest: input history copies controls, acknowledges every substep for a seq and caps replay at 120
+ok 53 - input history copies controls, acknowledges every substep for a seq and caps replay at 120
+  ---
+  duration_ms: 0.7718
+  ...
+# Subtest: snapshot buffer brackets 100 ms behind arrival, clamps interpolation and retains at most 20 samples
+ok 54 - snapshot buffer brackets 100 ms behind arrival, clamps interpolation and retains at most 20 samples
+  ---
+  duration_ms: 1.2467
+  ...
+# Subtest: fake transports clone at send, deliver asynchronously and expose only star routes
+ok 55 - fake transports clone at send, deliver asynchronously and expose only star routes
+  ---
+  duration_ms: 15.4754
+  ...
+# Subtest: host stays connecting until registration and reaches a lobby without entering 3D
+ok 56 - host stays connecting until registration and reaches a lobby without entering 3D
+  ---
+  duration_ms: 3.2432
+  ...
+# Subtest: join waits for host WELCOME and rejects a forged WELCOME during connection
+ok 57 - join waits for host WELCOME and rejects a forged WELCOME during connection
+  ---
+  duration_ms: 8.5813
+  ...
+# Subtest: host assigns unique case-insensitive names and derives identity and privileges from transport
+ok 58 - host assigns unique case-insensitive names and derives identity and privileges from transport
+  ---
+  duration_ms: 11.0076
+  ...
+# Subtest: duplicate maximum-length names remain unique after the host truncates player cards
+ok 59 - duplicate maximum-length names remain unique after the host truncates player cards
+  ---
+  duration_ms: 8.7324
+  ...
+# Subtest: configured transport selection and copied connection options reach the injected factory
+ok 60 - configured transport selection and copied connection options reach the injected factory
+  ---
+  duration_ms: 17.89
+  ...
+# Subtest: rejoining repeatedly creates a fresh transport and clears old room, input and chat state
+ok 61 - rejoining repeatedly creates a fresh transport and clears old room, input and chat state
+  ---
+  duration_ms: 9.6184
+  ...
+# Subtest: leave aborts an open and a later provider completion cannot replace a fresh session
+ok 62 - leave aborts an open and a later provider completion cannot replace a fresh session
+  ---
+  duration_ms: 5.0259
+  ...
+# Subtest: cancelling an ordinary pending host or join open settles promptly and releases all deadlines
+ok 63 - cancelling an ordinary pending host or join open settles promptly and releases all deadlines
+  ---
+  duration_ms: 2.4805
+  ...
+# Subtest: transport errors are reported and a failed connection can be retried without reload
+ok 64 - transport errors are reported and a failed connection can be retried without reload
+  ---
+  duration_ms: 1.3674
+  ...
+# Subtest: cancel while waiting for WELCOME clears retry/deadline timers and ignores delayed room data
+ok 65 - cancel while waiting for WELCOME clears retry/deadline timers and ignores delayed room data
+  ---
+  duration_ms: 2.729
+  ...
+# Subtest: open timeout runs at 20 seconds of controlled time, disposes transport and permits retry
+ok 66 - open timeout runs at 20 seconds of controlled time, disposes transport and permits retry
+  ---
+  duration_ms: 1.7556
+  ...
+# Subtest: WELCOME timeout runs without real waiting and closes its hello interval
+ok 67 - WELCOME timeout runs without real waiting and closes its hello interval
+  ---
+  duration_ms: 8.1788
+  ...
+# Subtest: joining and receiving START room summaries never enter a battle before an explicit click
+ok 68 - joining and receiving START room summaries never enter a battle before an explicit click
+  ---
+  duration_ms: 11.6516
+  ...
+# Subtest: late join receives current map, rules, score and clock but waits for enterMatch
+ok 69 - late join receives current map, rules, score and clock but waits for enterMatch
+  ---
+  duration_ms: 10.3931
+  ...
+# Subtest: start is blocked during host loading and an authorized new round resets participation without auto-enter
+ok 70 - start is blocked during host loading and an authorized new round resets participation without auto-enter
+  ---
+  duration_ms: 8.1788
+  ...
+# Subtest: peer/net IDs survive roster removal, re-entry and a new match independently of array positions
+ok 71 - peer/net IDs survive roster removal, re-entry and a new match independently of array positions
+  ---
+  duration_ms: 31.5844
+  ...
+# Subtest: active match configuration is immutable while lobby settings apply on the next start
+ok 72 - active match configuration is immutable while lobby settings apply on the next start
+  ---
+  duration_ms: 5.8995
+  ...
+# Subtest: clients reject forged room/snapshot/event/kick/closed/decision packets from another peer
+ok 73 - clients reject forged room/snapshot/event/kick/closed/decision packets from another peer
+  ---
+  duration_ms: 12.4633
+  ...
+# Subtest: host rejects forged administrative packets from guests and unknown peers
+ok 74 - host rejects forged administrative packets from guests and unknown peers
+  ---
+  duration_ms: 4.6907
+  ...
+# Subtest: input requires room membership, current match and completed loading, and never creates entities
+ok 75 - input requires room membership, current match and completed loading, and never creates entities
+  ---
+  duration_ms: 13.4026
+  ...
+# Subtest: host accepts increasing sanitized seq only and neutralizes controls at the 500 ms age boundary
+ok 76 - host accepts increasing sanitized seq only and neutralizes controls at the 500 ms age boundary
+  ---
+  duration_ms: 7.2536
+  ...
+# Subtest: input floods are bounded per peer and recover at the documented rate without poisoning seq
+ok 77 - input floods are bounded per peer and recover at the documented rate without poisoning seq
+  ---
+  duration_ms: 26.965
+  ...
+# Subtest: snapshot delivery preserves complete schema and ack, rejects stale seq and wrong match, and is volatile
+ok 78 - snapshot delivery preserves complete schema and ack, rejects stale seq and wrong match, and is volatile
+  ---
+  duration_ms: 7.9924
+  ...
+# Subtest: snapshots and combat events stay inactive in the lobby and resume after explicit entry
+ok 79 - snapshots and combat events stay inactive in the lobby and resume after explicit entry
+  ---
+  duration_ms: 8.637
+  ...
+# Subtest: a malformed host snapshot cannot poison the seq cursor and suppress later valid state
+ok 80 - a malformed host snapshot cannot poison the seq cursor and suppress later valid state
+  ---
+  duration_ms: 7.8142
+  ...
+# Subtest: requests operate on sender-owned entity and cannot request unknown administrative actions
+ok 81 - requests operate on sender-owned entity and cannot request unknown administrative actions
+  ---
+  duration_ms: 16.2466
+  ...
+# Subtest: host supply callback owns cooldown time, validates supply names and propagates denial or failure
+ok 82 - host supply callback owns cooldown time, validates supply names and propagates denial or failure
+  ---
+  duration_ms: 20.3918
+  ...
+# Subtest: the local host uses the same supply callback and owned peer ID as remote players
+ok 83 - the local host uses the same supply callback and owned peer ID as remote players
+  ---
+  duration_ms: 3.0483
+  ...
+# Subtest: duplicate in-flight and completed request IDs invoke a host intent exactly once
+ok 84 - duplicate in-flight and completed request IDs invoke a host intent exactly once
+  ---
+  duration_ms: 5.6573
+  ...
+# Subtest: matching request IDs from different peers never share a result or entity
+ok 85 - matching request IDs from different peers never share a result or entity
+  ---
+  duration_ms: 14.0142
+  ...
+# Subtest: request floods are bounded while new requests recover after virtual refill
+ok 86 - request floods are bounded while new requests recover after virtual refill
+  ---
+  duration_ms: 8.6747
+  ...
+# Subtest: loadout intent validates equipment and calls the host before changing an in-game player
+ok 87 - loadout intent validates equipment and calls the host before changing an in-game player
+  ---
+  duration_ms: 6.3234
+  ...
+# Subtest: public and team chat route through host, authenticate sender and keep text inert
+ok 88 - public and team chat route through host, authenticate sender and keep text inert
+  ---
+  duration_ms: 13.9747
+  ...
+# Subtest: chat flood budget refills, oversized packets are dropped and logs retain only 80 messages
+ok 89 - chat flood budget refills, oversized packets are dropped and logs retain only 80 messages
+  ---
+  duration_ms: 16.6109
+  ...
+# Subtest: leaving settles pending requests as cancelled and clears their 15 second timers
+ok 90 - leaving settles pending requests as cancelled and clears their 15 second timers
+  ---
+  duration_ms: 3.309
+  ...
+# Subtest: request timeout resolves on the exact controlled deadline and late decisions have no effect
+ok 91 - request timeout resolves on the exact controlled deadline and late decisions have no effect
+  ---
+  duration_ms: 3.6682
+  ...
+# Subtest: host shutdown closes the room with a reason and resolves pending guest requests
+ok 92 - host shutdown closes the room with a reason and resolves pending guest requests
+  ---
+  duration_ms: 3.4193
+  ...
+# Subtest: only a real host kick removes the player, cancels pending work and blocks same-peer hello
+ok 93 - only a real host kick removes the player, cancels pending work and blocks same-peer hello
+  ---
+  duration_ms: 6.1308
+  ...
+# Subtest: heartbeat measures RTT and reserves silent players after 12 seconds, then expires their seat
+ok 94 - heartbeat measures RTT and reserves silent players after 12 seconds, then expires their seat
+  ---
+  duration_ms: 15.2482
+  ...
+# Subtest: client heartbeat timeout stops its match, emits a reason and cancels pending requests
+ok 95 - client heartbeat timeout stops its match, emits a reason and cancels pending requests
+  ---
+  duration_ms: 6.1942
+  ...
+# Subtest: failed asynchronous admission rolls back the roster and can be retried
+ok 96 - failed asynchronous admission rolls back the roster and can be retried
+  ---
+  duration_ms: 6.2252
+  ...
+# Subtest: disconnect during pending guest admission cannot leave a ghost entity or enter a departed room
+ok 97 - disconnect during pending guest admission cannot leave a ghost entity or enter a departed room
+  ---
+  duration_ms: 3.7099
+  ...
+# Subtest: leave during a pending local host enter cannot resurrect a match or emit enter
+ok 98 - leave during a pending local host enter cannot resurrect a match or emit enter
+  ---
+  duration_ms: 1.2619
+  ...
+# Subtest: exit while admission is pending invalidates its eventual enter result
+ok 99 - exit while admission is pending invalidates its eventual enter result
+  ---
+  duration_ms: 7.6952
+  ...
+# Subtest: tab reload retains connection privacy and server settings without exposing them in invites
+ok 100 - tab reload retains connection privacy and server settings without exposing them in invites
+  ---
+  duration_ms: 1.2953
+  ...
+# Subtest: host can leave a battle, retain the room, and move everybody through two maps
+ok 101 - host can leave a battle, retain the room, and move everybody through two maps
+  ---
+  duration_ms: 18.073
+  ...
+# Subtest: tab reload resumes a stable player and existing tank without resetting combat or team
+ok 102 - tab reload resumes a stable player and existing tank without resetting combat or team
+  ---
+  duration_ms: 17.7381
+  ...
+# Subtest: resume proof cannot be replaced by a nickname, forged ID or another room host
+ok 103 - resume proof cannot be replaced by a nickname, forged ID or another room host
+  ---
+  duration_ms: 7.3754
+  ...
+# Subtest: expired and kicked resume capabilities are revoked and explicit leave clears tab storage
+ok 104 - expired and kicked resume capabilities are revoked and explicit leave clears tab storage
+  ---
+  duration_ms: 9.5653
+  ...
+# Subtest: room capacity and closed admission are host-owned and do not disconnect members
+ok 105 - room capacity and closed admission are host-owned and do not disconnect members
+  ---
+  duration_ms: 5.9876
+  ...
+# Subtest: requests from an old round cannot affect a replacement battle
+ok 106 - requests from an old round cannot affect a replacement battle
+  ---
+  duration_ms: 16.7055
+  ...
+# Subtest: ending a round during asset admission cancels both sides without resurrecting it
+ok 107 - ending a round during asset admission cancels both sides without resurrecting it
+  ---
+  duration_ms: 3.7022
+  ...
+# Subtest: malformed host room and effects are rejected before touching client state
+ok 108 - malformed host room and effects are rejected before touching client state
+  ---
+  duration_ms: 10.4024
+  ...
+# Subtest: presets survive storage, validate unavailable maps and describe effective rule differences
+ok 109 - presets survive storage, validate unavailable maps and describe effective rule differences
+  ---
+  duration_ms: 2.5893
+  ...
+# Subtest: camera has no idle bob, bounds its response, suppresses motion while aiming and settles after bumps
+ok 110 - camera has no idle bob, bounds its response, suppresses motion while aiming and settles after bumps
+  ---
+  duration_ms: 3.5223
+  ...
+# Subtest: impact events accept an optional boolean tank flag and retain payload validation
+ok 111 - impact events accept an optional boolean tank flag and retain payload validation
+  ---
+  duration_ms: 3.6422
+  ...
+# Subtest: impact events accept an optional boolean bounce flag and retain payload validation
+ok 112 - impact events accept an optional boolean bounce flag and retain payload validation
+  ---
+  duration_ms: 0.7146
+  ...
+# Subtest: remote ricochet bounces use the small effect and sound while ordinary impacts retain their path
+ok 113 - remote ricochet bounces use the small effect and sound while ordinary impacts retain their path
+  ---
+  duration_ms: 39.562
+  ...
+# Subtest: all four graphics presets apply distinct quality while colour stays independent
+    # Subtest: classic
+    ok 1 - classic
+      ---
+      duration_ms: 10.0338
+      ...
+    # Subtest: medium
+    ok 2 - medium
+      ---
+      duration_ms: 12.64
+      ...
+    # Subtest: high
+    ok 3 - high
+      ---
+      duration_ms: 6.3387
+      ...
+    # Subtest: ultra
+    ok 4 - ultra
+      ---
+      duration_ms: 6.506
+      ...
+    1..4
+ok 114 - all four graphics presets apply distinct quality while colour stays independent
+  ---
+  duration_ms: 37.2709
+  ...
+# Subtest: manual custom quality survives preset changes, colour edits and actual settings module reloads
+ok 115 - manual custom quality survives preset changes, colour edits and actual settings module reloads
+  ---
+  duration_ms: 20.9173
+  ...
+# Subtest: data migration runs once and removes only tanki2011.* from local and session storage
+    # Subtest: missing version
+    ok 1 - missing version
+      ---
+      duration_ms: 1.0341
+      ...
+    # Subtest: before-t058
+    ok 2 - before-t058
+      ---
+      duration_ms: 0.3542
+      ...
+    1..2
+ok 116 - data migration runs once and removes only tanki2011.* from local and session storage
+  ---
+  duration_ms: 2.2486
+  ...
+# Subtest: partial reset keeps the manual quality set and an unknown preset becomes custom
+ok 117 - partial reset keeps the manual quality set and an unknown preset becomes custom
+  ---
+  duration_ms: 16.2673
+  ...
+# Subtest: a camera recoil is visible, settles within a second and leaves the idle camera unchanged
+ok 118 - a camera recoil is visible, settles within a second and leaves the idle camera unchanged
+  ---
+  duration_ms: 2.7339
+  ...
+# Subtest: stacked camera recoils stay within 0.14 m and still decay after the last impulse
+ok 119 - stacked camera recoils stay within 0.14 m and still decay after the last impulse
+  ---
+  duration_ms: 1.0841
+  ...
+# Subtest: a nearby wall cannot send the barrel into the sky while the turret is still turning
+ok 120 - a nearby wall cannot send the barrel into the sky while the turret is still turning
+  ---
+  duration_ms: 1.6707
+  ...
+# Subtest: steering keeps distant hits on the view ray and barrel pitch respects hull tilt
+ok 121 - steering keeps distant hits on the view ray and barrel pitch respects hull tilt
+  ---
+  duration_ms: 0.7377
+  ...
+# Subtest: the turret query material sees an exit surface from inside a point-blank turret
+ok 122 - the turret query material sees an exit surface from inside a point-blank turret
+  ---
+  duration_ms: 4.9529
+  ...
+# Subtest: shot rays hit the visible turret above the chassis and follow turret yaw, hull rotation and mount
+ok 123 - shot rays hit the visible turret above the chassis and follow turret yaw, hull rotation and mount
+  ---
+  duration_ms: 117.9507
+  ...
+# Subtest: shot queries use visible mesh triangles instead of filling an empty part of the turret bounds
+ok 124 - shot queries use visible mesh triangles instead of filling an empty part of the turret bounds
+  ---
+  duration_ms: 6.7921
+  ...
+# Subtest: shots exclude their own tank, ghosts and wrecks, and a nearer wall blocks the live turret
+ok 125 - shots exclude their own tank, ghosts and wrecks, and a nearer wall blocks the live turret
+  ---
+  duration_ms: 8.3868
+  ...
+# Subtest: penetrating castAll includes turret hits in distance order together with the blocking wall
+ok 126 - penetrating castAll includes turret hits in distance order together with the blocking wall
+  ---
+  duration_ms: 3.1862
+  ...
+# Subtest: transparent, explicit opt-out and cloned materials compile with one AO exclusion
+ok 127 - transparent, explicit opt-out and cloned materials compile with one AO exclusion
+  ---
+  duration_ms: 6.08
+  ...
+# Subtest: normal/depth retains opaque material groups and children of excluded meshes
+ok 128 - normal/depth retains opaque material groups and children of excluded meshes
+  ---
+  duration_ms: 5.5814
+  ...
+# Subtest: normal/depth failure restores all material, environment and renderer state
+ok 129 - normal/depth failure restores all material, environment and renderer state
+  ---
+  duration_ms: 1.8322
+  ...
+# Subtest: GI preserves shadow properties of transparent casters and keeps radiance geometry consistent
+ok 130 - GI preserves shadow properties of transparent casters and keeps radiance geometry consistent
+  ---
+  duration_ms: 4.4285
+  ...
+# Subtest: speed presentation has the same time response at 30/60/144 Hz
+ok 131 - speed presentation has the same time response at 30/60/144 Hz
+  ---
+  duration_ms: 3.9969
+  ...
+# Subtest: nitro starts gently and decays after acceleration ends
+ok 132 - nitro starts gently and decays after acceleration ends
+  ---
+  duration_ms: 2.8239
+  ...
+# Subtest: standing still cannot produce a nitro cue
+ok 133 - standing still cannot produce a nitro cue
+  ---
+  duration_ms: 1.0356
+  ...
+# Subtest: scope, death and inactive camera immediately suppress the cue
+ok 134 - scope, death and inactive camera immediately suppress the cue
+  ---
+  duration_ms: 0.7144
+  ...
+# Subtest: invalid input cannot inject NaN into presentation state
+ok 135 - invalid input cannot inject NaN into presentation state
+  ---
+  duration_ms: 1.9442
+  ...
+# Subtest: new nitro FOV is optional and bounded to three degrees
+ok 136 - new nitro FOV is optional and bounded to three degrees
+  ---
+  duration_ms: 3.5051
+  ...
+1..136
+# tests 145
+# suites 0
+# pass 145
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 10907.838

@@ -1,0 +1,767 @@
+{
+ "tttShots": "TankiOnline_2011-2012_Archive/04_TanksTestingTool/TTT_Old_1.0.8.3/data/images/Shots",
+ "railSource": "\u0414\u043e\u043f\u043e\u043b\u043d\u0438\u0442\u0435\u043b\u044c\u043d\u044b\u0435 \u0430\u0441\u0441\u0435\u0442\u044b (\u0432\u0430\u0436\u043d\u043e)/Tanki_Online_nostalgia/01_effects_old_collection/Turrets/railgun/old",
+ "families": {
+  "smoky": [
+   {
+    "path": "game/orig/fx/smoky/m0/explosion.png",
+    "sha256": "48122ab85a2e911f12767c25051f8c7b5a2e69bac7d06eed27b78f4659f08297",
+    "tttMatches": [
+     "Smoky/M0/smoky_explosion.png"
+    ]
+   },
+   {
+    "path": "game/orig/fx/smoky/m0/shot.png",
+    "sha256": "f095fdfc3b80a1799ee15364e5426383ed46b995821af894783987783bf58f3f",
+    "tttMatches": [
+     "Smoky/M0/smoky_shot.png"
+    ]
+   },
+   {
+    "path": "game/orig/fx/smoky/m1/explosion.png",
+    "sha256": "604601c0b52c283e5bd991ed4f806b488e7037c906854cee4ecfc4f5ae7f6b02",
+    "tttMatches": [
+     "Smoky/M1/smoky_explosion.png"
+    ]
+   },
+   {
+    "path": "game/orig/fx/smoky/m1/shot.png",
+    "sha256": "501e289db834bbd30de91bfa3b843a48c5f497588bb96abe7ebc5accb1b385b3",
+    "tttMatches": [
+     "Smoky/M1/smoky_shot.png"
+    ]
+   },
+   {
+    "path": "game/orig/fx/smoky/m2/explosion.png",
+    "sha256": "81dff01b9f93b6390b1f9dd69688d0962a9d96f20fc7d1fd8268e8077ef6dd17",
+    "tttMatches": [
+     "Smoky/M2/smoky_explosion.png"
+    ]
+   },
+   {
+    "path": "game/orig/fx/smoky/m2/shot.png",
+    "sha256": "7f1a09e9da43335951422aec5940008aeacc85880aca982c3176cfc210fdf8fe",
+    "tttMatches": [
+     "Smoky/M2/smoky_shot.png"
+    ]
+   },
+   {
+    "path": "game/orig/fx/smoky/m3/explosion.png",
+    "sha256": "91b82ea0e01196db417d4c0064aff62d1b7ed9be9a4810b13d51c29c4b5604a8",
+    "tttMatches": [
+     "Smoky/M3/smoky_explosion.png"
+    ]
+   },
+   {
+    "path": "game/orig/fx/smoky/m3/shot.png",
+    "sha256": "1cfec34a37dadddb4d19f98bed158c0a76a9d6058e9dd01aa933b5111aae09c3",
+    "tttMatches": [
+     "Smoky/M3/smoky_shot.png"
+    ]
+   }
+  ],
+  "thunder": [
+   {
+    "path": "game/orig/fx/thunder/m0/explosion.png",
+    "sha256": "63bd5342e488f754729268499c4a613c303ee819ba153ed6600d0df0b9d9d74d",
+    "tttMatches": [
+     "Thunder/M0/smoky_explosion.png"
+    ]
+   },
+   {
+    "path": "game/orig/fx/thunder/m0/shot.png",
+    "sha256": "5eeb5c326306e42f8b8597ddbae3a9591e2cbf84b133bffe72cce9efaf9a775a",
+    "tttMatches": [
+     "Thunder/M0/smoky_shot.png",
+     "Thunder/M1/smoky_shot.png",
+     "Thunder/M2/smoky_shot.png",
+     "Thunder/M3/smoky_shot.png"
+    ]
+   },
+   {
+    "path": "game/orig/fx/thunder/m1/explosion.png",
+    "sha256": "fa629b9ff4c2b02edb75caf6a62326839a6598dfdd063bd89b910b2ad7c54cfd",
+    "tttMatches": [
+     "Thunder/M1/smoky_explosion.png"
+    ]
+   },
+   {
+    "path": "game/orig/fx/thunder/m1/shot.png",
+    "sha256": "5eeb5c326306e42f8b8597ddbae3a9591e2cbf84b133bffe72cce9efaf9a775a",
+    "tttMatches": [
+     "Thunder/M0/smoky_shot.png",
+     "Thunder/M1/smoky_shot.png",
+     "Thunder/M2/smoky_shot.png",
+     "Thunder/M3/smoky_shot.png"
+    ]
+   },
+   {
+    "path": "game/orig/fx/thunder/m2/explosion.png",
+    "sha256": "13e055d4d2ce01724f11ce97ee2954608f57808fba8048fa36a2997a1ba222fb",
+    "tttMatches": [
+     "Thunder/M2/smoky_explosion.png"
+    ]
+   },
+   {
+    "path": "game/orig/fx/thunder/m2/shot.png",
+    "sha256": "5eeb5c326306e42f8b8597ddbae3a9591e2cbf84b133bffe72cce9efaf9a775a",
+    "tttMatches": [
+     "Thunder/M0/smoky_shot.png",
+     "Thunder/M1/smoky_shot.png",
+     "Thunder/M2/smoky_shot.png",
+     "Thunder/M3/smoky_shot.png"
+    ]
+   },
+   {
+    "path": "game/orig/fx/thunder/m3/explosion.png",
+    "sha256": "a286ccb6983f608fa1bf5d9ea1dc6fa43a1e6000d7186adfd9ad77f21d55c329",
+    "tttMatches": [
+     "Thunder/M3/smoky_explosion.png"
+    ]
+   },
+   {
+    "path": "game/orig/fx/thunder/m3/shot.png",
+    "sha256": "5eeb5c326306e42f8b8597ddbae3a9591e2cbf84b133bffe72cce9efaf9a775a",
+    "tttMatches": [
+     "Thunder/M0/smoky_shot.png",
+     "Thunder/M1/smoky_shot.png",
+     "Thunder/M2/smoky_shot.png",
+     "Thunder/M3/smoky_shot.png"
+    ]
+   }
+  ],
+  "shaft": [
+   {
+    "path": "game/orig/fx/shaft/m0/explosion.png",
+    "sha256": "46d4458157cc45a6df30c739ba0bf5e0fccdf272b12ff5abb0bd1a050894c92d",
+    "tttMatches": [
+     "Shaft/M0/shaft_explosion.png"
+    ]
+   },
+   {
+    "path": "game/orig/fx/shaft/m0/shot.png",
+    "sha256": "a397a9d06d15b9f30a35fd01bcd3c2f5f067d156071c9429c56707132afe6e95",
+    "tttMatches": [
+     "Shaft/M0/shaft_shot.png"
+    ]
+   },
+   {
+    "path": "game/orig/fx/shaft/m1/explosion.png",
+    "sha256": "c5db831a2f270b59ccced6733ce0773c82827afd7d012149e2eb81f35b00c091",
+    "tttMatches": [
+     "Shaft/M1/shaft_explosion.png"
+    ]
+   },
+   {
+    "path": "game/orig/fx/shaft/m1/shot.png",
+    "sha256": "fd50e70c2b4cacd4630c543d89d82c12f01bdfebcab0fe866f7ba3cf61c90755",
+    "tttMatches": [
+     "Shaft/M1/smoky_shot.png"
+    ]
+   },
+   {
+    "path": "game/orig/fx/shaft/m2/explosion.png",
+    "sha256": "db3cff50c9fc47884312ac44899629130574e19e3d0c9f5e7d8d3807564ec601",
+    "tttMatches": [
+     "Shaft/M2/shaft_explosion.png"
+    ]
+   },
+   {
+    "path": "game/orig/fx/shaft/m2/shot.png",
+    "sha256": "6ef8a518a275c76288aaa47b0e423b134c79ad12aaf2fb4c9c4ce8d91cfe53c1",
+    "tttMatches": [
+     "Shaft/M2/shaft_shot.png"
+    ]
+   },
+   {
+    "path": "game/orig/fx/shaft/m3/explosion.png",
+    "sha256": "46ce027f7114a31181957778f0d3e70062868c7a1d4016c3b73d99720f76db2a",
+    "tttMatches": [
+     "Shaft/M3/shaft_explosion.png"
+    ]
+   },
+   {
+    "path": "game/orig/fx/shaft/m3/shot.png",
+    "sha256": "3a89c2c5fe5cc0df526318d341f5f184fe2d528a8a8d05d84545eeafc563f0ee",
+    "tttMatches": [
+     "Shaft/M3/shaft_shot.png"
+    ]
+   }
+  ],
+  "twins": [
+   {
+    "path": "game/orig/fx/twins/m0/charge.png",
+    "sha256": "5482e461086423ccc82113afc1ba24e62c3336b61c8e4eb92cc41a3d27d13d5b",
+    "tttMatches": [
+     "plasma/\u041c0/charge.png"
+    ]
+   },
+   {
+    "path": "game/orig/fx/twins/m0/explosion.png",
+    "sha256": "d4af28e3eac97b833444c6917d523b2d8aead9fa6e63337bff1d75a952131b93",
+    "tttMatches": [
+     "plasma/\u041c0/explosion.png"
+    ]
+   },
+   {
+    "path": "game/orig/fx/twins/m0/fade.png",
+    "sha256": "c0212bc168fc2a2c7ebe1669ac5332ae0aa57b34b73c75544da2fd30253a5aea",
+    "tttMatches": [
+     "plasma/\u041c0/fade.png"
+    ]
+   },
+   {
+    "path": "game/orig/fx/twins/m0/shot.png",
+    "sha256": "8758fd5045f1847534876503bb27188de4fd545b9f33edf0b2b12492528812d9",
+    "tttMatches": [
+     "plasma/\u041c0/shot.png"
+    ]
+   },
+   {
+    "path": "game/orig/fx/twins/m1/charge.png",
+    "sha256": "4dab34782063cc5806545742269d5064e47907909bfe7242ecc7ba0d47012bf2",
+    "tttMatches": [
+     "plasma/\u041c1/charge.png"
+    ]
+   },
+   {
+    "path": "game/orig/fx/twins/m1/explosion.png",
+    "sha256": "95216c7f7ebb9cc9b575c180d6b466ffa946b0fca70e7774849cff261aaa3013",
+    "tttMatches": [
+     "plasma/\u041c1/explosion.png"
+    ]
+   },
+   {
+    "path": "game/orig/fx/twins/m1/fade.png",
+    "sha256": "ab7057fc5011354344ba5da37676481d04036499ee3144536f711779330a3a9f",
+    "tttMatches": [
+     "plasma/\u041c1/fade.png"
+    ]
+   },
+   {
+    "path": "game/orig/fx/twins/m1/shot.png",
+    "sha256": "4585cde0ef0c6207bfe5e5a43b31c2ed94b4a06759b4a7c41cdc77fedf0e5f80",
+    "tttMatches": [
+     "plasma/\u041c1/shot.png"
+    ]
+   },
+   {
+    "path": "game/orig/fx/twins/m2/charge.png",
+    "sha256": "396993b3104521ca47908707a7eecb87bc60c786e91797df66aba434072e8f6e",
+    "tttMatches": [
+     "plasma/\u041c2/charge.png"
+    ]
+   },
+   {
+    "path": "game/orig/fx/twins/m2/explosion.png",
+    "sha256": "5ad4f4949cc81f5ee6952470ecf1352f812fc7a27a0dd321d649f40c854f2613",
+    "tttMatches": [
+     "plasma/\u041c2/explosion.png"
+    ]
+   },
+   {
+    "path": "game/orig/fx/twins/m2/fade.png",
+    "sha256": "3a2cd3ed5a882f7b643eedb1b346360dc63b6d6ec1d7ae85321b4357ed4e8162",
+    "tttMatches": [
+     "plasma/\u041c2/fade.png"
+    ]
+   },
+   {
+    "path": "game/orig/fx/twins/m2/shot.png",
+    "sha256": "c9d79b1dc9e10af698b2e207ebea2fe60e217555c895a3a7a4d71dc3761638cd",
+    "tttMatches": [
+     "plasma/\u041c2/shot.png"
+    ]
+   },
+   {
+    "path": "game/orig/fx/twins/m3/charge.png",
+    "sha256": "328b8f16b9ef849be3c326f5e475a30c2d8abc533c67c2bc5ad650a663e93475",
+    "tttMatches": [
+     "plasma/\u041c3/charge.png"
+    ]
+   },
+   {
+    "path": "game/orig/fx/twins/m3/explosion.png",
+    "sha256": "f531d4d2d3c756394296b84b1750e1fa2e72671a6d8c2410610aa36a030a77b2",
+    "tttMatches": [
+     "plasma/\u041c3/explosion.png"
+    ]
+   },
+   {
+    "path": "game/orig/fx/twins/m3/fade.png",
+    "sha256": "cdc6e5966ee8156de82b630e9e7ecda4270dd2f152b7ecb4d8ba260402f09c3b",
+    "tttMatches": [
+     "plasma/\u041c3/fade.png"
+    ]
+   },
+   {
+    "path": "game/orig/fx/twins/m3/shot.png",
+    "sha256": "d121aed65bce14f2aa13f332aaed9e7583bf2a9fc907e0cb6c0013cc39b2ae53",
+    "tttMatches": [
+     "plasma/\u041c3/shot.png"
+    ]
+   }
+  ],
+  "ricochet": [
+   {
+    "path": "game/orig/fx/ricochet/m0/charge.png",
+    "sha256": "d6716f860521bffb0c5a467005904aa5ae8d3c99c13250b64417cb199b40d2a8",
+    "tttMatches": [
+     "Ricochet/\u041c0/charge.png"
+    ]
+   },
+   {
+    "path": "game/orig/fx/ricochet/m0/explosion.png",
+    "sha256": "398a600a40be91aae17cff091fcce1014d6af925ddb771bc4ff1e0271e0544d8",
+    "tttMatches": [
+     "Ricochet/\u041c0/explosion.png"
+    ]
+   },
+   {
+    "path": "game/orig/fx/ricochet/m0/fade.png",
+    "sha256": "6f55fbf4352441550f4feb804ac6ae9a0bc6bb2557db59c2bac7baf77af9888e",
+    "tttMatches": [
+     "Ricochet/\u041c0/fade.png"
+    ]
+   },
+   {
+    "path": "game/orig/fx/ricochet/m0/shot.png",
+    "sha256": "26117c2f17ab49ede6cfcc2ad687f0ce9ed36b10000e0dc163841261a7556179",
+    "tttMatches": [
+     "Ricochet/\u041c0/shot.png"
+    ]
+   },
+   {
+    "path": "game/orig/fx/ricochet/m1/charge.png",
+    "sha256": "98ef1a1f81b6fdf0d25db15b274b9ffcb50fda962555991f2305c6c3e03dbc1f",
+    "tttMatches": [
+     "Ricochet/\u041c1/charge.png"
+    ]
+   },
+   {
+    "path": "game/orig/fx/ricochet/m1/explosion.png",
+    "sha256": "f68c7b5fe17fe7ec1d8ca4778a2acde514af674f18e5c478076325e26084ff3e",
+    "tttMatches": [
+     "Ricochet/\u041c1/explosion.png"
+    ]
+   },
+   {
+    "path": "game/orig/fx/ricochet/m1/fade.png",
+    "sha256": "53289f71ff08ac7f256758a632dc493548aa10d5b7d1a7ee9348b26e3b6a8278",
+    "tttMatches": [
+     "Ricochet/\u041c1/fade.png"
+    ]
+   },
+   {
+    "path": "game/orig/fx/ricochet/m1/shot.png",
+    "sha256": "7e77ff3e911e7931602fcab1317d0f08815676606aac3ef10e80f90ea1da4b4e",
+    "tttMatches": [
+     "Ricochet/\u041c1/shot.png"
+    ]
+   },
+   {
+    "path": "game/orig/fx/ricochet/m2/charge.png",
+    "sha256": "8c4c138732082615f67a55663f9e2d7c38694ac754196029516ed5bab2c59e3b",
+    "tttMatches": [
+     "Ricochet/\u041c2/charge.png"
+    ]
+   },
+   {
+    "path": "game/orig/fx/ricochet/m2/explosion.png",
+    "sha256": "b5e232a3e580bcd08f0ad02432064775a9c5ed2b724db7e7a403ab5bde2f039d",
+    "tttMatches": [
+     "Ricochet/\u041c2/explosion.png"
+    ]
+   },
+   {
+    "path": "game/orig/fx/ricochet/m2/fade.png",
+    "sha256": "c58362700230868f1c924d56b1255a1e3cced5481450bc16d07f485c1fb9f3ac",
+    "tttMatches": [
+     "Ricochet/\u041c2/fade.png"
+    ]
+   },
+   {
+    "path": "game/orig/fx/ricochet/m2/shot.png",
+    "sha256": "ee4e24d81ba114a36046cca7f6bb1cab22fa052887df8eec47d94cfc50f0b7fb",
+    "tttMatches": [
+     "Ricochet/\u041c2/shot.png"
+    ]
+   },
+   {
+    "path": "game/orig/fx/ricochet/m3/charge.png",
+    "sha256": "ecc446e4ce80753b34e3b27823c8e2ddfc1ce21e3c47dc21377651f742a2c58a",
+    "tttMatches": [
+     "Ricochet/\u041c3/charge.png"
+    ]
+   },
+   {
+    "path": "game/orig/fx/ricochet/m3/explosion.png",
+    "sha256": "ef6032f503cdc3b01f4db2993874c2399f1748a5f95ee76ca0db1bee1538375c",
+    "tttMatches": [
+     "Ricochet/\u041c3/explosion.png"
+    ]
+   },
+   {
+    "path": "game/orig/fx/ricochet/m3/fade.png",
+    "sha256": "35bd0b051a98c9274e7b1ce7b40462390377b1a1dc1d6a33ff02b7832a97f466",
+    "tttMatches": [
+     "Ricochet/\u041c3/fade.png"
+    ]
+   },
+   {
+    "path": "game/orig/fx/ricochet/m3/shot.png",
+    "sha256": "ba5eff4d6c7a7e75a37c6ea227b1454cba04ce41f5db09f21d85e79e58d3800b",
+    "tttMatches": [
+     "Ricochet/\u041c3/shot.png"
+    ]
+   }
+  ],
+  "firebird": [
+   {
+    "path": "game/orig/fx/firebird/m0/fireball.png",
+    "sha256": "3704202d21f7c5413e0a868b99a5cf0b8ca58e6e47358498f1a6c194f9bd62b3",
+    "tttMatches": [
+     "flamethrower/\u041c0/fireball.png"
+    ]
+   },
+   {
+    "path": "game/orig/fx/firebird/m1/fireball.png",
+    "sha256": "95daa62d2dd0434d9b681bcbe91eace7c4308b4cda9702e965e341aaefc81cf0",
+    "tttMatches": [
+     "flamethrower/\u041c1/fireball.png"
+    ]
+   },
+   {
+    "path": "game/orig/fx/firebird/m2/fireball.png",
+    "sha256": "eccb0a3876b20652ae1eb5d5f056e221427f6b7f0de4209935e37b0d87680fd0",
+    "tttMatches": [
+     "flamethrower/\u041c2/fireball.png"
+    ]
+   },
+   {
+    "path": "game/orig/fx/firebird/m3/fireball.png",
+    "sha256": "180be5763d9825b26e53f4524cc0fb472dbcea695f9baa979d84cb5d6d15961e",
+    "tttMatches": [
+     "flamethrower/\u041c3/fireball.png"
+    ]
+   }
+  ],
+  "freeze": [
+   {
+    "path": "game/orig/fx/freeze/m0/fireball.png",
+    "sha256": "b01e03c4d574cdf9922d3a8d1ad8c08a87a6ba7f4615bb93414216658bc9c29f",
+    "tttMatches": [
+     "Freeze/\u041c0, \u041c1, \u041c2/fireball.png"
+    ]
+   },
+   {
+    "path": "game/orig/fx/freeze/m1/fireball.png",
+    "sha256": "b01e03c4d574cdf9922d3a8d1ad8c08a87a6ba7f4615bb93414216658bc9c29f",
+    "tttMatches": [
+     "Freeze/\u041c0, \u041c1, \u041c2/fireball.png"
+    ]
+   },
+   {
+    "path": "game/orig/fx/freeze/m2/fireball.png",
+    "sha256": "b01e03c4d574cdf9922d3a8d1ad8c08a87a6ba7f4615bb93414216658bc9c29f",
+    "tttMatches": [
+     "Freeze/\u041c0, \u041c1, \u041c2/fireball.png"
+    ]
+   },
+   {
+    "path": "game/orig/fx/freeze/m3/fireball.png",
+    "sha256": "2544bebf42da158eae32ca61fe715cc990146df546a805b42ea4a60964b3ecc9",
+    "tttMatches": [
+     "Freeze/\u041c3/fireball.png"
+    ]
+   }
+  ]
+ },
+ "rails": [
+  {
+   "source": "m0/charge_part1.png",
+   "size": [
+    170,
+    170
+   ],
+   "sha256": "24412be42fc6e82e22c8fd5a4499a1be275c6517ac69709a53293acc2133ea2a",
+   "gitBlob": "ad3c9ea6a7a4fafa1a38d360ccf207d23ccdd39e",
+   "alphaWeightedLinearRGB": [
+    0.48566806542626517,
+    0.48566806542626517,
+    0.48566806542626517
+   ],
+   "text": {
+    "Software": "Adobe ImageReady"
+   }
+  },
+  {
+   "source": "m0/charge_part2.png",
+   "size": [
+    210,
+    210
+   ],
+   "sha256": "48ddd3cd06f5dba64b31bf5289857a6ba39ab1a2c5e35530307864fae7319883",
+   "gitBlob": "8d19a8579b062de26f7a36b1c5c3eb91b67508ac",
+   "alphaWeightedLinearRGB": [
+    0.8265786416523997,
+    0.8265786416523997,
+    0.8265786416523997
+   ],
+   "text": {
+    "Software": "Adobe ImageReady"
+   }
+  },
+  {
+   "source": "m0/charge_part3.png",
+   "size": [
+    170,
+    170
+   ],
+   "sha256": "78978240befa7470cb5d5d1c1812eca16560fa2be084724c6e36715ce6c575d7",
+   "gitBlob": "6b6a8de49d49aa646c1f354bf90a7e5a360f72d9",
+   "alphaWeightedLinearRGB": [
+    0.8041106148405615,
+    0.8041106148405615,
+    0.8041106148405615
+   ],
+   "text": {
+    "Software": "Adobe ImageReady"
+   }
+  },
+  {
+   "source": "m0/railgun.png",
+   "size": [
+    23,
+    500
+   ],
+   "sha256": "91c22137ab16504272f5c2c2d989f1875f9581513d8ca264b052b83c801f30b8",
+   "gitBlob": "2d4c641d6da57db43c04b8897ae45e0bf3438f28",
+   "alphaWeightedLinearRGB": [
+    0.38009211848852165,
+    0.38009211848852165,
+    0.38009211848852165
+   ],
+   "text": {
+    "Software": "Adobe ImageReady"
+   },
+   "sameRGBAAfter90deg": true
+  },
+  {
+   "source": "m1/charge_part1.png",
+   "size": [
+    170,
+    170
+   ],
+   "sha256": "2cea7850f43945e4d639230f37c8ce3da25a894a0062366bbc5beba70154b948",
+   "gitBlob": "707732d78cd65f565c9f16d4c6ba5cffb90e4c17",
+   "alphaWeightedLinearRGB": [
+    0.2804334759149854,
+    0.2804334759149854,
+    0.7882109382644018
+   ],
+   "text": {
+    "Software": "Adobe ImageReady"
+   }
+  },
+  {
+   "source": "m1/charge_part2.png",
+   "size": [
+    210,
+    210
+   ],
+   "sha256": "e26208c2c8bfde717fb66504f89a0a96d9b1024cb29344a39e9a2a07a3b2b577",
+   "gitBlob": "784bc67f232074fed980e7444b56bbb7b54cca64",
+   "alphaWeightedLinearRGB": [
+    0.6862387247092401,
+    0.8161449393571905,
+    1.0
+   ],
+   "text": {
+    "Software": "Adobe ImageReady"
+   }
+  },
+  {
+   "source": "m1/charge_part3.png",
+   "size": [
+    170,
+    170
+   ],
+   "sha256": "e0299181780fd1bdcdce5ef3ea9519753dea06158bc1223aece72ccdf98f7e4d",
+   "gitBlob": "7abb30a70f06c52b5a5059a6e0cf3db4836b9df0",
+   "alphaWeightedLinearRGB": [
+    0.655456102599626,
+    0.655456102599626,
+    0.9916324335897495
+   ],
+   "text": {
+    "Software": "Adobe ImageReady"
+   }
+  },
+  {
+   "source": "m1/railgun.png",
+   "size": [
+    23,
+    500
+   ],
+   "sha256": "1fbaf6ec69ed90e60e6dcde198c533efd1cbb2d8db155c4fc4bd4520a9b30315",
+   "gitBlob": "ad64a212bc4f0aea75dd162300280b97beb2f68a",
+   "alphaWeightedLinearRGB": [
+    0.36358691698493995,
+    0.32178730643670245,
+    0.6645837360936377
+   ],
+   "text": {},
+   "sameRGBAAfter90deg": true
+  },
+  {
+   "source": "m2/charge_part1.png",
+   "size": [
+    170,
+    170
+   ],
+   "sha256": "c0efaf282d766f096245ea9e63e112173ca2775f900187807af3bd5d37173dd3",
+   "gitBlob": "c29260eeba7878e005dc127702613003b2c1e8fd",
+   "alphaWeightedLinearRGB": [
+    0.7882109382644018,
+    0.2804334759149854,
+    0.7882109382644018
+   ],
+   "text": {
+    "date:create": "2017-07-03T13:23:55+00:00",
+    "date:modify": "2017-07-03T13:23:55+00:00",
+    "Software": "Adobe ImageReady"
+   }
+  },
+  {
+   "source": "m2/charge_part2.png",
+   "size": [
+    210,
+    210
+   ],
+   "sha256": "831a64a7a5b2f9d53d06ff37b28f3e910a3af6452e1f48c241ea1ae6bad0d7ac",
+   "gitBlob": "ab4ccae224dd3276aa82968794ee998fa4ac1a0d",
+   "alphaWeightedLinearRGB": [
+    1.0,
+    0.6862387247092401,
+    0.9021635133126642
+   ],
+   "text": {
+    "date:create": "2017-07-03T13:24:16+00:00",
+    "date:modify": "2017-07-03T13:24:16+00:00",
+    "Software": "Adobe ImageReady"
+   }
+  },
+  {
+   "source": "m2/charge_part3.png",
+   "size": [
+    170,
+    170
+   ],
+   "sha256": "97174c5978ddcc767b99fc31e458475a2ad948610eaa5069e339476b223b5f8c",
+   "gitBlob": "71c39f4540c1578acfa35dc11ac221ddb4d3fee1",
+   "alphaWeightedLinearRGB": [
+    0.9916324335897495,
+    0.655456102599626,
+    0.7064720926127205
+   ],
+   "text": {
+    "date:create": "2017-07-03T13:22:59+00:00",
+    "date:modify": "2017-07-03T13:22:59+00:00",
+    "Software": "Adobe ImageReady"
+   }
+  },
+  {
+   "source": "m2/railgun.png",
+   "size": [
+    23,
+    500
+   ],
+   "sha256": "f4a2344d7fde0fcdc224946d3315bffab99c46bd15fa6765d4e498372ae1b639",
+   "gitBlob": "d3b9cfc82e8be68a0523af7d7471418ca96d25c4",
+   "alphaWeightedLinearRGB": [
+    0.7361697794331586,
+    0.328530942624406,
+    0.811981147723197
+   ],
+   "text": {},
+   "sameRGBAAfter90deg": true
+  },
+  {
+   "source": "m2/railgun1.png",
+   "size": [
+    23,
+    500
+   ],
+   "sha256": "4dad6406013f6428925bdfa0cb04039a3bd86cc1cbbc3b91f21ef8053fbd3bf0",
+   "gitBlob": "99ae4630e2a489771b15ece4a4dc3f76b6f8d4db",
+   "alphaWeightedLinearRGB": [
+    0.5743560993717738,
+    0.3608161059004075,
+    0.6430742616144804
+   ],
+   "text": {}
+  },
+  {
+   "source": "m3/charge_part1.png",
+   "size": [
+    170,
+    170
+   ],
+   "sha256": "97f841c0e6706372b925ce55a07e1b5b1c687d6d08261c7690e26949ef070b9a",
+   "gitBlob": "37d99b38b548c1ce649bbb5f54b499b29e465106",
+   "alphaWeightedLinearRGB": [
+    0.8356661062542186,
+    0.38892415614377956,
+    0.2614331786229828
+   ],
+   "text": {}
+  },
+  {
+   "source": "m3/charge_part2.png",
+   "size": [
+    210,
+    210
+   ],
+   "sha256": "b7eac66170c78f4feda31741504df48913340f02b0dd24b436022e4b6d519c25",
+   "gitBlob": "05cfa37b201bafc1f1e481f30f28141fc3bd5d5c",
+   "alphaWeightedLinearRGB": [
+    0.9905440823199068,
+    0.9517828728392993,
+    0.4873446327573142
+   ],
+   "text": {}
+  },
+  {
+   "source": "m3/charge_part3.png",
+   "size": [
+    170,
+    170
+   ],
+   "sha256": "2f29b159092d7f8a5a0d70c1e382694f90a9e0be2bdd145728b4ae5d3d97ce97",
+   "gitBlob": "a15ea1b9056fd6b4b7e54a9a33ec628c4e97c4ee",
+   "alphaWeightedLinearRGB": [
+    0.9951041774546862,
+    0.8649395803722439,
+    0.6548188347107058
+   ],
+   "text": {}
+  },
+  {
+   "source": "m3/railgun.png",
+   "size": [
+    23,
+    500
+   ],
+   "sha256": "7296b1a8af600a157907013a4eaef11b9358201085f22d3af5dd3726c6693295",
+   "gitBlob": "e4c5bfb0e647135aaf77253e557902b65113991d",
+   "alphaWeightedLinearRGB": [
+    0.8295007176737286,
+    0.4101379023324153,
+    0.21995332093839323
+   ],
+   "text": {},
+   "sameRGBAAfter90deg": true
+  }
+ ]
+}

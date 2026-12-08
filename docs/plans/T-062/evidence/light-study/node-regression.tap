@@ -1,0 +1,170 @@
+TAP version 13
+# Subtest: plane boxes preserve every source top corner under translation, yaw and slope; walls stay triangles
+ok 1 - plane boxes preserve every source top corner under translation, yaw and slope; walls stay triangles
+  ---
+  duration_ms: 5.9924
+  ...
+# Subtest: rest friction uses the measured Rapier gravity contribution to position
+ok 2 - rest friction uses the measured Rapier gravity contribution to position
+  ---
+  duration_ms: 118.2556
+  ...
+# Subtest: all 28 hulls leave the intended clearance below their actual physical colliders
+ok 3 - all 28 hulls leave the intended clearance below their actual physical colliders
+  ---
+  duration_ms: 142.3082
+  ...
+# Subtest: floor consolidation preserves a gap and an L shape while joining complete shared edges
+ok 4 - floor consolidation preserves a gap and an L shape while joining complete shared edges
+  ---
+  duration_ms: 15.8182
+  ...
+# Subtest: support recovery measures top normals and signed distance on solids and triangle floors
+ok 5 - support recovery measures top normals and signed distance on solids and triangle floors
+  ---
+  duration_ms: 4.3314
+  ...
+# Subtest: support recovery retains a dynamic owner and rejects side/ceiling/unknown normals
+ok 6 - support recovery retains a dynamic owner and rejects side/ceiling/unknown normals
+  ---
+  duration_ms: 1.2659
+  ...
+# Subtest: full-compression impulses exchange momentum with a dynamic support
+ok 7 - full-compression impulses exchange momentum with a dynamic support
+  ---
+  duration_ms: 12.7377
+  ...
+# Subtest: all 28 model preloads balance weight and torque without leaning below the visual support plane
+ok 8 - all 28 model preloads balance weight and torque without leaning below the visual support plane
+  ---
+  duration_ms: 1805.2443
+  ...
+# Subtest: a pitched hull on a flat floor receives no uncommanded tangential spring force
+ok 9 - a pitched hull on a flat floor receives no uncommanded tangential spring force
+  ---
+  duration_ms: 2.4778
+  ...
+# Subtest: full-compression impulse keeps drops above the floor on real triangles, without coordinate writes
+ok 10 - full-compression impulse keeps drops above the floor on real triangles, without coordinate writes
+  ---
+  duration_ms: 292.1432
+  ...
+# Subtest: full-compression stop releases above gaps and has no force against walls or when inverted
+ok 11 - full-compression stop releases above gaps and has no force against walls or when inverted
+  ---
+  duration_ms: 12.5142
+  ...
+# Subtest: a real side collision cannot engage the track stop or cancel gravity
+ok 12 - a real side collision cannot engage the track stop or cancel gravity
+  ---
+  duration_ms: 19.6043
+  ...
+# Subtest: the stop follows a 20 degree floor and releases after driving off a finite platform
+ok 13 - the stop follows a 20 degree floor and releases after driving off a finite platform
+  ---
+  duration_ms: 164.4684
+  ...
+# Subtest: screen contact shadows suppress the blob and switching them off restores the fallback
+ok 14 - screen contact shadows suppress the blob and switching them off restores the fallback
+  ---
+  duration_ms: 2.6655
+  ...
+# Subtest: original single images keep the full UV and aspect; strips still animate
+ok 15 - original single images keep the full UV and aspect; strips still animate
+  ---
+  duration_ms: 46.8661
+  ...
+# Subtest: preload covers each used modification of Rail, Shaft and all seven Isida components
+ok 16 - preload covers each used modification of Rail, Shaft and all seven Isida components
+  ---
+  duration_ms: 78.4181
+  ...
+# Subtest: Twins hits and Ricochet hits/bounces emit their own weapon and fxMod
+ok 17 - Twins hits and Ricochet hits/bounces emit their own weapon and fxMod
+  ---
+  duration_ms: 19.5389
+  ...
+# Subtest: network shots select original muzzles and matching pack beams, including legacy events and skins
+ok 18 - network shots select original muzzles and matching pack beams, including legacy events and skins
+  ---
+  duration_ms: 75.6151
+  ...
+# Subtest: Isida uses mode/mod textures while retaining damage, healing, lock range and spark motion
+ok 19 - Isida uses mode/mod textures while retaining damage, healing, lock range and spark motion
+  ---
+  duration_ms: 19.4139
+  ...
+# Subtest: Isida axis, muzzle and contact opacity stay bounded from 30 to 240 FPS
+ok 20 - Isida axis, muzzle and contact opacity stay bounded from 30 to 240 FPS
+  ---
+  duration_ms: 34.9077
+  ...
+# Subtest: Isida-only axis transform and V wrapping leave rail, trail and ordinary sprites unchanged
+ok 21 - Isida-only axis transform and V wrapping leave rail, trail and ordinary sprites unchanged
+  ---
+  duration_ms: 2.8146
+  ...
+# Subtest: missing pack keeps procedural Isida sparks and network beam fallbacks usable
+ok 22 - missing pack keeps procedural Isida sparks and network beam fallbacks usable
+  ---
+  duration_ms: 3.8086
+  ...
+# Subtest: flame lights retain two centroids and a twelve-light pool; disabling is immediate and reversible
+ok 23 - flame lights retain two centroids and a twelve-light pool; disabling is immediate and reversible
+  ---
+  duration_ms: 6.7738
+  ...
+# Subtest: normal/depth retains opaque material groups and children of excluded meshes
+ok 24 - normal/depth retains opaque material groups and children of excluded meshes
+  ---
+  duration_ms: 5.7358
+  ...
+# Subtest: normal/depth failure restores all material, environment and renderer state
+ok 25 - normal/depth failure restores all material, environment and renderer state
+  ---
+  duration_ms: 3.7292
+  ...
+# Subtest: GI preserves shadow properties of transparent casters and keeps radiance geometry consistent
+ok 26 - GI preserves shadow properties of transparent casters and keeps radiance geometry consistent
+  ---
+  duration_ms: 4.0214
+  ...
+# Subtest: speed presentation has the same time response at 30/60/144 Hz
+ok 27 - speed presentation has the same time response at 30/60/144 Hz
+  ---
+  duration_ms: 5.479
+  ...
+# Subtest: nitro starts gently and decays after acceleration ends
+ok 28 - nitro starts gently and decays after acceleration ends
+  ---
+  duration_ms: 2.4948
+  ...
+# Subtest: standing still cannot produce a nitro cue
+ok 29 - standing still cannot produce a nitro cue
+  ---
+  duration_ms: 0.9306
+  ...
+# Subtest: scope, death and inactive camera immediately suppress the cue
+ok 30 - scope, death and inactive camera immediately suppress the cue
+  ---
+  duration_ms: 0.7037
+  ...
+# Subtest: invalid input cannot inject NaN into presentation state
+ok 31 - invalid input cannot inject NaN into presentation state
+  ---
+  duration_ms: 1.7228
+  ...
+# Subtest: new nitro FOV is optional and bounded to three degrees
+ok 32 - new nitro FOV is optional and bounded to three degrees
+  ---
+  duration_ms: 3.3392
+  ...
+1..32
+# tests 32
+# suites 0
+# pass 32
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4483.2266

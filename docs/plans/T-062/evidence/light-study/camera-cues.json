@@ -1,0 +1,463 @@
+{
+  "variants": {
+    "current": {
+      "fov": 1,
+      "speed": 0.2,
+      "nitro": 0.35,
+      "nitroFov": 0
+    },
+    "periphery": {
+      "fov": 1,
+      "speed": 0.2,
+      "nitro": 0.55,
+      "nitroFov": 0
+    },
+    "lens": {
+      "fov": 1,
+      "speed": 0.2,
+      "nitro": 0.35,
+      "nitroFov": 0.5
+    },
+    "off": {
+      "fov": 0,
+      "speed": 0,
+      "nitro": 0,
+      "nitroFov": 0
+    }
+  },
+  "scenario": "m/s: 0..10 over 2s, hold to 6s, boost 10..13 over 1s, hold to 12s, stationary to 15s; full focus 10..12s. No pitch/roll or native input.",
+  "rows": [
+    {
+      "variant": "current",
+      "hz": 30,
+      "samples": {
+        "6": {
+          "fovEnvelopeDeg": 7.999997225531744,
+          "speedEnvelope": 0.199999994154391,
+          "nitroEnvelope": 0,
+          "maxBlueDelta255": 0.4957199855110735
+        },
+        "7": {
+          "fovEnvelopeDeg": 8.950212793499498,
+          "speedEnvelope": 0.19999999989293396,
+          "nitroEnvelope": 0.343589526388943,
+          "maxBlueDelta255": 2.8613338889224993
+        },
+        "10": {
+          "fovEnvelopeDeg": 8.000117265574685,
+          "speedEnvelope": 0.19999999999999934,
+          "nitroEnvelope": 0.34999996061268884,
+          "maxBlueDelta255": 2.9054697288183613
+        },
+        "12": {
+          "fovEnvelopeDeg": 0.0198303080856293,
+          "speedEnvelope": 0,
+          "nitroEnvelope": 0,
+          "maxBlueDelta255": 0
+        },
+        "15": {
+          "fovEnvelopeDeg": 2.447254435825994e-06,
+          "speedEnvelope": 0,
+          "nitroEnvelope": 0,
+          "maxBlueDelta255": 0
+        }
+      }
+    },
+    {
+      "variant": "current",
+      "hz": 60,
+      "samples": {
+        "6": {
+          "fovEnvelopeDeg": 7.999996892317008,
+          "speedEnvelope": 0.19999999395148768,
+          "nitroEnvelope": 0,
+          "maxBlueDelta255": 0.4957199850081574
+        },
+        "7": {
+          "fovEnvelopeDeg": 8.950212776909712,
+          "speedEnvelope": 0.19999999988921766,
+          "nitroEnvelope": 0.3435895263889431,
+          "maxBlueDelta255": 2.8613338889132884
+        },
+        "10": {
+          "fovEnvelopeDeg": 8.000117265572637,
+          "speedEnvelope": 0.19999999999999934,
+          "nitroEnvelope": 0.3499999606126889,
+          "maxBlueDelta255": 2.9054697288183617
+        },
+        "12": {
+          "fovEnvelopeDeg": 0.01983030808562431,
+          "speedEnvelope": 0,
+          "nitroEnvelope": 0,
+          "maxBlueDelta255": 0
+        },
+        "15": {
+          "fovEnvelopeDeg": 2.4472544358253953e-06,
+          "speedEnvelope": 0,
+          "nitroEnvelope": 0,
+          "maxBlueDelta255": 0
+        }
+      }
+    },
+    {
+      "variant": "current",
+      "hz": 144,
+      "samples": {
+        "6": {
+          "fovEnvelopeDeg": 7.999996695763209,
+          "speedEnvelope": 0.19999999383097478,
+          "nitroEnvelope": 0,
+          "maxBlueDelta255": 0.4957199847094541
+        },
+        "7": {
+          "fovEnvelopeDeg": 8.950212767123876,
+          "speedEnvelope": 0.1999999998870104,
+          "nitroEnvelope": 0.343589526388943,
+          "maxBlueDelta255": 2.861333888907817
+        },
+        "10": {
+          "fovEnvelopeDeg": 8.000117265571433,
+          "speedEnvelope": 0.19999999999999932,
+          "nitroEnvelope": 0.3499999606126887,
+          "maxBlueDelta255": 2.9054697288183604
+        },
+        "12": {
+          "fovEnvelopeDeg": 0.019830308085621653,
+          "speedEnvelope": 0,
+          "nitroEnvelope": 0,
+          "maxBlueDelta255": 0
+        },
+        "15": {
+          "fovEnvelopeDeg": 2.447254435825129e-06,
+          "speedEnvelope": 0,
+          "nitroEnvelope": 0,
+          "maxBlueDelta255": 0
+        }
+      }
+    },
+    {
+      "variant": "periphery",
+      "hz": 30,
+      "samples": {
+        "6": {
+          "fovEnvelopeDeg": 7.999997225531744,
+          "speedEnvelope": 0.199999994154391,
+          "nitroEnvelope": 0,
+          "maxBlueDelta255": 0.4957199855110735
+        },
+        "7": {
+          "fovEnvelopeDeg": 8.950212793499498,
+          "speedEnvelope": 0.19999999989293396,
+          "nitroEnvelope": 0.5399263986111962,
+          "maxBlueDelta255": 4.213113254172713
+        },
+        "10": {
+          "fovEnvelopeDeg": 8.000117265574685,
+          "speedEnvelope": 0.19999999999999934,
+          "nitroEnvelope": 0.549999938105654,
+          "maxBlueDelta255": 4.282469573857426
+        },
+        "12": {
+          "fovEnvelopeDeg": 0.0198303080856293,
+          "speedEnvelope": 0,
+          "nitroEnvelope": 0,
+          "maxBlueDelta255": 0
+        },
+        "15": {
+          "fovEnvelopeDeg": 2.447254435825994e-06,
+          "speedEnvelope": 0,
+          "nitroEnvelope": 0,
+          "maxBlueDelta255": 0
+        }
+      }
+    },
+    {
+      "variant": "periphery",
+      "hz": 60,
+      "samples": {
+        "6": {
+          "fovEnvelopeDeg": 7.999996892317008,
+          "speedEnvelope": 0.19999999395148768,
+          "nitroEnvelope": 0,
+          "maxBlueDelta255": 0.4957199850081574
+        },
+        "7": {
+          "fovEnvelopeDeg": 8.950212776909712,
+          "speedEnvelope": 0.19999999988921766,
+          "nitroEnvelope": 0.5399263986111961,
+          "maxBlueDelta255": 4.2131132541635
+        },
+        "10": {
+          "fovEnvelopeDeg": 8.000117265572637,
+          "speedEnvelope": 0.19999999999999934,
+          "nitroEnvelope": 0.549999938105654,
+          "maxBlueDelta255": 4.282469573857426
+        },
+        "12": {
+          "fovEnvelopeDeg": 0.01983030808562431,
+          "speedEnvelope": 0,
+          "nitroEnvelope": 0,
+          "maxBlueDelta255": 0
+        },
+        "15": {
+          "fovEnvelopeDeg": 2.4472544358253953e-06,
+          "speedEnvelope": 0,
+          "nitroEnvelope": 0,
+          "maxBlueDelta255": 0
+        }
+      }
+    },
+    {
+      "variant": "periphery",
+      "hz": 144,
+      "samples": {
+        "6": {
+          "fovEnvelopeDeg": 7.999996695763209,
+          "speedEnvelope": 0.19999999383097478,
+          "nitroEnvelope": 0,
+          "maxBlueDelta255": 0.4957199847094541
+        },
+        "7": {
+          "fovEnvelopeDeg": 8.950212767123876,
+          "speedEnvelope": 0.1999999998870104,
+          "nitroEnvelope": 0.5399263986111962,
+          "maxBlueDelta255": 4.2131132541580305
+        },
+        "10": {
+          "fovEnvelopeDeg": 8.000117265571433,
+          "speedEnvelope": 0.19999999999999932,
+          "nitroEnvelope": 0.5499999381056536,
+          "maxBlueDelta255": 4.2824695738574245
+        },
+        "12": {
+          "fovEnvelopeDeg": 0.019830308085621653,
+          "speedEnvelope": 0,
+          "nitroEnvelope": 0,
+          "maxBlueDelta255": 0
+        },
+        "15": {
+          "fovEnvelopeDeg": 2.447254435825129e-06,
+          "speedEnvelope": 0,
+          "nitroEnvelope": 0,
+          "maxBlueDelta255": 0
+        }
+      }
+    },
+    {
+      "variant": "lens",
+      "hz": 30,
+      "samples": {
+        "6": {
+          "fovEnvelopeDeg": 7.999997225531744,
+          "speedEnvelope": 0.199999994154391,
+          "nitroEnvelope": 0,
+          "maxBlueDelta255": 0.4957199855110735
+        },
+        "7": {
+          "fovEnvelopeDeg": 10.375532190947702,
+          "speedEnvelope": 0.19999999989293396,
+          "nitroEnvelope": 0.343589526388943,
+          "maxBlueDelta255": 2.8613338889224993
+        },
+        "10": {
+          "fovEnvelopeDeg": 9.500108049256156,
+          "speedEnvelope": 0.19999999999999934,
+          "nitroEnvelope": 0.34999996061268884,
+          "maxBlueDelta255": 2.9054697288183613
+        },
+        "12": {
+          "fovEnvelopeDeg": 1.5198302852406598,
+          "speedEnvelope": 0,
+          "nitroEnvelope": 0,
+          "maxBlueDelta255": 0
+        },
+        "15": {
+          "fovEnvelopeDeg": 0.00018756195774655116,
+          "speedEnvelope": 0,
+          "nitroEnvelope": 0,
+          "maxBlueDelta255": 0
+        }
+      }
+    },
+    {
+      "variant": "lens",
+      "hz": 60,
+      "samples": {
+        "6": {
+          "fovEnvelopeDeg": 7.999996892317008,
+          "speedEnvelope": 0.19999999395148768,
+          "nitroEnvelope": 0,
+          "maxBlueDelta255": 0.4957199850081574
+        },
+        "7": {
+          "fovEnvelopeDeg": 10.375532174357915,
+          "speedEnvelope": 0.19999999988921766,
+          "nitroEnvelope": 0.3435895263889431,
+          "maxBlueDelta255": 2.8613338889132884
+        },
+        "10": {
+          "fovEnvelopeDeg": 9.500108049254107,
+          "speedEnvelope": 0.19999999999999934,
+          "nitroEnvelope": 0.3499999606126889,
+          "maxBlueDelta255": 2.9054697288183617
+        },
+        "12": {
+          "fovEnvelopeDeg": 1.5198302852406544,
+          "speedEnvelope": 0,
+          "nitroEnvelope": 0,
+          "maxBlueDelta255": 0
+        },
+        "15": {
+          "fovEnvelopeDeg": 0.00018756195774655192,
+          "speedEnvelope": 0,
+          "nitroEnvelope": 0,
+          "maxBlueDelta255": 0
+        }
+      }
+    },
+    {
+      "variant": "lens",
+      "hz": 144,
+      "samples": {
+        "6": {
+          "fovEnvelopeDeg": 7.999996695763209,
+          "speedEnvelope": 0.19999999383097478,
+          "nitroEnvelope": 0,
+          "maxBlueDelta255": 0.4957199847094541
+        },
+        "7": {
+          "fovEnvelopeDeg": 10.375532164572073,
+          "speedEnvelope": 0.1999999998870104,
+          "nitroEnvelope": 0.343589526388943,
+          "maxBlueDelta255": 2.861333888907817
+        },
+        "10": {
+          "fovEnvelopeDeg": 9.500108049252901,
+          "speedEnvelope": 0.19999999999999932,
+          "nitroEnvelope": 0.3499999606126887,
+          "maxBlueDelta255": 2.9054697288183604
+        },
+        "12": {
+          "fovEnvelopeDeg": 1.5198302852406522,
+          "speedEnvelope": 0,
+          "nitroEnvelope": 0,
+          "maxBlueDelta255": 0
+        },
+        "15": {
+          "fovEnvelopeDeg": 0.00018756195774655583,
+          "speedEnvelope": 0,
+          "nitroEnvelope": 0,
+          "maxBlueDelta255": 0
+        }
+      }
+    },
+    {
+      "variant": "off",
+      "hz": 30,
+      "samples": {
+        "6": {
+          "fovEnvelopeDeg": 0,
+          "speedEnvelope": 0,
+          "nitroEnvelope": 0,
+          "maxBlueDelta255": 0
+        },
+        "7": {
+          "fovEnvelopeDeg": 0,
+          "speedEnvelope": 0,
+          "nitroEnvelope": 0,
+          "maxBlueDelta255": 0
+        },
+        "10": {
+          "fovEnvelopeDeg": 0,
+          "speedEnvelope": 0,
+          "nitroEnvelope": 0,
+          "maxBlueDelta255": 0
+        },
+        "12": {
+          "fovEnvelopeDeg": 0,
+          "speedEnvelope": 0,
+          "nitroEnvelope": 0,
+          "maxBlueDelta255": 0
+        },
+        "15": {
+          "fovEnvelopeDeg": 0,
+          "speedEnvelope": 0,
+          "nitroEnvelope": 0,
+          "maxBlueDelta255": 0
+        }
+      }
+    },
+    {
+      "variant": "off",
+      "hz": 60,
+      "samples": {
+        "6": {
+          "fovEnvelopeDeg": 0,
+          "speedEnvelope": 0,
+          "nitroEnvelope": 0,
+          "maxBlueDelta255": 0
+        },
+        "7": {
+          "fovEnvelopeDeg": 0,
+          "speedEnvelope": 0,
+          "nitroEnvelope": 0,
+          "maxBlueDelta255": 0
+        },
+        "10": {
+          "fovEnvelopeDeg": 0,
+          "speedEnvelope": 0,
+          "nitroEnvelope": 0,
+          "maxBlueDelta255": 0
+        },
+        "12": {
+          "fovEnvelopeDeg": 0,
+          "speedEnvelope": 0,
+          "nitroEnvelope": 0,
+          "maxBlueDelta255": 0
+        },
+        "15": {
+          "fovEnvelopeDeg": 0,
+          "speedEnvelope": 0,
+          "nitroEnvelope": 0,
+          "maxBlueDelta255": 0
+        }
+      }
+    },
+    {
+      "variant": "off",
+      "hz": 144,
+      "samples": {
+        "6": {
+          "fovEnvelopeDeg": 0,
+          "speedEnvelope": 0,
+          "nitroEnvelope": 0,
+          "maxBlueDelta255": 0
+        },
+        "7": {
+          "fovEnvelopeDeg": 0,
+          "speedEnvelope": 0,
+          "nitroEnvelope": 0,
+          "maxBlueDelta255": 0
+        },
+        "10": {
+          "fovEnvelopeDeg": 0,
+          "speedEnvelope": 0,
+          "nitroEnvelope": 0,
+          "maxBlueDelta255": 0
+        },
+        "12": {
+          "fovEnvelopeDeg": 0,
+          "speedEnvelope": 0,
+          "nitroEnvelope": 0,
+          "maxBlueDelta255": 0
+        },
+        "15": {
+          "fovEnvelopeDeg": 0,
+          "speedEnvelope": 0,
+          "nitroEnvelope": 0,
+          "maxBlueDelta255": 0
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+[
+  {
+    "mod": 0,
+    "url": "https://raw.githubusercontent.com/Colly001/ProtoTanks/9a14edecbdf86e29d38381fd9e7e2174421652d6/client/data/images/railgun/0/railgun.png",
+    "localAlphaHash": "930b6bd622b6bbf638c4c5f65ffcc8b2c15ed3bf549514ee67cee07ba13f43ee",
+    "bytes": 5252,
+    "size": [
+      23,
+      500
+    ],
+    "sha256": "91c22137ab16504272f5c2c2d989f1875f9581513d8ca264b052b83c801f30b8",
+    "samePixels": true,
+    "sameAlpha": true
+  },
+  {
+    "mod": 1,
+    "url": "https://raw.githubusercontent.com/Colly001/ProtoTanks/9a14edecbdf86e29d38381fd9e7e2174421652d6/client/data/images/railgun/1/railgun.png",
+    "localAlphaHash": "4114e740d6a7a11e7df6183520a72d8646e1675ac86454c8b7d68f2414298412",
+    "bytes": 7003,
+    "size": [
+      23,
+      500
+    ],
+    "sha256": "87fba5f94fc5d25235ffafc786f31013e30122294eae34594c29bb7e8785a8f6",
+    "samePixels": false,
+    "sameAlpha": false
+  },
+  {
+    "mod": 2,
+    "url": "https://raw.githubusercontent.com/Colly001/ProtoTanks/9a14edecbdf86e29d38381fd9e7e2174421652d6/client/data/images/railgun/2/railgun.png",
+    "localAlphaHash": "930b6bd622b6bbf638c4c5f65ffcc8b2c15ed3bf549514ee67cee07ba13f43ee",
+    "bytes": 7207,
+    "size": [
+      23,
+      500
+    ],
+    "sha256": "429c793907a2863cc93cbd88089ebf10b88e9b38747084267335e9350dd77b32",
+    "samePixels": false,
+    "sameAlpha": true
+  },
+  {
+    "mod": 3,
+    "url": "https://raw.githubusercontent.com/Colly001/ProtoTanks/9a14edecbdf86e29d38381fd9e7e2174421652d6/client/data/images/railgun/3/railgun.png",
+    "localAlphaHash": "930b6bd622b6bbf638c4c5f65ffcc8b2c15ed3bf549514ee67cee07ba13f43ee",
+    "bytes": 7307,
+    "size": [
+      23,
+      500
+    ],
+    "sha256": "ca10ea0b400efd759bd66b8866ba8b7cee322ae69f49e93fabd10f90a04f7ab3",
+    "samePixels": false,
+    "sameAlpha": true
+  }
+]

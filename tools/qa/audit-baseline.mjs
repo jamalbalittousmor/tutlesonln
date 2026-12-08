@@ -14,18 +14,26 @@ const root = fileURLToPath(new URL('../../', import.meta.url));
 const args = process.argv.slice(2), value = key => args[args.indexOf(key) + 1];
 const label = args.includes('--label') ? value('--label') : 'baseline-01';
 const focus = args.includes('--focus') ? value('--focus') : 'full';
-if (!['full', 'visual', 'lighting'].includes(focus)) throw Error('Unknown focus');
+const studyBlocks = {
+  materials: ['pacing', 'headlamp', 'materials', 'rail'], optics: ['headlamp', 'materials', 'rail'],
+  bridge: ['underBridge', 'headlamp'], budget: ['drivingPacing', 'lampBudget'], surface: ['outputPaths', 'propFace'],
+  arsenal: ['arsenalTrace'],
+};
+const study = Object.hasOwn(studyBlocks, focus);
+if (!study && !['full', 'visual', 'lighting'].includes(focus)) throw Error('Unknown focus');
 if (!/^[a-zA-Z0-9_-]+$/.test(label)) throw Error('Invalid label');
 const out = path.join(root, 'qa/out/t061', label);
 if (fs.existsSync(path.join(out, 'report.json'))) throw Error('Choose a new label; existing evidence is immutable.');
 fs.mkdirSync(out, { recursive: true });
 fs.mkdirSync(path.join(out, 'source'), { recursive: true });
 for (const file of ['audit-page.mjs', 'audit-baseline.mjs', 'browserHarness.mjs']) fs.copyFileSync(path.join(root, 'tools/qa', file), path.join(out, 'source', file));
+if (study) fs.copyFileSync(path.join(root,'tools/qa/light-study.mjs'),path.join(out,'source/light-study.mjs'));
 const require = createRequire(path.join(process.env.TO2011_QA_DEPS || path.join(root, '../to2011-agent'), 'package.json'));
 const { chromium } = require('playwright-core');
 const revision = execFileSync('git', ['rev-parse', 'HEAD'], { cwd: root, encoding: 'utf8' }).trim();
 const sourceFiles = execFileSync('git', ['ls-files', 'game/js', 'game/assets/tuning', 'tools/qa/audit-page.mjs'], { cwd: root, encoding: 'utf8' }).trim().split(/\r?\n/).filter(Boolean);
 sourceFiles.push('tools/qa/audit-page.mjs', 'tools/qa/audit-baseline.mjs', 'tools/qa/browserHarness.mjs');
+if (study) sourceFiles.push('tools/qa/light-study.mjs');
 const sourceHashes = Object.fromEntries([...new Set(sourceFiles)].map(f => [f, createHash('sha256').update(fs.readFileSync(path.join(root, f))).digest('hex')]));
 const report = { label, focus, revision, started: new Date().toISOString(), node: process.version,
   os: { platform: os.platform(), release: os.release(), cpu: os.cpus()[0]?.model, cores: os.cpus().length },
@@ -48,6 +56,7 @@ const server = http.createServer((req, res) => {
     if (tail === '/favicon.ico') { res.writeHead(204); res.end(); return; }
     let file;
     if (tail === '/__qa/audit-page.mjs') file = path.join(root, 'tools/qa/audit-page.mjs');
+    else if (study && tail === '/__qa/light-study.mjs') file=path.join(root,'tools/qa/light-study.mjs');
     else {
       if (tail.endsWith('/')) tail += 'index.html';
       file = path.resolve(root, 'game', '.' + tail);
@@ -108,6 +117,16 @@ try {
   report.software = /swiftshader|llvmpipe|software|basic render/i.test(report.environment.renderer);
   note('environment', report.environment);
   if (!report.environment.harnessLocked || !report.environment.fullscreenBlocked || !report.environment.manual) throw Error('Safety invariant failed');
+  if(study) {
+    // Sequential; no visible browser, external navigation, native input or screenshots while timing.
+    delete report.safety.renderSamplesPerVariant; delete report.safety.pauseBetweenSamplesMs;
+    await page.evaluate(async()=>{window.study=await import('/__qa/light-study.mjs');});
+    for(const name of ['start', ...studyBlocks[focus]]) {
+      stage=name;const part=await page.evaluate(async k=>await window.study[k](),name);
+      for(const [id,png] of Object.entries(part.images||{})){fs.writeFileSync(path.join(out,id+'.png'),Buffer.from(png,'base64'));report.shots.push({name:id,file:id+'.png'});}
+      delete part.images;report[name]=part;save();console.log('[study]',name,JSON.stringify(part.stats||part.results||part.measurements?.map(v=>[v.id,v.lum])||part).slice(0,900));
+    }
+  } else {
   await page.screenshot({ path: path.join(out, 'ui-menu.png') });
   if (focus === 'full') {
     for (let i = 0; i < 3; i++) await load('summer_2042', 0, true);
@@ -205,6 +224,7 @@ try {
   report.cpuBots = await call('cpuFrames', 240); note('cpu-bots', { ms: quantiles(report.cpuBots.samples), casts: report.cpuBots.casts });
   for (const map of ['summer_sandal', 'winter_2042']) {
     await load(map, 0, true); await shot(map);
+  }
   }
   }
   }

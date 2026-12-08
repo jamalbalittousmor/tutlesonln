@@ -1,0 +1,116 @@
+{
+  "step": 0.016666666666666666,
+  "gravity": 10,
+  "scenario": "2s settle, 4s full gas, 3s full gas+steer, 2s full gas+opposite steer; crossing=first of 3 consecutive opposite yaw/course-rate samples, one-based tick after switch",
+  "rows": [
+    {
+      "hull": "hornet",
+      "mod": 3,
+      "sign": -1,
+      "boost": false,
+      "entrySpeed": 5.6564036572583305,
+      "flipToYawTicks": 15,
+      "flipToCourseTicks": 28,
+      "overshootDeg": 11.682558546042722,
+      "minGrounded": 1,
+      "traceSHA256": "2ca8143b17c4b912b6bde3fb013a216716a3f4e6f3a0613cc7dc342899f3a3a6"
+    },
+    {
+      "hull": "hornet",
+      "mod": 3,
+      "sign": 1,
+      "boost": false,
+      "entrySpeed": 5.629082270191675,
+      "flipToYawTicks": 15,
+      "flipToCourseTicks": 28,
+      "overshootDeg": 11.905668667371977,
+      "minGrounded": 1,
+      "traceSHA256": "4b0bc4bb71c908e4fc4562bd303197e762d572d68522bb550e30ee2713cd369e"
+    },
+    {
+      "hull": "hornet",
+      "mod": 3,
+      "sign": -1,
+      "boost": true,
+      "entrySpeed": 7.164915565373178,
+      "flipToYawTicks": 14,
+      "flipToCourseTicks": 30,
+      "overshootDeg": 10.759462131516562,
+      "minGrounded": 1,
+      "traceSHA256": "8eedf106558e3176e2f06f4aca826d7fd6b6689e364d3f6b48ff7abe001bc7e0"
+    },
+    {
+      "hull": "hornet",
+      "mod": 3,
+      "sign": 1,
+      "boost": true,
+      "entrySpeed": 7.118223217051301,
+      "flipToYawTicks": 14,
+      "flipToCourseTicks": 31,
+      "overshootDeg": 11.256849245275543,
+      "minGrounded": 1,
+      "traceSHA256": "ff808bf617cd3e2f4fcad424b95ea115a479c31abcba897c8f1201b270aec18c"
+    },
+    {
+      "hull": "wasp",
+      "mod": 3,
+      "sign": -1,
+      "boost": false,
+      "entrySpeed": 5.288245450467258,
+      "flipToYawTicks": 16,
+      "flipToCourseTicks": 30,
+      "overshootDeg": 15.512945772462952,
+      "minGrounded": 1,
+      "traceSHA256": "902310837b86db6a3821a9d45c6792a45cc24fc6c3083170766b98a43323253b"
+    },
+    {
+      "hull": "wasp",
+      "mod": 3,
+      "sign": 1,
+      "boost": false,
+      "entrySpeed": 5.288235111395598,
+      "flipToYawTicks": 16,
+      "flipToCourseTicks": 30,
+      "overshootDeg": 15.513079710002687,
+      "minGrounded": 1,
+      "traceSHA256": "c246a64645f4ac2ac2f937a1f64c2c1b89f51c76550464a82f4fe72c40f7d8d9"
+    },
+    {
+      "hull": "viking",
+      "mod": 3,
+      "sign": -1,
+      "boost": false,
+      "entrySpeed": 5.07211186615059,
+      "flipToYawTicks": 15,
+      "flipToCourseTicks": 27,
+      "overshootDeg": 10.990973679454044,
+      "minGrounded": 1,
+      "traceSHA256": "6d1d30f86400801c581a76a5548fbe2370f8d49a6a6a95adb18cd5cbfd7f0a2c"
+    },
+    {
+      "hull": "viking",
+      "mod": 3,
+      "sign": 1,
+      "boost": false,
+      "entrySpeed": 5.005118819868579,
+      "flipToYawTicks": 16,
+      "flipToCourseTicks": 28,
+      "overshootDeg": 11.665913281271994,
+      "minGrounded": 1,
+      "traceSHA256": "5ce33f5c61c70655c6be913e4f56f8115daf97223040350d3bf074d9f0db0259"
+    }
+  ],
+  "repeat": {
+    "hull": "hornet",
+    "mod": 3,
+    "sign": 1,
+    "boost": false,
+    "entrySpeed": 5.629082270191675,
+    "flipToYawTicks": 15,
+    "flipToCourseTicks": 28,
+    "overshootDeg": 11.905668667371977,
+    "minGrounded": 1,
+    "traceSHA256": "4b0bc4bb71c908e4fc4562bd303197e762d572d68522bb550e30ee2713cd369e"
+  },
+  "stable": true
+}

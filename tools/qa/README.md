@@ -1,5 +1,7 @@
 # tools/qa — автоматический прогон
 
+**T-062: восстановить контекст без запуска игры** — `python tools/qa/light-evidence.py` (Python 3 + Pillow). Проверяет локальные отчёты, snapshot исходников и точные RGB-кадры. Команды повторения только нужного headless-сценария, модели света и численных стендов — в [журнале High](../../docs/plans/T-062/light-study.md), [источниках FX](../../docs/plans/T-062/rail-sources.md) и [фреймтайме/шасси](../../docs/plans/T-062/motion-pacing.md). Для этого исследования не нужен общий smoke или сетевой браузерный прогон.
+
 ```
 npm i playwright            # один раз; браузер — системный chromium или playwright install chromium
 node tools/qa/smoke.mjs --root . --quick --minimum --chromium PATH

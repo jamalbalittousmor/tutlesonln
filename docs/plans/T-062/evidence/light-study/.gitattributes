@@ -1,0 +1,7 @@
+# SHA-256 values refer to captured bytes, regardless of platform checkout settings.
+# Some original Windows-produced JSON has CRLF. Keep checking trailing blanks,
+# but do not confuse the CR in the original line ending with a trailing space.
+*.json -text whitespace=trailing-space,space-before-tab,cr-at-eol
+*.tap -text
+*.webp binary
+*.zip binary

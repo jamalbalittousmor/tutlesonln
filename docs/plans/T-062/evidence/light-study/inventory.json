@@ -1,0 +1,102 @@
+{
+  "files": {
+    "high-study-01.json": "365e18189be9cbda60b8fec860da2b555c317c363aca92cb6635601017a1a1cf",
+    "high-optics-02.json": "14bd42f98d1237475c8a83cf6f769a3a351aae110b1429ba40dabef187bfd5e5",
+    "under-bridge-03.json": "34c34e5b80d9b376d6f399a84d5563514ff4eba20a59893a64d4995af68b3311",
+    "under-bridge-04.json": "8138578b201e355e72c0b1d086adb7b446b2f3944eee9af0e0c6f3210d7f4ef9",
+    "frame-light-05.json": "08befbb45caf0d5d8a119e9fe0ef72e2fb83e0efa6f986a494032c1a3e2f4bbb",
+    "prop-output-06.json": "048b821c6d6b7748521d599cf78fdf21be28a6a47c080d68eb88c480a0574cb8",
+    "arc.json": "57ac24dad68c3f5cc43b845206a214e42beffe84f4fc1e3cdf444786ccdc467d",
+    "arc-reverse.json": "24a6374ea86c6386102d0ae0cad1960cf2687d7c3f286a7cecb1cb58a1c635d5",
+    "camera-cues.json": "d2bc6e1d59483f134d42bf415cec9927bd3945d60adfbcec20b43d580763d23d",
+    "fx-origin.json": "cf0222395ffaa9b16a9b82fc361bf41ce58769fe68d67396c31a939348fd6e95",
+    "proto-comparison.json": "4f224ca312d43b4dcf66c508470c87c52e51cfccf0f51892bc05e886c8ef7995",
+    "qa-sources.zip": "d266481efa3b80be5d681b3557a4bee70f0a8c1d0ac67438a1ed048f6e940cad",
+    "glint.webp": "ee066641c1bbb86da53ec14c0531cccf13181dbbca106d2c0f007d1b9a4ec9ef",
+    "rail.webp": "3f1c3f219bdcba32c678a82269a58a8b443e42d3819bd20df1cfc23b6f185e59",
+    "bridge.webp": "86271cc50562d6e4f84cd70c85ac8361f11863d47629b967f4ee32cf31ac84bb",
+    "lamp.webp": "96ac7aebd06456e482597e4f8fb76d25bf8f75afd0b10531a8dadb47f24fa3b8"
+  },
+  "tiles": {
+    "glint": [
+      {
+        "run": "high-optics-02",
+        "shot": "low-side-beauty",
+        "pngSHA256": "e53975b35f7b535a6e37c1d5dc2eb954e7b67c999402bdb2d83a8eef22bd8474",
+        "rgbSHA256": "4546f719f256bfffc0fd7244632fa91a99ccf91790c33807b153d992dda8d218"
+      },
+      {
+        "run": "high-optics-02",
+        "shot": "low-side-noSpec",
+        "pngSHA256": "12360cf12db2e68a98b1640fe742e024ed4fcfeba244e6db7123370e4df5813d",
+        "rgbSHA256": "1c9dd281fb2d1ad42f66b100ff07a354892c32a10a561c93aed73828d94923b9"
+      },
+      {
+        "run": "high-optics-02",
+        "shot": "oblique-beauty",
+        "pngSHA256": "7e380fc07a88231725eb430955ad3a54d9dc98660470d1361a49ce492cf47f89",
+        "rgbSHA256": "10b67e74060ba0d567feb06edc97108d7a1ac4fb721dbb2b2583d7d66d364a98"
+      },
+      {
+        "run": "high-optics-02",
+        "shot": "oblique-noSpec",
+        "pngSHA256": "f42e9d6d293461839488c9a3091007e972853d99b5f4d6227ac271380b78ef82",
+        "rgbSHA256": "91ccef7c569958a5fc65feaa714ed2e9398312251d1a0615fcde886a03d09b04"
+      }
+    ],
+    "rail": [
+      {
+        "run": "high-optics-02",
+        "shot": "rail-as-shipped",
+        "pngSHA256": "ed7a8e65e32b867ae3fae7238f95fb89a72e855da79ca4850489042024435f39",
+        "rgbSHA256": "b64e8a9cff49558801609499612a7570a15cdb4e74c10ece894005dc669c94bc"
+      },
+      {
+        "run": "high-optics-02",
+        "shot": "rail-strip-control",
+        "pngSHA256": "fb1199b776d0ee59c1e946c63b4e8e601a11aab29070419a64b00cd6ea3a47f7",
+        "rgbSHA256": "d10c26c4ade90a37a87580dd4f4368d946d8a100dacaccf8a372215f13cc9278"
+      }
+    ],
+    "bridge": [
+      {
+        "run": "under-bridge-04",
+        "shot": "bridge-contact-zero",
+        "pngSHA256": "5d55d16c1a8a8e814412977d06c7c1b0b6301d4fca862430dc78cd4b1d1f35b3",
+        "rgbSHA256": "bcb936ae0b110021df16006286366b2a56bf3fa34c2115fb61bc63ee01d52cd8"
+      },
+      {
+        "run": "under-bridge-04",
+        "shot": "bridge-contact-on",
+        "pngSHA256": "441719bd8d671439926a669480d2f979cc74b81bd4586550d785f1c93489f8f2",
+        "rgbSHA256": "991ebbf47e6a62f97656b8fd53f8028eb21b46e3b9051ff66fddf1aba97f6ecb"
+      }
+    ],
+    "lamp": [
+      {
+        "run": "under-bridge-04",
+        "shot": "lamp-dark",
+        "pngSHA256": "99ddda51ec3891989fec8ddf568df02939f6fce2696e4032ed8b4db3c0c10588",
+        "rgbSHA256": "3edffcff4a06364e5527c0b1f5d4f09d458e9bcbbd9181a1299645da0d26c4e7"
+      },
+      {
+        "run": "under-bridge-04",
+        "shot": "lamp-shipped",
+        "pngSHA256": "64c9c9179c256dec450949dce4884e851d2a10992c3388abe2e10989f5af7a84",
+        "rgbSHA256": "e68abd483e83d20d6a105af89c3a65155357b74a6325222365d10704b56c53a8"
+      },
+      {
+        "run": "under-bridge-04",
+        "shot": "lamp-test-shadow",
+        "pngSHA256": "0f47d4f0e8d2b7ecbc8d5998c642cd72331749052576b0fc8679ba060f608d77",
+        "rgbSHA256": "6499c7d7c006f7fd7ac9819c24c155fb8ca8f804fb7ea43ee11093d6b6c7da06"
+      },
+      {
+        "run": "under-bridge-04",
+        "shot": "lamp-test-moved",
+        "pngSHA256": "495ab133f1dc22c0b7dfb06d415a25ea65a8d48f05750ed313af4a188f536c13",
+        "rgbSHA256": "5651b8748d12d8ee8acc44a378e0377fe763a19140d7ac394141e33af98210e8"
+      }
+    ]
+  }
+}

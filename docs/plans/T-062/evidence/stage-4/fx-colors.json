@@ -1,0 +1,282 @@
+{
+  "schema": "to2011.fx-colors.v1",
+  "method": "alpha-weighted mean of decoded sRGB texels, linear RGB; hue normalized by max component",
+  "railCharge": {
+    "0": {
+      "layers": [
+        {
+          "path": "game/assets/fx/rail__charge1__m0.png",
+          "sha256": "74aa6370fedcbacebcd1d59dc5a58efd39c553983bd40ee1d45fb45a7a0b4c2f",
+          "alphaWeightedLinearMean": [
+            0.4856680654263495,
+            0.4856680654263495,
+            0.4856680654263495
+          ]
+        },
+        {
+          "path": "game/assets/fx/rail__charge2__m0.png",
+          "sha256": "11be7e4c1f55539004f70b961fc7ea311a2bc081dc7e0d6717467afb2e01292f",
+          "alphaWeightedLinearMean": [
+            0.8265786416524252,
+            0.8265786416524252,
+            0.8265786416524252
+          ]
+        },
+        {
+          "path": "game/assets/fx/rail__charge3__m0.png",
+          "sha256": "ed0c1a49d78c1dbee3af2cbdf40e6869962bf72cf1369580218e34e8013e9dcf",
+          "alphaWeightedLinearMean": [
+            0.8041106148405893,
+            0.8041106148405893,
+            0.8041106148405893
+          ]
+        }
+      ],
+      "normalized": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "1": {
+      "layers": [
+        {
+          "path": "game/assets/fx/rail__charge1__m1.png",
+          "sha256": "7a78dba55dbb20d9857a8b4883676b423bb28bb4a5277419e795dc07548045f2",
+          "alphaWeightedLinearMean": [
+            0.2804334759150282,
+            0.2804334759150282,
+            0.788210938264561
+          ]
+        },
+        {
+          "path": "game/assets/fx/rail__charge2__m1.png",
+          "sha256": "e697874bab913f0ac0f38bf821a1f97efd3e53ac1f6be6f86a0260e307db904e",
+          "alphaWeightedLinearMean": [
+            0.6862387247092558,
+            0.8161449393572056,
+            1.0
+          ]
+        },
+        {
+          "path": "game/assets/fx/rail__charge3__m1.png",
+          "sha256": "13c87c2829c9a6c3bcb77dd767a87d36642c9876eefcb391f731dfde592b9004",
+          "alphaWeightedLinearMean": [
+            0.6554561025996412,
+            0.6554561025996412,
+            0.9916324335897588
+          ]
+        }
+      ],
+      "normalized": [
+        0.583532,
+        0.630264,
+        1.0
+      ]
+    },
+    "2": {
+      "layers": [
+        {
+          "path": "game/assets/fx/rail__charge1__m2.png",
+          "sha256": "bad35c7814f3962cc93247d7a11cdb37947d42f759cd0886f45c0054dff31f4a",
+          "alphaWeightedLinearMean": [
+            0.788210938264561,
+            0.2804334759150282,
+            0.788210938264561
+          ]
+        },
+        {
+          "path": "game/assets/fx/rail__charge2__m2.png",
+          "sha256": "35f2c0058b1f8c20bb547a01c7a3cb11005d930f7e4bc53767603a63274d1658",
+          "alphaWeightedLinearMean": [
+            1.0,
+            0.6862387247092558,
+            0.9021635133126765
+          ]
+        },
+        {
+          "path": "game/assets/fx/rail__charge3__m2.png",
+          "sha256": "650d990f15459fb0ce8b733572569f67943a2e09bad9e310ad982cf9f1696242",
+          "alphaWeightedLinearMean": [
+            0.9916324335897588,
+            0.6554561025996412,
+            0.7064720926127375
+          ]
+        }
+      ],
+      "normalized": [
+        1.0,
+        0.583532,
+        0.862224
+      ]
+    },
+    "3": {
+      "layers": [
+        {
+          "path": "game/assets/fx/rail__charge1__m3.png",
+          "sha256": "796df278c79bd7bafa4000f2fac9ffae31fd7b14375fc316170d58a5313d7a5f",
+          "alphaWeightedLinearMean": [
+            0.8356661062543967,
+            0.3889241561438807,
+            0.2614331786230358
+          ]
+        },
+        {
+          "path": "game/assets/fx/rail__charge2__m3.png",
+          "sha256": "07d57bea2894a335485665d1b1ce6e44c85ecebbe03630cd9842c39a923ee1f8",
+          "alphaWeightedLinearMean": [
+            0.9905440823199086,
+            0.9517828728393181,
+            0.48734463275732864
+          ]
+        },
+        {
+          "path": "game/assets/fx/rail__charge3__m3.png",
+          "sha256": "2916bd635c363af28579c840bee2d5d0174fa248c3947686c1cda3b568060397",
+          "alphaWeightedLinearMean": [
+            0.9951041774546916,
+            0.8649395803722525,
+            0.6548188347107172
+          ]
+        }
+      ],
+      "normalized": [
+        1.0,
+        0.78178,
+        0.497497
+      ]
+    }
+  },
+  "railBeam": {
+    "0": {
+      "source": {
+        "path": "game/assets/fx/rail__beam__m0.png",
+        "sha256": "846191cbf8564a269d30bf89e9ea7004fb95a20a0571d798390ff0a04f2d0d40",
+        "alphaWeightedLinearMean": [
+          0.380092118488524,
+          0.380092118488524,
+          0.380092118488524
+        ]
+      },
+      "normalized": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "1": {
+      "source": {
+        "path": "game/assets/fx/rail__beam__m1.png",
+        "sha256": "087c155fe6811ecb90c8ea52c21118ac480cbb42192648bd78258de03d48d869",
+        "alphaWeightedLinearMean": [
+          0.3635869169849226,
+          0.321787306436693,
+          0.6645837360936169
+        ]
+      },
+      "normalized": [
+        0.54709,
+        0.484194,
+        1.0
+      ]
+    },
+    "2": {
+      "source": {
+        "path": "game/assets/fx/rail__beam__m2.png",
+        "sha256": "612d54dcb70b16be2fd5e4b07806c545fd4c546b3860ca6f1abb5ae8c963c48f",
+        "alphaWeightedLinearMean": [
+          0.7361697794331333,
+          0.3285309426244025,
+          0.8119811477232041
+        ]
+      },
+      "normalized": [
+        0.906634,
+        0.404604,
+        1.0
+      ]
+    },
+    "3": {
+      "source": {
+        "path": "game/assets/fx/rail__beam__m3.png",
+        "sha256": "83d34fb801872912eb4877d13921ca3f9f014ceac0ca86d7e96587177efa3434",
+        "alphaWeightedLinearMean": [
+          0.8295007176737068,
+          0.41013790233241093,
+          0.2199533209383917
+        ]
+      },
+      "normalized": [
+        1.0,
+        0.494439,
+        0.265164
+      ]
+    }
+  },
+  "twinsProjectile": {
+    "0": {
+      "source": {
+        "path": "game/orig/fx/twins/m0/shot.png",
+        "sha256": "8758fd5045f1847534876503bb27188de4fd545b9f33edf0b2b12492528812d9",
+        "alphaWeightedLinearMean": [
+          0.18072498549867994,
+          0.5483791749397436,
+          0.9995965970414699
+        ]
+      },
+      "normalized": [
+        0.180798,
+        0.5486,
+        1.0
+      ]
+    },
+    "1": {
+      "source": {
+        "path": "game/orig/fx/twins/m1/shot.png",
+        "sha256": "4585cde0ef0c6207bfe5e5a43b31c2ed94b4a06759b4a7c41cdc77fedf0e5f80",
+        "alphaWeightedLinearMean": [
+          0.18073251135918791,
+          0.4178388620841262,
+          0.9995965970414699
+        ]
+      },
+      "normalized": [
+        0.180805,
+        0.418007,
+        1.0
+      ]
+    },
+    "2": {
+      "source": {
+        "path": "game/orig/fx/twins/m2/shot.png",
+        "sha256": "c9d79b1dc9e10af698b2e207ebea2fe60e217555c895a3a7a4d71dc3761638cd",
+        "alphaWeightedLinearMean": [
+          0.16204928131578167,
+          0.7594522721973278,
+          0.39473095762345894
+        ]
+      },
+      "normalized": [
+        0.213377,
+        1.0,
+        0.519757
+      ]
+    },
+    "3": {
+      "source": {
+        "path": "game/orig/fx/twins/m3/shot.png",
+        "sha256": "d121aed65bce14f2aa13f332aaed9e7583bf2a9fc907e0cb6c0013cc39b2ae53",
+        "alphaWeightedLinearMean": [
+          0.1796017819748603,
+          0.9761014673690782,
+          0.17600795288954293
+        ]
+      },
+      "normalized": [
+        0.183999,
+        1.0,
+        0.180317
+      ]
+    }
+  }
+}

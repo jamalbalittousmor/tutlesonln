@@ -18,6 +18,7 @@ const studyBlocks = {
   materials: ['pacing', 'headlamp', 'materials', 'rail'], optics: ['headlamp', 'materials', 'rail'],
   bridge: ['underBridge', 'headlamp'], budget: ['drivingPacing', 'lampBudget'], surface: ['outputPaths', 'propFace'],
   arsenal: ['arsenalTrace'],
+  cadence: ['liveCadence'],
 };
 const study = Object.hasOwn(studyBlocks, focus);
 if (!study && !['full', 'visual', 'lighting'].includes(focus)) throw Error('Unknown focus');
@@ -28,12 +29,14 @@ fs.mkdirSync(out, { recursive: true });
 fs.mkdirSync(path.join(out, 'source'), { recursive: true });
 for (const file of ['audit-page.mjs', 'audit-baseline.mjs', 'browserHarness.mjs']) fs.copyFileSync(path.join(root, 'tools/qa', file), path.join(out, 'source', file));
 if (study) fs.copyFileSync(path.join(root,'tools/qa/light-study.mjs'),path.join(out,'source/light-study.mjs'));
+if (focus === 'cadence') fs.copyFileSync(path.join(root,'tools/qa/frame-recorder.js'),path.join(out,'source/frame-recorder.js'));
 const require = createRequire(path.join(process.env.TO2011_QA_DEPS || path.join(root, '../to2011-agent'), 'package.json'));
 const { chromium } = require('playwright-core');
 const revision = execFileSync('git', ['rev-parse', 'HEAD'], { cwd: root, encoding: 'utf8' }).trim();
 const sourceFiles = execFileSync('git', ['ls-files', 'game/js', 'game/assets/tuning', 'tools/qa/audit-page.mjs'], { cwd: root, encoding: 'utf8' }).trim().split(/\r?\n/).filter(Boolean);
 sourceFiles.push('tools/qa/audit-page.mjs', 'tools/qa/audit-baseline.mjs', 'tools/qa/browserHarness.mjs');
 if (study) sourceFiles.push('tools/qa/light-study.mjs');
+if (focus === 'cadence') sourceFiles.push('tools/qa/frame-recorder.js');
 const sourceHashes = Object.fromEntries([...new Set(sourceFiles)].map(f => [f, createHash('sha256').update(fs.readFileSync(path.join(root, f))).digest('hex')]));
 const report = { label, focus, revision, started: new Date().toISOString(), node: process.version,
   os: { platform: os.platform(), release: os.release(), cpu: os.cpus()[0]?.model, cores: os.cpus().length },
@@ -120,6 +123,7 @@ try {
   if(study) {
     // Sequential; no visible browser, external navigation, native input or screenshots while timing.
     delete report.safety.renderSamplesPerVariant; delete report.safety.pauseBetweenSamplesMs;
+    if (focus === 'cadence') await page.addScriptTag({path:path.join(root, 'tools/qa/frame-recorder.js')});
     await page.evaluate(async()=>{window.study=await import('/__qa/light-study.mjs');});
     for(const name of ['start', ...studyBlocks[focus]]) {
       stage=name;const part=await page.evaluate(async k=>await window.study[k](),name);

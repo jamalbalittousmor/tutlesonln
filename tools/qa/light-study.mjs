@@ -63,6 +63,28 @@ export async function pacing(driving=false) {
 }
 export const drivingPacing=()=>pacing(true);
 
+// Unlike pacing(), do NOT manually step or render. Observe the single existing scheduled App.loop.
+export async function liveCadence() {
+  if(app.softGpu) return {skipped:'software renderer; not used for a display-rate diagnosis'};
+  const original=app.settings.get('gFpsLimit'), manual=app.manual, variants=[];
+  try {
+    app.manual=false;
+    for(const limit of [30,0,60,120,144,240]) {
+      const win=app.openSettings('gfx'), label=limit ? String(limit) : 'монитор';
+      try {
+        const row=[...win.body.querySelectorAll('.srow')].find(el=>el.querySelector('.st')?.textContent==='Ограничение FPS');
+        const button=[...row.querySelectorAll('.seg button')].find(el=>el.textContent===label);
+        button.click(); // DOM only, never native input; temporary isolated profile.
+        if(!button.classList.contains('on') || app.settings.get('gFpsLimit')!==limit || JSON.parse(localStorage.getItem('tanki2011.settings.v3')).gFpsLimit!==limit)
+          throw Error('FPS selection not committed by settings UI: '+label);
+      } finally { win.close(); }
+      await wait(700); // Let HUD/normal rendering settle after closing the panel; not sampled.
+      variants.push(await globalThis.recordTankiFrames(2));
+    }
+    return {variants, controls:'Real settings row and production App.loop. Per-callback JS wall times. No GPU finish, second RAF driver or presentation timestamps.'};
+  } finally { app.manual=manual; app.settings.set('gFpsLimit',original); }
+}
+
 function park() {
   const b=app.battle, p=b.player; b.fx.clear(); b.bonuses.clear(); b.projectiles.clear();
   for(const t of b.tanks) if(t!==p){t.root.visible=false;if(t.contactShadow)t.contactShadow.visible=false;}

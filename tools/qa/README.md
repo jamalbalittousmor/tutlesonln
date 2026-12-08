@@ -1,5 +1,7 @@
 # tools/qa — автоматический прогон
 
+**Живой фреймтайм:** [инструкция, готовый график и проверка FPS-лимитов](../../docs/plans/T-062/frame-cadence.md). `audit-baseline.mjs --focus cadence --label <новая-метка>` наблюдает штатный App.loop в бою; `frame-view.mjs <report.json> [after.json]` строит автономный HTML. `frame-recorder.js` можно использовать отдельно в DevTools для записи 1–30 с в своём бою.
+
 **T-062: восстановить контекст без запуска игры** — `python tools/qa/light-evidence.py` (Python 3 + Pillow). Проверяет локальные отчёты, snapshot исходников и точные RGB-кадры. Команды повторения только нужного headless-сценария, модели света и численных стендов — в [журнале High](../../docs/plans/T-062/light-study.md), [источниках FX](../../docs/plans/T-062/rail-sources.md) и [фреймтайме/шасси](../../docs/plans/T-062/motion-pacing.md). Для этого исследования не нужен общий smoke или сетевой браузерный прогон.
 
 ```

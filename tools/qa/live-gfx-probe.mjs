@@ -11,7 +11,9 @@ import { installBrowserHarness, sendKey } from './browserHarness.mjs';
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const require = createRequire(path.join(process.env.TO2011_QA_DEPS || path.join(root, '../to2011-agent'), 'package.json'));
 const { chromium } = require('playwright-core');
-const out = path.join(root, 'qa/out/t060/live'); fs.mkdirSync(out, { recursive: true });
+const label=process.argv.includes('--label')?process.argv[process.argv.indexOf('--label')+1]:'live';
+if(!/^[a-zA-Z0-9_-]+$/.test(label))throw Error('Invalid label');
+const out = path.join(root, 'qa/out/t060',label); fs.mkdirSync(out, { recursive: true });
 const report = { errors: [], missing: [], checks: [], shots: [] };
 const check = (name, pass, detail) => { report.checks.push({ name, pass: !!pass, detail }); console.log(pass ? 'PASS' : 'FAIL', name, detail ?? ''); };
 const mime = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml' };
@@ -25,8 +27,10 @@ const server = http.createServer((req, res) => {
 });
 await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
 const executablePath = process.env.CHROME_EXE || 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe';
-const browser = await chromium.launch({ headless: true, executablePath, args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
+const browser = await chromium.launch({ headless: true, executablePath, args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--mute-audio'] });
 const context = await browser.newContext({ viewport: { width: 960, height: 540 }, deviceScaleFactor: 1 });
+const origin=`http://127.0.0.1:${server.address().port}/`;
+await context.route('**/*',route=>route.request().url().startsWith(origin)?route.continue():route.abort());
 await installBrowserHarness(context);
 await context.addInitScript(() => {
   localStorage.setItem('tanki2011.dataVersion', 't058');

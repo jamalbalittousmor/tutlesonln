@@ -20,9 +20,14 @@ const studyBlocks = {
   arsenal: ['arsenalTrace'],
   cadence: ['liveCadence'],
   stage2: ['stageTwo'],
+  stage3spec: ['stage3spec'],
+  stage3contact: ['stage3contact'],
+  stage3lamp: ['stage3lamp'],
+  stage3budget: ['lampBudget'],
+  stage3final: ['stage3spec','stage3contact','stage3lamp','lampBudget'],
 };
 const study = Object.hasOwn(studyBlocks, focus);
-const stage1 = ['stage1','stage1net'].includes(focus);
+const stage1 = ['stage1','stage1net','stage3net'].includes(focus);
 if (!study && !stage1 && !['full', 'visual', 'lighting'].includes(focus)) throw Error('Unknown focus');
 if (!/^[a-zA-Z0-9_-]+$/.test(label)) throw Error('Invalid label');
 const out = path.join(root, 'qa/out/t061', label);
@@ -88,7 +93,7 @@ async function load(map, bots = 0, classic = false) {
 }
 function insist(condition, message) { if (!condition) throw Error(message); }
 async function stageOne(context, init) {
-  if(focus!=='stage1net') {
+  if(!['stage1net','stage3net'].includes(focus)) {
   stage = 'stage1-nav';
   for (let i=0;i<3;i++) await load('summer_2042',0,true);
   insist(report.loads.every(x=>x.navCasts===0 && !x.spans.some(s=>s.name==='NavGrid.build')), 'Nav built without bots');
@@ -166,6 +171,38 @@ async function stageOne(context, init) {
   const end=await guest.evaluate(()=>({tick:__net.activeSnapshot.tick,reload:__net.activeSnapshot.tanks.find(t=>t.id===__net.hostId)?.w.reload ?? __net.activeSnapshot.tanks.find(t=>t.card.peerId===__net.hostId)?.w.reload}));
   note('local-reload',report.localReload={from,done,end});
   insist(done.armed && done.frames>20 && done.reload===0 && end.reload===0 && end.tick>from,'Reload did not replicate');
+  if(focus==='stage3net'){
+    report.localHeadlight={};
+    for(const [role,pg] of [['host',page],['guest',guest]]){
+      const state=await pg.evaluate(async()=>{
+        const b=__app.battle,p=b.player;
+        qa.graphics({gLit:true,gShadows:512,gDynLights:true});
+        p.setHeadlights(true);
+        __app.R.frameNo=32;__app.R.render(b.scene,b.cam);
+        const enabled={on:p.headlights,power:p.headlight.intensity,shadow:p.headlight.castShadow,
+          map:p.headlight.shadow.mapSize.toArray(),allocated:!!p.headlight.shadow.map,
+          spots:b.tanks.filter(t=>t.headlight?.intensity>0).length};
+        __app.settings.set('pHeadlights',false);
+        const disabled={power:p.headlight.intensity,shadow:p.headlight.castShadow};
+        __app.settings.set('pHeadlights',true);p.setHeadlights(true);
+        return {enabled,disabled};
+      });
+      report.localHeadlight[role]=state;
+      insist(state.enabled.shadow && state.enabled.power>0 && state.enabled.allocated && state.enabled.spots===1 && state.enabled.map.every(x=>x===512) && state.disabled.power===0 && !state.disabled.shadow,'Network local headlight policy: '+role);
+    }
+    await page.evaluate(async()=>{
+      const b=__app.battle;for(const t of b.tanks.filter(t=>t.netPeer))b.kill(t,t,'smoky');
+      await qa.advanceNetwork(12);
+    });
+    await guest.waitForFunction(()=>__net.activeSnapshot?.tanks.some(t=>t.card.peerId===__net.selfId && !t.alive));
+    await qa(guest,'advance',1);
+    for(const [role,pg] of [['host',page],['guest',guest]]){
+      const death=await pg.evaluate(()=>{const p=__app.battle.player;return {alive:p.alive,power:p.headlight.intensity,shadow:p.headlight.castShadow,requested:p.headlights};});
+      report.localHeadlight[role].death=death;
+      insist(!death.alive && !death.requested && death.power===0 && !death.shadow,'Headlight remains after death: '+role);
+    }
+    note('local-headlight',report.localHeadlight);
+  }
   await guest.evaluate(()=>__net.leave()); await guest.close(); await page.evaluate(()=>__net.leave());
 }
 try {

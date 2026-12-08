@@ -89,6 +89,8 @@ export class BattleSync {
   }
   destroy(t) {
     const b = this.b; if (t.body) b.physics.removeBody(t.body, t.colliders); t.body = null; t.weapon?.dispose();
+    t.setHeadlights(false);
+    if (t.headlight) { t.headlight.shadow.dispose(); t.headlight.shadow.map = null; }
     b.scene.remove(t.root);
     if (t.contactShadow) {
       b.scene.remove(t.contactShadow);
@@ -188,7 +190,7 @@ export class BattleSync {
     if (!t.isPlayer) Object.assign(t.input, s.input);
     t.turretYaw = s.ty; t.gunPitch = s.gp; assignVec(t.curPos, s.p); t.prevPos.copy(t.curPos); t.curQuat.fromArray(s.q); t.prevQuat.copy(t.curQuat);
     if (!wasAlive && s.alive || newSpawn || force) { t.setBurnt(!s.alive); if (t.isPlayer) { this.history.clear(); this.correction.set(0, 0, 0); b.tcam.mode = 'follow'; } }
-    if (wasAlive && !s.alive) { t.setBurnt(true); if (t.isPlayer) b.tcam.mode = 'dead'; }
+    if (wasAlive && !s.alive) { t.setHeadlights(false); t.setBurnt(true); if (t.isPlayer) b.tcam.mode = 'dead'; }
     t.setOpacity(s.ghost > 0 ? 0.6 : 1);
     b.physics.setTankGhost(t.colliders, s.ghost > 0); if (!s.alive) b.physics.setTankWreck(t.colliders);
     if (s.w) for (const key of ['reload', 'ammo', 'fuel', 'charge', 'active', 'state', 'pressT', 'scopeT', 'aimPitch', 'reach', 'healMode']) if (Object.hasOwn(s.w, key)) t.weapon[key] = s.w[key];

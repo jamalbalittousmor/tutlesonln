@@ -1,0 +1,13 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>T-062 · материалы, контакт и фара</title>
+<style>html{color-scheme:dark}body{max-width:1100px;margin:24px auto;padding:0 16px;background:#15191e;color:#ecf1f6;font:16px/1.5 system-ui}h1{font-size:26px}h2{font-size:20px}section{margin:30px 0}img{display:block;width:100%;height:auto}.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}figure{margin:0}figcaption{font-size:14px;margin:5px 0}a{color:#8ac5ff}code{font-size:13px}</style>
+<h1>T-062: материалы, контакт и фара</h1>
+<p>Фиксированные камеры, High, 800×450, GTX 760/D3D11. Это локальная инженерная версия. Цвет дисплея и субъективный комфорт здесь не измеряются. <a href="final/report.json">Полный отчёт</a> · <a href="network/report.json">Хост и гость</a></p>
+<section><h2>Блик на окрашенном танке</h2><p>Меняется только сила двух specular-вкладов: 1 → .25. Diffuse, текстуры, нормали и освещение остаются. Среднее падение Y′ в ярком дециле косого борта: 18.92/255; production и A/B совпали до пикселя.</p>
+<div class="pair"><figure><img src="final/oblique-beauty.png"><figcaption>Сила 1 — исходный блик</figcaption></figure><figure><img src="final/oblique-specular-quarter.png"><figcaption>Сила .25 — кандидат новой версии</figcaption></figure></div></section>
+<section><h2>Контакт в тени настоящего моста</h2><p>Слева контакт выключен; справа штатная сила .65 после калибровки. Среднее затемнение у гусениц — 5.78/255, вдали — 0. Геометрия, GTAO и остальной свет одинаковы.</p>
+<div class="pair"><figure><img src="final/bridge-contact-zero.png"><figcaption>Контакт 0</figcaption></figure><figure><img src="final/bridge-contact-on.png"><figcaption>Контакт .65; без плоского пятна</figcaption></figure></div></section>
+<section><h2>Тень собственной фары</h2><p>Изолированный приёмник, два измеряемых участка. Между лампой и приёмником заслон; после перемещения на метр тень переезжает. Это проверка геометрического перекрытия, а не ночная карта.</p>
+<div class="pair"><figure><img src="final/lamp-test-shadow.png"><figcaption>Заслон закрывает первый участок</figcaption></figure><figure><img src="final/lamp-test-moved.png"><figcaption>Заслон сдвинут: первый участок освещён</figcaption></figure></div>
+<div class="pair"><figure><img src="final/lamp-opaque-wall.png"><figcaption>Непрозрачная стена закрывает оба участка</figcaption></figure><figure><img src="final/lamp-off-return.png"><figcaption>Фара выключена: возвращён исходный тёмный кадр</figcaption></figure></div></section>
+<p>Цена карты 512² на парковочной сцене: 401 → 470 draw calls, GPU p50 4.016 → 4.839 мс (12+12 тёплых выборок, изолированный прогон). Эти числа не доказывают плавность 1080p в бою.</p></html>

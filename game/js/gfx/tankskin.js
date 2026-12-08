@@ -99,15 +99,29 @@ export function composeSkin(lightmap, details, paintFile, opts = {}) {
 }
 
 // quality: renderer qName ('classic' = unlit 2011 look, 'lit' = lit graphics)
+function paintedMaterial(options) {
+  const m = new THREE.MeshStandardMaterial(options);
+  // T-062, stage-3: only the specular lobes change; keep the existing painted
+  // diffuse/lightmap/normal/roughness. A separate uniform also permits paired QA.
+  const strength = m.userData.paintSpecularStrength = { value: 0.25 };
+  m.onBeforeCompile = shader => {
+    shader.uniforms.paintSpecularStrength = strength;
+    shader.fragmentShader = 'uniform float paintSpecularStrength;\n' + shader.fragmentShader.replace(
+      '#include <aomap_fragment>', `#include <aomap_fragment>
+      reflectedLight.directSpecular *= paintSpecularStrength;
+      reflectedLight.indirectSpecular *= paintSpecularStrength;`);
+  };
+  return m;
+}
 export function tankMaterial(tex, quality) {
   if (quality === 'classic' || !SKIN.lit) return new THREE.MeshBasicMaterial({ map: tex });
   const nm = tex.userData.normalMap, rm = tex.userData.roughnessMap;
   const mode = SKIN.pbr || 'full';
   // T-059: the old 0.4–0.5 environment term produced a wide white sheen on flat hulls.
   // Keep a faint sky response for shape, but let the paint read as painted steel, not foil.
-  if (SKIN.style === 'classic' || mode === 'classic' || !nm) return new THREE.MeshStandardMaterial({ map: tex, roughness: 0.9, metalness: 0.0, envMapIntensity: 0.12 });
-  if (mode === 'limited') return new THREE.MeshStandardMaterial({ map: tex, normalMap: nm, normalScale: new THREE.Vector2(0.7, -0.7), roughness: 0.9, metalness: 0.01, envMapIntensity: 0.14 });
-  return new THREE.MeshStandardMaterial({
+  if (SKIN.style === 'classic' || mode === 'classic' || !nm) return paintedMaterial({ map: tex, roughness: 0.9, metalness: 0.0, envMapIntensity: 0.12 });
+  if (mode === 'limited') return paintedMaterial({ map: tex, normalMap: nm, normalScale: new THREE.Vector2(0.7, -0.7), roughness: 0.9, metalness: 0.01, envMapIntensity: 0.14 });
+  return paintedMaterial({
     map: tex, normalMap: nm, normalScale: new THREE.Vector2(0.45, -0.45), roughnessMap: rm, roughness: 1.0,
     metalness: 0.008, envMapIntensity: 0.12,
   });

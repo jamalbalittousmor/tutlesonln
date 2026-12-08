@@ -322,6 +322,7 @@ export class Battle extends Emitter {
       if (texChanged) t.refreshSkin();
       else t.refreshMaterials();
     }
+    for (const t of this.tanks) t.refreshHeadlightPolicy?.();
     if (changed('gLit')) {
       this.bonuses?.refreshMaterials?.(lit);
       this.flags?.refreshMaterials?.(lit);
@@ -611,6 +612,7 @@ export class Battle extends Emitter {
   kill(victim, killer, weaponId) {
     if (!victim.alive) return;
     victim.alive = false; victim.hp = 0;
+    victim.setHeadlights(false);
     victim.deadTime = this.time; victim.respawnAt = this.time + RESPAWN_TIME;
     victim.stats.deaths++;
     victim.selfDestructAt = 0;
@@ -1117,12 +1119,19 @@ export class Battle extends Emitter {
     const r = R.r, prev = r.getRenderTarget();
     // with post-processing the scene is drawn into a render target: linear output, no tone mapping
     const rt = R.usePost ? new THREE.WebGLRenderTarget(1, 1) : null;
+    const headlights = !!this.player?.headlights;
     try {
       r.setRenderTarget(rt);
-      const mats = r.compile(this.scene, this.cam);
-      // first use = wait for the driver to finish compiling/linking — here, behind the loading screen
-      for (const m of mats) { const pp = r.properties.get(m); if (pp && pp.currentProgram) pp.currentProgram.getUniforms(); }
+      for (const lightOn of [true, false]) {
+        this.player?.setHeadlights(lightOn);
+        const mats = r.compile(this.scene, this.cam);
+        // Wait for the driver before the loading screen ends. Allocate the one
+        // shadow map too, so the first F press does not allocate it in battle.
+        for (const m of mats) { const pp = r.properties.get(m); if (pp && pp.currentProgram) pp.currentProgram.getUniforms(); }
+        if (lightOn && this.player?.headlight?.castShadow) r.render(this.scene, this.cam);
+      }
     } catch (e) { console.warn('shader warm-up:', e && e.message); }
+    finally { this.player?.setHeadlights(headlights); }
     r.setRenderTarget(prev); rt && rt.dispose();
     this.scene.remove(tmp); this._warmKeep.push(decal); this._warmPlane = plane;
     this.warmMs = Math.round(performance.now() - t0);

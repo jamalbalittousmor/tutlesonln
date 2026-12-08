@@ -1,0 +1,14 @@
+{
+  "files": {
+    "live-gfx.json": "1ab80f9e1eb8c22cfbaeab3868d15ae2e0f0c3bb77f087a06ed3aa5b8bd57541",
+    ".gitattributes": "60d2d65db952072d0d743369600add02a6716d09854053b3b3bea3ccbb1381fb",
+    "live-gfx.png": "a3ab6dc52b2b2dd9cac1122ed83258f6eb4e83e983b024a8e5547244d69b203d",
+    "tank-closeup.png": "83288fd6914da8e4b0a550fd7038896378384850b914e08ca67635d0e36fd7a8",
+    "night-headlights.png": "95de6854f65ec48957be4e92589e0b98557cf210fc6b19f42064d283bfda79bb",
+    "night-nitro.png": "a836bca6d045bd967650c8e0562109259daa8a7eb279f7d3f5af0209f31e8693",
+    "night-off.png": "4245452716cbba24ea937d8dc9f35c25193f9274ee07601d725b3336cf959b23",
+    "qa-source.zip": "6ca3d0dcae4f43792aa33d4e50432e032c9c5648e963942ac55de17c23cb0d09"
+  },
+  "checks": 81,
+  "note": "Functional SwiftShader regression; use final/report.json for hardware timings."
+}

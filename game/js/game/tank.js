@@ -124,7 +124,7 @@ export class Tank {
     this.turretPivot.add(this.turretMesh);
     this.turretPivot.add(this.barrel);
     this.root.add(this.hullMesh, this.turretPivot);
-    // T-059: a warm spot from the front plate; only the local player, no shadow map.
+    // T-062: one local warm spot; its shadow budget follows graphics settings.
     this.headlights = false;
     this.headlight = null;
     if (this.isPlayer) {
@@ -174,7 +174,27 @@ export class Tank {
   }
   setHeadlights(on) {
     this.headlights = !!on;
-    if (this.headlight) this.headlight.intensity = this.headlights ? 34 : 0;
+    this.refreshHeadlightPolicy();
+  }
+  refreshHeadlightPolicy() {
+    const light = this.headlight;
+    if (!light) return;
+    const gfx = this.battle.app?.R?.g || {};
+    const allowed = this.headlights && this.alive && this.root.visible && this.battle.app.settings.get('pHeadlights') !== false &&
+      this.battle.quality !== 'classic' && gfx.gLit !== false && gfx.gDynLights !== false && (gfx.gShadows | 0) >= 512;
+    light.intensity = allowed ? 34 : 0;
+    light.castShadow = allowed;
+    if (allowed) {
+      const shadow = light.shadow;
+      if (shadow.mapSize.x !== 512 || shadow.mapSize.y !== 512) {
+        shadow.mapSize.set(512, 512);
+        if (shadow.map) { shadow.map.dispose(); shadow.map = null; }
+      }
+      shadow.camera.near = 0.1; shadow.camera.far = 45;
+      shadow.bias = -0.0001; shadow.normalBias = 0.02;
+      shadow.radius = 1;
+      shadow.camera.updateProjectionMatrix();
+    }
   }
   updateContactShadow(dt) {
     const m = this.contactShadow;
@@ -543,7 +563,6 @@ export class Tank {
     this.root.quaternion.slerpQuaternions(this.prevQuat, this.curQuat, alpha);
     this.updateContactShadow(dt);
     this.turretPivot.rotation.y = this.turretYaw;
-    if (this.headlight) this.headlight.intensity = this.headlights ? 34 : 0;
     for (const k in this.effects) if (this.effects[k] > 0) this.effects[k] = Math.max(0, this.effects[k] - dt);
     if (this.kick > 0) { this.kick = Math.max(0, this.kick - dt * PHYS.kickRecover); this.turretMesh.position.z = this.kick * this.kick * 0.14; }
     if (this.ghost > 0 && this.alive) {

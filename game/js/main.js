@@ -71,7 +71,10 @@ window.__input = input; // отладка: состояние ввода (тес
     setTexRenderer(this.R.r);
     this.autoQuality = this.detectQuality();
     this.applySettings(true);
-    settings.on('changeMany', (keys) => { if (keys.some(k => k[0] === 'g' && k !== 'gFpsLimit')) this.applySettings(false, keys); });
+    settings.on('changeMany', (keys) => {
+      if (keys.some(k => k[0] === 'g' && k !== 'gFpsLimit')) this.applySettings(false, keys);
+      if (keys.includes('pHeadlights') && settings.get('pHeadlights') === false) this.battle?.player?.setHeadlights(false);
+    });
     // original assets imported from the user's archive
     this.man = await loadManifest();
     if (!this.man) { this.missingAssets(); return; }

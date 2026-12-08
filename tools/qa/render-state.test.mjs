@@ -5,6 +5,26 @@ register('./game-loader.mjs', { parentURL: import.meta.url });
 const T = await import('../../game/lib/three/three.module.js');
 const { renderNormalDepth, clearAOMaterials, hookLitMaterials } = await import('../../game/js/gfx/ssao.js');
 const { SceneLayerPass } = await import('../../game/js/gfx/screenLighting.js');
+const { tankMaterial, SKIN } = await import('../../game/js/gfx/tankskin.js');
+
+test('painted lit materials scale only direct and indirect specular, including the warm-up clone variant', () => {
+  const tex=new T.Texture();tex.userData.normalMap=new T.Texture();tex.userData.roughnessMap=new T.Texture();
+  const previous={...SKIN};SKIN.lit=true;SKIN.style='modern';SKIN.pbr='full';
+  try{
+    const m=tankMaterial(tex,'lit'), strength=m.userData.paintSpecularStrength;
+    assert.deepEqual(strength,{value:.25});
+    const shader={uniforms:{},fragmentShader:'#include <aomap_fragment>\n#include <opaque_fragment>'};m.onBeforeCompile(shader);
+    assert.equal(shader.uniforms.paintSpecularStrength.value,.25);
+    assert.match(shader.fragmentShader,/reflectedLight\.directSpecular \*= paintSpecularStrength/);
+    assert.match(shader.fragmentShader,/reflectedLight\.indirectSpecular \*= paintSpecularStrength/);
+    assert.ok(!shader.fragmentShader.includes('reflectedLight.directDiffuse *='));
+    // Three's clone deliberately omits compile hooks; warmShaders copies them.
+    const clone=m.clone(),next={uniforms:{},fragmentShader:'#include <aomap_fragment>\n#include <opaque_fragment>'};
+    clone.onBeforeCompile=m.onBeforeCompile;
+    clone.onBeforeCompile(next);assert.equal(next.uniforms.paintSpecularStrength.value,.25);
+    clone.dispose();m.dispose();
+  }finally{Object.assign(SKIN,previous);tex.dispose();tex.userData.normalMap.dispose();tex.userData.roughnessMap.dispose();}
+});
 
 test('transparent, explicit opt-out and cloned materials compile with one AO exclusion', () => {
   hookLitMaterials();

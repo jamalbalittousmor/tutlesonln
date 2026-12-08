@@ -48,7 +48,10 @@ void main() {
     float horizon = max(0.0, (height - 0.035) / distance);
     blocked += horizon * (1.0 - smoothstep(0.45, radius, distance));
   }
-  float visibility = 1.0 - clamp(blocked * (3.0 / 16.0) * edgeFade(vUv), 0.0, 0.9);
+  // T-062 stage-3 calibration: same radius/taps and indirect-only application.
+  // Gain 9 gives readable ground contact in the shaded bridge fixture; far ROI
+  // and removing the tank from this G-buffer are explicit negative controls.
+  float visibility = 1.0 - clamp(blocked * (9.0 / 16.0) * edgeFade(vUv), 0.0, 0.9);
   gl_FragColor = vec4(vec3(visibility), 1.0);
 }`;
 const bounceShader = /* glsl */`

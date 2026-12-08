@@ -114,19 +114,20 @@ async function rebuiltPaint(meta, file, reference, cutHighlights) {
   for(const k of ['colorSpace','anisotropy','minFilter','magFilter','flipY','wrapS','wrapT','generateMipmaps'])out[k]=reference[k];
   return out;
 }
-function addModes(material, kind, mode) {
+function addModes(material, kind, mode, specScale = {value: 1}) {
   const clone=material.clone(), hook=material.onBeforeCompile, cache=material.customProgramCacheKey();
   clone.onBeforeCompile=function(shader,r){
-    hook.call(material,shader,r);shader.uniforms.qaMode=mode;shader.uniforms.qaKind={value:kind};
+    hook.call(material,shader,r);shader.uniforms.qaMode=mode;shader.uniforms.qaKind={value:kind};shader.uniforms.qaSpecScale=specScale;
     const marker='#include <opaque_fragment>';
     if(!shader.fragmentShader.includes('vec3 totalSpecular =')||!shader.fragmentShader.includes(marker))throw Error('Unknown standard shader');
-    shader.fragmentShader='uniform int qaMode; uniform int qaKind;\n'+shader.fragmentShader.replace(marker,`
+    shader.fragmentShader='uniform int qaMode; uniform int qaKind; uniform float qaSpecScale;\n'+shader.fragmentShader.replace(marker,`
       if(qaMode==1) outgoingLight=vec3(0.0);
       if(qaMode==2) outgoingLight=qaKind==1?vec3(1.,0.,0.):vec3(0.,1.,0.);
       if(qaMode==3) outgoingLight-=reflectedLight.directSpecular;
       if(qaMode==4) outgoingLight-=reflectedLight.indirectSpecular;
       if(qaMode==5) outgoingLight-=totalSpecular;
       if(qaMode==6) outgoingLight-=reflectedLight.directDiffuse;
+      if(qaMode==7 && qaKind==1) outgoingLight-=(1.0-qaSpecScale)*(reflectedLight.directSpecular+reflectedLight.indirectSpecular);
       ${marker}`);
   };
   clone.customProgramCacheKey=()=>cache+'|qa-components-v1';return clone;
@@ -145,10 +146,15 @@ function diff(base,test,roi){
     const m=Math.max(...[0,1,2].map(k=>Math.abs(base[i+k]-test[i+k])));max=Math.max(max,m);if(m>2)changed++;}
   ds.sort((a,b)=>a-b);return {n:roi.length,meanDrop:sum/roi.length,p95Drop:percentile(ds,.95),maxAbsRGB:max,changedAbove2:changed};
 }
-export async function materials(){
-  const b=park(),p=b.player,links=[],cache=new Map(),tmp=[],mode={value:0};
+export async function materials(withTankSpecCandidate=false){
+  const b=park(),p=b.player,links=[],cache=new Map(),tmp=[],mode={value:0},specScale={value:1};
+  const productionStrength=[p.hullMesh,p.turretMesh].map(o=>o.material.userData.paintSpecularStrength).filter(Boolean);
+  const savedStrength=productionStrength.map(u=>u.value);
+  if(withTankSpecCandidate)for(const u of productionStrength)u.value=1;
   const swap=(o,kind)=>{const src=o.material;if(!src?.isMeshStandardMaterial||src.transparent||!src.visible)return;
-    if(!cache.has(src))cache.set(src,addModes(src,kind,mode));links.push([o,src]);o.material=cache.get(src);};
+    let variants=cache.get(src);if(!variants)cache.set(src,variants=new Map());
+    if(!variants.has(kind))variants.set(kind,addModes(src,kind,mode,specScale));
+    links.push([o,src]);o.material=variants.get(kind);};
   const pairs=[[p.hullMesh,p.hullMeta],[p.turretMesh,p.turretMeta]], td=[];
   for(const [mesh,meta] of pairs){const m=mesh.material, normal=m.normalScale.clone();
     const control=await rebuiltPaint(meta,p.paintFile,m.map,false), noHi=await rebuiltPaint(meta,p.paintFile,m.map,true);
@@ -173,9 +179,33 @@ export async function materials(){
       for(const t of td){t.mesh.material.normalScale.copy(t.normal);t.mesh.material.envMapIntensity=0;}measure('tankMaterialEnvZero',frame(0).pix);
       for(const t of td){t.mesh.material.envMapIntensity=t.env;t.mesh.material.map=t.control;}measure('paintRebuildControl',frame(0).pix);
       if(fields.paintRebuildControl.tank.maxAbsRGB>2)throw Error('Paint reconstruction not pixel-equivalent');
-      for(const t of td)t.mesh.material.map=t.noHi;measure('noBakedBrightTank',frame(0).pix);
-      for(const t of td)t.mesh.material.map=t.map;
-      const si=b.scene.environmentIntensity;b.scene.environmentIntensity=0;measure('sceneEnvZero',frame(0).pix);b.scene.environmentIntensity=si;
+       for(const t of td)t.mesh.material.map=t.noHi;measure('noBakedBrightTank',frame(0).pix);
+       for(const t of td)t.mesh.material.map=t.map;
+       const si=b.scene.environmentIntensity;b.scene.environmentIntensity=0;measure('sceneEnvZero',frame(0).pix);b.scene.environmentIntensity=si;
+       if(withTankSpecCandidate){
+         const luminance = (pix,indices) => {const a=indices.map(i=>luma(pix,i)).sort((x,y)=>x-y);return {p50:percentile(a,.5),p95:percentile(a,.95),p99:percentile(a,.99)};};
+         const readings=[];
+         for(const factor of [1,.5,.4,.25]){
+           specScale.value=factor;const pix=frame(7).pix;
+           readings.push({factor,tank:diff(full.pix,pix,upper.tank),map:diff(full.pix,pix,upper.map),
+             baseY:luminance(full.pix,upper.tank),candidateY:luminance(pix,upper.tank)});
+           if(productionStrength.length){
+             for(const u of productionStrength)u.value=factor;
+             const actual=frame(0).pix;
+             readings.at(-1).production={tank:diff(pix,actual,mask.tank),map:diff(pix,actual,mask.map)};
+             for(const u of productionStrength)u.value=1;
+           }
+           if(id==='oblique'&&factor===.25){mode.value=7;images['oblique-specular-quarter']=shot(b.scene,b.cam,true).png;}
+         }
+         specScale.value=1;
+         fields.specCandidateControl={identityTankMax:readings[0].tank.maxAbsRGB,identityMapMax:readings[0].map.maxAbsRGB,
+           mapMaxByFactor:readings.map(x=>({factor:x.factor,maxAbsRGB:x.map.maxAbsRGB,changedAbove2:x.map.changedAbove2}))};
+         // The final 5-tap sharpener can propagate a one-level rounding difference
+         // across the tank silhouette. Whole-map specular changes are rejected.
+         if(readings[0].tank.maxAbsRGB>1||readings[0].map.maxAbsRGB>1||readings.some(x=>x.map.maxAbsRGB>1 ||
+           (x.production && (x.production.tank.maxAbsRGB>1||x.production.map.maxAbsRGB>1))))throw Error('Specular production/control mismatch');
+         fields.tankSpecularScale=readings;
+       }
       measure('roundTrip',frame(0).pix);
       for(const key of ['tank','map'])if(fields.roundTrip[key].maxAbsRGB>2)throw Error('Round-trip changed frame');
       const lum={};for(const k of ['tank','map']){const sorted=mask[k].map(i=>luma(full.pix,i)).sort((a,b)=>a-b); lum[k]={samples:sorted.length,p50:percentile(sorted,.5),p95:percentile(sorted,.95),p99:percentile(sorted,.99),anyChannel250:mask[k].filter(i=>Math.max(...full.pix.subarray(i,i+3))>=250).length};}
@@ -183,15 +213,18 @@ export async function materials(){
       if(id!=='higher')for(const [name,m] of [['beauty',0],['noSpec',5]]){mode.value=m;images[id+'-'+name]=shot(b.scene,b.cam,true).png;}
       mode.value=0; await wait(45);
     }
-  }finally{for(const [o,m] of links)o.material=m;for(const m of [...cache.values(),...tmp])m.dispose();}
+  }finally{for(const [o,m] of links)o.material=m;productionStrength.forEach((u,i)=>u.value=savedStrength[i]);for(const m of [...cache.values()].flatMap(v=>[...v.values()]).concat(tmp))m.dispose();}
   return {measurements,images};
 }
+export const stage3spec=()=>materials(true);
 
 // Isolate the actual hull-mounted SpotLight's parameters from daylight. The moving caster lies
 // between lamp and receiver but behind the camera: it cannot cover the measured patch on screen.
-export function headlamp(){
+export function headlamp(acceptStage3=false){
   const b=app.battle,p=b.player,src=p.headlight;const scene=new T.Scene(),cam=new T.PerspectiveCamera(44,800/450,.1,50);
   p.setHeadlights(true);const l=src.clone();p.setHeadlights(false);scene.add(l,l.target);
+  const actualShadow=l.castShadow,actualMap=l.shadow.mapSize.toArray();
+  l.castShadow=false; // Deliberate unshadowed negative control, never a production policy.
   const origin=l.position.clone(),d=l.target.position.clone().sub(origin).normalize(),mid=origin.clone().addScaledVector(d,4),end=origin.clone().addScaledVector(d,8);
   const geom=new T.PlaneGeometry(9,6),solid=new T.BoxGeometry(.7,1.7,.5),mat=new T.MeshStandardMaterial({color:0xb0b0b0,roughness:1});
   const receiver=new T.Mesh(geom,mat),caster=new T.Mesh(solid,mat);receiver.position.copy(end);receiver.receiveShadow=true;caster.position.copy(mid);caster.castShadow=true;
@@ -205,8 +238,33 @@ export function headlamp(){
     const power=l.intensity;l.intensity=0;record('lamp-dark');l.intensity=power;record('lamp-shipped');
     l.shadow.mapSize.set(512,512);l.castShadow=true;record('lamp-test-shadow');caster.position.x+=1;record('lamp-test-moved');
     if(results[1].meanDisplayY[0]-results[0].meanDisplayY[0]<3 || results[1].meanDisplayY[0]-results[2].meanDisplayY[0]<3 || results[3].meanDisplayY[0]-results[2].meanDisplayY[0]<3 || results[1].meanDisplayY[1]-results[3].meanDisplayY[1]<3)throw Error('Headlamp ROI control failed');
-    return {results,origin:origin.toArray(),direction:d.toArray(),receiver:points.map(v=>v.toArray()),camera:cam.position.toArray(),images};
+    if(acceptStage3){
+      if(!actualShadow || actualMap.some(x=>x!==512))throw Error('Production light has no bounded shadow map');
+      caster.scale.set(20,10,1);record('lamp-opaque-wall');
+      if(results[4].meanDisplayY.some((y,i)=>Math.abs(y-results[0].meanDisplayY[i])>1))throw Error('Headlamp leaked through opaque wall');
+      l.intensity=0;l.castShadow=false;record('lamp-off-return');
+      if(results[5].meanDisplayY.some((y,i)=>Math.abs(y-results[0].meanDisplayY[i])>1))throw Error('Headlamp off did not return to dark control');
+    }
+    return {results,actualShadow,actualMap,origin:origin.toArray(),direction:d.toArray(),receiver:points.map(v=>v.toArray()),camera:cam.position.toArray(),images};
   }finally{app.R.releaseScene(scene);l.shadow.dispose();geom.dispose();solid.dispose();mat.dispose();}
+}
+export function stage3lamp(){
+  const b=app.battle,p=b.player,base=app.settings.gfx(),rows=[];
+  const state=name=>{const l=p.headlight;rows.push({name,on:p.headlights,power:l.intensity,shadow:l.castShadow,map:l.shadow.mapSize.toArray()});};
+  try {
+    p.setHeadlights(true);state('high');
+    app.settings.setGfx('gShadows',0);state('shadows off');
+    app.settings.setGfx('gShadows',base.gShadows);state('shadows restored');
+    app.settings.setGfx('gDynLights',false);state('dynamic off');
+    app.settings.setGfx('gDynLights',base.gDynLights);state('dynamic restored');
+    app.settings.set('pHeadlights',false);state('feature disabled');
+    app.settings.set('pHeadlights',true);p.setHeadlights(true);state('feature restored');
+    app.settings.setGfx('gLit',false);state('unlit');
+    app.settings.setGfx('gLit',true);state('lit restored');
+    for(const row of rows)if((['high','shadows restored','dynamic restored','feature restored','lit restored'].includes(row.name)) !== (row.power>0 && row.shadow))throw Error('Headlight policy '+JSON.stringify(row));
+    p.setHeadlights(false);
+    return {...headlamp(true),policy:rows};
+  }finally{app.settings.setMany(base);app.settings.set('pHeadlights',true);p.setHeadlights(false);}
 }
 
 export async function rail() {
@@ -232,7 +290,7 @@ export async function rail() {
   } finally {pack.mat.side=side;pack.mat.needsUpdate=true;batches.forEach(([,x],i)=>x.mesh.visible=original[i]);}
 }
 
-export function underBridge(){
+export function underBridge(acceptStage3=false){
   const b=park(), p=b.player,down=v(0,-1,0),up=v(0,1,0);
   const candidates=[];
   for(const z of [-17.5,-20,-15,-12.5,-22.5,-10,-25]) for(const x of [-17.5,-16,-19,-14,-21]) {
@@ -273,10 +331,15 @@ export function underBridge(){
       sets[key]=Object.fromEntries(['near','far'].map(zone=>[zone,{zeroMean:pts[zone].reduce((q,id)=>q+luma(frames[0],4*id),0)/pts[zone].length,at65:compare(1,zone),at100:compare(2,zone),returnToZero:compare(3,zone)}]));
       for(const s of Object.values(sets[key]))if(![s.zeroMean,s.at65.mean,s.at100.mean,s.returnToZero.mean].every(Number.isFinite)||Math.abs(s.returnToZero.mean)>1)throw Error('Invalid or unstable shade ROI');
     }
+    if(acceptStage3){
+      const near=sets.normal.near.at65.mean,far=sets.normal.far.at65;
+      if(near<4||near>10||Math.abs(far.mean)>1||Math.abs(sets.omitTankFromGBuffer.near.at65.mean)>1)throw Error('Bridge contact calibration failed '+JSON.stringify(sets));
+    }
     return {tank:p.curPos.toArray(),eye:eye.toArray(),target:to.toArray(),sun:b.sunDir.toArray(),samplePixelIDsBottomUp:pts,sets,images,
       conditions:'Real summer_2042 floor; static physics ray occludes sun, first closest visible opaque ground mesh corroborates sampled point. GTAO on throughout; no blob, fixed exposure.'};
   }finally{delete p.hullMesh.userData.noAO;delete p.turretMesh.userData.noAO;app.R.configure(base);}
 }
+export const stage3contact=()=>underBridge(true);
 
 // Same parked map, lights, models and camera, with the headlamp lit in both cases.
 export async function lampBudget(){

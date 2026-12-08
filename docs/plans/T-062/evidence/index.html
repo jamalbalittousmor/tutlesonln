@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T-062 — диагностические кадры</title>
+<style>
+  :root { color-scheme: dark; font: 16px/1.5 system-ui, sans-serif; background: #14171b; color: #e5e9ed; }
+  body { max-width: 1080px; margin: 32px auto; padding: 0 20px 50px; }
+  h1 { font-size: 26px; margin-bottom: 8px; }
+  h2 { font-size: 21px; margin-top: 32px; }
+  p { max-width: 90ch; }
+  a { color: #9ed1ff; }
+  select, button { font: inherit; padding: 8px 12px; background: #252c34; color: inherit; border: 1px solid #647080; border-radius: 5px; }
+  :focus-visible { outline: 3px solid #ffcf73; outline-offset: 3px; }
+  .stage { position: relative; width: 100%; aspect-ratio: 800/450; margin-top: 16px; background: #000; }
+  .stage img { position: absolute; inset: 0; width: 100%; height: 100%; }
+  #before { clip-path: inset(0 50% 0 0); }
+  #line { position: absolute; inset: 0 auto 0 50%; width: 2px; background: #ffcf73; }
+  .captions { display: flex; justify-content: space-between; gap: 24px; margin: 8px 0; }
+  input { width: 100%; accent-color: #ffcf73; }
+  .muted { color: #aeb9c4; font-size: 14px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(270px,1fr)); gap: 16px; }
+  figure { margin: 0; }
+  figure img { width: 100%; display: block; border: 1px solid #45515d; }
+  figcaption { padding-top: 6px; font-size: 14px; }
+  table { border-collapse: collapse; width: 100%; }
+  td, th { padding: 8px; border-bottom: 1px solid #45515d; text-align: left; }
+</style>
+<h1>Диагностический baseline перед T-062</h1>
+<p>8 декабря 2026 · код <code>16da8a2</code> · headless Chrome · GTX 760 / D3D11 · 800×450.
+  <strong>Рабочий код игры не исправлен.</strong> Эта страница показывает результаты исследования.</p>
+<p><a href="../README.md">План и восстановление контекста</a> · <a href="../testing.md">Условия, числа и ограничения</a> ·
+  <a href="visual-02/report.json">JSON визуальной диагностики</a></p>
+
+<label for="case">Сравнение</label>
+<select id="case">
+  <option value="pickup">Ящик: shader-конфликт и контроль</option>
+  <option value="pickupGI">Ящик при SSGI: тот же контроль</option>
+  <option value="contact">Контакт под танком в большой тени</option>
+  <option value="sun">Солнце: одинаковые настройки, разная история</option>
+  <option value="exposure">Яркость при выключенном тонмаппинге</option>
+</select>
+<p id="description"></p>
+<div class="stage">
+  <img id="after" alt="Второй диагностический кадр">
+  <img id="before" alt="Первый диагностический кадр">
+  <div id="line" aria-hidden="true"></div>
+</div>
+<div class="captions"><span id="leftLabel"></span><span id="rightLabel"></span></div>
+<label for="split">Граница кадров: <output id="percent">50%</output></label>
+<input id="split" type="range" min="0" max="100" value="50" aria-label="Граница сравнения кадров">
+<p class="muted">Слева первый кадр, справа второй. Ползунок работает локально, сеть и игра не запускаются.</p>
+
+<h2>Настоящая анимация в классическом режиме</h2>
+<p>Подбор через Battle.frame; физическое положение ящика подготовлено рядом с танком.
+  Helper pickupVisual напрямую не вызывался. В lit тот же меш не виден из-за ошибки shader.</p>
+<div class="grid">
+  <figure><a href="baseline-01/pickup-classic-001.png"><img src="baseline-01/pickup-classic-001.png" loading="lazy" alt="Первый кадр после подбора"></a><figcaption>0.017 с · начало подъёма</figcaption></figure>
+  <figure><a href="baseline-01/pickup-classic-030.png"><img src="baseline-01/pickup-classic-030.png" loading="lazy" alt="Ящик через полсекунды"></a><figcaption>0.5 с · 3113 видимых пикселей эффекта</figcaption></figure>
+  <figure><a href="baseline-01/pickup-classic-066.png"><img src="baseline-01/pickup-classic-066.png" loading="lazy" alt="Ящик поднялся над танком"></a><figcaption>1.1 с · opacity 0.75 · 4089 пикселей</figcaption></figure>
+  <figure><a href="baseline-01/pickup-classic-133.png"><img src="baseline-01/pickup-classic-133.png" loading="lazy" alt="Эффект удалён после окончания"></a><figcaption>2.217 с · меш удалён</figcaption></figure>
+</div>
+
+<h2>Оружие</h2>
+<div class="grid">
+  <figure><a href="visual-02/weapon-twins.png"><img src="visual-02/weapon-twins.png" loading="lazy" alt="Снаряд Твинса в полёте"></a><figcaption>Твинс: спрайт есть, projectile light отсутствует.</figcaption></figure>
+  <figure><a href="visual-02/weapon-ricochet.png"><img src="visual-02/weapon-ricochet.png" loading="lazy" alt="Снаряд Рикошета в полёте"></a><figcaption>Рикошет: projectile light привязан к снаряду.</figcaption></figure>
+  <figure><a href="visual-02/weapon-railgun.png"><img src="visual-02/weapon-railgun.png" loading="lazy" alt="Выстрел Рельсы с яркой процедурной спиралью"></a><figcaption>Рельса: procedural spiral поверх pack beam. Датировка 2011 не установлена.</figcaption></figure>
+</div>
+
+<h2>Что остаётся открытым</h2>
+<p>Настоящий host+guest, дуга Hornet, продолжительный бой/память, 1080p и исторический эталон Рельсы.
+  Первый baseline и visual-02 завершились с ошибками shader на ящике. Эти ошибки сохранены в JSON;
+  кадр контрольного вмешательства не означает готовую исправленную версию.</p>
+<script>
+  const cases = {
+    pickup: { a:'visual-02/control-lit-before.png', b:'visual-02/control-lit-after.png',
+      left:'Production: ящик не рисуется', right:'Контроль: удалён лишний define у одного меша',
+      text:'Один и тот же момент 1.1 с, положение и opacity неизменны. Удаление только material.defines.NO_SSAO у временного клона вернуло 4148 пикселей; новых shader errors нет. Файлы игры не менялись.' },
+    pickupGI: { a:'visual-02/control-gi-before.png', b:'visual-02/control-gi-after.png',
+      left:'SSGI: исходный shader', right:'SSGI: контроль одного материала',
+      text:'При SSGI та же ошибка и то же исправление в памяти теста: 0 → 4148 видимых пикселей. Исходный материал имел NO_SSAO=1, hook повторно задавал NO_SSAO без значения.' },
+    contact: { a:'visual-02/shadow-contact-off.png', b:'visual-02/shadow-contact-on.png',
+      left:'Contact off', right:'Contact on, сила 0.65',
+      text:'Hornet M3 в отдельной fixture под тенью стены. В 1138 выборках пола у гусениц среднее изменение яркости −2.8919/255. Эффект есть, но слабый. Это не точная сцена пользователя.' },
+    sun: { a:'lighting-03/sun-no-shadows-initial.png', b:'lighting-03/sun-no-shadows-return.png',
+      left:'Загрузка с тенями off: солнце [0,1,0]', right:'После off → on → off: направление карты',
+      text:'Тени выключены в обоих кадрах, интенсивность одинакова. Из-за зависимости pose солнца от castShadow одинаковые настройки дают разное освещение: изменились 301601/360000 пикселей.' },
+    exposure: { a:'baseline-01/exposure-1.png', b:'baseline-01/exposure-18.png',
+      left:'Яркость 1.0, tone off', right:'Яркость 1.8, tone off',
+      text:'Кадры побайтно совпадают по RGB: 0 изменённых пикселей. Ползунок exposure не имеет самостоятельного пути при выключенном тонмаппинге.' },
+  };
+  const byId = id => document.getElementById(id);
+  function update() {
+    const c=cases[byId('case').value];
+    byId('before').src=c.a; byId('after').src=c.b;
+    byId('description').textContent=c.text; byId('leftLabel').textContent=c.left; byId('rightLabel').textContent=c.right;
+  }
+  byId('case').addEventListener('change',update);
+  byId('split').addEventListener('input',e => {
+    const v=Number(e.target.value);
+    byId('before').style.clipPath=`inset(0 ${100-v}% 0 0)`; byId('line').style.left=`${v}%`; byId('percent').textContent=`${v}%`;
+  });
+  update();
+</script>
+</html>

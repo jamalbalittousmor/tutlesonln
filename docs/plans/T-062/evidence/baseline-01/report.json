@@ -1,0 +1,7121 @@
+{
+  "label": "baseline-01",
+  "revision": "16da8a2b83b0dd0c35f48a26d24a021a5a233648",
+  "started": "2026-12-08T14:15:54.612Z",
+  "node": "v22.14.0",
+  "os": {
+    "platform": "win32",
+    "release": "10.0.19041",
+    "cpu": "Intel(R) Core(TM) i5-3330 CPU @ 3.00GHz",
+    "cores": 4
+  },
+  "viewport": [
+    800,
+    450
+  ],
+  "dpr": 1,
+  "seed": 6201,
+  "sourceHashes": {
+    "game/assets/tuning/camera.json": "718a260658bd3ecce31ea32545e92d2483da585285f46868c5c9e179619d074d",
+    "game/assets/tuning/physics.json": "9819d53f1c4e826e69452b255235fc8c746f9963f761eee442c6afd1ece88eeb",
+    "game/js/core/assets.js": "0cd6d5ab617d33f9f6d60dd2a944025971801d974c6a2a211c53054093e3958f",
+    "game/js/core/audio.js": "03a5aa9d93992f610e20f213be91a1cf9aa78d645c138a7905482ee8f31bef2a",
+    "game/js/core/content.js": "49280a56d56ca8a0a246244f89fa86fd3c9d16f93fa35978f4e20046d30414ff",
+    "game/js/core/input.js": "cc7e676669a67009072757b2dd8eafe1a77acfed66a23e0595c916150909be58",
+    "game/js/core/profile.js": "dc7ca31af1c77f1f4cb3c5eb2e056e0ca9ae4f6c3534cb2bbbc1e90aaa24d1f1",
+    "game/js/core/settings.js": "41ba3267844d0078acae7870ec1081c1863e09595faa3d2764114b50a97aafa9",
+    "game/js/core/storageVersion.js": "32d63d7303cbd59f579c9a32ae5953d01062fa12832d4ab67ef895fc9062df1b",
+    "game/js/core/util.js": "a81d000b5ea71a5e726b34f7803e29d4a2f7c9a8689dc03e9d0178da33a1bbe5",
+    "game/js/data/stats.js": "3a467a47bdc40f94f45b6e8bae67632c997e26949aab855cfa4ea46d4dc2eecd",
+    "game/js/data/stats2012.js": "e06cd82ac38736e57d4027c0cc6c699858600b1cae0969e45a539fb20b6cc54e",
+    "game/js/game/ai.js": "c0eea00d15a529e461eba490e346862dd8c0652c28242aae67471cd449c6e4ab",
+    "game/js/game/aiming.js": "2aaa8d80c8a4b3b31d2b910514ef46b18be70a8c51eef47a21f1fbbdd1f2eda5",
+    "game/js/game/battle.js": "efaf33de7a2f64d61cb604decb73f374bc17df7114455b5f38cd265f6173b861",
+    "game/js/game/bonuses.js": "e2e858bbfe4abf7e2909c1eddbc8679a8bfaaabc9889d5eb1cdf496b2f4a6c7a",
+    "game/js/game/camera.js": "a8bc7f9f31906cfb6db5bf311f699df90ec12d1b06205bfb67e429c301c521f1",
+    "game/js/game/cameraMotion.js": "ab08fc3edb6d2386e05f8f5128a72202709cc9fe2aa5bf9039548df70f3ded8f",
+    "game/js/game/ctf.js": "d42149a2c471cd6a5999b4b24226c0ca82b5cacc0efd493ad12950bf9650335a",
+    "game/js/game/nav.js": "8248cf9c53671f98bb9cc4a6310d834addf499e1c7b8baa6ab05650931665251",
+    "game/js/game/physics.js": "16d5843f40018f4978afebb4dc5eed6102cf85e6b46db349fd4fb1cb08f9a7c9",
+    "game/js/game/screenMotion.js": "f01f05e4df830432f1969cf9fd0f557eaa3aa93ae447ee5e4ce799277f9d83fc",
+    "game/js/game/tank.js": "8c68e36e6f6b9dc5deba6f9e86568b2b50e792b8b5a5b94d3163aa5a2dd04a71",
+    "game/js/game/weapons.js": "661e7006584b19bd7a28281124cf3ea5701d0b5e4c52959627c8fe698c1d7e82",
+    "game/js/gfx/effects.js": "871204f41642c711ac523cbfe4934484a76e26160b980e69dd359599dfb5d8f9",
+    "game/js/gfx/hangar.js": "433617e51bf3c9693f50bc5e708c12e8ab1e9c9d39b9bbe6ad176cc9378277fa",
+    "game/js/gfx/mapbuild.js": "2f9d136f158bdda74839ba38a1961d88b0698bc97ab3093366f67734041c1122",
+    "game/js/gfx/models.js": "a761eb8ba6c5c3a133669ad0f3d4e85627b287f18985190143dbc5c93e1b08ff",
+    "game/js/gfx/outline.js": "adecbea69eb10eee721b5d6a2231b646225f89431dea7535a0fa477ef622736a",
+    "game/js/gfx/parser3ds.js": "a109851528b0e57739cc5e6cec961dff4c29862025e2ec5dacacfa858be96632",
+    "game/js/gfx/renderer.js": "cb855f361a8960b9194b34cde070e8560a83afb874610eda0fdc19c23685b72d",
+    "game/js/gfx/screenLighting.js": "f7df2c40addee73c50597c99b0209fed62248efc3f91914c7fc7b787bd5254bb",
+    "game/js/gfx/sky.js": "c7b1d1c246f7195749666ea0d9412a7e40a3923b4eb717194de49a0ff4d9183f",
+    "game/js/gfx/ssao.js": "e8a74e50b3c41862272e1c74f47465256332e004c01858f7c50148c7e61955e0",
+    "game/js/gfx/tankskin.js": "527b4b7cdaa5a093daeaeb91ce5fbb90a296508c94dc205ec92778de3723e1d8",
+    "game/js/gfx/texquality.js": "5bf631dd788ae089e829fc1cc4cb4c321631272e5c7020cc12e8233408e0204c",
+    "game/js/gfx/thumbs.js": "dc609f6695451bf47ef84e9a012036c935bba34770931ac2876948f91394d4ac",
+    "game/js/gfx/tod.js": "c86f1f9e1bdc2b2ed9fadaa4a263770904cc1d6b7c83f24fb83f6a45f47143d2",
+    "game/js/main.js": "5ff9e90ad5ac6dd8d134cab209223e3a5d06df1399a9f9da6fe8c5ce0904d068",
+    "game/js/net/battleNet.js": "2bc35e15dbe15ad33f545de89ce75ee7fa9e942ceb642de3b07d7aa3adbc47fc",
+    "game/js/net/controller.js": "4b4f392a825aa4dae1e017185b1ff9b4d37a5aa0d834f696b76ca4b431d66a82",
+    "game/js/net/protocol.js": "b17581ca134ce9ed72c11833ab86622d0b8d4730edb26f883da5351c14121db5",
+    "game/js/net/resume.js": "b473a00a9a95d805c713cbf396c008dad4f3961d634b3be5b99143d7059c0198",
+    "game/js/net/roomRules.js": "2f26f1fc730b1340381f3da2dbc5d2dd555ec42411472e1427784b8e95a08e2e",
+    "game/js/net/session.js": "6708ce3b875b29f607a759db2142c204660359516154cf76484da950e111d4a5",
+    "game/js/net/snapshot.js": "fb429d79b1a7f87c4cce28b09287c879c0843ebcb09b299a2089add8ba3af600",
+    "game/js/net/transport.js": "6e08cab0a4a151b52909212a825bd7ab9fad2cec1dbd057364d9dc63b9e16958",
+    "game/js/ui/hangar.js": "8a158be618b6cb2ae71df69b041e22e6eb750d51ae855dd442e14ac43c4cb9af",
+    "game/js/ui/hud.js": "d420585ac7152d56db5fc9d8599e3139877448c58002178249809b88cae54d78",
+    "game/js/ui/icons.js": "fa12161819142494cb9faaa4bf75501172a1dff1f1c2669a3f5f52a58c995e40",
+    "game/js/ui/netgarage.js": "f9ff592e6f79fc39be116935a1b7b3f7fbc35e6ad472c34a8401c1339b806acf",
+    "game/js/ui/netlobby.js": "a841b44b167ae8c5c96aa15692f0df17891f238d4a2e46b41821bd0cb4e106dd",
+    "game/js/ui/play.js": "eafa889e59623a809f04f12621b3370afa4d8afba8befa7e3653b586a58a50ec",
+    "game/js/ui/settings.js": "e2f644ab17bc9094e194fb092d765ce53c0f0bb05cf01576daaaa1fa3557692f",
+    "game/js/ui/shell.js": "0c14b0d17d44b576fce1cbee634cce30f75e3499eed8b51ad596ec35b2e3eecc",
+    "game/js/ui/windows.js": "0b86301ef8461404daf6312de3f0cd3f84a87fcc535d7be0216a911bf7d80457",
+    "tools/qa/audit-page.mjs": "aa9ba220e9c2c213f90e064d95d9136e09d847fbe70c8a65eaabb4d3f3e86281",
+    "tools/qa/audit-baseline.mjs": "747441f84e13d6e1f3495b72d94a882e0c9cce68fe6552924619e2704305fbc9",
+    "tools/qa/browserHarness.mjs": "15f89671f62b31b8c9a2389ef6d968d0a4eaf84f02ecd052cb33ff0d346dbfe2"
+  },
+  "safety": {
+    "headless": true,
+    "personalProfile": false,
+    "nativeInput": false,
+    "sound": false,
+    "maxPages": 1,
+    "renderSamplesPerVariant": 10,
+    "pauseBetweenSamplesMs": 80,
+    "browserClosed": true,
+    "serverClosed": true
+  },
+  "errors": [
+    "THREE.WebGLProgram: Shader Error 0 - VALIDATE_STATUS false\n\nMaterial Name: \nMaterial Type: MeshStandardMaterial\n\nProgram Info Log: Fragment shader is not compiled.\n\nFRAGMENT\n\nERROR: 0:60: 'NO_SSAO' : macro redefined\n\n  55: float luminance( const in vec3 rgb ) {\n  56: \tconst vec3 weights = vec3( 0.2126, 0.7152, 0.0722 );\n  57: \treturn dot( weights, rgb );\n  58: }\n  59: \n> 60: #define NO_SSAO\n  61: #define STANDARD\n  62: #ifdef PHYSICAL\n  63: \t#define IOR\n  64: \t#define USE_SPECULAR\n  65: #endif\n  66: uniform vec3 diffuse;",
+    "THREE.WebGLProgram: Shader Error 1282 - VALIDATE_STATUS false\n\nMaterial Name: \nMaterial Type: MeshStandardMaterial\n\nProgram Info Log: Fragment shader is not compiled.\n\nFRAGMENT\n\nERROR: 0:59: 'NO_SSAO' : macro redefined\n\n  54: float luminance( const in vec3 rgb ) {\n  55: \tconst vec3 weights = vec3( 0.2126, 0.7152, 0.0722 );\n  56: \treturn dot( weights, rgb );\n  57: }\n  58: \n> 59: #define NO_SSAO\n  60: #define STANDARD\n  61: #ifdef PHYSICAL\n  62: \t#define IOR\n  63: \t#define USE_SPECULAR\n  64: #endif\n  65: uniform vec3 diffuse;",
+    "THREE.WebGLProgram: Shader Error 1282 - VALIDATE_STATUS false\n\nMaterial Name: \nMaterial Type: MeshStandardMaterial\n\nProgram Info Log: Fragment shader is not compiled.\n\nFRAGMENT\n\nERROR: 0:60: 'NO_SSAO' : macro redefined\n\n  55: float luminance( const in vec3 rgb ) {\n  56: \tconst vec3 weights = vec3( 0.2126, 0.7152, 0.0722 );\n  57: \treturn dot( weights, rgb );\n  58: }\n  59: \n> 60: #define NO_SSAO\n  61: #define STANDARD\n  62: #ifdef PHYSICAL\n  63: \t#define IOR\n  64: \t#define USE_SPECULAR\n  65: #endif\n  66: uniform vec3 diffuse;",
+    "THREE.WebGLProgram: Shader Error 1282 - VALIDATE_STATUS false\n\nMaterial Name: \nMaterial Type: MeshStandardMaterial\n\nProgram Info Log: Fragment shader is not compiled.\n\nFRAGMENT\n\nERROR: 0:59: 'NO_SSAO' : macro redefined\n\n  54: float luminance( const in vec3 rgb ) {\n  55: \tconst vec3 weights = vec3( 0.2126, 0.7152, 0.0722 );\n  56: \treturn dot( weights, rgb );\n  57: }\n  58: \n> 59: #define NO_SSAO\n  60: #define STANDARD\n  61: #ifdef PHYSICAL\n  62: \t#define IOR\n  63: \t#define USE_SPECULAR\n  64: #endif\n  65: uniform vec3 diffuse;"
+  ],
+  "warnings": [
+    "WebGL: INVALID_OPERATION: useProgram: program not valid",
+    "WebGL: INVALID_OPERATION: useProgram: program not valid",
+    "WebGL: INVALID_OPERATION: useProgram: program not valid",
+    "WebGL: INVALID_OPERATION: useProgram: program not valid",
+    "WebGL: INVALID_OPERATION: useProgram: program not valid",
+    "WebGL: INVALID_OPERATION: useProgram: program not valid",
+    "WebGL: INVALID_OPERATION: useProgram: program not valid",
+    "WebGL: INVALID_OPERATION: useProgram: program not valid",
+    "WebGL: INVALID_OPERATION: useProgram: program not valid",
+    "WebGL: INVALID_OPERATION: useProgram: program not valid",
+    "WebGL: INVALID_OPERATION: useProgram: program not valid",
+    "WebGL: INVALID_OPERATION: useProgram: program not valid",
+    "WebGL: INVALID_OPERATION: useProgram: program not valid",
+    "WebGL: INVALID_OPERATION: useProgram: program not valid",
+    "WebGL: INVALID_OPERATION: useProgram: program not valid",
+    "WebGL: INVALID_OPERATION: useProgram: program not valid",
+    "WebGL: INVALID_OPERATION: useProgram: program not valid",
+    "WebGL: INVALID_OPERATION: useProgram: program not valid",
+    "WebGL: INVALID_OPERATION: useProgram: program not valid",
+    "WebGL: INVALID_OPERATION: useProgram: program not valid"
+  ],
+  "missing": [],
+  "requestFailures": [],
+  "harnessErrors": [],
+  "observations": [
+    {
+      "name": "environment",
+      "data": {
+        "renderer": "ANGLE (NVIDIA, NVIDIA GeForce GTX 760 (0x00001187) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "vendor": "Google Inc. (NVIDIA)",
+        "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "maxSamples": 8,
+        "timerQuery": true,
+        "harnessLocked": true,
+        "fullscreenBlocked": true,
+        "manual": true,
+        "audioVolume": 0,
+        "memory": {
+          "geometries": 0,
+          "textures": 0,
+          "programs": 0,
+          "jsHeapUsed": 12878981
+        }
+      }
+    },
+    {
+      "name": "load",
+      "data": {
+        "map": "summer_2042",
+        "bots": 0,
+        "classic": true,
+        "readyMs": 3321,
+        "navMs": 1707,
+        "navCasts": 437244,
+        "texturesWithoutImageAtPlay": 0
+      }
+    },
+    {
+      "name": "load",
+      "data": {
+        "map": "summer_2042",
+        "bots": 0,
+        "classic": true,
+        "readyMs": 2089.5999999046326,
+        "navMs": 1659,
+        "navCasts": 437244,
+        "texturesWithoutImageAtPlay": 0
+      }
+    },
+    {
+      "name": "load",
+      "data": {
+        "map": "summer_2042",
+        "bots": 0,
+        "classic": true,
+        "readyMs": 1900.5,
+        "navMs": 1556,
+        "navCasts": 437244,
+        "texturesWithoutImageAtPlay": 0
+      }
+    },
+    {
+      "name": "collision-builder",
+      "data": {
+        "map": "summer_2042",
+        "samples": [
+          {
+            "ms": 5.200000047683716,
+            "sourceBoxes": 429,
+            "floorPieces": 1025,
+            "mergedFloors": 980,
+            "triangles": 1727
+          },
+          {
+            "ms": 5,
+            "sourceBoxes": 429,
+            "floorPieces": 1025,
+            "mergedFloors": 980,
+            "triangles": 1727
+          },
+          {
+            "ms": 5.599999904632568,
+            "sourceBoxes": 429,
+            "floorPieces": 1025,
+            "mergedFloors": 980,
+            "triangles": 1727
+          },
+          {
+            "ms": 10.100000143051147,
+            "sourceBoxes": 429,
+            "floorPieces": 1025,
+            "mergedFloors": 980,
+            "triangles": 1727
+          },
+          {
+            "ms": 10.400000095367432,
+            "sourceBoxes": 429,
+            "floorPieces": 1025,
+            "mergedFloors": 980,
+            "triangles": 1727
+          }
+        ],
+        "note": "Full collision builder, not isolated mergeFloorBoxes; first sample includes JIT effects."
+      }
+    },
+    {
+      "name": "load",
+      "data": {
+        "map": "summer_2042",
+        "bots": 0,
+        "classic": false,
+        "readyMs": 3224.399999856949,
+        "navMs": 1558,
+        "navCasts": 437244,
+        "texturesWithoutImageAtPlay": 0
+      }
+    },
+    {
+      "name": "cpu-idle",
+      "data": {
+        "ms": {
+          "n": 240,
+          "min": 0.39999985694885254,
+          "p50": 0.5,
+          "p95": 0.6999998092651367,
+          "max": 0.9000000953674316
+        },
+        "casts": 3168
+      }
+    },
+    {
+      "name": "render",
+      "data": {
+        "name": "lit",
+        "calls": 98,
+        "triangles": 11609,
+        "submit": {
+          "n": 10,
+          "min": 1.5,
+          "p50": 1.9000000953674316,
+          "p95": 2.9000000953674316,
+          "max": 2.9000000953674316
+        },
+        "completed": {
+          "n": 10,
+          "min": 1.5,
+          "p50": 1.9000000953674316,
+          "p95": 2.9000000953674316,
+          "max": 2.9000000953674316
+        },
+        "gpu": {
+          "n": 10,
+          "min": 0.861056,
+          "p50": 0.891232,
+          "p95": 0.895712,
+          "max": 0.895712
+        }
+      }
+    },
+    {
+      "name": "render",
+      "data": {
+        "name": "near-shadow",
+        "calls": 111,
+        "triangles": 13407,
+        "submit": {
+          "n": 10,
+          "min": 2.0999999046325684,
+          "p50": 2.4000000953674316,
+          "p95": 4.200000047683716,
+          "max": 4.200000047683716
+        },
+        "completed": {
+          "n": 10,
+          "min": 2.0999999046325684,
+          "p50": 2.4000000953674316,
+          "p95": 4.200000047683716,
+          "max": 4.200000047683716
+        },
+        "gpu": {
+          "n": 10,
+          "min": 0.976352,
+          "p50": 0.979936,
+          "p95": 0.99376,
+          "max": 0.99376
+        }
+      }
+    },
+    {
+      "name": "render",
+      "data": {
+        "name": "two-shadows",
+        "calls": 142,
+        "triangles": 16546,
+        "submit": {
+          "n": 10,
+          "min": 2,
+          "p50": 2.3000001907348633,
+          "p95": 2.6000001430511475,
+          "max": 2.6000001430511475
+        },
+        "completed": {
+          "n": 10,
+          "min": 2,
+          "p50": 2.3999998569488525,
+          "p95": 2.6000001430511475,
+          "max": 2.6000001430511475
+        },
+        "gpu": {
+          "n": 10,
+          "min": 1.117024,
+          "p50": 1.130272,
+          "p95": 1.147616,
+          "max": 1.147616
+        }
+      }
+    },
+    {
+      "name": "render",
+      "data": {
+        "name": "ao",
+        "calls": 189,
+        "triangles": 23163,
+        "submit": {
+          "n": 10,
+          "min": 2.4000000953674316,
+          "p50": 2.5999999046325684,
+          "p95": 4.200000047683716,
+          "max": 4.200000047683716
+        },
+        "completed": {
+          "n": 10,
+          "min": 2.4000000953674316,
+          "p50": 2.5999999046325684,
+          "p95": 4.300000190734863,
+          "max": 4.300000190734863
+        },
+        "gpu": {
+          "n": 10,
+          "min": 1.297696,
+          "p50": 1.3032,
+          "p95": 1.314464,
+          "max": 1.314464
+        }
+      }
+    },
+    {
+      "name": "render",
+      "data": {
+        "name": "contact",
+        "calls": 189,
+        "triangles": 23163,
+        "submit": {
+          "n": 10,
+          "min": 2.1000001430511475,
+          "p50": 2.5,
+          "p95": 2.700000047683716,
+          "max": 2.700000047683716
+        },
+        "completed": {
+          "n": 10,
+          "min": 2.1000001430511475,
+          "p50": 2.5,
+          "p95": 2.799999952316284,
+          "max": 2.799999952316284
+        },
+        "gpu": {
+          "n": 10,
+          "min": 1.147328,
+          "p50": 1.151616,
+          "p95": 1.156128,
+          "max": 1.156128
+        }
+      }
+    },
+    {
+      "name": "render",
+      "data": {
+        "name": "ao-contact",
+        "calls": 191,
+        "triangles": 23165,
+        "submit": {
+          "n": 10,
+          "min": 2.299999952316284,
+          "p50": 2.5999999046325684,
+          "p95": 3,
+          "max": 3
+        },
+        "completed": {
+          "n": 10,
+          "min": 2.299999952316284,
+          "p50": 2.5999999046325684,
+          "p95": 3,
+          "max": 3
+        },
+        "gpu": {
+          "n": 10,
+          "min": 1.5176,
+          "p50": 1.52512,
+          "p95": 1.837888,
+          "max": 1.837888
+        }
+      }
+    },
+    {
+      "name": "render",
+      "data": {
+        "name": "gi",
+        "calls": 189,
+        "triangles": 23163,
+        "submit": {
+          "n": 10,
+          "min": 2.5,
+          "p50": 2.700000047683716,
+          "p95": 3.299999952316284,
+          "max": 3.299999952316284
+        },
+        "completed": {
+          "n": 10,
+          "min": 2.5,
+          "p50": 2.700000047683716,
+          "p95": 3.299999952316284,
+          "max": 3.299999952316284
+        },
+        "gpu": {
+          "n": 10,
+          "min": 1.503232,
+          "p50": 1.511552,
+          "p95": 1.827712,
+          "max": 1.827712
+        }
+      }
+    },
+    {
+      "name": "render",
+      "data": {
+        "name": "high-fixed-resolution",
+        "calls": 235,
+        "triangles": 28102,
+        "submit": {
+          "n": 10,
+          "min": 3.299999952316284,
+          "p50": 3.799999952316284,
+          "p95": 4.599999904632568,
+          "max": 4.599999904632568
+        },
+        "completed": {
+          "n": 10,
+          "min": 3.4000000953674316,
+          "p50": 3.799999952316284,
+          "p95": 4.599999904632568,
+          "max": 4.599999904632568
+        },
+        "gpu": {
+          "n": 10,
+          "min": 2.246496,
+          "p50": 2.256096,
+          "p95": 2.337888,
+          "max": 2.337888
+        }
+      }
+    },
+    {
+      "name": "exposure-off-tone",
+      "data": {
+        "meanAbs": 0,
+        "maxAbs": 0,
+        "changedPixels": 0,
+        "lumaDelta": 0
+      }
+    },
+    {
+      "name": "live-skin",
+      "data": {
+        "liveRetainedModernTexture": true,
+        "freshClassicIsDifferent": true,
+        "changedPixels": 124517,
+        "pixels": 153664,
+        "meanRGBAbs": 1.807176697209496
+      }
+    },
+    {
+      "name": "pickup",
+      "data": {
+        "style": "classic",
+        "frames": [
+          {
+            "state": {
+              "elapsed": 0.016666666666666666,
+              "events": [
+                {
+                  "tick": 451,
+                  "type": "armorup",
+                  "player": true
+                }
+              ],
+              "taken": true,
+              "originalRemoved": true,
+              "extra": 1,
+              "meshExists": true,
+              "attached": true,
+              "pos": [
+                -17.500003814697266,
+                9.22238366474807,
+                -17.499948501586914
+              ],
+              "opacity": 0.9999426078971534,
+              "rotation": 0.02333333333333333,
+              "textureReady": true,
+              "textureMissing": false
+            },
+            "frame": 1
+          },
+          {
+            "state": {
+              "elapsed": 0.5,
+              "events": [
+                {
+                  "tick": 451,
+                  "type": "armorup",
+                  "player": true
+                }
+              ],
+              "taken": true,
+              "originalRemoved": true,
+              "extra": 1,
+              "meshExists": true,
+              "attached": true,
+              "pos": [
+                -17.500003814697266,
+                10.872094740847185,
+                -17.499948501586914
+              ],
+              "opacity": 0.9483471074380165,
+              "rotation": 0.6999999999999996,
+              "textureReady": true,
+              "textureMissing": false
+            },
+            "frame": 30,
+            "visibility": {
+              "attached": true,
+              "changedPixels": 3113,
+              "maxAbs": 146,
+              "comparison": "same actual frame with only the animated mesh hidden"
+            }
+          },
+          {
+            "state": {
+              "elapsed": 1.1,
+              "events": [
+                {
+                  "tick": 451,
+                  "type": "armorup",
+                  "player": true
+                }
+              ],
+              "taken": true,
+              "originalRemoved": true,
+              "extra": 1,
+              "meshExists": true,
+              "attached": true,
+              "pos": [
+                -17.500003814697266,
+                12.726602834429832,
+                -17.499948501586914
+              ],
+              "opacity": 0.7499999999999996,
+              "rotation": 1.5400000000000016,
+              "textureReady": true,
+              "textureMissing": false
+            },
+            "frame": 66,
+            "visibility": {
+              "attached": true,
+              "changedPixels": 4089,
+              "maxAbs": 195,
+              "comparison": "same actual frame with only the animated mesh hidden"
+            }
+          },
+          {
+            "state": {
+              "elapsed": 2.216666666666667,
+              "events": [
+                {
+                  "tick": 451,
+                  "type": "armorup",
+                  "player": true
+                }
+              ],
+              "taken": true,
+              "originalRemoved": true,
+              "extra": 0,
+              "meshExists": true,
+              "attached": false,
+              "pos": [
+                -17.500003814697266,
+                15.163360023498536,
+                -17.499948501586914
+              ],
+              "opacity": 0,
+              "rotation": 3.103333333333341,
+              "textureReady": true,
+              "textureMissing": false
+            },
+            "frame": 133,
+            "visibility": {
+              "attached": false,
+              "changedPixels": 0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "pickup",
+      "data": {
+        "style": "lit",
+        "frames": [
+          {
+            "state": {
+              "elapsed": 0.016666666666666666,
+              "events": [
+                {
+                  "tick": 674,
+                  "type": "armorup",
+                  "player": true
+                }
+              ],
+              "taken": true,
+              "originalRemoved": true,
+              "extra": 1,
+              "meshExists": true,
+              "attached": true,
+              "pos": [
+                -17.500003814697266,
+                9.22238366474807,
+                -17.499948501586914
+              ],
+              "opacity": 0.9999426078971534,
+              "rotation": 0.02333333333333333,
+              "textureReady": true,
+              "textureMissing": false
+            },
+            "frame": 1
+          },
+          {
+            "state": {
+              "elapsed": 0.5,
+              "events": [
+                {
+                  "tick": 674,
+                  "type": "armorup",
+                  "player": true
+                }
+              ],
+              "taken": true,
+              "originalRemoved": true,
+              "extra": 1,
+              "meshExists": true,
+              "attached": true,
+              "pos": [
+                -17.500003814697266,
+                10.872094740847185,
+                -17.499948501586914
+              ],
+              "opacity": 0.9483471074380165,
+              "rotation": 0.6999999999999996,
+              "textureReady": true,
+              "textureMissing": false
+            },
+            "frame": 30,
+            "visibility": {
+              "attached": true,
+              "changedPixels": 0,
+              "maxAbs": 0,
+              "comparison": "same actual frame with only the animated mesh hidden"
+            }
+          },
+          {
+            "state": {
+              "elapsed": 1.1,
+              "events": [
+                {
+                  "tick": 674,
+                  "type": "armorup",
+                  "player": true
+                }
+              ],
+              "taken": true,
+              "originalRemoved": true,
+              "extra": 1,
+              "meshExists": true,
+              "attached": true,
+              "pos": [
+                -17.500003814697266,
+                12.726602834429832,
+                -17.499948501586914
+              ],
+              "opacity": 0.7499999999999996,
+              "rotation": 1.5400000000000016,
+              "textureReady": true,
+              "textureMissing": false
+            },
+            "frame": 66,
+            "visibility": {
+              "attached": true,
+              "changedPixels": 0,
+              "maxAbs": 0,
+              "comparison": "same actual frame with only the animated mesh hidden"
+            }
+          },
+          {
+            "state": {
+              "elapsed": 2.216666666666667,
+              "events": [
+                {
+                  "tick": 674,
+                  "type": "armorup",
+                  "player": true
+                }
+              ],
+              "taken": true,
+              "originalRemoved": true,
+              "extra": 0,
+              "meshExists": true,
+              "attached": false,
+              "pos": [
+                -17.500003814697266,
+                15.163360023498536,
+                -17.499948501586914
+              ],
+              "opacity": 0,
+              "rotation": 3.103333333333341,
+              "textureReady": true,
+              "textureMissing": false
+            },
+            "frame": 133,
+            "visibility": {
+              "attached": false,
+              "changedPixels": 0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "pickup",
+      "data": {
+        "style": "gi",
+        "frames": [
+          {
+            "state": {
+              "elapsed": 0.016666666666666666,
+              "events": [
+                {
+                  "tick": 897,
+                  "type": "armorup",
+                  "player": true
+                }
+              ],
+              "taken": true,
+              "originalRemoved": true,
+              "extra": 1,
+              "meshExists": true,
+              "attached": true,
+              "pos": [
+                -17.500003814697266,
+                9.22238366474807,
+                -17.499948501586914
+              ],
+              "opacity": 0.9999426078971534,
+              "rotation": 0.02333333333333333,
+              "textureReady": true,
+              "textureMissing": false
+            },
+            "frame": 1
+          },
+          {
+            "state": {
+              "elapsed": 0.5,
+              "events": [
+                {
+                  "tick": 897,
+                  "type": "armorup",
+                  "player": true
+                }
+              ],
+              "taken": true,
+              "originalRemoved": true,
+              "extra": 1,
+              "meshExists": true,
+              "attached": true,
+              "pos": [
+                -17.500003814697266,
+                10.872094740847185,
+                -17.499948501586914
+              ],
+              "opacity": 0.9483471074380165,
+              "rotation": 0.6999999999999996,
+              "textureReady": true,
+              "textureMissing": false
+            },
+            "frame": 30,
+            "visibility": {
+              "attached": true,
+              "changedPixels": 0,
+              "maxAbs": 1,
+              "comparison": "same actual frame with only the animated mesh hidden"
+            }
+          },
+          {
+            "state": {
+              "elapsed": 1.1,
+              "events": [
+                {
+                  "tick": 897,
+                  "type": "armorup",
+                  "player": true
+                }
+              ],
+              "taken": true,
+              "originalRemoved": true,
+              "extra": 1,
+              "meshExists": true,
+              "attached": true,
+              "pos": [
+                -17.500003814697266,
+                12.726602834429832,
+                -17.499948501586914
+              ],
+              "opacity": 0.7499999999999996,
+              "rotation": 1.5400000000000016,
+              "textureReady": true,
+              "textureMissing": false
+            },
+            "frame": 66,
+            "visibility": {
+              "attached": true,
+              "changedPixels": 0,
+              "maxAbs": 1,
+              "comparison": "same actual frame with only the animated mesh hidden"
+            }
+          },
+          {
+            "state": {
+              "elapsed": 2.216666666666667,
+              "events": [
+                {
+                  "tick": 897,
+                  "type": "armorup",
+                  "player": true
+                }
+              ],
+              "taken": true,
+              "originalRemoved": true,
+              "extra": 0,
+              "meshExists": true,
+              "attached": false,
+              "pos": [
+                -17.500003814697266,
+                15.163360023498536,
+                -17.499948501586914
+              ],
+              "opacity": 0,
+              "rotation": 3.103333333333341,
+              "textureReady": true,
+              "textureMissing": false
+            },
+            "frame": 133,
+            "visibility": {
+              "attached": false,
+              "changedPixels": 0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "weapon",
+      "data": {
+        "turret": "twins",
+        "flight": {
+          "reload": 0.16333333333333339,
+          "validSnapshot": true,
+          "projectiles": [
+            {
+              "pos": [
+                -16.832036260922564,
+                10.458134254206415,
+                -28.88480079523594
+              ],
+              "dist": 9.166666666666666,
+              "light": null
+            }
+          ],
+          "lights": [],
+          "particles": [
+            {
+              "id": "fx/twins/m3/shot.png+",
+              "n": 1
+            }
+          ]
+        },
+        "snapshot": {
+          "turret": "twins",
+          "frames": 150,
+          "invalid": 0,
+          "minReload": 0,
+          "observations": [
+            {
+              "frame": 150,
+              "reload": 0,
+              "valid": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "weapon",
+      "data": {
+        "turret": "ricochet",
+        "flight": {
+          "reload": 0.33333333333333337,
+          "validSnapshot": true,
+          "projectiles": [
+            {
+              "pos": [
+                -17.49999081023881,
+                10.505519169441001,
+                -28.21097523985055
+              ],
+              "dist": 8.25,
+              "light": {
+                "color": 16755268,
+                "intensity": 7,
+                "dist": 6
+              }
+            }
+          ],
+          "lights": [
+            {
+              "intensity": 7,
+              "pos": [
+                -17.49999081023881,
+                10.505519169441001,
+                -28.21097523985055
+              ],
+              "projectileOwner": true
+            }
+          ],
+          "particles": [
+            {
+              "id": "fx/ricochet/m3/shot.png+",
+              "n": 1
+            },
+            {
+              "id": "fx/ricochet/m3/fade.png+",
+              "n": 1
+            }
+          ]
+        },
+        "snapshot": {
+          "turret": "ricochet",
+          "frames": 150,
+          "invalid": 130,
+          "minReload": -0.016666666666666562,
+          "observations": [
+            {
+              "frame": 21,
+              "reload": -0.016666666666666562,
+              "valid": false
+            },
+            {
+              "frame": 22,
+              "reload": -0.016666666666666562,
+              "valid": false
+            },
+            {
+              "frame": 23,
+              "reload": -0.016666666666666562,
+              "valid": false
+            },
+            {
+              "frame": 24,
+              "reload": -0.016666666666666562,
+              "valid": false
+            },
+            {
+              "frame": 150,
+              "reload": -0.016666666666666562,
+              "valid": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "weapon",
+      "data": {
+        "turret": "railgun",
+        "flight": {
+          "reload": 4.633333333333333,
+          "charge": -1,
+          "validSnapshot": true,
+          "projectiles": [],
+          "lights": [
+            {
+              "intensity": 17.48971193415638,
+              "pos": [
+                -17.500002550698245,
+                10.589516320282701,
+                -21.349385604331967
+              ],
+              "projectileOwner": false
+            }
+          ],
+          "particles": [
+            {
+              "id": "pack:rail/beam/m3+",
+              "n": 1
+            },
+            {
+              "id": "proc:glow+",
+              "n": 159
+            },
+            {
+              "id": "proc:spark+",
+              "n": 4
+            },
+            {
+              "id": "proc:beam+",
+              "n": 1
+            }
+          ]
+        },
+        "snapshot": {
+          "turret": "railgun",
+          "frames": 360,
+          "invalid": 82,
+          "minReload": -0.016666666666655682,
+          "observations": [
+            {
+              "frame": 279,
+              "reload": -0.016666666666655682,
+              "valid": false
+            },
+            {
+              "frame": 280,
+              "reload": -0.016666666666655682,
+              "valid": false
+            },
+            {
+              "frame": 281,
+              "reload": -0.016666666666655682,
+              "valid": false
+            },
+            {
+              "frame": 282,
+              "reload": -0.016666666666655682,
+              "valid": false
+            },
+            {
+              "frame": 360,
+              "reload": -0.016666666666655682,
+              "valid": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "load",
+      "data": {
+        "map": "summer_2042",
+        "bots": 3,
+        "classic": true,
+        "readyMs": 2295.399999856949,
+        "navMs": 1651,
+        "navCasts": 437244,
+        "texturesWithoutImageAtPlay": 0
+      }
+    },
+    {
+      "name": "cpu-bots",
+      "data": {
+        "ms": {
+          "n": 240,
+          "min": 0.8999998569488525,
+          "p50": 1.2999999523162842,
+          "p95": 1.9000000953674316,
+          "max": 10.599999904632568
+        },
+        "casts": 11861
+      }
+    },
+    {
+      "name": "load",
+      "data": {
+        "map": "summer_sandal",
+        "bots": 0,
+        "classic": true,
+        "readyMs": 1128,
+        "navMs": 823,
+        "navCasts": 238803,
+        "texturesWithoutImageAtPlay": 0
+      }
+    },
+    {
+      "name": "load",
+      "data": {
+        "map": "winter_2042",
+        "bots": 0,
+        "classic": true,
+        "readyMs": 2480.699999809265,
+        "navMs": 1544,
+        "navCasts": 443782,
+        "texturesWithoutImageAtPlay": 0
+      }
+    }
+  ],
+  "shots": [
+    {
+      "name": "map-lit-baseline",
+      "file": "map-lit-baseline.png",
+      "metrics": {
+        "calls": 98,
+        "triangles": 11609,
+        "memory": {
+          "geometries": 124,
+          "textures": 129,
+          "programs": 18,
+          "jsHeapUsed": 29599337
+        },
+        "targets": [],
+        "passes": [],
+        "size": [
+          800,
+          450
+        ],
+        "graphics": {
+          "gScale": 1,
+          "gMSAA": 0,
+          "gPostAA": "off",
+          "gAniso": 1,
+          "gMipBias": 0,
+          "gTexUp": 0,
+          "gShadows": 0,
+          "gShadowDist": 60,
+          "gShadowSoft": "soft",
+          "gShadowFar": false,
+          "gAO": "off",
+          "gAOStrength": 0.5,
+          "gContactShadows": false,
+          "gContactStrength": 0.65,
+          "gGI": "off",
+          "gGIStrength": 0.35,
+          "gBloom": false,
+          "gBloomStrength": 0.2,
+          "gSharpen": 0,
+          "gEnv": false,
+          "gFog": "off",
+          "gDynLights": true,
+          "gTankStyle": "modern",
+          "gFx": "low",
+          "gDecals": true,
+          "gSky": true,
+          "gLit": true,
+          "gDetail": 0,
+          "gPBR": "full",
+          "gTone": "off",
+          "gExposure": 1,
+          "gSaturation": 1,
+          "gContrast": 1,
+          "gVignette": 0
+        },
+        "position": [
+          -17.500003814697266,
+          9.013360023498535,
+          -17.499948501586914
+        ],
+        "camera": [
+          -10,
+          15,
+          -7
+        ],
+        "fov": 55
+      }
+    },
+    {
+      "name": "render-lit",
+      "file": "render-lit.png",
+      "metrics": {
+        "calls": 98,
+        "triangles": 11609,
+        "memory": {
+          "geometries": 124,
+          "textures": 129,
+          "programs": 18,
+          "jsHeapUsed": 40799212
+        },
+        "targets": [],
+        "passes": [],
+        "size": [
+          800,
+          450
+        ],
+        "graphics": {
+          "gScale": 1,
+          "gMSAA": 0,
+          "gPostAA": "off",
+          "gAniso": 1,
+          "gMipBias": 0,
+          "gTexUp": 0,
+          "gShadows": 0,
+          "gShadowDist": 60,
+          "gShadowSoft": "soft",
+          "gShadowFar": false,
+          "gAO": "off",
+          "gAOStrength": 0.5,
+          "gContactShadows": false,
+          "gContactStrength": 0.65,
+          "gGI": "off",
+          "gGIStrength": 0.35,
+          "gBloom": false,
+          "gBloomStrength": 0.2,
+          "gSharpen": 0,
+          "gEnv": false,
+          "gFog": "off",
+          "gDynLights": true,
+          "gTankStyle": "modern",
+          "gFx": "low",
+          "gDecals": true,
+          "gSky": true,
+          "gLit": true,
+          "gDetail": 0,
+          "gPBR": "full",
+          "gTone": "off",
+          "gExposure": 1,
+          "gSaturation": 1,
+          "gContrast": 1,
+          "gVignette": 0
+        },
+        "position": [
+          -17.5,
+          9.01303482055664,
+          -17.499996185302734
+        ],
+        "camera": [
+          -10,
+          15,
+          -7
+        ],
+        "fov": 55
+      }
+    },
+    {
+      "name": "render-near-shadow",
+      "file": "render-near-shadow.png",
+      "metrics": {
+        "calls": 111,
+        "triangles": 13407,
+        "memory": {
+          "geometries": 124,
+          "textures": 130,
+          "programs": 22,
+          "jsHeapUsed": 51288673
+        },
+        "targets": [],
+        "passes": [],
+        "size": [
+          800,
+          450
+        ],
+        "graphics": {
+          "gScale": 1,
+          "gMSAA": 0,
+          "gPostAA": "off",
+          "gAniso": 1,
+          "gMipBias": 0,
+          "gTexUp": 0,
+          "gShadows": 1024,
+          "gShadowDist": 60,
+          "gShadowSoft": "soft",
+          "gShadowFar": false,
+          "gAO": "off",
+          "gAOStrength": 0.5,
+          "gContactShadows": false,
+          "gContactStrength": 0.65,
+          "gGI": "off",
+          "gGIStrength": 0.35,
+          "gBloom": false,
+          "gBloomStrength": 0.2,
+          "gSharpen": 0,
+          "gEnv": false,
+          "gFog": "off",
+          "gDynLights": true,
+          "gTankStyle": "modern",
+          "gFx": "low",
+          "gDecals": true,
+          "gSky": true,
+          "gLit": true,
+          "gDetail": 0,
+          "gPBR": "full",
+          "gTone": "off",
+          "gExposure": 1,
+          "gSaturation": 1,
+          "gContrast": 1,
+          "gVignette": 0
+        },
+        "position": [
+          -17.5,
+          9.01303482055664,
+          -17.499996185302734
+        ],
+        "camera": [
+          -10,
+          15,
+          -7
+        ],
+        "fov": 55
+      }
+    },
+    {
+      "name": "render-two-shadows",
+      "file": "render-two-shadows.png",
+      "metrics": {
+        "calls": 142,
+        "triangles": 16546,
+        "memory": {
+          "geometries": 124,
+          "textures": 131,
+          "programs": 25,
+          "jsHeapUsed": 59639202
+        },
+        "targets": [],
+        "passes": [],
+        "size": [
+          800,
+          450
+        ],
+        "graphics": {
+          "gScale": 1,
+          "gMSAA": 0,
+          "gPostAA": "off",
+          "gAniso": 1,
+          "gMipBias": 0,
+          "gTexUp": 0,
+          "gShadows": 1024,
+          "gShadowDist": 60,
+          "gShadowSoft": "soft",
+          "gShadowFar": true,
+          "gAO": "off",
+          "gAOStrength": 0.5,
+          "gContactShadows": false,
+          "gContactStrength": 0.65,
+          "gGI": "off",
+          "gGIStrength": 0.35,
+          "gBloom": false,
+          "gBloomStrength": 0.2,
+          "gSharpen": 0,
+          "gEnv": false,
+          "gFog": "off",
+          "gDynLights": true,
+          "gTankStyle": "modern",
+          "gFx": "low",
+          "gDecals": true,
+          "gSky": true,
+          "gLit": true,
+          "gDetail": 0,
+          "gPBR": "full",
+          "gTone": "off",
+          "gExposure": 1,
+          "gSaturation": 1,
+          "gContrast": 1,
+          "gVignette": 0
+        },
+        "position": [
+          -17.5,
+          9.01303482055664,
+          -17.499996185302734
+        ],
+        "camera": [
+          -10,
+          15,
+          -7
+        ],
+        "fov": 55
+      }
+    },
+    {
+      "name": "render-ao",
+      "file": "render-ao.png",
+      "metrics": {
+        "calls": 189,
+        "triangles": 23163,
+        "memory": {
+          "geometries": 125,
+          "textures": 139,
+          "programs": 37,
+          "jsHeapUsed": 37378889
+        },
+        "targets": [
+          {
+            "name": "composer.1",
+            "width": 800,
+            "height": 450,
+            "samples": 0,
+            "type": 1016,
+            "depth": true,
+            "hasDepthTexture": false
+          },
+          {
+            "name": "composer.2",
+            "width": 800,
+            "height": 450,
+            "samples": 0,
+            "type": 1016,
+            "depth": true,
+            "hasDepthTexture": false
+          },
+          {
+            "name": "AOPrePass.gtaoRenderTarget",
+            "width": 480,
+            "height": 270,
+            "samples": 0,
+            "type": 1016,
+            "depth": true,
+            "hasDepthTexture": false
+          },
+          {
+            "name": "AOPrePass.pdRenderTarget",
+            "width": 480,
+            "height": 270,
+            "samples": 0,
+            "type": 1016,
+            "depth": true,
+            "hasDepthTexture": false
+          },
+          {
+            "name": "AOPrePass.normalRenderTarget",
+            "width": 480,
+            "height": 270,
+            "samples": 0,
+            "type": 1016,
+            "depth": true,
+            "hasDepthTexture": true
+          }
+        ],
+        "passes": [
+          {
+            "name": "AOPrePass",
+            "enabled": true
+          },
+          {
+            "name": "RenderPass",
+            "enabled": true
+          },
+          {
+            "name": "OutputPass",
+            "enabled": true
+          },
+          {
+            "name": "ShaderPass",
+            "enabled": false
+          }
+        ],
+        "size": [
+          800,
+          450
+        ],
+        "graphics": {
+          "gScale": 1,
+          "gMSAA": 0,
+          "gPostAA": "off",
+          "gAniso": 1,
+          "gMipBias": 0,
+          "gTexUp": 0,
+          "gShadows": 0,
+          "gShadowDist": 60,
+          "gShadowSoft": "soft",
+          "gShadowFar": false,
+          "gAO": "gtao",
+          "gAOStrength": 0.5,
+          "gContactShadows": false,
+          "gContactStrength": 0.65,
+          "gGI": "off",
+          "gGIStrength": 0.35,
+          "gBloom": false,
+          "gBloomStrength": 0.2,
+          "gSharpen": 0,
+          "gEnv": false,
+          "gFog": "off",
+          "gDynLights": true,
+          "gTankStyle": "modern",
+          "gFx": "low",
+          "gDecals": true,
+          "gSky": true,
+          "gLit": true,
+          "gDetail": 0,
+          "gPBR": "full",
+          "gTone": "off",
+          "gExposure": 1,
+          "gSaturation": 1,
+          "gContrast": 1,
+          "gVignette": 0
+        },
+        "position": [
+          -17.5,
+          9.01303482055664,
+          -17.499996185302734
+        ],
+        "camera": [
+          -10,
+          15,
+          -7
+        ],
+        "fov": 55
+      }
+    },
+    {
+      "name": "render-contact",
+      "file": "render-contact.png",
+      "metrics": {
+        "calls": 189,
+        "triangles": 23163,
+        "memory": {
+          "geometries": 125,
+          "textures": 137,
+          "programs": 37,
+          "jsHeapUsed": 40560475
+        },
+        "targets": [
+          {
+            "name": "composer.1",
+            "width": 800,
+            "height": 450,
+            "samples": 0,
+            "type": 1016,
+            "depth": true,
+            "hasDepthTexture": false
+          },
+          {
+            "name": "composer.2",
+            "width": 800,
+            "height": 450,
+            "samples": 0,
+            "type": 1016,
+            "depth": true,
+            "hasDepthTexture": false
+          },
+          {
+            "name": "NormalDepthPass.normalRenderTarget",
+            "width": 400,
+            "height": 225,
+            "samples": 0,
+            "type": 1009,
+            "depth": true,
+            "hasDepthTexture": true
+          },
+          {
+            "name": "ContactOcclusionPass.raw",
+            "width": 400,
+            "height": 225,
+            "samples": 0,
+            "type": 1016,
+            "depth": false,
+            "hasDepthTexture": false
+          },
+          {
+            "name": "ContactOcclusionPass.filtered",
+            "width": 400,
+            "height": 225,
+            "samples": 0,
+            "type": 1016,
+            "depth": false,
+            "hasDepthTexture": false
+          }
+        ],
+        "passes": [
+          {
+            "name": "NormalDepthPass",
+            "enabled": true
+          },
+          {
+            "name": "ContactOcclusionPass",
+            "enabled": true
+          },
+          {
+            "name": "RenderPass",
+            "enabled": true
+          },
+          {
+            "name": "OutputPass",
+            "enabled": true
+          },
+          {
+            "name": "ShaderPass",
+            "enabled": false
+          }
+        ],
+        "size": [
+          800,
+          450
+        ],
+        "graphics": {
+          "gScale": 1,
+          "gMSAA": 0,
+          "gPostAA": "off",
+          "gAniso": 1,
+          "gMipBias": 0,
+          "gTexUp": 0,
+          "gShadows": 0,
+          "gShadowDist": 60,
+          "gShadowSoft": "soft",
+          "gShadowFar": false,
+          "gAO": "off",
+          "gAOStrength": 0.5,
+          "gContactShadows": true,
+          "gContactStrength": 0.65,
+          "gGI": "off",
+          "gGIStrength": 0.35,
+          "gBloom": false,
+          "gBloomStrength": 0.2,
+          "gSharpen": 0,
+          "gEnv": false,
+          "gFog": "off",
+          "gDynLights": true,
+          "gTankStyle": "modern",
+          "gFx": "low",
+          "gDecals": true,
+          "gSky": true,
+          "gLit": true,
+          "gDetail": 0,
+          "gPBR": "full",
+          "gTone": "off",
+          "gExposure": 1,
+          "gSaturation": 1,
+          "gContrast": 1,
+          "gVignette": 0
+        },
+        "position": [
+          -17.5,
+          9.01303482055664,
+          -17.499996185302734
+        ],
+        "camera": [
+          -10,
+          15,
+          -7
+        ],
+        "fov": 55
+      }
+    },
+    {
+      "name": "render-ao-contact",
+      "file": "render-ao-contact.png",
+      "metrics": {
+        "calls": 191,
+        "triangles": 23165,
+        "memory": {
+          "geometries": 125,
+          "textures": 141,
+          "programs": 39,
+          "jsHeapUsed": 44456028
+        },
+        "targets": [
+          {
+            "name": "composer.1",
+            "width": 800,
+            "height": 450,
+            "samples": 0,
+            "type": 1016,
+            "depth": true,
+            "hasDepthTexture": false
+          },
+          {
+            "name": "composer.2",
+            "width": 800,
+            "height": 450,
+            "samples": 0,
+            "type": 1016,
+            "depth": true,
+            "hasDepthTexture": false
+          },
+          {
+            "name": "AOPrePass.gtaoRenderTarget",
+            "width": 480,
+            "height": 270,
+            "samples": 0,
+            "type": 1016,
+            "depth": true,
+            "hasDepthTexture": false
+          },
+          {
+            "name": "AOPrePass.pdRenderTarget",
+            "width": 480,
+            "height": 270,
+            "samples": 0,
+            "type": 1016,
+            "depth": true,
+            "hasDepthTexture": false
+          },
+          {
+            "name": "AOPrePass.normalRenderTarget",
+            "width": 480,
+            "height": 270,
+            "samples": 0,
+            "type": 1016,
+            "depth": true,
+            "hasDepthTexture": true
+          },
+          {
+            "name": "ContactOcclusionPass.raw",
+            "width": 400,
+            "height": 225,
+            "samples": 0,
+            "type": 1016,
+            "depth": false,
+            "hasDepthTexture": false
+          },
+          {
+            "name": "ContactOcclusionPass.filtered",
+            "width": 400,
+            "height": 225,
+            "samples": 0,
+            "type": 1016,
+            "depth": false,
+            "hasDepthTexture": false
+          }
+        ],
+        "passes": [
+          {
+            "name": "AOPrePass",
+            "enabled": true
+          },
+          {
+            "name": "ContactOcclusionPass",
+            "enabled": true
+          },
+          {
+            "name": "RenderPass",
+            "enabled": true
+          },
+          {
+            "name": "OutputPass",
+            "enabled": true
+          },
+          {
+            "name": "ShaderPass",
+            "enabled": false
+          }
+        ],
+        "size": [
+          800,
+          450
+        ],
+        "graphics": {
+          "gScale": 1,
+          "gMSAA": 0,
+          "gPostAA": "off",
+          "gAniso": 1,
+          "gMipBias": 0,
+          "gTexUp": 0,
+          "gShadows": 0,
+          "gShadowDist": 60,
+          "gShadowSoft": "soft",
+          "gShadowFar": false,
+          "gAO": "gtao",
+          "gAOStrength": 0.5,
+          "gContactShadows": true,
+          "gContactStrength": 0.65,
+          "gGI": "off",
+          "gGIStrength": 0.35,
+          "gBloom": false,
+          "gBloomStrength": 0.2,
+          "gSharpen": 0,
+          "gEnv": false,
+          "gFog": "off",
+          "gDynLights": true,
+          "gTankStyle": "modern",
+          "gFx": "low",
+          "gDecals": true,
+          "gSky": true,
+          "gLit": true,
+          "gDetail": 0,
+          "gPBR": "full",
+          "gTone": "off",
+          "gExposure": 1,
+          "gSaturation": 1,
+          "gContrast": 1,
+          "gVignette": 0
+        },
+        "position": [
+          -17.5,
+          9.01303482055664,
+          -17.499996185302734
+        ],
+        "camera": [
+          -10,
+          15,
+          -7
+        ],
+        "fov": 55
+      }
+    },
+    {
+      "name": "render-gi",
+      "file": "render-gi.png",
+      "metrics": {
+        "calls": 189,
+        "triangles": 23163,
+        "memory": {
+          "geometries": 125,
+          "textures": 136,
+          "programs": 37,
+          "jsHeapUsed": 42373651
+        },
+        "targets": [
+          {
+            "name": "composer.1",
+            "width": 800,
+            "height": 450,
+            "samples": 0,
+            "type": 1016,
+            "depth": true,
+            "hasDepthTexture": false
+          },
+          {
+            "name": "composer.2",
+            "width": 800,
+            "height": 450,
+            "samples": 0,
+            "type": 1016,
+            "depth": true,
+            "hasDepthTexture": false
+          },
+          {
+            "name": "NormalDepthPass.normalRenderTarget",
+            "width": 400,
+            "height": 225,
+            "samples": 0,
+            "type": 1009,
+            "depth": true,
+            "hasDepthTexture": true
+          },
+          {
+            "name": "DiffuseBouncePass.raw",
+            "width": 400,
+            "height": 225,
+            "samples": 0,
+            "type": 1016,
+            "depth": false,
+            "hasDepthTexture": false
+          }
+        ],
+        "passes": [
+          {
+            "name": "NormalDepthPass",
+            "enabled": true
+          },
+          {
+            "name": "SceneLayerPass",
+            "enabled": true
+          },
+          {
+            "name": "DiffuseBouncePass",
+            "enabled": true
+          },
+          {
+            "name": "SceneLayerPass",
+            "enabled": true
+          },
+          {
+            "name": "OutputPass",
+            "enabled": true
+          },
+          {
+            "name": "ShaderPass",
+            "enabled": false
+          }
+        ],
+        "size": [
+          800,
+          450
+        ],
+        "graphics": {
+          "gScale": 1,
+          "gMSAA": 0,
+          "gPostAA": "off",
+          "gAniso": 1,
+          "gMipBias": 0,
+          "gTexUp": 0,
+          "gShadows": 0,
+          "gShadowDist": 60,
+          "gShadowSoft": "soft",
+          "gShadowFar": false,
+          "gAO": "off",
+          "gAOStrength": 0.5,
+          "gContactShadows": false,
+          "gContactStrength": 0.65,
+          "gGI": "ssgi",
+          "gGIStrength": 0.35,
+          "gBloom": false,
+          "gBloomStrength": 0.2,
+          "gSharpen": 0,
+          "gEnv": false,
+          "gFog": "off",
+          "gDynLights": true,
+          "gTankStyle": "modern",
+          "gFx": "low",
+          "gDecals": true,
+          "gSky": true,
+          "gLit": true,
+          "gDetail": 0,
+          "gPBR": "full",
+          "gTone": "off",
+          "gExposure": 1,
+          "gSaturation": 1,
+          "gContrast": 1,
+          "gVignette": 0
+        },
+        "position": [
+          -17.5,
+          9.01303482055664,
+          -17.499996185302734
+        ],
+        "camera": [
+          -10,
+          15,
+          -7
+        ],
+        "fov": 55
+      }
+    },
+    {
+      "name": "render-high-fixed-resolution",
+      "file": "render-high-fixed-resolution.png",
+      "metrics": {
+        "calls": 235,
+        "triangles": 28102,
+        "memory": {
+          "geometries": 125,
+          "textures": 142,
+          "programs": 43,
+          "jsHeapUsed": 54161677
+        },
+        "targets": [
+          {
+            "name": "composer.1",
+            "width": 800,
+            "height": 450,
+            "samples": 4,
+            "type": 1016,
+            "depth": true,
+            "hasDepthTexture": false
+          },
+          {
+            "name": "composer.2",
+            "width": 800,
+            "height": 450,
+            "samples": 4,
+            "type": 1016,
+            "depth": true,
+            "hasDepthTexture": false
+          },
+          {
+            "name": "AOPrePass.gtaoRenderTarget",
+            "width": 480,
+            "height": 270,
+            "samples": 0,
+            "type": 1016,
+            "depth": true,
+            "hasDepthTexture": false
+          },
+          {
+            "name": "AOPrePass.pdRenderTarget",
+            "width": 480,
+            "height": 270,
+            "samples": 0,
+            "type": 1016,
+            "depth": true,
+            "hasDepthTexture": false
+          },
+          {
+            "name": "AOPrePass.normalRenderTarget",
+            "width": 480,
+            "height": 270,
+            "samples": 0,
+            "type": 1016,
+            "depth": true,
+            "hasDepthTexture": true
+          },
+          {
+            "name": "ContactOcclusionPass.raw",
+            "width": 400,
+            "height": 225,
+            "samples": 0,
+            "type": 1016,
+            "depth": false,
+            "hasDepthTexture": false
+          },
+          {
+            "name": "ContactOcclusionPass.filtered",
+            "width": 400,
+            "height": 225,
+            "samples": 0,
+            "type": 1016,
+            "depth": false,
+            "hasDepthTexture": false
+          }
+        ],
+        "passes": [
+          {
+            "name": "AOPrePass",
+            "enabled": true
+          },
+          {
+            "name": "ContactOcclusionPass",
+            "enabled": true
+          },
+          {
+            "name": "RenderPass",
+            "enabled": true
+          },
+          {
+            "name": "OutputPass",
+            "enabled": true
+          },
+          {
+            "name": "ShaderPass",
+            "enabled": false
+          }
+        ],
+        "size": [
+          800,
+          450
+        ],
+        "graphics": {
+          "gScale": 1,
+          "gMSAA": 4,
+          "gPostAA": "off",
+          "gAniso": 1,
+          "gMipBias": 0,
+          "gTexUp": 0,
+          "gShadows": 2048,
+          "gShadowDist": 60,
+          "gShadowSoft": "soft",
+          "gShadowFar": true,
+          "gAO": "gtao",
+          "gAOStrength": 0.5,
+          "gContactShadows": true,
+          "gContactStrength": 0.65,
+          "gGI": "off",
+          "gGIStrength": 0.35,
+          "gBloom": false,
+          "gBloomStrength": 0.2,
+          "gSharpen": 0,
+          "gEnv": true,
+          "gFog": "off",
+          "gDynLights": true,
+          "gTankStyle": "modern",
+          "gFx": "low",
+          "gDecals": true,
+          "gSky": true,
+          "gLit": true,
+          "gDetail": 0,
+          "gPBR": "full",
+          "gTone": "off",
+          "gExposure": 1,
+          "gSaturation": 1,
+          "gContrast": 1,
+          "gVignette": 0
+        },
+        "position": [
+          -17.5,
+          9.01303482055664,
+          -17.499996185302734
+        ],
+        "camera": [
+          -10,
+          15,
+          -7
+        ],
+        "fov": 55
+      }
+    },
+    {
+      "name": "exposure-1",
+      "file": "exposure-1.png",
+      "metrics": {
+        "calls": 99,
+        "triangles": 11610,
+        "memory": {
+          "geometries": 125,
+          "textures": 133,
+          "programs": 40,
+          "jsHeapUsed": 58723431
+        },
+        "targets": [
+          {
+            "name": "composer.1",
+            "width": 800,
+            "height": 450,
+            "samples": 2,
+            "type": 1016,
+            "depth": true,
+            "hasDepthTexture": false
+          },
+          {
+            "name": "composer.2",
+            "width": 800,
+            "height": 450,
+            "samples": 2,
+            "type": 1016,
+            "depth": true,
+            "hasDepthTexture": false
+          }
+        ],
+        "passes": [
+          {
+            "name": "RenderPass",
+            "enabled": true
+          },
+          {
+            "name": "OutputPass",
+            "enabled": true
+          },
+          {
+            "name": "ShaderPass",
+            "enabled": false
+          }
+        ],
+        "size": [
+          800,
+          450
+        ],
+        "graphics": {
+          "gScale": 1,
+          "gMSAA": 2,
+          "gPostAA": "off",
+          "gAniso": 1,
+          "gMipBias": 0,
+          "gTexUp": 0,
+          "gShadows": 0,
+          "gShadowDist": 60,
+          "gShadowSoft": "soft",
+          "gShadowFar": false,
+          "gAO": "off",
+          "gAOStrength": 0.5,
+          "gContactShadows": false,
+          "gContactStrength": 0.65,
+          "gGI": "off",
+          "gGIStrength": 0.35,
+          "gBloom": false,
+          "gBloomStrength": 0.2,
+          "gSharpen": 0,
+          "gEnv": false,
+          "gFog": "off",
+          "gDynLights": true,
+          "gTankStyle": "modern",
+          "gFx": "low",
+          "gDecals": true,
+          "gSky": true,
+          "gLit": true,
+          "gDetail": 0,
+          "gPBR": "full",
+          "gTone": "off",
+          "gExposure": 1,
+          "gSaturation": 1,
+          "gContrast": 1,
+          "gVignette": 0
+        },
+        "position": [
+          -17.5,
+          9.01303482055664,
+          -17.499996185302734
+        ],
+        "camera": [
+          -10,
+          15,
+          -7
+        ],
+        "fov": 55
+      }
+    },
+    {
+      "name": "exposure-18",
+      "file": "exposure-18.png",
+      "metrics": {
+        "calls": 99,
+        "triangles": 11610,
+        "memory": {
+          "geometries": 125,
+          "textures": 134,
+          "programs": 40,
+          "jsHeapUsed": 61186517
+        },
+        "targets": [
+          {
+            "name": "composer.1",
+            "width": 800,
+            "height": 450,
+            "samples": 2,
+            "type": 1016,
+            "depth": true,
+            "hasDepthTexture": false
+          },
+          {
+            "name": "composer.2",
+            "width": 800,
+            "height": 450,
+            "samples": 2,
+            "type": 1016,
+            "depth": true,
+            "hasDepthTexture": false
+          }
+        ],
+        "passes": [
+          {
+            "name": "RenderPass",
+            "enabled": true
+          },
+          {
+            "name": "OutputPass",
+            "enabled": true
+          },
+          {
+            "name": "ShaderPass",
+            "enabled": false
+          }
+        ],
+        "size": [
+          800,
+          450
+        ],
+        "graphics": {
+          "gScale": 1,
+          "gMSAA": 2,
+          "gPostAA": "off",
+          "gAniso": 1,
+          "gMipBias": 0,
+          "gTexUp": 0,
+          "gShadows": 0,
+          "gShadowDist": 60,
+          "gShadowSoft": "soft",
+          "gShadowFar": false,
+          "gAO": "off",
+          "gAOStrength": 0.5,
+          "gContactShadows": false,
+          "gContactStrength": 0.65,
+          "gGI": "off",
+          "gGIStrength": 0.35,
+          "gBloom": false,
+          "gBloomStrength": 0.2,
+          "gSharpen": 0,
+          "gEnv": false,
+          "gFog": "off",
+          "gDynLights": true,
+          "gTankStyle": "modern",
+          "gFx": "low",
+          "gDecals": true,
+          "gSky": true,
+          "gLit": true,
+          "gDetail": 0,
+          "gPBR": "full",
+          "gTone": "off",
+          "gExposure": 1.8,
+          "gSaturation": 1,
+          "gContrast": 1,
+          "gVignette": 0
+        },
+        "position": [
+          -17.5,
+          9.01303482055664,
+          -17.499996185302734
+        ],
+        "camera": [
+          -10,
+          15,
+          -7
+        ],
+        "fov": 55
+      }
+    },
+    {
+      "name": "pickup-classic-001",
+      "file": "pickup-classic-001.png",
+      "metrics": {
+        "calls": 99,
+        "triangles": 11631,
+        "memory": {
+          "geometries": 125,
+          "textures": 133,
+          "programs": 21,
+          "jsHeapUsed": 61873548
+        },
+        "targets": [],
+        "passes": [],
+        "size": [
+          800,
+          450
+        ],
+        "graphics": {
+          "gScale": 1,
+          "gMSAA": 0,
+          "gPostAA": "off",
+          "gAniso": 1,
+          "gMipBias": 0,
+          "gTexUp": 0,
+          "gShadows": 0,
+          "gShadowDist": 60,
+          "gShadowSoft": "soft",
+          "gShadowFar": false,
+          "gAO": "off",
+          "gAOStrength": 0.5,
+          "gContactShadows": false,
+          "gContactStrength": 0.65,
+          "gGI": "off",
+          "gGIStrength": 0.35,
+          "gBloom": false,
+          "gBloomStrength": 0.2,
+          "gSharpen": 0,
+          "gEnv": false,
+          "gFog": "off",
+          "gDynLights": false,
+          "gTankStyle": "classic",
+          "gFx": "low",
+          "gDecals": true,
+          "gSky": true,
+          "gLit": false,
+          "gDetail": 0,
+          "gPBR": "full",
+          "gTone": "off",
+          "gExposure": 1,
+          "gSaturation": 1,
+          "gContrast": 1,
+          "gVignette": 0
+        },
+        "position": [
+          -17.500003814697266,
+          9.013306617736816,
+          -17.499950408935547
+        ],
+        "camera": [
+          -10,
+          15,
+          -7
+        ],
+        "fov": 55
+      }
+    },
+    {
+      "name": "pickup-classic-030",
+      "file": "pickup-classic-030.png",
+      "metrics": {
+        "calls": 99,
+        "triangles": 11631,
+        "memory": {
+          "geometries": 125,
+          "textures": 133,
+          "programs": 21,
+          "jsHeapUsed": 72197374
+        },
+        "targets": [],
+        "passes": [],
+        "size": [
+          800,
+          450
+        ],
+        "graphics": {
+          "gScale": 1,
+          "gMSAA": 0,
+          "gPostAA": "off",
+          "gAniso": 1,
+          "gMipBias": 0,
+          "gTexUp": 0,
+          "gShadows": 0,
+          "gShadowDist": 60,
+          "gShadowSoft": "soft",
+          "gShadowFar": false,
+          "gAO": "off",
+          "gAOStrength": 0.5,
+          "gContactShadows": false,
+          "gContactStrength": 0.65,
+          "gGI": "off",
+          "gGIStrength": 0.35,
+          "gBloom": false,
+          "gBloomStrength": 0.2,
+          "gSharpen": 0,
+          "gEnv": false,
+          "gFog": "off",
+          "gDynLights": false,
+          "gTankStyle": "classic",
+          "gFx": "low",
+          "gDecals": true,
+          "gSky": true,
+          "gLit": false,
+          "gDetail": 0,
+          "gPBR": "full",
+          "gTone": "off",
+          "gExposure": 1,
+          "gSaturation": 1,
+          "gContrast": 1,
+          "gVignette": 0
+        },
+        "position": [
+          -17.5,
+          9.012895584106445,
+          -17.500009536743164
+        ],
+        "camera": [
+          -10,
+          15,
+          -7
+        ],
+        "fov": 55
+      }
+    },
+    {
+      "name": "pickup-classic-066",
+      "file": "pickup-classic-066.png",
+      "metrics": {
+        "calls": 99,
+        "triangles": 11631,
+        "memory": {
+          "geometries": 125,
+          "textures": 133,
+          "programs": 21,
+          "jsHeapUsed": 62886452
+        },
+        "targets": [],
+        "passes": [],
+        "size": [
+          800,
+          450
+        ],
+        "graphics": {
+          "gScale": 1,
+          "gMSAA": 0,
+          "gPostAA": "off",
+          "gAniso": 1,
+          "gMipBias": 0,
+          "gTexUp": 0,
+          "gShadows": 0,
+          "gShadowDist": 60,
+          "gShadowSoft": "soft",
+          "gShadowFar": false,
+          "gAO": "off",
+          "gAOStrength": 0.5,
+          "gContactShadows": false,
+          "gContactStrength": 0.65,
+          "gGI": "off",
+          "gGIStrength": 0.35,
+          "gBloom": false,
+          "gBloomStrength": 0.2,
+          "gSharpen": 0,
+          "gEnv": false,
+          "gFog": "off",
+          "gDynLights": false,
+          "gTankStyle": "classic",
+          "gFx": "low",
+          "gDecals": true,
+          "gSky": true,
+          "gLit": false,
+          "gDetail": 0,
+          "gPBR": "full",
+          "gTone": "off",
+          "gExposure": 1,
+          "gSaturation": 1,
+          "gContrast": 1,
+          "gVignette": 0
+        },
+        "position": [
+          -17.5,
+          9.01303482055664,
+          -17.499996185302734
+        ],
+        "camera": [
+          -10,
+          15,
+          -7
+        ],
+        "fov": 55
+      }
+    },
+    {
+      "name": "pickup-classic-133",
+      "file": "pickup-classic-133.png",
+      "metrics": {
+        "calls": 97,
+        "triangles": 11607,
+        "memory": {
+          "geometries": 125,
+          "textures": 133,
+          "programs": 19,
+          "jsHeapUsed": 53842426
+        },
+        "targets": [],
+        "passes": [],
+        "size": [
+          800,
+          450
+        ],
+        "graphics": {
+          "gScale": 1,
+          "gMSAA": 0,
+          "gPostAA": "off",
+          "gAniso": 1,
+          "gMipBias": 0,
+          "gTexUp": 0,
+          "gShadows": 0,
+          "gShadowDist": 60,
+          "gShadowSoft": "soft",
+          "gShadowFar": false,
+          "gAO": "off",
+          "gAOStrength": 0.5,
+          "gContactShadows": false,
+          "gContactStrength": 0.65,
+          "gGI": "off",
+          "gGIStrength": 0.35,
+          "gBloom": false,
+          "gBloomStrength": 0.2,
+          "gSharpen": 0,
+          "gEnv": false,
+          "gFog": "off",
+          "gDynLights": false,
+          "gTankStyle": "classic",
+          "gFx": "low",
+          "gDecals": true,
+          "gSky": true,
+          "gLit": false,
+          "gDetail": 0,
+          "gPBR": "full",
+          "gTone": "off",
+          "gExposure": 1,
+          "gSaturation": 1,
+          "gContrast": 1,
+          "gVignette": 0
+        },
+        "position": [
+          -17.5,
+          9.01303482055664,
+          -17.499996185302734
+        ],
+        "camera": [
+          -10,
+          15,
+          -7
+        ],
+        "fov": 55
+      }
+    },
+    {
+      "name": "pickup-lit-001",
+      "file": "pickup-lit-001.png",
+      "metrics": {
+        "calls": 101,
+        "triangles": 11634,
+        "memory": {
+          "geometries": 126,
+          "textures": 134,
+          "programs": 23,
+          "jsHeapUsed": 89772871
+        },
+        "targets": [
+          {
+            "name": "composer.1",
+            "width": 800,
+            "height": 450,
+            "samples": 2,
+            "type": 1016,
+            "depth": true,
+            "hasDepthTexture": false
+          },
+          {
+            "name": "composer.2",
+            "width": 800,
+            "height": 450,
+            "samples": 2,
+            "type": 1016,
+            "depth": true,
+            "hasDepthTexture": false
+          }
+        ],
+        "passes": [
+          {
+            "name": "RenderPass",
+            "enabled": true
+          },
+          {
+            "name": "OutputPass",
+            "enabled": true
+          },
+          {
+            "name": "ShaderPass",
+            "enabled": false
+          }
+        ],
+        "size": [
+          800,
+          450
+        ],
+        "graphics": {
+          "gScale": 1,
+          "gMSAA": 2,
+          "gPostAA": "off",
+          "gAniso": 1,
+          "gMipBias": 0,
+          "gTexUp": 0,
+          "gShadows": 0,
+          "gShadowDist": 60,
+          "gShadowSoft": "soft",
+          "gShadowFar": false,
+          "gAO": "off",
+          "gAOStrength": 0.5,
+          "gContactShadows": false,
+          "gContactStrength": 0.65,
+          "gGI": "off",
+          "gGIStrength": 0.35,
+          "gBloom": false,
+          "gBloomStrength": 0.2,
+          "gSharpen": 0,
+          "gEnv": false,
+          "gFog": "off",
+          "gDynLights": true,
+          "gTankStyle": "modern",
+          "gFx": "low",
+          "gDecals": true,
+          "gSky": true,
+          "gLit": true,
+          "gDetail": 0,
+          "gPBR": "full",
+          "gTone": "off",
+          "gExposure": 1,
+          "gSaturation": 1,
+          "gContrast": 1,
+          "gVignette": 0
+        },
+        "position": [
+          -17.500003814697266,
+          9.013306617736816,
+          -17.499950408935547
+        ],
+        "camera": [
+          -10,
+          15,
+          -7
+        ],
+        "fov": 55
+      }
+    },
+    {
+      "name": "pickup-lit-030",
+      "file": "pickup-lit-030.png",
+      "metrics": {
+        "calls": 101,
+        "triangles": 11634,
+        "memory": {
+          "geometries": 126,
+          "textures": 135,
+          "programs": 23,
+          "jsHeapUsed": 67434001
+        },
+        "targets": [
+          {
+            "name": "composer.1",
+            "width": 800,
+            "height": 450,
+            "samples": 2,
+            "type": 1016,
+            "depth": true,
+            "hasDepthTexture": false
+          },
+          {
+            "name": "composer.2",
+            "width": 800,
+            "height": 450,
+            "samples": 2,
+            "type": 1016,
+            "depth": true,
+            "hasDepthTexture": false
+          }
+        ],
+        "passes": [
+          {
+            "name": "RenderPass",
+            "enabled": true
+          },
+          {
+            "name": "OutputPass",
+            "enabled": true
+          },
+          {
+            "name": "ShaderPass",
+            "enabled": false
+          }
+        ],
+        "size": [
+          800,
+          450
+        ],
+        "graphics": {
+          "gScale": 1,
+          "gMSAA": 2,
+          "gPostAA": "off",
+          "gAniso": 1,
+          "gMipBias": 0,
+          "gTexUp": 0,
+          "gShadows": 0,
+          "gShadowDist": 60,
+          "gShadowSoft": "soft",
+          "gShadowFar": false,
+          "gAO": "off",
+          "gAOStrength": 0.5,
+          "gContactShadows": false,
+          "gContactStrength": 0.65,
+          "gGI": "off",
+          "gGIStrength": 0.35,
+          "gBloom": false,
+          "gBloomStrength": 0.2,
+          "gSharpen": 0,
+          "gEnv": false,
+          "gFog": "off",
+          "gDynLights": true,
+          "gTankStyle": "modern",
+          "gFx": "low",
+          "gDecals": true,
+          "gSky": true,
+          "gLit": true,
+          "gDetail": 0,
+          "gPBR": "full",
+          "gTone": "off",
+          "gExposure": 1,
+          "gSaturation": 1,
+          "gContrast": 1,
+          "gVignette": 0
+        },
+        "position": [
+          -17.5,
+          9.012895584106445,
+          -17.500009536743164
+        ],
+        "camera": [
+          -10,
+          15,
+          -7
+        ],
+        "fov": 55
+      }
+    },
+    {
+      "name": "pickup-lit-066",
+      "file": "pickup-lit-066.png",
+      "metrics": {
+        "calls": 101,
+        "triangles": 11634,
+        "memory": {
+          "geometries": 126,
+          "textures": 135,
+          "programs": 23,
+          "jsHeapUsed": 82248855
+        },
+        "targets": [
+          {
+            "name": "composer.1",
+            "width": 800,
+            "height": 450,
+            "samples": 2,
+            "type": 1016,
+            "depth": true,
+            "hasDepthTexture": false
+          },
+          {
+            "name": "composer.2",
+            "width": 800,
+            "height": 450,
+            "samples": 2,
+            "type": 1016,
+            "depth": true,
+            "hasDepthTexture": false
+          }
+        ],
+        "passes": [
+          {
+            "name": "RenderPass",
+            "enabled": true
+          },
+          {
+            "name": "OutputPass",
+            "enabled": true
+          },
+          {
+            "name": "ShaderPass",
+            "enabled": false
+          }
+        ],
+        "size": [
+          800,
+          450
+        ],
+        "graphics": {
+          "gScale": 1,
+          "gMSAA": 2,
+          "gPostAA": "off",
+          "gAniso": 1,
+          "gMipBias": 0,
+          "gTexUp": 0,
+          "gShadows": 0,
+          "gShadowDist": 60,
+          "gShadowSoft": "soft",
+          "gShadowFar": false,
+          "gAO": "off",
+          "gAOStrength": 0.5,
+          "gContactShadows": false,
+          "gContactStrength": 0.65,
+          "gGI": "off",
+          "gGIStrength": 0.35,
+          "gBloom": false,
+          "gBloomStrength": 0.2,
+          "gSharpen": 0,
+          "gEnv": false,
+          "gFog": "off",
+          "gDynLights": true,
+          "gTankStyle": "modern",
+          "gFx": "low",
+          "gDecals": true,
+          "gSky": true,
+          "gLit": true,
+          "gDetail": 0,
+          "gPBR": "full",
+          "gTone": "off",
+          "gExposure": 1,
+          "gSaturation": 1,
+          "gContrast": 1,
+          "gVignette": 0
+        },
+        "position": [
+          -17.5,
+          9.01303482055664,
+          -17.499996185302734
+        ],
+        "camera": [
+          -10,
+          15,
+          -7
+        ],
+        "fov": 55
+      }
+    },
+    {
+      "name": "pickup-lit-133",
+      "file": "pickup-lit-133.png",
+      "metrics": {
+        "calls": 99,
+        "triangles": 11610,
+        "memory": {
+          "geometries": 126,
+          "textures": 135,
+          "programs": 21,
+          "jsHeapUsed": 83061879
+        },
+        "targets": [
+          {
+            "name": "composer.1",
+            "width": 800,
+            "height": 450,
+            "samples": 2,
+            "type": 1016,
+            "depth": true,
+            "hasDepthTexture": false
+          },
+          {
+            "name": "composer.2",
+            "width": 800,
+            "height": 450,
+            "samples": 2,
+            "type": 1016,
+            "depth": true,
+            "hasDepthTexture": false
+          }
+        ],
+        "passes": [
+          {
+            "name": "RenderPass",
+            "enabled": true
+          },
+          {
+            "name": "OutputPass",
+            "enabled": true
+          },
+          {
+            "name": "ShaderPass",
+            "enabled": false
+          }
+        ],
+        "size": [
+          800,
+          450
+        ],
+        "graphics": {
+          "gScale": 1,
+          "gMSAA": 2,
+          "gPostAA": "off",
+          "gAniso": 1,
+          "gMipBias": 0,
+          "gTexUp": 0,
+          "gShadows": 0,
+          "gShadowDist": 60,
+          "gShadowSoft": "soft",
+          "gShadowFar": false,
+          "gAO": "off",
+          "gAOStrength": 0.5,
+          "gContactShadows": false,
+          "gContactStrength": 0.65,
+          "gGI": "off",
+          "gGIStrength": 0.35,
+          "gBloom": false,
+          "gBloomStrength": 0.2,
+          "gSharpen": 0,
+          "gEnv": false,
+          "gFog": "off",
+          "gDynLights": true,
+          "gTankStyle": "modern",
+          "gFx": "low",
+          "gDecals": true,
+          "gSky": true,
+          "gLit": true,
+          "gDetail": 0,
+          "gPBR": "full",
+          "gTone": "off",
+          "gExposure": 1,
+          "gSaturation": 1,
+          "gContrast": 1,
+          "gVignette": 0
+        },
+        "position": [
+          -17.5,
+          9.01303482055664,
+          -17.499996185302734
+        ],
+        "camera": [
+          -10,
+          15,
+          -7
+        ],
+        "fov": 55
+      }
+    },
+    {
+      "name": "pickup-gi-001",
+      "file": "pickup-gi-001.png",
+      "metrics": {
+        "calls": 191,
+        "triangles": 23187,
+        "memory": {
+          "geometries": 126,
+          "textures": 137,
+          "programs": 27,
+          "jsHeapUsed": 70733049
+        },
+        "targets": [
+          {
+            "name": "composer.1",
+            "width": 800,
+            "height": 450,
+            "samples": 2,
+            "type": 1016,
+            "depth": true,
+            "hasDepthTexture": false
+          },
+          {
+            "name": "composer.2",
+            "width": 800,
+            "height": 450,
+            "samples": 2,
+            "type": 1016,
+            "depth": true,
+            "hasDepthTexture": false
+          },
+          {
+            "name": "NormalDepthPass.normalRenderTarget",
+            "width": 400,
+            "height": 225,
+            "samples": 0,
+            "type": 1009,
+            "depth": true,
+            "hasDepthTexture": true
+          },
+          {
+            "name": "DiffuseBouncePass.raw",
+            "width": 400,
+            "height": 225,
+            "samples": 0,
+            "type": 1016,
+            "depth": false,
+            "hasDepthTexture": false
+          }
+        ],
+        "passes": [
+          {
+            "name": "NormalDepthPass",
+            "enabled": true
+          },
+          {
+            "name": "SceneLayerPass",
+            "enabled": true
+          },
+          {
+            "name": "DiffuseBouncePass",
+            "enabled": true
+          },
+          {
+            "name": "SceneLayerPass",
+            "enabled": true
+          },
+          {
+            "name": "OutputPass",
+            "enabled": true
+          },
+          {
+            "name": "ShaderPass",
+            "enabled": false
+          }
+        ],
+        "size": [
+          800,
+          450
+        ],
+        "graphics": {
+          "gScale": 1,
+          "gMSAA": 2,
+          "gPostAA": "off",
+          "gAniso": 1,
+          "gMipBias": 0,
+          "gTexUp": 0,
+          "gShadows": 0,
+          "gShadowDist": 60,
+          "gShadowSoft": "soft",
+          "gShadowFar": false,
+          "gAO": "off",
+          "gAOStrength": 0.5,
+          "gContactShadows": false,
+          "gContactStrength": 0.65,
+          "gGI": "ssgi",
+          "gGIStrength": 0.35,
+          "gBloom": false,
+          "gBloomStrength": 0.2,
+          "gSharpen": 0,
+          "gEnv": false,
+          "gFog": "off",
+          "gDynLights": true,
+          "gTankStyle": "modern",
+          "gFx": "low",
+          "gDecals": true,
+          "gSky": true,
+          "gLit": true,
+          "gDetail": 0,
+          "gPBR": "full",
+          "gTone": "off",
+          "gExposure": 1,
+          "gSaturation": 1,
+          "gContrast": 1,
+          "gVignette": 0
+        },
+        "position": [
+          -17.500003814697266,
+          9.013306617736816,
+          -17.499950408935547
+        ],
+        "camera": [
+          -10,
+          15,
+          -7
+        ],
+        "fov": 55
+      }
+    },
+    {
+      "name": "pickup-gi-030",
+      "file": "pickup-gi-030.png",
+      "metrics": {
+        "calls": 191,
+        "triangles": 23187,
+        "memory": {
+          "geometries": 126,
+          "textures": 138,
+          "programs": 27,
+          "jsHeapUsed": 80796803
+        },
+        "targets": [
+          {
+            "name": "composer.1",
+            "width": 800,
+            "height": 450,
+            "samples": 2,
+            "type": 1016,
+            "depth": true,
+            "hasDepthTexture": false
+          },
+          {
+            "name": "composer.2",
+            "width": 800,
+            "height": 450,
+            "samples": 2,
+            "type": 1016,
+            "depth": true,
+            "hasDepthTexture": false
+          },
+          {
+            "name": "NormalDepthPass.normalRenderTarget",
+            "width": 400,
+            "height": 225,
+            "samples": 0,
+            "type": 1009,
+            "depth": true,
+            "hasDepthTexture": true
+          },
+          {
+            "name": "DiffuseBouncePass.raw",
+            "width": 400,
+            "height": 225,
+            "samples": 0,
+            "type": 1016,
+            "depth": false,
+            "hasDepthTexture": false
+          }
+        ],
+        "passes": [
+          {
+            "name": "NormalDepthPass",
+            "enabled": true
+          },
+          {
+            "name": "SceneLayerPass",
+            "enabled": true
+          },
+          {
+            "name": "DiffuseBouncePass",
+            "enabled": true
+          },
+          {
+            "name": "SceneLayerPass",
+            "enabled": true
+          },
+          {
+            "name": "OutputPass",
+            "enabled": true
+          },
+          {
+            "name": "ShaderPass",
+            "enabled": false
+          }
+        ],
+        "size": [
+          800,
+          450
+        ],
+        "graphics": {
+          "gScale": 1,
+          "gMSAA": 2,
+          "gPostAA": "off",
+          "gAniso": 1,
+          "gMipBias": 0,
+          "gTexUp": 0,
+          "gShadows": 0,
+          "gShadowDist": 60,
+          "gShadowSoft": "soft",
+          "gShadowFar": false,
+          "gAO": "off",
+          "gAOStrength": 0.5,
+          "gContactShadows": false,
+          "gContactStrength": 0.65,
+          "gGI": "ssgi",
+          "gGIStrength": 0.35,
+          "gBloom": false,
+          "gBloomStrength": 0.2,
+          "gSharpen": 0,
+          "gEnv": false,
+          "gFog": "off",
+          "gDynLights": true,
+          "gTankStyle": "modern",
+          "gFx": "low",
+          "gDecals": true,
+          "gSky": true,
+          "gLit": true,
+          "gDetail": 0,
+          "gPBR": "full",
+          "gTone": "off",
+          "gExposure": 1,
+          "gSaturation": 1,
+          "gContrast": 1,
+          "gVignette": 0
+        },
+        "position": [
+          -17.5,
+          9.012895584106445,
+          -17.500009536743164
+        ],
+        "camera": [
+          -10,
+          15,
+          -7
+        ],
+        "fov": 55
+      }
+    },
+    {
+      "name": "pickup-gi-066",
+      "file": "pickup-gi-066.png",
+      "metrics": {
+        "calls": 191,
+        "triangles": 23187,
+        "memory": {
+          "geometries": 126,
+          "textures": 138,
+          "programs": 27,
+          "jsHeapUsed": 67141213
+        },
+        "targets": [
+          {
+            "name": "composer.1",
+            "width": 800,
+            "height": 450,
+            "samples": 2,
+            "type": 1016,
+            "depth": true,
+            "hasDepthTexture": false
+          },
+          {
+            "name": "composer.2",
+            "width": 800,
+            "height": 450,
+            "samples": 2,
+            "type": 1016,
+            "depth": true,
+            "hasDepthTexture": false
+          },
+          {
+            "name": "NormalDepthPass.normalRenderTarget",
+            "width": 400,
+            "height": 225,
+            "samples": 0,
+            "type": 1009,
+            "depth": true,
+            "hasDepthTexture": true
+          },
+          {
+            "name": "DiffuseBouncePass.raw",
+            "width": 400,
+            "height": 225,
+            "samples": 0,
+            "type": 1016,
+            "depth": false,
+            "hasDepthTexture": false
+          }
+        ],
+        "passes": [
+          {
+            "name": "NormalDepthPass",
+            "enabled": true
+          },
+          {
+            "name": "SceneLayerPass",
+            "enabled": true
+          },
+          {
+            "name": "DiffuseBouncePass",
+            "enabled": true
+          },
+          {
+            "name": "SceneLayerPass",
+            "enabled": true
+          },
+          {
+            "name": "OutputPass",
+            "enabled": true
+          },
+          {
+            "name": "ShaderPass",
+            "enabled": false
+          }
+        ],
+        "size": [
+          800,
+          450
+        ],
+        "graphics": {
+          "gScale": 1,
+          "gMSAA": 2,
+          "gPostAA": "off",
+          "gAniso": 1,
+          "gMipBias": 0,
+          "gTexUp": 0,
+          "gShadows": 0,
+          "gShadowDist": 60,
+          "gShadowSoft": "soft",
+          "gShadowFar": false,
+          "gAO": "off",
+          "gAOStrength": 0.5,
+          "gContactShadows": false,
+          "gContactStrength": 0.65,
+          "gGI": "ssgi",
+          "gGIStrength": 0.35,
+          "gBloom": false,
+          "gBloomStrength": 0.2,
+          "gSharpen": 0,
+          "gEnv": false,
+          "gFog": "off",
+          "gDynLights": true,
+          "gTankStyle": "modern",
+          "gFx": "low",
+          "gDecals": true,
+          "gSky": true,
+          "gLit": true,
+          "gDetail": 0,
+          "gPBR": "full",
+          "gTone": "off",
+          "gExposure": 1,
+          "gSaturation": 1,
+          "gContrast": 1,
+          "gVignette": 0
+        },
+        "position": [
+          -17.5,
+          9.01303482055664,
+          -17.499996185302734
+        ],
+        "camera": [
+          -10,
+          15,
+          -7
+        ],
+        "fov": 55
+      }
+    },
+    {
+      "name": "pickup-gi-133",
+      "file": "pickup-gi-133.png",
+      "metrics": {
+        "calls": 189,
+        "triangles": 23163,
+        "memory": {
+          "geometries": 126,
+          "textures": 138,
+          "programs": 25,
+          "jsHeapUsed": 89896435
+        },
+        "targets": [
+          {
+            "name": "composer.1",
+            "width": 800,
+            "height": 450,
+            "samples": 2,
+            "type": 1016,
+            "depth": true,
+            "hasDepthTexture": false
+          },
+          {
+            "name": "composer.2",
+            "width": 800,
+            "height": 450,
+            "samples": 2,
+            "type": 1016,
+            "depth": true,
+            "hasDepthTexture": false
+          },
+          {
+            "name": "NormalDepthPass.normalRenderTarget",
+            "width": 400,
+            "height": 225,
+            "samples": 0,
+            "type": 1009,
+            "depth": true,
+            "hasDepthTexture": true
+          },
+          {
+            "name": "DiffuseBouncePass.raw",
+            "width": 400,
+            "height": 225,
+            "samples": 0,
+            "type": 1016,
+            "depth": false,
+            "hasDepthTexture": false
+          }
+        ],
+        "passes": [
+          {
+            "name": "NormalDepthPass",
+            "enabled": true
+          },
+          {
+            "name": "SceneLayerPass",
+            "enabled": true
+          },
+          {
+            "name": "DiffuseBouncePass",
+            "enabled": true
+          },
+          {
+            "name": "SceneLayerPass",
+            "enabled": true
+          },
+          {
+            "name": "OutputPass",
+            "enabled": true
+          },
+          {
+            "name": "ShaderPass",
+            "enabled": false
+          }
+        ],
+        "size": [
+          800,
+          450
+        ],
+        "graphics": {
+          "gScale": 1,
+          "gMSAA": 2,
+          "gPostAA": "off",
+          "gAniso": 1,
+          "gMipBias": 0,
+          "gTexUp": 0,
+          "gShadows": 0,
+          "gShadowDist": 60,
+          "gShadowSoft": "soft",
+          "gShadowFar": false,
+          "gAO": "off",
+          "gAOStrength": 0.5,
+          "gContactShadows": false,
+          "gContactStrength": 0.65,
+          "gGI": "ssgi",
+          "gGIStrength": 0.35,
+          "gBloom": false,
+          "gBloomStrength": 0.2,
+          "gSharpen": 0,
+          "gEnv": false,
+          "gFog": "off",
+          "gDynLights": true,
+          "gTankStyle": "modern",
+          "gFx": "low",
+          "gDecals": true,
+          "gSky": true,
+          "gLit": true,
+          "gDetail": 0,
+          "gPBR": "full",
+          "gTone": "off",
+          "gExposure": 1,
+          "gSaturation": 1,
+          "gContrast": 1,
+          "gVignette": 0
+        },
+        "position": [
+          -17.5,
+          9.01303482055664,
+          -17.499996185302734
+        ],
+        "camera": [
+          -10,
+          15,
+          -7
+        ],
+        "fov": 55
+      }
+    },
+    {
+      "name": "weapon-twins",
+      "file": "weapon-twins.png",
+      "metrics": {
+        "calls": 106,
+        "triangles": 12525,
+        "memory": {
+          "geometries": 134,
+          "textures": 144,
+          "programs": 24,
+          "jsHeapUsed": 82930563
+        },
+        "targets": [],
+        "passes": [],
+        "size": [
+          800,
+          450
+        ],
+        "graphics": {
+          "gScale": 1,
+          "gMSAA": 0,
+          "gPostAA": "off",
+          "gAniso": 1,
+          "gMipBias": 0,
+          "gTexUp": 0,
+          "gShadows": 0,
+          "gShadowDist": 60,
+          "gShadowSoft": "soft",
+          "gShadowFar": false,
+          "gAO": "off",
+          "gAOStrength": 0.5,
+          "gContactShadows": false,
+          "gContactStrength": 0.65,
+          "gGI": "off",
+          "gGIStrength": 0.35,
+          "gBloom": false,
+          "gBloomStrength": 0.2,
+          "gSharpen": 0,
+          "gEnv": false,
+          "gFog": "off",
+          "gDynLights": true,
+          "gTankStyle": "modern",
+          "gFx": "low",
+          "gDecals": true,
+          "gSky": true,
+          "gLit": true,
+          "gDetail": 0,
+          "gPBR": "full",
+          "gTone": "off",
+          "gExposure": 1,
+          "gSaturation": 1,
+          "gContrast": 1,
+          "gVignette": 0
+        },
+        "position": [
+          -17.49962043762207,
+          9.020270347595215,
+          -17.494421005249023
+        ],
+        "camera": [
+          -9,
+          15,
+          -4
+        ],
+        "fov": 55
+      }
+    },
+    {
+      "name": "weapon-ricochet",
+      "file": "weapon-ricochet.png",
+      "metrics": {
+        "calls": 107,
+        "triangles": 12491,
+        "memory": {
+          "geometries": 139,
+          "textures": 151,
+          "programs": 24,
+          "jsHeapUsed": 105366516
+        },
+        "targets": [],
+        "passes": [],
+        "size": [
+          800,
+          450
+        ],
+        "graphics": {
+          "gScale": 1,
+          "gMSAA": 0,
+          "gPostAA": "off",
+          "gAniso": 1,
+          "gMipBias": 0,
+          "gTexUp": 0,
+          "gShadows": 0,
+          "gShadowDist": 60,
+          "gShadowSoft": "soft",
+          "gShadowFar": false,
+          "gAO": "off",
+          "gAOStrength": 0.5,
+          "gContactShadows": false,
+          "gContactStrength": 0.65,
+          "gGI": "off",
+          "gGIStrength": 0.35,
+          "gBloom": false,
+          "gBloomStrength": 0.2,
+          "gSharpen": 0,
+          "gEnv": false,
+          "gFog": "off",
+          "gDynLights": true,
+          "gTankStyle": "modern",
+          "gFx": "low",
+          "gDecals": true,
+          "gSky": true,
+          "gLit": true,
+          "gDetail": 0,
+          "gPBR": "full",
+          "gTone": "off",
+          "gExposure": 1,
+          "gSaturation": 1,
+          "gContrast": 1,
+          "gVignette": 0
+        },
+        "position": [
+          -17.499799728393555,
+          9.031697273254395,
+          -17.48587417602539
+        ],
+        "camera": [
+          -9,
+          15,
+          -4
+        ],
+        "fov": 55
+      }
+    },
+    {
+      "name": "weapon-railgun",
+      "file": "weapon-railgun.png",
+      "metrics": {
+        "calls": 110,
+        "triangles": 12787,
+        "memory": {
+          "geometries": 148,
+          "textures": 162,
+          "programs": 24,
+          "jsHeapUsed": 103376336
+        },
+        "targets": [],
+        "passes": [],
+        "size": [
+          800,
+          450
+        ],
+        "graphics": {
+          "gScale": 1,
+          "gMSAA": 0,
+          "gPostAA": "off",
+          "gAniso": 1,
+          "gMipBias": 0,
+          "gTexUp": 0,
+          "gShadows": 0,
+          "gShadowDist": 60,
+          "gShadowSoft": "soft",
+          "gShadowFar": false,
+          "gAO": "off",
+          "gAOStrength": 0.5,
+          "gContactShadows": false,
+          "gContactStrength": 0.65,
+          "gGI": "off",
+          "gGIStrength": 0.35,
+          "gBloom": false,
+          "gBloomStrength": 0.2,
+          "gSharpen": 0,
+          "gEnv": false,
+          "gFog": "off",
+          "gDynLights": true,
+          "gTankStyle": "modern",
+          "gFx": "low",
+          "gDecals": true,
+          "gSky": true,
+          "gLit": true,
+          "gDetail": 0,
+          "gPBR": "full",
+          "gTone": "off",
+          "gExposure": 1,
+          "gSaturation": 1,
+          "gContrast": 1,
+          "gVignette": 0
+        },
+        "position": [
+          -17.491458892822266,
+          9.086488723754883,
+          -17.30460548400879
+        ],
+        "camera": [
+          -9,
+          15,
+          -4
+        ],
+        "fov": 55
+      }
+    },
+    {
+      "name": "summer_sandal",
+      "file": "summer_sandal.png",
+      "metrics": {
+        "calls": 69,
+        "triangles": 4229,
+        "memory": {
+          "geometries": 86,
+          "textures": 98,
+          "programs": 12,
+          "jsHeapUsed": 78242481
+        },
+        "targets": [],
+        "passes": [],
+        "size": [
+          800,
+          450
+        ],
+        "graphics": {
+          "gScale": 1,
+          "gMSAA": 0,
+          "gPostAA": "off",
+          "gAniso": 1,
+          "gMipBias": 0,
+          "gTexUp": 0,
+          "gShadows": 0,
+          "gShadowDist": 60,
+          "gShadowSoft": "soft",
+          "gShadowFar": false,
+          "gAO": "off",
+          "gAOStrength": 0.5,
+          "gContactShadows": false,
+          "gContactStrength": 0.65,
+          "gGI": "off",
+          "gGIStrength": 0.35,
+          "gBloom": false,
+          "gBloomStrength": 0.2,
+          "gSharpen": 0,
+          "gEnv": false,
+          "gFog": "off",
+          "gDynLights": false,
+          "gTankStyle": "classic",
+          "gFx": "low",
+          "gDecals": true,
+          "gSky": true,
+          "gLit": false,
+          "gDetail": 0,
+          "gPBR": "full",
+          "gTone": "off",
+          "gExposure": 1,
+          "gSaturation": 1,
+          "gContrast": 1,
+          "gVignette": 0
+        },
+        "position": [
+          -23.436700000000002,
+          0.3,
+          22.84409
+        ],
+        "camera": [
+          -23.440213008884502,
+          5.280715762352312,
+          32.322969154883396
+        ],
+        "fov": 90
+      }
+    },
+    {
+      "name": "winter_2042",
+      "file": "winter_2042.png",
+      "metrics": {
+        "calls": 107,
+        "triangles": 12747,
+        "memory": {
+          "geometries": 124,
+          "textures": 136,
+          "programs": 13,
+          "jsHeapUsed": 114729251
+        },
+        "targets": [],
+        "passes": [],
+        "size": [
+          800,
+          450
+        ],
+        "graphics": {
+          "gScale": 1,
+          "gMSAA": 0,
+          "gPostAA": "off",
+          "gAniso": 1,
+          "gMipBias": 0,
+          "gTexUp": 0,
+          "gShadows": 0,
+          "gShadowDist": 60,
+          "gShadowSoft": "soft",
+          "gShadowFar": false,
+          "gAO": "off",
+          "gAOStrength": 0.5,
+          "gContactShadows": false,
+          "gContactStrength": 0.65,
+          "gGI": "off",
+          "gGIStrength": 0.35,
+          "gBloom": false,
+          "gBloomStrength": 0.2,
+          "gSharpen": 0,
+          "gEnv": false,
+          "gFog": "off",
+          "gDynLights": false,
+          "gTankStyle": "classic",
+          "gFx": "low",
+          "gDecals": true,
+          "gSky": true,
+          "gLit": false,
+          "gDetail": 0,
+          "gPBR": "full",
+          "gTone": "off",
+          "gExposure": 1,
+          "gSaturation": 1,
+          "gContrast": 1,
+          "gVignette": 0
+        },
+        "position": [
+          59.18007,
+          0.3,
+          -20.16431
+        ],
+        "camera": [
+          64.62221442786513,
+          3.8762153886135073,
+          -20.164409950563442
+        ],
+        "fov": 90
+      }
+    }
+  ],
+  "loads": [
+    {
+      "mapId": "summer_2042",
+      "bots": 0,
+      "classic": true,
+      "appLoadMs": 2983.0999999046326,
+      "assetsAfterPlayMs": 1.2000000476837158,
+      "firstReadyRenderMs": 336.7000000476837,
+      "readyMs": 3321,
+      "internalLoadTimes": {
+        "Загрузка карты": 286,
+        "Небо и освещение": 652,
+        "Подготовка ботов": 1727,
+        "Танки": 40,
+        "Эффекты": 59,
+        "Шейдеры": 131,
+        "total": 2980
+      },
+      "warmMs": 131,
+      "spans": [
+        {
+          "name": "Battle.setupSky",
+          "ms": 502.7999999523163
+        },
+        {
+          "name": "Physics.addMap",
+          "ms": 112.79999995231628
+        },
+        {
+          "name": "NavGrid.build",
+          "ms": 1707.7999999523163
+        },
+        {
+          "name": "Tank.build",
+          "ms": 38.39999985694885
+        },
+        {
+          "name": "Battle.warmShaders",
+          "ms": 130.89999985694885
+        }
+      ],
+      "casts": 437246,
+      "navCasts": 437244,
+      "nav": {
+        "n": 15775,
+        "kept": 12136,
+        "ms": 1707
+      },
+      "textureCount": 131,
+      "texturesWithoutImageAtPlay": 0,
+      "missingTextures": 0,
+      "colliders": 1414,
+      "memory": {
+        "geometries": 122,
+        "textures": 122,
+        "programs": 10,
+        "jsHeapUsed": 48158705
+      }
+    },
+    {
+      "mapId": "summer_2042",
+      "bots": 0,
+      "classic": true,
+      "appLoadMs": 1848.1999998092651,
+      "assetsAfterPlayMs": 0.7000000476837158,
+      "firstReadyRenderMs": 240.70000004768372,
+      "readyMs": 2089.5999999046326,
+      "internalLoadTimes": {
+        "Загрузка карты": 139,
+        "Небо и освещение": 53,
+        "Подготовка ботов": 1629,
+        "Танки": 8,
+        "Эффекты": 2,
+        "Шейдеры": 17,
+        "total": 1847
+      },
+      "warmMs": 17,
+      "spans": [
+        {
+          "name": "Battle.setupSky",
+          "ms": 2.299999952316284
+        },
+        {
+          "name": "Physics.addMap",
+          "ms": 19.09999990463257
+        },
+        {
+          "name": "NavGrid.build",
+          "ms": 1658.7000000476837
+        },
+        {
+          "name": "Tank.build",
+          "ms": 7.8999998569488525
+        },
+        {
+          "name": "Battle.warmShaders",
+          "ms": 16.5
+        }
+      ],
+      "casts": 437246,
+      "navCasts": 437244,
+      "nav": {
+        "n": 15775,
+        "kept": 12136,
+        "ms": 1659
+      },
+      "textureCount": 131,
+      "texturesWithoutImageAtPlay": 0,
+      "missingTextures": 0,
+      "colliders": 1414,
+      "memory": {
+        "geometries": 122,
+        "textures": 122,
+        "programs": 10,
+        "jsHeapUsed": 50085626
+      }
+    },
+    {
+      "mapId": "summer_2042",
+      "bots": 0,
+      "classic": true,
+      "appLoadMs": 1664.7000000476837,
+      "assetsAfterPlayMs": 0.39999985694885254,
+      "firstReadyRenderMs": 235.40000009536743,
+      "readyMs": 1900.5,
+      "internalLoadTimes": {
+        "Загрузка карты": 62,
+        "Небо и освещение": 49,
+        "Подготовка ботов": 1526,
+        "Танки": 5,
+        "Эффекты": 3,
+        "Шейдеры": 20,
+        "total": 1664
+      },
+      "warmMs": 20,
+      "spans": [
+        {
+          "name": "Battle.setupSky",
+          "ms": 2.200000047683716
+        },
+        {
+          "name": "Physics.addMap",
+          "ms": 16.09999990463257
+        },
+        {
+          "name": "NavGrid.build",
+          "ms": 1555.5
+        },
+        {
+          "name": "Tank.build",
+          "ms": 4.5
+        },
+        {
+          "name": "Battle.warmShaders",
+          "ms": 19.5
+        }
+      ],
+      "casts": 437246,
+      "navCasts": 437244,
+      "nav": {
+        "n": 15775,
+        "kept": 12136,
+        "ms": 1556
+      },
+      "textureCount": 131,
+      "texturesWithoutImageAtPlay": 0,
+      "missingTextures": 0,
+      "colliders": 1414,
+      "memory": {
+        "geometries": 122,
+        "textures": 122,
+        "programs": 10,
+        "jsHeapUsed": 77962071
+      }
+    },
+    {
+      "mapId": "summer_2042",
+      "bots": 0,
+      "classic": false,
+      "appLoadMs": 2992.2999999523163,
+      "assetsAfterPlayMs": 0.5999999046325684,
+      "firstReadyRenderMs": 231.5,
+      "readyMs": 3224.399999856949,
+      "internalLoadTimes": {
+        "Загрузка карты": 89,
+        "Небо и освещение": 48,
+        "Подготовка ботов": 1529,
+        "Танки": 75,
+        "Эффекты": 1,
+        "Шейдеры": 1249,
+        "total": 2992
+      },
+      "warmMs": 1249,
+      "spans": [
+        {
+          "name": "Battle.setupSky",
+          "ms": 2
+        },
+        {
+          "name": "Physics.addMap",
+          "ms": 15.700000047683716
+        },
+        {
+          "name": "NavGrid.build",
+          "ms": 1558
+        },
+        {
+          "name": "Tank.build",
+          "ms": 74.20000004768372
+        },
+        {
+          "name": "Battle.warmShaders",
+          "ms": 1249.3000001907349
+        }
+      ],
+      "casts": 437246,
+      "navCasts": 437244,
+      "nav": {
+        "n": 15775,
+        "kept": 12136,
+        "ms": 1558
+      },
+      "textureCount": 135,
+      "texturesWithoutImageAtPlay": 0,
+      "missingTextures": 0,
+      "colliders": 1414,
+      "memory": {
+        "geometries": 122,
+        "textures": 127,
+        "programs": 18,
+        "jsHeapUsed": 85224437
+      }
+    },
+    {
+      "mapId": "summer_2042",
+      "bots": 3,
+      "classic": true,
+      "appLoadMs": 1951,
+      "assetsAfterPlayMs": 1,
+      "firstReadyRenderMs": 343.39999985694885,
+      "readyMs": 2295.399999856949,
+      "internalLoadTimes": {
+        "Загрузка карты": 72,
+        "Небо и освещение": 51,
+        "Подготовка ботов": 1622,
+        "Танки": 130,
+        "Эффекты": 38,
+        "Шейдеры": 37,
+        "total": 1950
+      },
+      "warmMs": 37,
+      "spans": [
+        {
+          "name": "Battle.setupSky",
+          "ms": 3.6000001430511475
+        },
+        {
+          "name": "Physics.addMap",
+          "ms": 16.700000047683716
+        },
+        {
+          "name": "NavGrid.build",
+          "ms": 1651.2000000476837
+        },
+        {
+          "name": "Tank.build",
+          "ms": 13.599999904632568
+        },
+        {
+          "name": "Tank.build",
+          "ms": 71.59999990463257
+        },
+        {
+          "name": "Tank.build",
+          "ms": 111.40000009536743
+        },
+        {
+          "name": "Tank.build",
+          "ms": 127.90000009536743
+        },
+        {
+          "name": "Battle.warmShaders",
+          "ms": 36.799999952316284
+        }
+      ],
+      "casts": 437246,
+      "navCasts": 437244,
+      "nav": {
+        "n": 15775,
+        "kept": 12136,
+        "ms": 1651
+      },
+      "textureCount": 145,
+      "texturesWithoutImageAtPlay": 0,
+      "missingTextures": 0,
+      "colliders": 1433,
+      "memory": {
+        "geometries": 146,
+        "textures": 151,
+        "programs": 15,
+        "jsHeapUsed": 85664628
+      }
+    },
+    {
+      "mapId": "summer_sandal",
+      "bots": 0,
+      "classic": true,
+      "appLoadMs": 984,
+      "assetsAfterPlayMs": 0.6000001430511475,
+      "firstReadyRenderMs": 143.39999985694885,
+      "readyMs": 1128,
+      "internalLoadTimes": {
+        "Загрузка карты": 99,
+        "Небо и освещение": 42,
+        "Подготовка ботов": 794,
+        "Танки": 4,
+        "Эффекты": 17,
+        "Шейдеры": 17,
+        "total": 983
+      },
+      "warmMs": 17,
+      "spans": [
+        {
+          "name": "Battle.setupSky",
+          "ms": 2.3999998569488525
+        },
+        {
+          "name": "Physics.addMap",
+          "ms": 8.299999952316284
+        },
+        {
+          "name": "NavGrid.build",
+          "ms": 823.4000000953674
+        },
+        {
+          "name": "Tank.build",
+          "ms": 3.9000000953674316
+        },
+        {
+          "name": "Battle.warmShaders",
+          "ms": 16.899999856948853
+        }
+      ],
+      "casts": 238805,
+      "navCasts": 238803,
+      "nav": {
+        "n": 8426,
+        "kept": 6813,
+        "ms": 823
+      },
+      "textureCount": 95,
+      "texturesWithoutImageAtPlay": 0,
+      "missingTextures": 0,
+      "colliders": 614,
+      "memory": {
+        "geometries": 86,
+        "textures": 98,
+        "programs": 12,
+        "jsHeapUsed": 78242481
+      }
+    },
+    {
+      "mapId": "winter_2042",
+      "bots": 0,
+      "classic": true,
+      "appLoadMs": 2273.899999856949,
+      "assetsAfterPlayMs": 0.7999999523162842,
+      "firstReadyRenderMs": 206,
+      "readyMs": 2480.699999809265,
+      "internalLoadTimes": {
+        "Загрузка карты": 218,
+        "Небо и освещение": 494,
+        "Подготовка ботов": 1515,
+        "Танки": 11,
+        "Эффекты": 1,
+        "Шейдеры": 19,
+        "total": 2273
+      },
+      "warmMs": 19,
+      "spans": [
+        {
+          "name": "Battle.setupSky",
+          "ms": 450.09999990463257
+        },
+        {
+          "name": "Physics.addMap",
+          "ms": 12.799999952316284
+        },
+        {
+          "name": "NavGrid.build",
+          "ms": 1544.4000000953674
+        },
+        {
+          "name": "Tank.build",
+          "ms": 10.5
+        },
+        {
+          "name": "Battle.warmShaders",
+          "ms": 18.5
+        }
+      ],
+      "casts": 443784,
+      "navCasts": 443782,
+      "nav": {
+        "n": 15755,
+        "kept": 12553,
+        "ms": 1544
+      },
+      "textureCount": 131,
+      "texturesWithoutImageAtPlay": 0,
+      "missingTextures": 0,
+      "colliders": 1415,
+      "memory": {
+        "geometries": 124,
+        "textures": 136,
+        "programs": 13,
+        "jsHeapUsed": 114729251
+      }
+    }
+  ],
+  "renders": [
+    {
+      "name": "lit",
+      "overrides": {},
+      "samples": [
+        {
+          "submitMs": 2.6999998092651367,
+          "completedMs": 2.799999952316284,
+          "gpuMs": 0.861056,
+          "disjoint": false
+        },
+        {
+          "submitMs": 2.9000000953674316,
+          "completedMs": 2.9000000953674316,
+          "gpuMs": 0.891744,
+          "disjoint": false
+        },
+        {
+          "submitMs": 2.6999998092651367,
+          "completedMs": 2.6999998092651367,
+          "gpuMs": 0.888768,
+          "disjoint": false
+        },
+        {
+          "submitMs": 1.6999998092651367,
+          "completedMs": 1.6999998092651367,
+          "gpuMs": 0.895712,
+          "disjoint": false
+        },
+        {
+          "submitMs": 1.8000001907348633,
+          "completedMs": 1.8000001907348633,
+          "gpuMs": 0.891232,
+          "disjoint": false
+        },
+        {
+          "submitMs": 1.5,
+          "completedMs": 1.5,
+          "gpuMs": 0.887904,
+          "disjoint": false
+        },
+        {
+          "submitMs": 1.7999999523162842,
+          "completedMs": 2,
+          "gpuMs": 0.8872,
+          "disjoint": false
+        },
+        {
+          "submitMs": 1.9000000953674316,
+          "completedMs": 1.9000000953674316,
+          "gpuMs": 0.8928,
+          "disjoint": false
+        },
+        {
+          "submitMs": 1.8000001907348633,
+          "completedMs": 1.8000001907348633,
+          "gpuMs": 0.890496,
+          "disjoint": false
+        },
+        {
+          "submitMs": 1.9000000953674316,
+          "completedMs": 1.9000000953674316,
+          "gpuMs": 0.892992,
+          "disjoint": false
+        }
+      ],
+      "submit": {
+        "n": 10,
+        "min": 1.5,
+        "p50": 1.9000000953674316,
+        "p95": 2.9000000953674316,
+        "max": 2.9000000953674316
+      },
+      "completed": {
+        "n": 10,
+        "min": 1.5,
+        "p50": 1.9000000953674316,
+        "p95": 2.9000000953674316,
+        "max": 2.9000000953674316
+      },
+      "gpu": {
+        "n": 10,
+        "min": 0.861056,
+        "p50": 0.891232,
+        "p95": 0.895712,
+        "max": 0.895712
+      },
+      "metrics": {
+        "calls": 98,
+        "triangles": 11609,
+        "memory": {
+          "geometries": 124,
+          "textures": 129,
+          "programs": 18,
+          "jsHeapUsed": 40799212
+        },
+        "targets": [],
+        "passes": [],
+        "size": [
+          800,
+          450
+        ],
+        "graphics": {
+          "gScale": 1,
+          "gMSAA": 0,
+          "gPostAA": "off",
+          "gAniso": 1,
+          "gMipBias": 0,
+          "gTexUp": 0,
+          "gShadows": 0,
+          "gShadowDist": 60,
+          "gShadowSoft": "soft",
+          "gShadowFar": false,
+          "gAO": "off",
+          "gAOStrength": 0.5,
+          "gContactShadows": false,
+          "gContactStrength": 0.65,
+          "gGI": "off",
+          "gGIStrength": 0.35,
+          "gBloom": false,
+          "gBloomStrength": 0.2,
+          "gSharpen": 0,
+          "gEnv": false,
+          "gFog": "off",
+          "gDynLights": true,
+          "gTankStyle": "modern",
+          "gFx": "low",
+          "gDecals": true,
+          "gSky": true,
+          "gLit": true,
+          "gDetail": 0,
+          "gPBR": "full",
+          "gTone": "off",
+          "gExposure": 1,
+          "gSaturation": 1,
+          "gContrast": 1,
+          "gVignette": 0
+        },
+        "position": [
+          -17.5,
+          9.01303482055664,
+          -17.499996185302734
+        ],
+        "camera": [
+          -10,
+          15,
+          -7
+        ],
+        "fov": 55
+      }
+    },
+    {
+      "name": "near-shadow",
+      "overrides": {
+        "gShadows": 1024
+      },
+      "samples": [
+        {
+          "submitMs": 3.1999998092651367,
+          "completedMs": 3.1999998092651367,
+          "gpuMs": 0.976448,
+          "disjoint": false
+        },
+        {
+          "submitMs": 4.200000047683716,
+          "completedMs": 4.200000047683716,
+          "gpuMs": 0.979488,
+          "disjoint": false
+        },
+        {
+          "submitMs": 2.6999998092651367,
+          "completedMs": 2.6999998092651367,
+          "gpuMs": 0.977952,
+          "disjoint": false
+        },
+        {
+          "submitMs": 2.299999952316284,
+          "completedMs": 2.4000000953674316,
+          "gpuMs": 0.99376,
+          "disjoint": false
+        },
+        {
+          "submitMs": 2.1000001430511475,
+          "completedMs": 2.1000001430511475,
+          "gpuMs": 0.978688,
+          "disjoint": false
+        },
+        {
+          "submitMs": 2.799999952316284,
+          "completedMs": 2.799999952316284,
+          "gpuMs": 0.99376,
+          "disjoint": false
+        },
+        {
+          "submitMs": 2.0999999046325684,
+          "completedMs": 2.0999999046325684,
+          "gpuMs": 0.982848,
+          "disjoint": false
+        },
+        {
+          "submitMs": 2.1000001430511475,
+          "completedMs": 2.1000001430511475,
+          "gpuMs": 0.986752,
+          "disjoint": false
+        },
+        {
+          "submitMs": 2.4000000953674316,
+          "completedMs": 2.4000000953674316,
+          "gpuMs": 0.979936,
+          "disjoint": false
+        },
+        {
+          "submitMs": 2.1000001430511475,
+          "completedMs": 2.1000001430511475,
+          "gpuMs": 0.976352,
+          "disjoint": false
+        }
+      ],
+      "submit": {
+        "n": 10,
+        "min": 2.0999999046325684,
+        "p50": 2.4000000953674316,
+        "p95": 4.200000047683716,
+        "max": 4.200000047683716
+      },
+      "completed": {
+        "n": 10,
+        "min": 2.0999999046325684,
+        "p50": 2.4000000953674316,
+        "p95": 4.200000047683716,
+        "max": 4.200000047683716
+      },
+      "gpu": {
+        "n": 10,
+        "min": 0.976352,
+        "p50": 0.979936,
+        "p95": 0.99376,
+        "max": 0.99376
+      },
+      "metrics": {
+        "calls": 111,
+        "triangles": 13407,
+        "memory": {
+          "geometries": 124,
+          "textures": 130,
+          "programs": 22,
+          "jsHeapUsed": 51288673
+        },
+        "targets": [],
+        "passes": [],
+        "size": [
+          800,
+          450
+        ],
+        "graphics": {
+          "gScale": 1,
+          "gMSAA": 0,
+          "gPostAA": "off",
+          "gAniso": 1,
+          "gMipBias": 0,
+          "gTexUp": 0,
+          "gShadows": 1024,
+          "gShadowDist": 60,
+          "gShadowSoft": "soft",
+          "gShadowFar": false,
+          "gAO": "off",
+          "gAOStrength": 0.5,
+          "gContactShadows": false,
+          "gContactStrength": 0.65,
+          "gGI": "off",
+          "gGIStrength": 0.35,
+          "gBloom": false,
+          "gBloomStrength": 0.2,
+          "gSharpen": 0,
+          "gEnv": false,
+          "gFog": "off",
+          "gDynLights": true,
+          "gTankStyle": "modern",
+          "gFx": "low",
+          "gDecals": true,
+          "gSky": true,
+          "gLit": true,
+          "gDetail": 0,
+          "gPBR": "full",
+          "gTone": "off",
+          "gExposure": 1,
+          "gSaturation": 1,
+          "gContrast": 1,
+          "gVignette": 0
+        },
+        "position": [
+          -17.5,
+          9.01303482055664,
+          -17.499996185302734
+        ],
+        "camera": [
+          -10,
+          15,
+          -7
+        ],
+        "fov": 55
+      }
+    },
+    {
+      "name": "two-shadows",
+      "overrides": {
+        "gShadows": 1024,
+        "gShadowFar": true
+      },
+      "samples": [
+        {
+          "submitMs": 2,
+          "completedMs": 2,
+          "gpuMs": 1.125472,
+          "disjoint": false
+        },
+        {
+          "submitMs": 2.3000001907348633,
+          "completedMs": 2.3000001907348633,
+          "gpuMs": 1.147616,
+          "disjoint": false
+        },
+        {
+          "submitMs": 2.299999952316284,
+          "completedMs": 2.3999998569488525,
+          "gpuMs": 1.11888,
+          "disjoint": false
+        },
+        {
+          "submitMs": 2.5,
+          "completedMs": 2.5,
+          "gpuMs": 1.131616,
+          "disjoint": false
+        },
+        {
+          "submitMs": 2.200000047683716,
+          "completedMs": 2.3000001907348633,
+          "gpuMs": 1.117024,
+          "disjoint": false
+        },
+        {
+          "submitMs": 2.200000047683716,
+          "completedMs": 2.200000047683716,
+          "gpuMs": 1.139648,
+          "disjoint": false
+        },
+        {
+          "submitMs": 2.5999999046325684,
+          "completedMs": 2.5999999046325684,
+          "gpuMs": 1.121696,
+          "disjoint": false
+        },
+        {
+          "submitMs": 2.5,
+          "completedMs": 2.5,
+          "gpuMs": 1.134592,
+          "disjoint": false
+        },
+        {
+          "submitMs": 2.6000001430511475,
+          "completedMs": 2.6000001430511475,
+          "gpuMs": 1.128896,
+          "disjoint": false
+        },
+        {
+          "submitMs": 2.200000047683716,
+          "completedMs": 2.200000047683716,
+          "gpuMs": 1.130272,
+          "disjoint": false
+        }
+      ],
+      "submit": {
+        "n": 10,
+        "min": 2,
+        "p50": 2.3000001907348633,
+        "p95": 2.6000001430511475,
+        "max": 2.6000001430511475
+      },
+      "completed": {
+        "n": 10,
+        "min": 2,
+        "p50": 2.3999998569488525,
+        "p95": 2.6000001430511475,
+        "max": 2.6000001430511475
+      },
+      "gpu": {
+        "n": 10,
+        "min": 1.117024,
+        "p50": 1.130272,
+        "p95": 1.147616,
+        "max": 1.147616
+      },
+      "metrics": {
+        "calls": 142,
+        "triangles": 16546,
+        "memory": {
+          "geometries": 124,
+          "textures": 131,
+          "programs": 25,
+          "jsHeapUsed": 59639202
+        },
+        "targets": [],
+        "passes": [],
+        "size": [
+          800,
+          450
+        ],
+        "graphics": {
+          "gScale": 1,
+          "gMSAA": 0,
+          "gPostAA": "off",
+          "gAniso": 1,
+          "gMipBias": 0,
+          "gTexUp": 0,
+          "gShadows": 1024,
+          "gShadowDist": 60,
+          "gShadowSoft": "soft",
+          "gShadowFar": true,
+          "gAO": "off",
+          "gAOStrength": 0.5,
+          "gContactShadows": false,
+          "gContactStrength": 0.65,
+          "gGI": "off",
+          "gGIStrength": 0.35,
+          "gBloom": false,
+          "gBloomStrength": 0.2,
+          "gSharpen": 0,
+          "gEnv": false,
+          "gFog": "off",
+          "gDynLights": true,
+          "gTankStyle": "modern",
+          "gFx": "low",
+          "gDecals": true,
+          "gSky": true,
+          "gLit": true,
+          "gDetail": 0,
+          "gPBR": "full",
+          "gTone": "off",
+          "gExposure": 1,
+          "gSaturation": 1,
+          "gContrast": 1,
+          "gVignette": 0
+        },
+        "position": [
+          -17.5,
+          9.01303482055664,
+          -17.499996185302734
+        ],
+        "camera": [
+          -10,
+          15,
+          -7
+        ],
+        "fov": 55
+      }
+    },
+    {
+      "name": "ao",
+      "overrides": {
+        "gAO": "gtao"
+      },
+      "samples": [
+        {
+          "submitMs": 4.200000047683716,
+          "completedMs": 4.300000190734863,
+          "gpuMs": 1.29952,
+          "disjoint": false
+        },
+        {
+          "submitMs": 3,
+          "completedMs": 3,
+          "gpuMs": 1.30032,
+          "disjoint": false
+        },
+        {
+          "submitMs": 2.5999999046325684,
+          "completedMs": 2.5999999046325684,
+          "gpuMs": 1.306656,
+          "disjoint": false
+        },
+        {
+          "submitMs": 2.799999952316284,
+          "completedMs": 2.799999952316284,
+          "gpuMs": 1.297696,
+          "disjoint": false
+        },
+        {
+          "submitMs": 2.5999999046325684,
+          "completedMs": 2.5999999046325684,
+          "gpuMs": 1.314464,
+          "disjoint": false
+        },
+        {
+          "submitMs": 2.8999998569488525,
+          "completedMs": 2.8999998569488525,
+          "gpuMs": 1.306976,
+          "disjoint": false
+        },
+        {
+          "submitMs": 2.5,
+          "completedMs": 2.5,
+          "gpuMs": 1.301824,
+          "disjoint": false
+        },
+        {
+          "submitMs": 2.4000000953674316,
+          "completedMs": 2.4000000953674316,
+          "gpuMs": 1.302176,
+          "disjoint": false
+        },
+        {
+          "submitMs": 2.5,
+          "completedMs": 2.5,
+          "gpuMs": 1.305824,
+          "disjoint": false
+        },
+        {
+          "submitMs": 2.5999999046325684,
+          "completedMs": 2.5999999046325684,
+          "gpuMs": 1.3032,
+          "disjoint": false
+        }
+      ],
+      "submit": {
+        "n": 10,
+        "min": 2.4000000953674316,
+        "p50": 2.5999999046325684,
+        "p95": 4.200000047683716,
+        "max": 4.200000047683716
+      },
+      "completed": {
+        "n": 10,
+        "min": 2.4000000953674316,
+        "p50": 2.5999999046325684,
+        "p95": 4.300000190734863,
+        "max": 4.300000190734863
+      },
+      "gpu": {
+        "n": 10,
+        "min": 1.297696,
+        "p50": 1.3032,
+        "p95": 1.314464,
+        "max": 1.314464
+      },
+      "metrics": {
+        "calls": 189,
+        "triangles": 23163,
+        "memory": {
+          "geometries": 125,
+          "textures": 139,
+          "programs": 37,
+          "jsHeapUsed": 37378889
+        },
+        "targets": [
+          {
+            "name": "composer.1",
+            "width": 800,
+            "height": 450,
+            "samples": 0,
+            "type": 1016,
+            "depth": true,
+            "hasDepthTexture": false
+          },
+          {
+            "name": "composer.2",
+            "width": 800,
+            "height": 450,
+            "samples": 0,
+            "type": 1016,
+            "depth": true,
+            "hasDepthTexture": false
+          },
+          {
+            "name": "AOPrePass.gtaoRenderTarget",
+            "width": 480,
+            "height": 270,
+            "samples": 0,
+            "type": 1016,
+            "depth": true,
+            "hasDepthTexture": false
+          },
+          {
+            "name": "AOPrePass.pdRenderTarget",
+            "width": 480,
+            "height": 270,
+            "samples": 0,
+            "type": 1016,
+            "depth": true,
+            "hasDepthTexture": false
+          },
+          {
+            "name": "AOPrePass.normalRenderTarget",
+            "width": 480,
+            "height": 270,
+            "samples": 0,
+            "type": 1016,
+            "depth": true,
+            "hasDepthTexture": true
+          }
+        ],
+        "passes": [
+          {
+            "name": "AOPrePass",
+            "enabled": true
+          },
+          {
+            "name": "RenderPass",
+            "enabled": true
+          },
+          {
+            "name": "OutputPass",
+            "enabled": true
+          },
+          {
+            "name": "ShaderPass",
+            "enabled": false
+          }
+        ],
+        "size": [
+          800,
+          450
+        ],
+        "graphics": {
+          "gScale": 1,
+          "gMSAA": 0,
+          "gPostAA": "off",
+          "gAniso": 1,
+          "gMipBias": 0,
+          "gTexUp": 0,
+          "gShadows": 0,
+          "gShadowDist": 60,
+          "gShadowSoft": "soft",
+          "gShadowFar": false,
+          "gAO": "gtao",
+          "gAOStrength": 0.5,
+          "gContactShadows": false,
+          "gContactStrength": 0.65,
+          "gGI": "off",
+          "gGIStrength": 0.35,
+          "gBloom": false,
+          "gBloomStrength": 0.2,
+          "gSharpen": 0,
+          "gEnv": false,
+          "gFog": "off",
+          "gDynLights": true,
+          "gTankStyle": "modern",
+          "gFx": "low",
+          "gDecals": true,
+          "gSky": true,
+          "gLit": true,
+          "gDetail": 0,
+          "gPBR": "full",
+          "gTone": "off",
+          "gExposure": 1,
+          "gSaturation": 1,
+          "gContrast": 1,
+          "gVignette": 0
+        },
+        "position": [
+          -17.5,
+          9.01303482055664,
+          -17.499996185302734
+        ],
+        "camera": [
+          -10,
+          15,
+          -7
+        ],
+        "fov": 55
+      }
+    },
+    {
+      "name": "contact",
+      "overrides": {
+        "gContactShadows": true
+      },
+      "samples": [
+        {
+          "submitMs": 2.5999999046325684,
+          "completedMs": 2.5999999046325684,
+          "gpuMs": 1.149728,
+          "disjoint": false
+        },
+        {
+          "submitMs": 2.4000000953674316,
+          "completedMs": 2.4000000953674316,
+          "gpuMs": 1.154336,
+          "disjoint": false
+        },
+        {
+          "submitMs": 2.700000047683716,
+          "completedMs": 2.700000047683716,
+          "gpuMs": 1.151616,
+          "disjoint": false
+        },
+        {
+          "submitMs": 2.700000047683716,
+          "completedMs": 2.799999952316284,
+          "gpuMs": 1.151392,
+          "disjoint": false
+        },
+        {
+          "submitMs": 2.5,
+          "completedMs": 2.5,
+          "gpuMs": 1.151008,
+          "disjoint": false
+        },
+        {
+          "submitMs": 2.5999999046325684,
+          "completedMs": 2.5999999046325684,
+          "gpuMs": 1.156128,
+          "disjoint": false
+        },
+        {
+          "submitMs": 2.1000001430511475,
+          "completedMs": 2.1000001430511475,
+          "gpuMs": 1.154432,
+          "disjoint": false
+        },
+        {
+          "submitMs": 2.299999952316284,
+          "completedMs": 2.4000000953674316,
+          "gpuMs": 1.154368,
+          "disjoint": false
+        },
+        {
+          "submitMs": 2.1000001430511475,
+          "completedMs": 2.200000047683716,
+          "gpuMs": 1.147328,
+          "disjoint": false
+        },
+        {
+          "submitMs": 2.299999952316284,
+          "completedMs": 2.299999952316284,
+          "gpuMs": 1.148224,
+          "disjoint": false
+        }
+      ],
+      "submit": {
+        "n": 10,
+        "min": 2.1000001430511475,
+        "p50": 2.5,
+        "p95": 2.700000047683716,
+        "max": 2.700000047683716
+      },
+      "completed": {
+        "n": 10,
+        "min": 2.1000001430511475,
+        "p50": 2.5,
+        "p95": 2.799999952316284,
+        "max": 2.799999952316284
+      },
+      "gpu": {
+        "n": 10,
+        "min": 1.147328,
+        "p50": 1.151616,
+        "p95": 1.156128,
+        "max": 1.156128
+      },
+      "metrics": {
+        "calls": 189,
+        "triangles": 23163,
+        "memory": {
+          "geometries": 125,
+          "textures": 137,
+          "programs": 37,
+          "jsHeapUsed": 40560475
+        },
+        "targets": [
+          {
+            "name": "composer.1",
+            "width": 800,
+            "height": 450,
+            "samples": 0,
+            "type": 1016,
+            "depth": true,
+            "hasDepthTexture": false
+          },
+          {
+            "name": "composer.2",
+            "width": 800,
+            "height": 450,
+            "samples": 0,
+            "type": 1016,
+            "depth": true,
+            "hasDepthTexture": false
+          },
+          {
+            "name": "NormalDepthPass.normalRenderTarget",
+            "width": 400,
+            "height": 225,
+            "samples": 0,
+            "type": 1009,
+            "depth": true,
+            "hasDepthTexture": true
+          },
+          {
+            "name": "ContactOcclusionPass.raw",
+            "width": 400,
+            "height": 225,
+            "samples": 0,
+            "type": 1016,
+            "depth": false,
+            "hasDepthTexture": false
+          },
+          {
+            "name": "ContactOcclusionPass.filtered",
+            "width": 400,
+            "height": 225,
+            "samples": 0,
+            "type": 1016,
+            "depth": false,
+            "hasDepthTexture": false
+          }
+        ],
+        "passes": [
+          {
+            "name": "NormalDepthPass",
+            "enabled": true
+          },
+          {
+            "name": "ContactOcclusionPass",
+            "enabled": true
+          },
+          {
+            "name": "RenderPass",
+            "enabled": true
+          },
+          {
+            "name": "OutputPass",
+            "enabled": true
+          },
+          {
+            "name": "ShaderPass",
+            "enabled": false
+          }
+        ],
+        "size": [
+          800,
+          450
+        ],
+        "graphics": {
+          "gScale": 1,
+          "gMSAA": 0,
+          "gPostAA": "off",
+          "gAniso": 1,
+          "gMipBias": 0,
+          "gTexUp": 0,
+          "gShadows": 0,
+          "gShadowDist": 60,
+          "gShadowSoft": "soft",
+          "gShadowFar": false,
+          "gAO": "off",
+          "gAOStrength": 0.5,
+          "gContactShadows": true,
+          "gContactStrength": 0.65,
+          "gGI": "off",
+          "gGIStrength": 0.35,
+          "gBloom": false,
+          "gBloomStrength": 0.2,
+          "gSharpen": 0,
+          "gEnv": false,
+          "gFog": "off",
+          "gDynLights": true,
+          "gTankStyle": "modern",
+          "gFx": "low",
+          "gDecals": true,
+          "gSky": true,
+          "gLit": true,
+          "gDetail": 0,
+          "gPBR": "full",
+          "gTone": "off",
+          "gExposure": 1,
+          "gSaturation": 1,
+          "gContrast": 1,
+          "gVignette": 0
+        },
+        "position": [
+          -17.5,
+          9.01303482055664,
+          -17.499996185302734
+        ],
+        "camera": [
+          -10,
+          15,
+          -7
+        ],
+        "fov": 55
+      }
+    },
+    {
+      "name": "ao-contact",
+      "overrides": {
+        "gAO": "gtao",
+        "gContactShadows": true
+      },
+      "samples": [
+        {
+          "submitMs": 2.3999998569488525,
+          "completedMs": 2.3999998569488525,
+          "gpuMs": 1.573696,
+          "disjoint": false
+        },
+        {
+          "submitMs": 2.5999999046325684,
+          "completedMs": 2.5999999046325684,
+          "gpuMs": 1.52512,
+          "disjoint": false
+        },
+        {
+          "submitMs": 2.5,
+          "completedMs": 2.5,
+          "gpuMs": 1.529248,
+          "disjoint": false
+        },
+        {
+          "submitMs": 2.5999999046325684,
+          "completedMs": 2.5999999046325684,
+          "gpuMs": 1.518624,
+          "disjoint": false
+        },
+        {
+          "submitMs": 2.299999952316284,
+          "completedMs": 2.299999952316284,
+          "gpuMs": 1.522816,
+          "disjoint": false
+        },
+        {
+          "submitMs": 2.5999999046325684,
+          "completedMs": 2.5999999046325684,
+          "gpuMs": 1.522624,
+          "disjoint": false
+        },
+        {
+          "submitMs": 3,
+          "completedMs": 3,
+          "gpuMs": 1.837888,
+          "disjoint": false
+        },
+        {
+          "submitMs": 2.799999952316284,
+          "completedMs": 2.799999952316284,
+          "gpuMs": 1.5176,
+          "disjoint": false
+        },
+        {
+          "submitMs": 2.5999999046325684,
+          "completedMs": 2.5999999046325684,
+          "gpuMs": 1.534144,
+          "disjoint": false
+        },
+        {
+          "submitMs": 2.5999999046325684,
+          "completedMs": 2.5999999046325684,
+          "gpuMs": 1.520544,
+          "disjoint": false
+        }
+      ],
+      "submit": {
+        "n": 10,
+        "min": 2.299999952316284,
+        "p50": 2.5999999046325684,
+        "p95": 3,
+        "max": 3
+      },
+      "completed": {
+        "n": 10,
+        "min": 2.299999952316284,
+        "p50": 2.5999999046325684,
+        "p95": 3,
+        "max": 3
+      },
+      "gpu": {
+        "n": 10,
+        "min": 1.5176,
+        "p50": 1.52512,
+        "p95": 1.837888,
+        "max": 1.837888
+      },
+      "metrics": {
+        "calls": 191,
+        "triangles": 23165,
+        "memory": {
+          "geometries": 125,
+          "textures": 141,
+          "programs": 39,
+          "jsHeapUsed": 44456028
+        },
+        "targets": [
+          {
+            "name": "composer.1",
+            "width": 800,
+            "height": 450,
+            "samples": 0,
+            "type": 1016,
+            "depth": true,
+            "hasDepthTexture": false
+          },
+          {
+            "name": "composer.2",
+            "width": 800,
+            "height": 450,
+            "samples": 0,
+            "type": 1016,
+            "depth": true,
+            "hasDepthTexture": false
+          },
+          {
+            "name": "AOPrePass.gtaoRenderTarget",
+            "width": 480,
+            "height": 270,
+            "samples": 0,
+            "type": 1016,
+            "depth": true,
+            "hasDepthTexture": false
+          },
+          {
+            "name": "AOPrePass.pdRenderTarget",
+            "width": 480,
+            "height": 270,
+            "samples": 0,
+            "type": 1016,
+            "depth": true,
+            "hasDepthTexture": false
+          },
+          {
+            "name": "AOPrePass.normalRenderTarget",
+            "width": 480,
+            "height": 270,
+            "samples": 0,
+            "type": 1016,
+            "depth": true,
+            "hasDepthTexture": true
+          },
+          {
+            "name": "ContactOcclusionPass.raw",
+            "width": 400,
+            "height": 225,
+            "samples": 0,
+            "type": 1016,
+            "depth": false,
+            "hasDepthTexture": false
+          },
+          {
+            "name": "ContactOcclusionPass.filtered",
+            "width": 400,
+            "height": 225,
+            "samples": 0,
+            "type": 1016,
+            "depth": false,
+            "hasDepthTexture": false
+          }
+        ],
+        "passes": [
+          {
+            "name": "AOPrePass",
+            "enabled": true
+          },
+          {
+            "name": "ContactOcclusionPass",
+            "enabled": true
+          },
+          {
+            "name": "RenderPass",
+            "enabled": true
+          },
+          {
+            "name": "OutputPass",
+            "enabled": true
+          },
+          {
+            "name": "ShaderPass",
+            "enabled": false
+          }
+        ],
+        "size": [
+          800,
+          450
+        ],
+        "graphics": {
+          "gScale": 1,
+          "gMSAA": 0,
+          "gPostAA": "off",
+          "gAniso": 1,
+          "gMipBias": 0,
+          "gTexUp": 0,
+          "gShadows": 0,
+          "gShadowDist": 60,
+          "gShadowSoft": "soft",
+          "gShadowFar": false,
+          "gAO": "gtao",
+          "gAOStrength": 0.5,
+          "gContactShadows": true,
+          "gContactStrength": 0.65,
+          "gGI": "off",
+          "gGIStrength": 0.35,
+          "gBloom": false,
+          "gBloomStrength": 0.2,
+          "gSharpen": 0,
+          "gEnv": false,
+          "gFog": "off",
+          "gDynLights": true,
+          "gTankStyle": "modern",
+          "gFx": "low",
+          "gDecals": true,
+          "gSky": true,
+          "gLit": true,
+          "gDetail": 0,
+          "gPBR": "full",
+          "gTone": "off",
+          "gExposure": 1,
+          "gSaturation": 1,
+          "gContrast": 1,
+          "gVignette": 0
+        },
+        "position": [
+          -17.5,
+          9.01303482055664,
+          -17.499996185302734
+        ],
+        "camera": [
+          -10,
+          15,
+          -7
+        ],
+        "fov": 55
+      }
+    },
+    {
+      "name": "gi",
+      "overrides": {
+        "gGI": "ssgi"
+      },
+      "samples": [
+        {
+          "submitMs": 2.700000047683716,
+          "completedMs": 2.700000047683716,
+          "gpuMs": 1.5072,
+          "disjoint": false
+        },
+        {
+          "submitMs": 2.700000047683716,
+          "completedMs": 2.8000001907348633,
+          "gpuMs": 1.511552,
+          "disjoint": false
+        },
+        {
+          "submitMs": 2.6000001430511475,
+          "completedMs": 2.6000001430511475,
+          "gpuMs": 1.503232,
+          "disjoint": false
+        },
+        {
+          "submitMs": 2.5,
+          "completedMs": 2.6000001430511475,
+          "gpuMs": 1.510624,
+          "disjoint": false
+        },
+        {
+          "submitMs": 3.299999952316284,
+          "completedMs": 3.299999952316284,
+          "gpuMs": 1.517792,
+          "disjoint": false
+        },
+        {
+          "submitMs": 2.6000001430511475,
+          "completedMs": 2.6000001430511475,
+          "gpuMs": 1.51792,
+          "disjoint": false
+        },
+        {
+          "submitMs": 2.5,
+          "completedMs": 2.5999999046325684,
+          "gpuMs": 1.827712,
+          "disjoint": false
+        },
+        {
+          "submitMs": 2.799999952316284,
+          "completedMs": 2.799999952316284,
+          "gpuMs": 1.507968,
+          "disjoint": false
+        },
+        {
+          "submitMs": 2.9000000953674316,
+          "completedMs": 2.9000000953674316,
+          "gpuMs": 1.506848,
+          "disjoint": false
+        },
+        {
+          "submitMs": 2.5,
+          "completedMs": 2.5,
+          "gpuMs": 1.516384,
+          "disjoint": false
+        }
+      ],
+      "submit": {
+        "n": 10,
+        "min": 2.5,
+        "p50": 2.700000047683716,
+        "p95": 3.299999952316284,
+        "max": 3.299999952316284
+      },
+      "completed": {
+        "n": 10,
+        "min": 2.5,
+        "p50": 2.700000047683716,
+        "p95": 3.299999952316284,
+        "max": 3.299999952316284
+      },
+      "gpu": {
+        "n": 10,
+        "min": 1.503232,
+        "p50": 1.511552,
+        "p95": 1.827712,
+        "max": 1.827712
+      },
+      "metrics": {
+        "calls": 189,
+        "triangles": 23163,
+        "memory": {
+          "geometries": 125,
+          "textures": 136,
+          "programs": 37,
+          "jsHeapUsed": 42373651
+        },
+        "targets": [
+          {
+            "name": "composer.1",
+            "width": 800,
+            "height": 450,
+            "samples": 0,
+            "type": 1016,
+            "depth": true,
+            "hasDepthTexture": false
+          },
+          {
+            "name": "composer.2",
+            "width": 800,
+            "height": 450,
+            "samples": 0,
+            "type": 1016,
+            "depth": true,
+            "hasDepthTexture": false
+          },
+          {
+            "name": "NormalDepthPass.normalRenderTarget",
+            "width": 400,
+            "height": 225,
+            "samples": 0,
+            "type": 1009,
+            "depth": true,
+            "hasDepthTexture": true
+          },
+          {
+            "name": "DiffuseBouncePass.raw",
+            "width": 400,
+            "height": 225,
+            "samples": 0,
+            "type": 1016,
+            "depth": false,
+            "hasDepthTexture": false
+          }
+        ],
+        "passes": [
+          {
+            "name": "NormalDepthPass",
+            "enabled": true
+          },
+          {
+            "name": "SceneLayerPass",
+            "enabled": true
+          },
+          {
+            "name": "DiffuseBouncePass",
+            "enabled": true
+          },
+          {
+            "name": "SceneLayerPass",
+            "enabled": true
+          },
+          {
+            "name": "OutputPass",
+            "enabled": true
+          },
+          {
+            "name": "ShaderPass",
+            "enabled": false
+          }
+        ],
+        "size": [
+          800,
+          450
+        ],
+        "graphics": {
+          "gScale": 1,
+          "gMSAA": 0,
+          "gPostAA": "off",
+          "gAniso": 1,
+          "gMipBias": 0,
+          "gTexUp": 0,
+          "gShadows": 0,
+          "gShadowDist": 60,
+          "gShadowSoft": "soft",
+          "gShadowFar": false,
+          "gAO": "off",
+          "gAOStrength": 0.5,
+          "gContactShadows": false,
+          "gContactStrength": 0.65,
+          "gGI": "ssgi",
+          "gGIStrength": 0.35,
+          "gBloom": false,
+          "gBloomStrength": 0.2,
+          "gSharpen": 0,
+          "gEnv": false,
+          "gFog": "off",
+          "gDynLights": true,
+          "gTankStyle": "modern",
+          "gFx": "low",
+          "gDecals": true,
+          "gSky": true,
+          "gLit": true,
+          "gDetail": 0,
+          "gPBR": "full",
+          "gTone": "off",
+          "gExposure": 1,
+          "gSaturation": 1,
+          "gContrast": 1,
+          "gVignette": 0
+        },
+        "position": [
+          -17.5,
+          9.01303482055664,
+          -17.499996185302734
+        ],
+        "camera": [
+          -10,
+          15,
+          -7
+        ],
+        "fov": 55
+      }
+    },
+    {
+      "name": "high-fixed-resolution",
+      "overrides": {
+        "gShadows": 2048,
+        "gShadowFar": true,
+        "gAO": "gtao",
+        "gContactShadows": true,
+        "gMSAA": 4,
+        "gEnv": true
+      },
+      "samples": [
+        {
+          "submitMs": 4.599999904632568,
+          "completedMs": 4.599999904632568,
+          "gpuMs": 2.337888,
+          "disjoint": false
+        },
+        {
+          "submitMs": 4.1000001430511475,
+          "completedMs": 4.1000001430511475,
+          "gpuMs": 2.264448,
+          "disjoint": false
+        },
+        {
+          "submitMs": 3.5999999046325684,
+          "completedMs": 3.5999999046325684,
+          "gpuMs": 2.249152,
+          "disjoint": false
+        },
+        {
+          "submitMs": 3.5,
+          "completedMs": 3.5,
+          "gpuMs": 2.259584,
+          "disjoint": false
+        },
+        {
+          "submitMs": 3.799999952316284,
+          "completedMs": 3.9000000953674316,
+          "gpuMs": 2.256096,
+          "disjoint": false
+        },
+        {
+          "submitMs": 3.299999952316284,
+          "completedMs": 3.4000000953674316,
+          "gpuMs": 2.248608,
+          "disjoint": false
+        },
+        {
+          "submitMs": 3.799999952316284,
+          "completedMs": 3.799999952316284,
+          "gpuMs": 2.255328,
+          "disjoint": false
+        },
+        {
+          "submitMs": 3.799999952316284,
+          "completedMs": 3.799999952316284,
+          "gpuMs": 2.281472,
+          "disjoint": false
+        },
+        {
+          "submitMs": 4,
+          "completedMs": 4,
+          "gpuMs": 2.246496,
+          "disjoint": false
+        },
+        {
+          "submitMs": 3.5,
+          "completedMs": 3.5,
+          "gpuMs": 2.251808,
+          "disjoint": false
+        }
+      ],
+      "submit": {
+        "n": 10,
+        "min": 3.299999952316284,
+        "p50": 3.799999952316284,
+        "p95": 4.599999904632568,
+        "max": 4.599999904632568
+      },
+      "completed": {
+        "n": 10,
+        "min": 3.4000000953674316,
+        "p50": 3.799999952316284,
+        "p95": 4.599999904632568,
+        "max": 4.599999904632568
+      },
+      "gpu": {
+        "n": 10,
+        "min": 2.246496,
+        "p50": 2.256096,
+        "p95": 2.337888,
+        "max": 2.337888
+      },
+      "metrics": {
+        "calls": 235,
+        "triangles": 28102,
+        "memory": {
+          "geometries": 125,
+          "textures": 142,
+          "programs": 43,
+          "jsHeapUsed": 54161677
+        },
+        "targets": [
+          {
+            "name": "composer.1",
+            "width": 800,
+            "height": 450,
+            "samples": 4,
+            "type": 1016,
+            "depth": true,
+            "hasDepthTexture": false
+          },
+          {
+            "name": "composer.2",
+            "width": 800,
+            "height": 450,
+            "samples": 4,
+            "type": 1016,
+            "depth": true,
+            "hasDepthTexture": false
+          },
+          {
+            "name": "AOPrePass.gtaoRenderTarget",
+            "width": 480,
+            "height": 270,
+            "samples": 0,
+            "type": 1016,
+            "depth": true,
+            "hasDepthTexture": false
+          },
+          {
+            "name": "AOPrePass.pdRenderTarget",
+            "width": 480,
+            "height": 270,
+            "samples": 0,
+            "type": 1016,
+            "depth": true,
+            "hasDepthTexture": false
+          },
+          {
+            "name": "AOPrePass.normalRenderTarget",
+            "width": 480,
+            "height": 270,
+            "samples": 0,
+            "type": 1016,
+            "depth": true,
+            "hasDepthTexture": true
+          },
+          {
+            "name": "ContactOcclusionPass.raw",
+            "width": 400,
+            "height": 225,
+            "samples": 0,
+            "type": 1016,
+            "depth": false,
+            "hasDepthTexture": false
+          },
+          {
+            "name": "ContactOcclusionPass.filtered",
+            "width": 400,
+            "height": 225,
+            "samples": 0,
+            "type": 1016,
+            "depth": false,
+            "hasDepthTexture": false
+          }
+        ],
+        "passes": [
+          {
+            "name": "AOPrePass",
+            "enabled": true
+          },
+          {
+            "name": "ContactOcclusionPass",
+            "enabled": true
+          },
+          {
+            "name": "RenderPass",
+            "enabled": true
+          },
+          {
+            "name": "OutputPass",
+            "enabled": true
+          },
+          {
+            "name": "ShaderPass",
+            "enabled": false
+          }
+        ],
+        "size": [
+          800,
+          450
+        ],
+        "graphics": {
+          "gScale": 1,
+          "gMSAA": 4,
+          "gPostAA": "off",
+          "gAniso": 1,
+          "gMipBias": 0,
+          "gTexUp": 0,
+          "gShadows": 2048,
+          "gShadowDist": 60,
+          "gShadowSoft": "soft",
+          "gShadowFar": true,
+          "gAO": "gtao",
+          "gAOStrength": 0.5,
+          "gContactShadows": true,
+          "gContactStrength": 0.65,
+          "gGI": "off",
+          "gGIStrength": 0.35,
+          "gBloom": false,
+          "gBloomStrength": 0.2,
+          "gSharpen": 0,
+          "gEnv": true,
+          "gFog": "off",
+          "gDynLights": true,
+          "gTankStyle": "modern",
+          "gFx": "low",
+          "gDecals": true,
+          "gSky": true,
+          "gLit": true,
+          "gDetail": 0,
+          "gPBR": "full",
+          "gTone": "off",
+          "gExposure": 1,
+          "gSaturation": 1,
+          "gContrast": 1,
+          "gVignette": 0
+        },
+        "position": [
+          -17.5,
+          9.01303482055664,
+          -17.499996185302734
+        ],
+        "camera": [
+          -10,
+          15,
+          -7
+        ],
+        "fov": 55
+      }
+    }
+  ],
+  "launchArgs": [
+    "--mute-audio",
+    "--disable-background-networking",
+    "--disable-component-update",
+    "--disable-sync",
+    "--num-raster-threads=1"
+  ],
+  "browserVersion": "158.0.8127.108",
+  "environment": {
+    "renderer": "ANGLE (NVIDIA, NVIDIA GeForce GTX 760 (0x00001187) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "vendor": "Google Inc. (NVIDIA)",
+    "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "maxSamples": 8,
+    "timerQuery": true,
+    "harnessLocked": true,
+    "fullscreenBlocked": true,
+    "manual": true,
+    "audioVolume": 0,
+    "memory": {
+      "geometries": 0,
+      "textures": 0,
+      "programs": 0,
+      "jsHeapUsed": 12878981
+    }
+  },
+  "software": false,
+  "collision": {
+    "map": "summer_2042",
+    "samples": [
+      {
+        "ms": 5.200000047683716,
+        "sourceBoxes": 429,
+        "floorPieces": 1025,
+        "mergedFloors": 980,
+        "triangles": 1727
+      },
+      {
+        "ms": 5,
+        "sourceBoxes": 429,
+        "floorPieces": 1025,
+        "mergedFloors": 980,
+        "triangles": 1727
+      },
+      {
+        "ms": 5.599999904632568,
+        "sourceBoxes": 429,
+        "floorPieces": 1025,
+        "mergedFloors": 980,
+        "triangles": 1727
+      },
+      {
+        "ms": 10.100000143051147,
+        "sourceBoxes": 429,
+        "floorPieces": 1025,
+        "mergedFloors": 980,
+        "triangles": 1727
+      },
+      {
+        "ms": 10.400000095367432,
+        "sourceBoxes": 429,
+        "floorPieces": 1025,
+        "mergedFloors": 980,
+        "triangles": 1727
+      }
+    ],
+    "note": "Full collision builder, not isolated mergeFloorBoxes; first sample includes JIT effects."
+  },
+  "cpuIdle": {
+    "frames": 240,
+    "tanks": 1,
+    "samples": [
+      0.7000000476837158,
+      0.5,
+      0.5,
+      0.5999999046325684,
+      0.5,
+      0.5,
+      0.6000001430511475,
+      0.5999999046325684,
+      0.40000009536743164,
+      0.6999998092651367,
+      0.5,
+      0.5,
+      0.6000001430511475,
+      0.5999999046325684,
+      0.6000001430511475,
+      0.5,
+      0.5999999046325684,
+      0.7000000476837158,
+      0.5,
+      0.5,
+      0.39999985694885254,
+      0.6000001430511475,
+      0.39999985694885254,
+      0.5,
+      0.6000001430511475,
+      0.39999985694885254,
+      0.5,
+      0.5,
+      0.5,
+      0.5999999046325684,
+      0.7000000476837158,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5999999046325684,
+      0.5,
+      0.6000001430511475,
+      0.5,
+      0.5,
+      0.5999999046325684,
+      0.7000000476837158,
+      0.5999999046325684,
+      0.5,
+      0.6000001430511475,
+      0.5,
+      0.5,
+      0.5,
+      0.5999999046325684,
+      0.5,
+      0.5,
+      0.5,
+      0.5999999046325684,
+      0.40000009536743164,
+      0.5,
+      0.5,
+      0.5999999046325684,
+      0.5,
+      0.5,
+      0.5,
+      0.7000000476837158,
+      0.6000001430511475,
+      0.5,
+      0.5999999046325684,
+      0.5999999046325684,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.40000009536743164,
+      0.5999999046325684,
+      0.5,
+      0.40000009536743164,
+      0.5,
+      0.5,
+      0.40000009536743164,
+      0.5999999046325684,
+      0.40000009536743164,
+      0.5,
+      0.5,
+      0.5,
+      0.39999985694885254,
+      0.5,
+      0.6000001430511475,
+      0.5,
+      0.5,
+      0.5,
+      0.5999999046325684,
+      0.5,
+      0.7000000476837158,
+      0.5999999046325684,
+      0.5,
+      0.5,
+      0.5999999046325684,
+      0.5,
+      0.5,
+      0.40000009536743164,
+      0.5,
+      0.5999999046325684,
+      0.5,
+      0.40000009536743164,
+      0.5999999046325684,
+      0.6000001430511475,
+      0.5,
+      0.7000000476837158,
+      0.5,
+      0.5,
+      0.5999999046325684,
+      0.5999999046325684,
+      0.5,
+      0.40000009536743164,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.40000009536743164,
+      0.5,
+      0.5,
+      0.5,
+      0.7000000476837158,
+      0.5999999046325684,
+      0.5999999046325684,
+      0.5,
+      0.6000001430511475,
+      0.39999985694885254,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.40000009536743164,
+      0.40000009536743164,
+      0.40000009536743164,
+      0.5,
+      0.5,
+      0.5999999046325684,
+      0.5999999046325684,
+      0.5,
+      0.6000001430511475,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5999999046325684,
+      0.5,
+      0.40000009536743164,
+      0.5,
+      0.39999985694885254,
+      0.7000000476837158,
+      0.5,
+      0.6999998092651367,
+      0.6000001430511475,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.39999985694885254,
+      0.9000000953674316,
+      0.5999999046325684,
+      0.5,
+      0.40000009536743164,
+      0.6000001430511475,
+      0.5999999046325684,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.40000009536743164,
+      0.5999999046325684,
+      0.5,
+      0.6000001430511475,
+      0.5,
+      0.39999985694885254,
+      0.5,
+      0.40000009536743164,
+      0.5,
+      0.5,
+      0.6999998092651367,
+      0.6000001430511475,
+      0.5999999046325684,
+      0.6000001430511475,
+      0.5,
+      0.5,
+      0.39999985694885254,
+      0.5,
+      0.5,
+      0.5,
+      0.40000009536743164,
+      0.5,
+      0.39999985694885254,
+      0.6000001430511475,
+      0.39999985694885254,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.6000001430511475,
+      0.5,
+      0.39999985694885254,
+      0.5,
+      0.40000009536743164,
+      0.5,
+      0.5,
+      0.40000009536743164,
+      0.5,
+      0.39999985694885254,
+      0.5,
+      0.7000000476837158,
+      0.5999999046325684,
+      0.5,
+      0.5,
+      0.40000009536743164,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.40000009536743164,
+      0.5,
+      0.5999999046325684,
+      0.40000009536743164,
+      0.5,
+      0.40000009536743164,
+      0.6999998092651367,
+      0.6000001430511475,
+      0.5999999046325684,
+      0.6000001430511475,
+      0.5,
+      0.5,
+      0.39999985694885254,
+      0.5,
+      0.40000009536743164,
+      0.5,
+      0.5,
+      0.39999985694885254,
+      0.5,
+      0.40000009536743164,
+      0.5
+    ],
+    "casts": 3168,
+    "memory": {
+      "geometries": 124,
+      "textures": 129,
+      "programs": 18,
+      "jsHeapUsed": 40027208
+    },
+    "note": "Battle.frame without rendering; fixed dt, idle player, seeded bots; includes diagnostic cast counter."
+  },
+  "exposure": {
+    "meanAbs": 0,
+    "maxAbs": 0,
+    "changedPixels": 0,
+    "lumaDelta": 0
+  },
+  "skin": {
+    "liveRetainedModernTexture": true,
+    "freshClassicIsDifferent": true,
+    "changedPixels": 124517,
+    "pixels": 153664,
+    "meanRGBAbs": 1.807176697209496
+  },
+  "pickups": [
+    {
+      "style": "classic",
+      "frames": [
+        {
+          "state": {
+            "elapsed": 0.016666666666666666,
+            "events": [
+              {
+                "tick": 451,
+                "type": "armorup",
+                "player": true
+              }
+            ],
+            "taken": true,
+            "originalRemoved": true,
+            "extra": 1,
+            "meshExists": true,
+            "attached": true,
+            "pos": [
+              -17.500003814697266,
+              9.22238366474807,
+              -17.499948501586914
+            ],
+            "opacity": 0.9999426078971534,
+            "rotation": 0.02333333333333333,
+            "textureReady": true,
+            "textureMissing": false
+          },
+          "frame": 1
+        },
+        {
+          "state": {
+            "elapsed": 0.5,
+            "events": [
+              {
+                "tick": 451,
+                "type": "armorup",
+                "player": true
+              }
+            ],
+            "taken": true,
+            "originalRemoved": true,
+            "extra": 1,
+            "meshExists": true,
+            "attached": true,
+            "pos": [
+              -17.500003814697266,
+              10.872094740847185,
+              -17.499948501586914
+            ],
+            "opacity": 0.9483471074380165,
+            "rotation": 0.6999999999999996,
+            "textureReady": true,
+            "textureMissing": false
+          },
+          "frame": 30,
+          "visibility": {
+            "attached": true,
+            "changedPixels": 3113,
+            "maxAbs": 146,
+            "comparison": "same actual frame with only the animated mesh hidden"
+          }
+        },
+        {
+          "state": {
+            "elapsed": 1.1,
+            "events": [
+              {
+                "tick": 451,
+                "type": "armorup",
+                "player": true
+              }
+            ],
+            "taken": true,
+            "originalRemoved": true,
+            "extra": 1,
+            "meshExists": true,
+            "attached": true,
+            "pos": [
+              -17.500003814697266,
+              12.726602834429832,
+              -17.499948501586914
+            ],
+            "opacity": 0.7499999999999996,
+            "rotation": 1.5400000000000016,
+            "textureReady": true,
+            "textureMissing": false
+          },
+          "frame": 66,
+          "visibility": {
+            "attached": true,
+            "changedPixels": 4089,
+            "maxAbs": 195,
+            "comparison": "same actual frame with only the animated mesh hidden"
+          }
+        },
+        {
+          "state": {
+            "elapsed": 2.216666666666667,
+            "events": [
+              {
+                "tick": 451,
+                "type": "armorup",
+                "player": true
+              }
+            ],
+            "taken": true,
+            "originalRemoved": true,
+            "extra": 0,
+            "meshExists": true,
+            "attached": false,
+            "pos": [
+              -17.500003814697266,
+              15.163360023498536,
+              -17.499948501586914
+            ],
+            "opacity": 0,
+            "rotation": 3.103333333333341,
+            "textureReady": true,
+            "textureMissing": false
+          },
+          "frame": 133,
+          "visibility": {
+            "attached": false,
+            "changedPixels": 0
+          }
+        }
+      ]
+    },
+    {
+      "style": "lit",
+      "frames": [
+        {
+          "state": {
+            "elapsed": 0.016666666666666666,
+            "events": [
+              {
+                "tick": 674,
+                "type": "armorup",
+                "player": true
+              }
+            ],
+            "taken": true,
+            "originalRemoved": true,
+            "extra": 1,
+            "meshExists": true,
+            "attached": true,
+            "pos": [
+              -17.500003814697266,
+              9.22238366474807,
+              -17.499948501586914
+            ],
+            "opacity": 0.9999426078971534,
+            "rotation": 0.02333333333333333,
+            "textureReady": true,
+            "textureMissing": false
+          },
+          "frame": 1
+        },
+        {
+          "state": {
+            "elapsed": 0.5,
+            "events": [
+              {
+                "tick": 674,
+                "type": "armorup",
+                "player": true
+              }
+            ],
+            "taken": true,
+            "originalRemoved": true,
+            "extra": 1,
+            "meshExists": true,
+            "attached": true,
+            "pos": [
+              -17.500003814697266,
+              10.872094740847185,
+              -17.499948501586914
+            ],
+            "opacity": 0.9483471074380165,
+            "rotation": 0.6999999999999996,
+            "textureReady": true,
+            "textureMissing": false
+          },
+          "frame": 30,
+          "visibility": {
+            "attached": true,
+            "changedPixels": 0,
+            "maxAbs": 0,
+            "comparison": "same actual frame with only the animated mesh hidden"
+          }
+        },
+        {
+          "state": {
+            "elapsed": 1.1,
+            "events": [
+              {
+                "tick": 674,
+                "type": "armorup",
+                "player": true
+              }
+            ],
+            "taken": true,
+            "originalRemoved": true,
+            "extra": 1,
+            "meshExists": true,
+            "attached": true,
+            "pos": [
+              -17.500003814697266,
+              12.726602834429832,
+              -17.499948501586914
+            ],
+            "opacity": 0.7499999999999996,
+            "rotation": 1.5400000000000016,
+            "textureReady": true,
+            "textureMissing": false
+          },
+          "frame": 66,
+          "visibility": {
+            "attached": true,
+            "changedPixels": 0,
+            "maxAbs": 0,
+            "comparison": "same actual frame with only the animated mesh hidden"
+          }
+        },
+        {
+          "state": {
+            "elapsed": 2.216666666666667,
+            "events": [
+              {
+                "tick": 674,
+                "type": "armorup",
+                "player": true
+              }
+            ],
+            "taken": true,
+            "originalRemoved": true,
+            "extra": 0,
+            "meshExists": true,
+            "attached": false,
+            "pos": [
+              -17.500003814697266,
+              15.163360023498536,
+              -17.499948501586914
+            ],
+            "opacity": 0,
+            "rotation": 3.103333333333341,
+            "textureReady": true,
+            "textureMissing": false
+          },
+          "frame": 133,
+          "visibility": {
+            "attached": false,
+            "changedPixels": 0
+          }
+        }
+      ]
+    },
+    {
+      "style": "gi",
+      "frames": [
+        {
+          "state": {
+            "elapsed": 0.016666666666666666,
+            "events": [
+              {
+                "tick": 897,
+                "type": "armorup",
+                "player": true
+              }
+            ],
+            "taken": true,
+            "originalRemoved": true,
+            "extra": 1,
+            "meshExists": true,
+            "attached": true,
+            "pos": [
+              -17.500003814697266,
+              9.22238366474807,
+              -17.499948501586914
+            ],
+            "opacity": 0.9999426078971534,
+            "rotation": 0.02333333333333333,
+            "textureReady": true,
+            "textureMissing": false
+          },
+          "frame": 1
+        },
+        {
+          "state": {
+            "elapsed": 0.5,
+            "events": [
+              {
+                "tick": 897,
+                "type": "armorup",
+                "player": true
+              }
+            ],
+            "taken": true,
+            "originalRemoved": true,
+            "extra": 1,
+            "meshExists": true,
+            "attached": true,
+            "pos": [
+              -17.500003814697266,
+              10.872094740847185,
+              -17.499948501586914
+            ],
+            "opacity": 0.9483471074380165,
+            "rotation": 0.6999999999999996,
+            "textureReady": true,
+            "textureMissing": false
+          },
+          "frame": 30,
+          "visibility": {
+            "attached": true,
+            "changedPixels": 0,
+            "maxAbs": 1,
+            "comparison": "same actual frame with only the animated mesh hidden"
+          }
+        },
+        {
+          "state": {
+            "elapsed": 1.1,
+            "events": [
+              {
+                "tick": 897,
+                "type": "armorup",
+                "player": true
+              }
+            ],
+            "taken": true,
+            "originalRemoved": true,
+            "extra": 1,
+            "meshExists": true,
+            "attached": true,
+            "pos": [
+              -17.500003814697266,
+              12.726602834429832,
+              -17.499948501586914
+            ],
+            "opacity": 0.7499999999999996,
+            "rotation": 1.5400000000000016,
+            "textureReady": true,
+            "textureMissing": false
+          },
+          "frame": 66,
+          "visibility": {
+            "attached": true,
+            "changedPixels": 0,
+            "maxAbs": 1,
+            "comparison": "same actual frame with only the animated mesh hidden"
+          }
+        },
+        {
+          "state": {
+            "elapsed": 2.216666666666667,
+            "events": [
+              {
+                "tick": 897,
+                "type": "armorup",
+                "player": true
+              }
+            ],
+            "taken": true,
+            "originalRemoved": true,
+            "extra": 0,
+            "meshExists": true,
+            "attached": false,
+            "pos": [
+              -17.500003814697266,
+              15.163360023498536,
+              -17.499948501586914
+            ],
+            "opacity": 0,
+            "rotation": 3.103333333333341,
+            "textureReady": true,
+            "textureMissing": false
+          },
+          "frame": 133,
+          "visibility": {
+            "attached": false,
+            "changedPixels": 0
+          }
+        }
+      ]
+    }
+  ],
+  "weapons": [
+    {
+      "turret": "twins",
+      "first": {
+        "reload": 0.33,
+        "validSnapshot": true,
+        "projectiles": [
+          {
+            "pos": [
+              -16.832036758449206,
+              10.459080826523335,
+              -20.551467515662566
+            ],
+            "dist": 0.8333333333333334,
+            "light": null
+          }
+        ],
+        "lights": [
+          {
+            "intensity": 14,
+            "pos": [
+              -16.83203680820187,
+              10.459175483755027,
+              -19.71813418770523
+            ],
+            "projectileOwner": false
+          }
+        ],
+        "particles": [
+          {
+            "id": "fx/twins/m3/charge.png+",
+            "n": 1
+          },
+          {
+            "id": "fx/twins/m3/shot.png+",
+            "n": 1
+          }
+        ]
+      },
+      "flight": {
+        "reload": 0.16333333333333339,
+        "validSnapshot": true,
+        "projectiles": [
+          {
+            "pos": [
+              -16.832036260922564,
+              10.458134254206415,
+              -28.88480079523594
+            ],
+            "dist": 9.166666666666666,
+            "light": null
+          }
+        ],
+        "lights": [],
+        "particles": [
+          {
+            "id": "fx/twins/m3/shot.png+",
+            "n": 1
+          }
+        ]
+      },
+      "snapshot": {
+        "turret": "twins",
+        "frames": 150,
+        "invalid": 0,
+        "minReload": 0,
+        "observations": [
+          {
+            "frame": 150,
+            "reload": 0,
+            "valid": true
+          }
+        ]
+      }
+    },
+    {
+      "turret": "ricochet",
+      "first": {
+        "reload": 0.5,
+        "validSnapshot": true,
+        "projectiles": [
+          {
+            "pos": [
+              -17.499991258012788,
+              10.506371084526233,
+              -20.710975288234533
+            ],
+            "dist": 0.75,
+            "light": {
+              "color": 16755268,
+              "intensity": 7,
+              "dist": 6
+            }
+          }
+        ],
+        "lights": [
+          {
+            "intensity": 10,
+            "pos": [
+              -17.499991302790185,
+              10.506456276034756,
+              -19.96097529307293
+            ],
+            "projectileOwner": false
+          },
+          {
+            "intensity": 7,
+            "pos": [
+              -17.499991258012788,
+              10.506371084526233,
+              -20.710975288234533
+            ],
+            "projectileOwner": true
+          }
+        ],
+        "particles": [
+          {
+            "id": "fx/ricochet/m3/charge.png+",
+            "n": 1
+          },
+          {
+            "id": "fx/ricochet/m3/shot.png+",
+            "n": 1
+          },
+          {
+            "id": "fx/ricochet/m3/fade.png+",
+            "n": 1
+          }
+        ]
+      },
+      "flight": {
+        "reload": 0.33333333333333337,
+        "validSnapshot": true,
+        "projectiles": [
+          {
+            "pos": [
+              -17.49999081023881,
+              10.505519169441001,
+              -28.21097523985055
+            ],
+            "dist": 8.25,
+            "light": {
+              "color": 16755268,
+              "intensity": 7,
+              "dist": 6
+            }
+          }
+        ],
+        "lights": [
+          {
+            "intensity": 7,
+            "pos": [
+              -17.49999081023881,
+              10.505519169441001,
+              -28.21097523985055
+            ],
+            "projectileOwner": true
+          }
+        ],
+        "particles": [
+          {
+            "id": "fx/ricochet/m3/shot.png+",
+            "n": 1
+          },
+          {
+            "id": "fx/ricochet/m3/fade.png+",
+            "n": 1
+          }
+        ]
+      },
+      "snapshot": {
+        "turret": "ricochet",
+        "frames": 150,
+        "invalid": 130,
+        "minReload": -0.016666666666666562,
+        "observations": [
+          {
+            "frame": 21,
+            "reload": -0.016666666666666562,
+            "valid": false
+          },
+          {
+            "frame": 22,
+            "reload": -0.016666666666666562,
+            "valid": false
+          },
+          {
+            "frame": 23,
+            "reload": -0.016666666666666562,
+            "valid": false
+          },
+          {
+            "frame": 24,
+            "reload": -0.016666666666666562,
+            "valid": false
+          },
+          {
+            "frame": 150,
+            "reload": -0.016666666666666562,
+            "valid": false
+          }
+        ]
+      }
+    },
+    {
+      "turret": "railgun",
+      "first": {
+        "reload": 0,
+        "charge": 0,
+        "validSnapshot": true,
+        "projectiles": [],
+        "lights": [],
+        "particles": [
+          {
+            "id": "pack:rail/charge1/m3+",
+            "n": 1
+          },
+          {
+            "id": "pack:rail/charge2/m3+",
+            "n": 1
+          },
+          {
+            "id": "pack:rail/charge3/m3+",
+            "n": 1
+          },
+          {
+            "id": "proc:glow+",
+            "n": 15
+          }
+        ]
+      },
+      "flight": {
+        "reload": 4.633333333333333,
+        "charge": -1,
+        "validSnapshot": true,
+        "projectiles": [],
+        "lights": [
+          {
+            "intensity": 17.48971193415638,
+            "pos": [
+              -17.500002550698245,
+              10.589516320282701,
+              -21.349385604331967
+            ],
+            "projectileOwner": false
+          }
+        ],
+        "particles": [
+          {
+            "id": "pack:rail/beam/m3+",
+            "n": 1
+          },
+          {
+            "id": "proc:glow+",
+            "n": 159
+          },
+          {
+            "id": "proc:spark+",
+            "n": 4
+          },
+          {
+            "id": "proc:beam+",
+            "n": 1
+          }
+        ]
+      },
+      "snapshot": {
+        "turret": "railgun",
+        "frames": 360,
+        "invalid": 82,
+        "minReload": -0.016666666666655682,
+        "observations": [
+          {
+            "frame": 279,
+            "reload": -0.016666666666655682,
+            "valid": false
+          },
+          {
+            "frame": 280,
+            "reload": -0.016666666666655682,
+            "valid": false
+          },
+          {
+            "frame": 281,
+            "reload": -0.016666666666655682,
+            "valid": false
+          },
+          {
+            "frame": 282,
+            "reload": -0.016666666666655682,
+            "valid": false
+          },
+          {
+            "frame": 360,
+            "reload": -0.016666666666655682,
+            "valid": false
+          }
+        ]
+      }
+    }
+  ],
+  "cpuBots": {
+    "frames": 240,
+    "tanks": 4,
+    "samples": [
+      1.2999999523162842,
+      1,
+      1.0999999046325684,
+      1.1000001430511475,
+      1.2000000476837158,
+      1.0999999046325684,
+      1,
+      1.2000000476837158,
+      1.2999999523162842,
+      1.2999999523162842,
+      1.2000000476837158,
+      1.2999999523162842,
+      3.5,
+      1.4000000953674316,
+      1.3999998569488525,
+      1.3000001907348633,
+      1.2999999523162842,
+      1.2999999523162842,
+      1.4000000953674316,
+      1.5,
+      1.2000000476837158,
+      1.0999999046325684,
+      1.2000000476837158,
+      1.2999999523162842,
+      1.6000001430511475,
+      1.3999998569488525,
+      1.4000000953674316,
+      1.2999999523162842,
+      1.2000000476837158,
+      1.2000000476837158,
+      1.7000000476837158,
+      1.1999998092651367,
+      1.3000001907348633,
+      1.0999999046325684,
+      1.2999999523162842,
+      1.2000000476837158,
+      1.2000000476837158,
+      1.2000000476837158,
+      1.2999999523162842,
+      1.2000000476837158,
+      1.2000000476837158,
+      1.2000000476837158,
+      1.3999998569488525,
+      1.4000000953674316,
+      1.2999999523162842,
+      1.4000000953674316,
+      1.1999998092651367,
+      1.2000000476837158,
+      1.4000000953674316,
+      1.2999999523162842,
+      1.2999999523162842,
+      1.5,
+      1.2000000476837158,
+      1.2999999523162842,
+      1.2000000476837158,
+      1.2000000476837158,
+      1.3999998569488525,
+      1.1000001430511475,
+      1.0999999046325684,
+      1.1000001430511475,
+      1.8999998569488525,
+      1.6000001430511475,
+      1.2999999523162842,
+      1.3999998569488525,
+      1.2000000476837158,
+      1.2999999523162842,
+      1.2000000476837158,
+      1.2000000476837158,
+      1.2000000476837158,
+      1.0999999046325684,
+      1.2999999523162842,
+      1.2000000476837158,
+      1.1000001430511475,
+      1.3999998569488525,
+      1.2000000476837158,
+      1.0999999046325684,
+      1.2000000476837158,
+      1.1000001430511475,
+      1.1999998092651367,
+      1.1000001430511475,
+      1.0999999046325684,
+      1.1000001430511475,
+      1.1999998092651367,
+      1.2000000476837158,
+      1.9000000953674316,
+      1.2999999523162842,
+      1.2000000476837158,
+      1.5,
+      1.2999999523162842,
+      1.4000000953674316,
+      1.7000000476837158,
+      1.4000000953674316,
+      1.5,
+      1.5,
+      1.2000000476837158,
+      1,
+      1.0999999046325684,
+      1.2999999523162842,
+      1.2999999523162842,
+      2.5,
+      2.200000047683716,
+      1.2000000476837158,
+      1,
+      1.2000000476837158,
+      1.5,
+      1.2999999523162842,
+      1.0999999046325684,
+      1.2000000476837158,
+      1.1000001430511475,
+      1.1999998092651367,
+      1.2000000476837158,
+      1.7000000476837158,
+      1.0999999046325684,
+      1.3000001907348633,
+      1.0999999046325684,
+      1.0999999046325684,
+      1,
+      1.4000000953674316,
+      1.5,
+      1.5,
+      1.5,
+      1.0999999046325684,
+      2.700000047683716,
+      1.7999999523162842,
+      1.2000000476837158,
+      1.2999999523162842,
+      1.2000000476837158,
+      1,
+      1.0999999046325684,
+      1.1000001430511475,
+      1.0999999046325684,
+      1.0999999046325684,
+      1.1000001430511475,
+      1.0999999046325684,
+      1,
+      1.1000001430511475,
+      1.2999999523162842,
+      1.2000000476837158,
+      1.1999998092651367,
+      1.1000001430511475,
+      1.0999999046325684,
+      1,
+      1,
+      1,
+      1,
+      1.1000001430511475,
+      0.8999998569488525,
+      1.1000001430511475,
+      1.1999998092651367,
+      1.2000000476837158,
+      1.4000000953674316,
+      1.1999998092651367,
+      2.1000001430511475,
+      1.2000000476837158,
+      1.0999999046325684,
+      1.2999999523162842,
+      1.2000000476837158,
+      1.2000000476837158,
+      1.2000000476837158,
+      1.3999998569488525,
+      1.4000000953674316,
+      5.599999904632568,
+      1.4000000953674316,
+      1.5,
+      1.2999999523162842,
+      1.2999999523162842,
+      1.5,
+      1.4000000953674316,
+      1.2999999523162842,
+      1.2999999523162842,
+      1.2999999523162842,
+      1.3000001907348633,
+      1.2999999523162842,
+      1.3999998569488525,
+      1.4000000953674316,
+      1.5,
+      1.2000000476837158,
+      2.0999999046325684,
+      1.9000000953674316,
+      1.3999998569488525,
+      1.7000000476837158,
+      1.3999998569488525,
+      1.3000001907348633,
+      1.2999999523162842,
+      1.3999998569488525,
+      1.2000000476837158,
+      1.2000000476837158,
+      1.2999999523162842,
+      1.4000000953674316,
+      1.4000000953674316,
+      1.2000000476837158,
+      1.3999998569488525,
+      1.2999999523162842,
+      1.2000000476837158,
+      1.2999999523162842,
+      1.3000001907348633,
+      3.3999998569488525,
+      1.5,
+      1.5,
+      1.4000000953674316,
+      6.3999998569488525,
+      1.3000001907348633,
+      1.8999998569488525,
+      1.6000001430511475,
+      1.3999998569488525,
+      1.5,
+      1.2999999523162842,
+      1.4000000953674316,
+      1.2999999523162842,
+      1.2000000476837158,
+      1.7000000476837158,
+      1.3999998569488525,
+      1.3000001907348633,
+      10.599999904632568,
+      1.5,
+      1.2999999523162842,
+      1.4000000953674316,
+      1.2999999523162842,
+      1.4000000953674316,
+      1.1999998092651367,
+      1.3000001907348633,
+      1.1999998092651367,
+      1.1000001430511475,
+      1.3999998569488525,
+      1.2000000476837158,
+      1.1000001430511475,
+      1.5,
+      1.3999998569488525,
+      1.2000000476837158,
+      1.2000000476837158,
+      1.2000000476837158,
+      1.3999998569488525,
+      1.1000001430511475,
+      1.1999998092651367,
+      1.8000001907348633,
+      1.1999998092651367,
+      1.3000001907348633,
+      1.1999998092651367,
+      1.4000000953674316,
+      1.7000000476837158
+    ],
+    "casts": 11861,
+    "memory": {
+      "geometries": 146,
+      "textures": 151,
+      "programs": 15,
+      "jsHeapUsed": 81330492
+    },
+    "note": "Battle.frame without rendering; fixed dt, idle player, seeded bots; includes diagnostic cast counter."
+  },
+  "finalEnvironment": {
+    "renderer": "ANGLE (NVIDIA, NVIDIA GeForce GTX 760 (0x00001187) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "vendor": "Google Inc. (NVIDIA)",
+    "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "maxSamples": 8,
+    "timerQuery": true,
+    "harnessLocked": true,
+    "fullscreenBlocked": true,
+    "manual": true,
+    "audioVolume": 0,
+    "memory": {
+      "geometries": 124,
+      "textures": 136,
+      "programs": 13,
+      "jsHeapUsed": 89586083
+    }
+  },
+  "finished": "2026-12-08T14:16:35.577Z",
+  "captureComplete": true,
+  "runtimeClean": false
+}

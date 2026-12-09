@@ -420,6 +420,10 @@ async function stageFiveNetwork(context,init){
 try {
   await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
   const flags = ['--mute-audio', '--disable-background-networking', '--disable-component-update', '--disable-sync', '--num-raster-threads=1'];
+  if(args.includes('--uncapped-compositor')) {
+    if(focus!=='t063delivery')throw Error('Compositor experiment is restricted to delivery diagnostics');
+    flags.push('--disable-frame-rate-limit','--disable-gpu-vsync');
+  }
   if (args.includes('--software')) flags.push('--use-angle=swiftshader', '--enable-unsafe-swiftshader');
   report.launchArgs = flags;
   browser = await chromium.launch({ headless: true, executablePath: process.env.CHROME_EXE || 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe', args: flags, timeout: 30000 });

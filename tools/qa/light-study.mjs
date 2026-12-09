@@ -70,13 +70,13 @@ export async function liveCadence() {
   try {
     app.manual=false;
     for(const limit of [30,0,60,120,144,240]) {
-      const win=app.openSettings('gfx'), label=limit ? String(limit) : 'монитор';
+      const win=app.openSettings('gfx');
       try {
         const row=[...win.body.querySelectorAll('.srow')].find(el=>el.querySelector('.st')?.textContent==='Ограничение FPS');
-        const button=[...row.querySelectorAll('.seg button')].find(el=>el.textContent===label);
+        const button=[...row.querySelectorAll('.seg button')].find(el=>el._v===limit);
         button.click(); // DOM only, never native input; temporary isolated profile.
         if(!button.classList.contains('on') || app.settings.get('gFpsLimit')!==limit || JSON.parse(localStorage.getItem('tanki2011.settings.v3')).gFpsLimit!==limit)
-          throw Error('FPS selection not committed by settings UI: '+label);
+          throw Error('FPS selection not committed by settings UI: '+limit);
       } finally { win.close(); }
       await wait(700); // Let HUD/normal rendering settle after closing the panel; not sampled.
       variants.push(await globalThis.recordTankiFrames(2));

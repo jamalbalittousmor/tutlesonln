@@ -12,6 +12,7 @@
     python launcher.py --reimport       повторить импорт (архив будет найден автоматически)
     python launcher.py --fullscreen     запуск сразу на весь экран
     python launcher.py --software       программная отрисовка (если драйвер видеокарты сбоит)
+    python launcher.py --uncapped       запросить вывод без VSync в этом запуске
     python launcher.py --check          самопроверка: загрузить игру и короткий бой, вывести отчёт
 
 В игре: F11 — полный экран, F12 — инструменты разработчика (для отчётов об ошибках),
@@ -64,7 +65,7 @@ try:
     import PySide6
     from PySide6.QtCore import (QBuffer, QByteArray, QCoreApplication, QEvent, QFile, QIODevice, QObject, QProcess,
                                 QProcessEnvironment, QSettings, QStandardPaths, Qt, QTimer, QUrl)
-    from PySide6.QtGui import QColor, QDesktopServices, QIcon, QKeySequence, QShortcut
+    from PySide6.QtGui import QColor, QDesktopServices, QIcon, QKeySequence, QShortcut, QSurfaceFormat
     from PySide6.QtWidgets import (QApplication, QDialog, QFileDialog, QHBoxLayout, QLabel, QMainWindow,
                                    QMessageBox, QPlainTextEdit, QProgressBar, QPushButton, QVBoxLayout)
     from PySide6.QtWebEngineCore import (QWebEnginePage, QWebEngineProfile, QWebEngineScript,
@@ -708,7 +709,7 @@ class Launcher(QObject):
         self.handler = GameSchemeHandler(GAME_DIR, prof)
         prof.installUrlSchemeHandler(SCHEME, self.handler)
         info = {'name': 'launcher.py', 'version': LAUNCHER_VERSION, 'qt': PySide6.__version__,
-                'canImport': True, 'platform': sys.platform}
+                'canImport': True, 'platform': sys.platform, 'uncappedRequested': self.args.uncapped}
         s = QWebEngineScript()
         s.setName('launcher-info')
         s.setInjectionPoint(QWebEngineScript.InjectionPoint.DocumentCreation)
@@ -855,6 +856,7 @@ def parse_args(argv):
     ap.add_argument('--reimport', action='store_true', help='повторить импорт ресурсов')
     ap.add_argument('--fullscreen', action='store_true', help='запуск на весь экран')
     ap.add_argument('--software', action='store_true', help='программная отрисовка (без видеокарты)')
+    ap.add_argument('--uncapped', action='store_true', help='запросить вывод без VSync; выберите «Без лимита» в игре')
     ap.add_argument('--size', type=lambda s: tuple(int(x) for x in s.lower().split('x')), metavar='ШxВ',
                     help='размер окна, например 1280x800')
     ap.add_argument('--data-dir', metavar='ПАПКА', help='где хранить сохранения и настройки (по умолчанию userdata/)')
@@ -864,6 +866,18 @@ def parse_args(argv):
     ap.add_argument('--check-timeout', type=float, default=180, help=argparse.SUPPRESS)
     ap.add_argument('--shot', help=argparse.SUPPRESS)
     return ap.parse_known_args(argv)
+
+
+def request_uncapped_compositor():
+    """Process-local opt-in. Must precede QApplication/QtWebEngine startup."""
+    fmt = QSurfaceFormat.defaultFormat()
+    fmt.setSwapInterval(0)
+    QSurfaceFormat.setDefaultFormat(fmt)
+    name = 'QTWEBENGINE_CHROMIUM_FLAGS'
+    flags = os.environ.get(name, '')
+    for switch in ('--disable-frame-rate-limit', '--disable-gpu-vsync'):
+        if switch not in flags.split(): flags += ' ' + switch
+    os.environ[name] = flags.strip()
 
 
 def main():
@@ -882,6 +896,8 @@ def main():
         else:
             os.environ['LIBGL_ALWAYS_SOFTWARE'] = '1'
     os.environ['QTWEBENGINE_CHROMIUM_FLAGS'] = ' '.join(dict.fromkeys(flags))
+    if args.uncapped:
+        request_uncapped_compositor()
 
     register_scheme()  # до создания QApplication
     QCoreApplication.setAttribute(Qt.ApplicationAttribute.AA_ShareOpenGLContexts)

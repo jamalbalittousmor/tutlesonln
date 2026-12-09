@@ -15,7 +15,12 @@ const args = process.argv.slice(2), value = key => args[args.indexOf(key) + 1];
 const label = args.includes('--label') ? value('--label') : 'baseline-01';
 const focus = args.includes('--focus') ? value('--focus') : 'full';
 const gameRevision = args.includes('--game-revision') ? value('--game-revision') : null;
+// Explicit registry: no arbitrary paths from CLI or page content.
+const audit63 = {t063shadows:'t063-shadows.mjs', t063events:'t063-events.mjs',
+  t063aim:'t063-aim.mjs', t063materials:'t063-materials.mjs', t063delivery:'t063-delivery.mjs'};
+const module63 = Object.hasOwn(audit63,focus) ? audit63[focus] : null;
 const studyBlocks = {
+  ...(module63 ? {[focus]:['run']} : {}),
   materials: ['pacing', 'headlamp', 'materials', 'rail'], optics: ['headlamp', 'materials', 'rail'],
   bridge: ['underBridge', 'headlamp'], budget: ['drivingPacing', 'lampBudget'], surface: ['outputPaths', 'propFace'],
   arsenal: ['arsenalTrace'],
@@ -45,10 +50,11 @@ if (fs.existsSync(path.join(out, 'report.json'))) throw Error('Choose a new labe
 fs.mkdirSync(out, { recursive: true });
 fs.mkdirSync(path.join(out, 'source'), { recursive: true });
 const qaSourceFiles=['audit-page.mjs','audit-baseline.mjs','browserHarness.mjs',
-  ...(study?['light-study.mjs']:[]),
+   ...(study?['light-study.mjs']:[]),
+   ...(module63?[module63]:[]),
   ...(stage4?['stage-four.mjs','effects.test.mjs','rail-light.test.mjs','gameModules.mjs','game-loader.mjs']:[]),
   ...(stage5?['stage-five.mjs','stage-five-network.test.mjs','camera-physics-samples.test.mjs','gameModules.mjs','game-loader.mjs']:[]),
-  ...(focus==='cadence'||(stage5&&study)?['frame-recorder.js']:[])];
+   ...(focus==='cadence'||(stage5&&study)||module63?['frame-recorder.js']:[])];
 for(const file of qaSourceFiles)fs.copyFileSync(path.join(root,'tools/qa',file),path.join(out,'source',file));
 const require = createRequire(path.join(process.env.TO2011_QA_DEPS || path.join(root, '../to2011-agent'), 'package.json'));
 const { chromium } = require('playwright-core');
@@ -92,6 +98,7 @@ const server = http.createServer((req, res) => {
     else if (study && tail === '/__qa/light-study.mjs') file=path.join(root,'tools/qa/light-study.mjs');
     else if (stage4 && tail === '/__qa/stage-four.mjs') file=path.join(root,'tools/qa/stage-four.mjs');
     else if (stage5 && tail === '/__qa/stage-five.mjs') file=path.join(root,'tools/qa/stage-five.mjs');
+    else if (module63 && tail === '/__qa/'+module63) file=path.join(root,'tools/qa',module63);
     else {
       if (tail.endsWith('/')) tail += 'index.html';
       file = path.resolve(root, 'game', '.' + tail);
@@ -463,11 +470,12 @@ try {
   } else if(study) {
     // Sequential; no visible browser, external navigation, native input or screenshots while timing.
     delete report.safety.renderSamplesPerVariant; delete report.safety.pauseBetweenSamplesMs;
-    if (focus === 'cadence' || stage5) await page.addScriptTag({path:path.join(out, 'source/frame-recorder.js')});
-    await page.evaluate(async ({stage4,stage5})=>{window.study=await import(stage4?'/__qa/stage-four.mjs':stage5?'/__qa/stage-five.mjs':'/__qa/light-study.mjs');},{stage4,stage5});
+    if (focus === 'cadence' || stage5 || module63) await page.addScriptTag({path:path.join(out, 'source/frame-recorder.js')});
+    const module=module63 || (stage4?'stage-four.mjs':stage5?'stage-five.mjs':'light-study.mjs');
+    await page.evaluate(async name=>{window.study=await import('/__qa/'+name);},module);
     for(const name of ['start', ...studyBlocks[focus]]) {
       stage=name;const part=await page.evaluate(async k=>await window.study[k](),name);
-      for(const [id,png] of Object.entries(part.images||{})){fs.writeFileSync(path.join(out,id+'.png'),Buffer.from(png,'base64'));report.shots.push({name:id,file:id+'.png'});}
+      for(const [id,png] of Object.entries(part.images||{})){if(!/^[\w-]+$/.test(id))throw Error('Invalid shot id');fs.writeFileSync(path.join(out,id+'.png'),Buffer.from(png,'base64'));report.shots.push({name:id,file:id+'.png'});}
       delete part.images;report[name]=part;save();console.log('[study]',name,JSON.stringify(part.stats||part.results||part.measurements?.map(v=>[v.id,v.lum])||part).slice(0,900));
     }
   } else {

@@ -1,8 +1,10 @@
 """Verify portable T-063 experiment packets and the discriminating controls, without running the game."""
 from hashlib import sha256
+import argparse
 import json
 from math import dist
 from pathlib import Path
+import subprocess
 from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -94,4 +96,22 @@ def verify():
     tap=(BASE/'integration-node.tap').read_bytes();assert b'# pass 236' in tap and b'# fail 0' in tap
     print(f'PASS: {packets} inventories, {entries} SHA-256 entries; original experiment inputs, near/far, independent lamp, seams, events, real muzzle.')
 
-if __name__=='__main__': verify()
+def compare_git_game(revision):
+    def git(*a): return subprocess.check_output(['git','-C',str(ROOT),*a])
+    rev=git('rev-parse','--verify','--end-of-options',revision+'^{commit}').decode().strip()
+    paths=git('ls-tree','-r','--name-only',rev,'--','game/js','game/assets/tuning').decode().splitlines()
+    # Git blobs are LF; source packets contain the exact bytes sent to Chromium
+    # from Windows. Only normalize EOL for this additional semantic comparison.
+    norm=lambda b:b.replace(b'\r\n',b'\n')
+    modules={p:norm(git('show',rev+':'+p)) for p in paths}
+    for packet in ('match/after','events/integrated','final-network'):
+        with ZipFile(BASE/packet/'game-source.zip') as z:
+            assert set(z.namelist())==set(paths),packet
+            for p,h in modules.items(): assert norm(z.read(p))==h,(packet,p)
+    print(f'PASS: {len(paths)} JS/tuning inputs in each of three core integration runs match {rev} modulo CRLF.')
+
+if __name__=='__main__':
+    if not __debug__: raise SystemExit('Do not disable assertions with python -O')
+    ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('--game-at',metavar='COMMIT',help='compare the three accepted core snapshots to a Git revision')
+    opt=ap.parse_args();verify()
+    if opt.game_at: compare_git_game(opt.game_at)

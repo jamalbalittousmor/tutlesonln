@@ -1,0 +1,11 @@
+{
+  "label": "t063-shape-sky02",
+  "files": {
+    "report.json": "a6739736da6cd3c503ea3aba6088d6d9c0fbd3b17257723ae99e09f5d54ba587",
+    "qa-source.zip": "3c1b790b52bd6fd81a0753f267959a0f49f33b4db001e3f42ecf7671c3734b3f",
+    "game-source.zip": "a63bbdb80b217be6324013f515323a4e5a0d9df74f3d10dfe9551f8098443aad",
+    "bridge-indirect-spec.png": "2d96dc2ec915b4d025e11870fbc2059ffdf650c48ac367399e49198ef5fb9a9a",
+    "open-indirect-spec.png": "a41c5c71f4e75e5cf4c4a87d5ae807c3c49ba8a7b35064b08962af854c0e3f35",
+    ".gitattributes": "14b9452dd9d122cc5405e59f7a3bf37399b2d12824ae19996db23327a4dc2cd0"
+  }
+}

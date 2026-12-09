@@ -20,10 +20,10 @@ const audit63 = {t063shadows:'t063-shadows.mjs', t063events:'t063-events.mjs',
   t063aim:'t063-aim.mjs', t063materials:'t063-materials.mjs', t063delivery:'t063-delivery.mjs',
   t063seams:'t063-seams.mjs', t063match:'t063-match.mjs', t063shape:'t063-shape.mjs',
   t063contact:'t063-contact.mjs', t063startup:'t063-startup.mjs', t063card:'t063-card.mjs',
-  t063corpus:'t063-corpus.mjs'};
+  t063corpus:'t063-corpus.mjs',t063shapeenv:'t063-shape.mjs'};
 const module63 = Object.hasOwn(audit63,focus) ? audit63[focus] : null;
 const studyBlocks = {
-  ...(module63 ? {[focus]:['run']} : {}),
+  ...(module63 ? {[focus]:[focus==='t063shapeenv'?'environmentShape':'run']} : {}),
   materials: ['pacing', 'headlamp', 'materials', 'rail'], optics: ['headlamp', 'materials', 'rail'],
   bridge: ['underBridge', 'headlamp'], budget: ['drivingPacing', 'lampBudget'], surface: ['outputPaths', 'propFace'],
   arsenal: ['arsenalTrace'],

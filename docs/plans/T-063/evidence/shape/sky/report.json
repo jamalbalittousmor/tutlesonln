@@ -1,0 +1,3938 @@
+{
+  "label": "t063-shape-sky02",
+  "focus": "t063shapeenv",
+  "revision": "afa41a59d6710be8ae7024e5af63438c779e67ba",
+  "started": "2026-12-09T10:05:56.187Z",
+  "node": "v22.14.0",
+  "gameRevision": "afa41a59d6710be8ae7024e5af63438c779e67ba",
+  "sourceSnapshot": true,
+  "sourceInventory": {
+    "game": [
+      "game/assets/tuning/camera.json",
+      "game/assets/tuning/physics.json",
+      "game/js/core/assets.js",
+      "game/js/core/audio.js",
+      "game/js/core/content.js",
+      "game/js/core/frameLimiter.js",
+      "game/js/core/input.js",
+      "game/js/core/profile.js",
+      "game/js/core/settings.js",
+      "game/js/core/storageVersion.js",
+      "game/js/core/util.js",
+      "game/js/data/stats.js",
+      "game/js/data/stats2012.js",
+      "game/js/game/ai.js",
+      "game/js/game/aiming.js",
+      "game/js/game/battle.js",
+      "game/js/game/bonuses.js",
+      "game/js/game/camera.js",
+      "game/js/game/cameraMotion.js",
+      "game/js/game/ctf.js",
+      "game/js/game/nav.js",
+      "game/js/game/physics.js",
+      "game/js/game/screenMotion.js",
+      "game/js/game/steering.js",
+      "game/js/game/tank.js",
+      "game/js/game/weapons.js",
+      "game/js/gfx/effects.js",
+      "game/js/gfx/fxProfiles.js",
+      "game/js/gfx/hangar.js",
+      "game/js/gfx/mapbuild.js",
+      "game/js/gfx/models.js",
+      "game/js/gfx/openShadow.js",
+      "game/js/gfx/outline.js",
+      "game/js/gfx/parser3ds.js",
+      "game/js/gfx/railFX.js",
+      "game/js/gfx/railLight.js",
+      "game/js/gfx/renderer.js",
+      "game/js/gfx/screenLighting.js",
+      "game/js/gfx/shadowCoverage.js",
+      "game/js/gfx/sky.js",
+      "game/js/gfx/ssao.js",
+      "game/js/gfx/tankskin.js",
+      "game/js/gfx/texquality.js",
+      "game/js/gfx/thumbs.js",
+      "game/js/gfx/tod.js",
+      "game/js/main.js",
+      "game/js/net/battleNet.js",
+      "game/js/net/controller.js",
+      "game/js/net/protocol.js",
+      "game/js/net/resume.js",
+      "game/js/net/roomRules.js",
+      "game/js/net/session.js",
+      "game/js/net/snapshot.js",
+      "game/js/net/transport.js",
+      "game/js/ui/hangar.js",
+      "game/js/ui/hud.js",
+      "game/js/ui/icons.js",
+      "game/js/ui/netgarage.js",
+      "game/js/ui/netlobby.js",
+      "game/js/ui/play.js",
+      "game/js/ui/sceneReport.js",
+      "game/js/ui/settings.js",
+      "game/js/ui/shell.js",
+      "game/js/ui/windows.js"
+    ],
+    "qa": [
+      "tools/qa/audit-page.mjs",
+      "tools/qa/audit-baseline.mjs",
+      "tools/qa/browserHarness.mjs",
+      "tools/qa/light-study.mjs",
+      "tools/qa/t063-shape.mjs",
+      "tools/qa/frame-recorder.js"
+    ],
+    "scope": "Game JS/tuning and listed QA files; original assets and bundled libraries remain local checkout inputs."
+  },
+  "os": {
+    "platform": "win32",
+    "release": "10.0.19041",
+    "cpu": "Intel(R) Core(TM) i5-3330 CPU @ 3.00GHz",
+    "cores": 4
+  },
+  "viewport": [
+    800,
+    450
+  ],
+  "dpr": 1,
+  "seed": 6201,
+  "sourceHashes": {
+    "tools/qa/audit-page.mjs": "08bc72f6e7b23697e522d942a3b59b4b299f2ad9d8a22a019544d19e42ef28c5",
+    "tools/qa/audit-baseline.mjs": "bca7133314f7fc0983fa910c6d236648cbdfd439674bcdb0a95380876bb444fc",
+    "tools/qa/browserHarness.mjs": "15f89671f62b31b8c9a2389ef6d968d0a4eaf84f02ecd052cb33ff0d346dbfe2",
+    "tools/qa/light-study.mjs": "ef55f1974cd4c2ae3c46b49560c1a605fddc8b2a174cd7e763ed7b5f82715c86",
+    "tools/qa/t063-shape.mjs": "567f473dd06dd929a5ec0604a2e1b1d9cb63a4eb838928e51758b9001a40a5bb",
+    "tools/qa/frame-recorder.js": "4f74a23547620c4182f82515ee680bb2ed5db16caa4a8ca9be92bf57241355b4",
+    "game/assets/tuning/camera.json": "40a232a8379222ff93993b171a47c733c0926c17c23cb79e65ea4369a8b90e55",
+    "game/assets/tuning/physics.json": "7bd5433adee71a73e15d26e57954eaef33f3d6ba97e2ee6d72abdc27dfabb8c4",
+    "game/js/core/assets.js": "0cd6d5ab617d33f9f6d60dd2a944025971801d974c6a2a211c53054093e3958f",
+    "game/js/core/audio.js": "03a5aa9d93992f610e20f213be91a1cf9aa78d645c138a7905482ee8f31bef2a",
+    "game/js/core/content.js": "49280a56d56ca8a0a246244f89fa86fd3c9d16f93fa35978f4e20046d30414ff",
+    "game/js/core/frameLimiter.js": "04bef5d6382d4e4a97cb5d044646f2548cbd7557adf57b8d790b163334c64c0b",
+    "game/js/core/input.js": "cef9c8688e4a682dc9f77cf723edd8ee103ee925e4dc6d1551b79ddf834654c9",
+    "game/js/core/profile.js": "20046ee3ac917d6e90273f7f59e5b6761bb722fb404283aa1db3cd69fbde3441",
+    "game/js/core/settings.js": "fba79200db07dbac3b8164012d66ef7d81c004d471d2796533195d0d662a31d8",
+    "game/js/core/storageVersion.js": "1808605ca4f5689828df8d39f91ad06699e4906895aa493c87a075754c88d07f",
+    "game/js/core/util.js": "a81d000b5ea71a5e726b34f7803e29d4a2f7c9a8689dc03e9d0178da33a1bbe5",
+    "game/js/data/stats.js": "3a467a47bdc40f94f45b6e8bae67632c997e26949aab855cfa4ea46d4dc2eecd",
+    "game/js/data/stats2012.js": "e06cd82ac38736e57d4027c0cc6c699858600b1cae0969e45a539fb20b6cc54e",
+    "game/js/game/ai.js": "c0eea00d15a529e461eba490e346862dd8c0652c28242aae67471cd449c6e4ab",
+    "game/js/game/aiming.js": "ba049596da8b58292dd4fc9d0af39f54780009fec46c5b54b7b4064d65a0d451",
+    "game/js/game/battle.js": "a94c2527421e86b7bcd98462faf0791709ae0d37d0d21e026842ec6a58c08e62",
+    "game/js/game/bonuses.js": "7f13c3534b665a10d07355fdda2a87ed061aa85247626de17c3a7e934b14ef6f",
+    "game/js/game/camera.js": "1698992b6a5082fce4dbef62c81a72b81da99c28c58b4fcddfabce5849971404",
+    "game/js/game/cameraMotion.js": "883e1935340069af957a6d496e7e401a22389ad347f3b8f39a733421bdf25c52",
+    "game/js/game/ctf.js": "d42149a2c471cd6a5999b4b24226c0ca82b5cacc0efd493ad12950bf9650335a",
+    "game/js/game/nav.js": "8248cf9c53671f98bb9cc4a6310d834addf499e1c7b8baa6ab05650931665251",
+    "game/js/game/physics.js": "3c4e1203fd1099a485052083a4363e39a321a81323db66bd310ab20c24bbd885",
+    "game/js/game/screenMotion.js": "b5c1c9002723e66005fdd0862f362062eb6867e3946649cf581cfeee65103510",
+    "game/js/game/steering.js": "7babb80b59fdae5dac5eb46a1b7fc6923f15422f0ecbcd9223c7089a89704f6b",
+    "game/js/game/tank.js": "0e70db560b838b5b65700f67525fef17ebc4e6e2fcb1dec09bb8b830576c604a",
+    "game/js/game/weapons.js": "8644fcf69ca1b7c46a981859ec186342a9c35b5a14bb5d5285416eae9daec575",
+    "game/js/gfx/effects.js": "eb41ed98b95f0b1a28f2a2f04a0e1e4eadc4eebaa157e3eeced78be20e7029cd",
+    "game/js/gfx/fxProfiles.js": "78223aac9c65c034deb065b2e3820c3a351cf45f6d99dd81d5586c8b3e66f9e2",
+    "game/js/gfx/hangar.js": "96d7c089a92351cdfcac808419ee6bc85f3f0fc0b160a0d72e8b5270fb799435",
+    "game/js/gfx/mapbuild.js": "3d5a117b1f5d89e9d3d5c7f29de592c00ab2b044dfd8ea5464cbf8458e5bbc73",
+    "game/js/gfx/models.js": "6e6a3e40ec43f5cfcd146ad5bf582b2660fb058685bcfb39d1b1a55db2845cc8",
+    "game/js/gfx/openShadow.js": "ff31ce7aa7be348936242284568cbafc6f19d0591c4af07d731b9884c98f5504",
+    "game/js/gfx/outline.js": "adecbea69eb10eee721b5d6a2231b646225f89431dea7535a0fa477ef622736a",
+    "game/js/gfx/parser3ds.js": "113df8b3ded467427bf578160ac44a4d6c31dda76e09482044ad29fb6032f1b7",
+    "game/js/gfx/railFX.js": "3e56f9d8ce62598da384f24148ed727031215939e4bf48086286b26f3d5db69e",
+    "game/js/gfx/railLight.js": "4abb7edc27c0cc87f979e0787d2a12ca1ef06095da2ba8cf4785e06d8dbc2d25",
+    "game/js/gfx/renderer.js": "7adfe2150788d87780a6f3f4a6a90335174bba6f516d3092e2cfae861e328841",
+    "game/js/gfx/screenLighting.js": "929b6042e132185307e565125c036f3c00c02cd5ba2ebb915199c2d87ae66230",
+    "game/js/gfx/shadowCoverage.js": "522ebf5de2e0521196cd1c5eb578055fa555a64587f3c1b7a0b52963937e3263",
+    "game/js/gfx/sky.js": "c7b1d1c246f7195749666ea0d9412a7e40a3923b4eb717194de49a0ff4d9183f",
+    "game/js/gfx/ssao.js": "5d6e5489e31f21f0fa8b4a90c2d4485ac09deb5a888154063d8fc27ef7021c31",
+    "game/js/gfx/tankskin.js": "35b2aa9f5e874ea165a8dafd36a5d3f7513ee78e27092232fb75d7cfe3fcac45",
+    "game/js/gfx/texquality.js": "66c92df89f2e39ce3c66777861f97b00e65d22c85b5bc153382418d334d085b1",
+    "game/js/gfx/thumbs.js": "dc609f6695451bf47ef84e9a012036c935bba34770931ac2876948f91394d4ac",
+    "game/js/gfx/tod.js": "b16ebefe5a88402ac95c2908ba8df6eb3aee57ca399e65a424629dae616c3012",
+    "game/js/main.js": "827b91c6a1f27fc57505bebd59d9a65c8affb67e833d6cb32fa1a274490a0f71",
+    "game/js/net/battleNet.js": "4a6fcc2ebd07c67e527ed109d677e2c03575aa4089ff17af2ce38cd855d62a4f",
+    "game/js/net/controller.js": "ffc55b74125bd3f66afe9b2a6a19c201380018349983f9d81c12a5d0b83d5b94",
+    "game/js/net/protocol.js": "eadf93f62e513ebb2c2ead9c5fc55da0f61e1361e77d166bedd6caca178c122a",
+    "game/js/net/resume.js": "7924cb315e42564c6a039bf0b3beb6a293696804aa4537633b90a803196ea45a",
+    "game/js/net/roomRules.js": "dd8cf61edaf586fd4d2e85a7e50253b7e28187c749a59061b987197fb09c9b4f",
+    "game/js/net/session.js": "720efe5820d5bcbd418432eb0ef08054ba4d08cc1f6647925f741a79ab3f4210",
+    "game/js/net/snapshot.js": "cab05fb6a92bae59a143c8e830658060e4cf0c0fc84b9bcd140701e159507660",
+    "game/js/net/transport.js": "7962cddb04f300ccf78858bb978765894d494793aa8f35228cfd74459874f0a7",
+    "game/js/ui/hangar.js": "cdee8e165346c8a6e1e8c35161aa3b9ac66146320a2e9f44ef20b195ed8f9977",
+    "game/js/ui/hud.js": "c7aa17c8d5319444c65625f571227c5780a24276cde513c6bad42bd4e1185336",
+    "game/js/ui/icons.js": "fa12161819142494cb9faaa4bf75501172a1dff1f1c2669a3f5f52a58c995e40",
+    "game/js/ui/netgarage.js": "ced82644b78f942cc7fbaf65dac88b5094920d55dc79cc9158c6f10d7f6c5250",
+    "game/js/ui/netlobby.js": "28ccbd60b4313a00233ead841bfd25e2c1c38c80facd3bee260c7e3e80a76638",
+    "game/js/ui/play.js": "456ade4222cd3a21bcd7b5507bd5141e0e246dfa199f2f60ba16c13f31f8acf9",
+    "game/js/ui/sceneReport.js": "8cabd62218f4ddea01d665a233bd03e4c3ef0e8431efbfe2aa0fe1b4760cd481",
+    "game/js/ui/settings.js": "57e829b7f1d33269f2370514c46f4bfc1ccf645915656afe7ec0e6fcc9705f8e",
+    "game/js/ui/shell.js": "0c14b0d17d44b576fce1cbee634cce30f75e3499eed8b51ad596ec35b2e3eecc",
+    "game/js/ui/windows.js": "0aeca6a614410fbdab61f0a0763c318c83273e2fdb2d542b6ce7dc6370e0c5c4"
+  },
+  "safety": {
+    "headless": true,
+    "personalProfile": false,
+    "nativeInput": false,
+    "sound": false,
+    "maxPages": 1,
+    "browserClosed": true,
+    "serverClosed": true
+  },
+  "errors": [],
+  "warnings": [],
+  "errorStages": [],
+  "missing": [],
+  "requestFailures": [],
+  "harnessErrors": [],
+  "observations": [
+    {
+      "name": "environment",
+      "data": {
+        "renderer": "ANGLE (NVIDIA, NVIDIA GeForce GTX 760 (0x00001187) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "vendor": "Google Inc. (NVIDIA)",
+        "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "maxSamples": 8,
+        "timerQuery": true,
+        "harnessLocked": true,
+        "fullscreenBlocked": true,
+        "manual": true,
+        "audioVolume": 0,
+        "memory": {
+          "geometries": 0,
+          "textures": 0,
+          "programs": 0,
+          "jsHeapUsed": 12981175
+        }
+      }
+    }
+  ],
+  "shots": [
+    {
+      "name": "bridge-indirect-spec",
+      "file": "bridge-indirect-spec.png"
+    },
+    {
+      "name": "open-indirect-spec",
+      "file": "open-indirect-spec.png"
+    }
+  ],
+  "loads": [],
+  "renders": [],
+  "launchArgs": [
+    "--mute-audio",
+    "--disable-background-networking",
+    "--disable-component-update",
+    "--disable-sync",
+    "--num-raster-threads=1"
+  ],
+  "browserVersion": "158.0.8127.108",
+  "environment": {
+    "renderer": "ANGLE (NVIDIA, NVIDIA GeForce GTX 760 (0x00001187) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "vendor": "Google Inc. (NVIDIA)",
+    "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "maxSamples": 8,
+    "timerQuery": true,
+    "harnessLocked": true,
+    "fullscreenBlocked": true,
+    "manual": true,
+    "audioVolume": 0,
+    "memory": {
+      "geometries": 0,
+      "textures": 0,
+      "programs": 0,
+      "jsHeapUsed": 12981175
+    }
+  },
+  "software": false,
+  "start": {
+    "map": "summer_2042",
+    "loadout": {
+      "hull": "viking",
+      "hullMod": 3,
+      "turret": "thunder",
+      "turretMod": 3,
+      "paint": "colormap",
+      "skin": null
+    },
+    "paintFile": "tanks/paints/colormap.jpg",
+    "gfx": {
+      "gScale": 1,
+      "gMSAA": 4,
+      "gPostAA": "off",
+      "gAniso": 16,
+      "gMipBias": 0,
+      "gTexUp": 2,
+      "gShadows": 2048,
+      "gShadowDist": 60,
+      "gShadowSoft": "soft",
+      "gShadowFar": true,
+      "gAO": "gtao",
+      "gAOStrength": 0.5,
+      "gContactShadows": true,
+      "gContactStrength": 0.65,
+      "gGI": "off",
+      "gGIStrength": 0.35,
+      "gBloom": false,
+      "gBloomStrength": 0.2,
+      "gSharpen": 0.15,
+      "gEnv": true,
+      "gFog": "light",
+      "gDynLights": true,
+      "gTankStyle": "modern",
+      "gFx": "high",
+      "gDecals": true,
+      "gSky": true,
+      "gLit": true,
+      "gDetail": 0.35,
+      "gPBR": "full",
+      "gTone": "off",
+      "gExposure": 1,
+      "gSaturation": 1,
+      "gContrast": 1,
+      "gVignette": 0
+    },
+    "seed": 6201,
+    "textures": 120,
+    "missing": 0,
+    "highDifferences": [],
+    "viewport": [
+      800,
+      450
+    ],
+    "TQ": {
+      "aniso": 16,
+      "bias": 0,
+      "up": 2,
+      "sharpen": 0.5,
+      "maxAniso": 16,
+      "alphaToCoverage": true
+    },
+    "sun": [
+      -0.6989687232810249,
+      0.5877852522924731,
+      0.40737110975419927
+    ],
+    "shaderLightCount": 15
+  },
+  "environmentShape": {
+    "poses": [
+      {
+        "pose": {
+          "kind": "bridge",
+          "position": [
+            -17.50143051147461,
+            0.07261297106742859,
+            -17.52229118347168
+          ],
+          "quaternion": [
+            -0.025164471939206123,
+            -0.000005907451395614771,
+            -0.0000019868623439833755,
+            0.9996833801269531
+          ],
+          "turretYaw": 0,
+          "camera": [
+            -21.50143051147461,
+            3.9726129710674285,
+            -22.52229118347168
+          ],
+          "target": [
+            -17.50143051147461,
+            1.1726129710674287,
+            -17.52229118347168
+          ],
+          "cameraOffset": [
+            -4,
+            2.8,
+            -5
+          ],
+          "fov": 55,
+          "roofDistanceFromGround": 8.449999809265137,
+          "sunOccluderFromGround": 14.375999450683594,
+          "sunSamples": [
+            {
+              "at": [
+                -17.501422825866438,
+                1.8703332687204923,
+                -17.61285459915169
+              ],
+              "blocked": true,
+              "distance": 11.27906322479248
+            },
+            {
+              "at": [
+                -18.201415591770992,
+                1.3307186849714834,
+                -18.386693231514577
+              ],
+              "blocked": true,
+              "distance": 12.197111129760742
+            },
+            {
+              "at": [
+                -16.80141559187976,
+                1.3307135397604501,
+                -18.38667655589248
+              ],
+              "blocked": true,
+              "distance": 12.19711971282959
+            },
+            {
+              "at": [
+                -18.201434329635433,
+                1.4112194989843883,
+                -16.788719633699785
+              ],
+              "blocked": true,
+              "distance": 12.060154914855957
+            },
+            {
+              "at": [
+                -16.8014343297442,
+                1.411214353773355,
+                -16.788702958077685
+              ],
+              "blocked": true,
+              "distance": 12.060163497924805
+            }
+          ],
+          "floor": [
+            -17.5,
+            0.05,
+            -17.5
+          ],
+          "clearVolumeRayCount": 18,
+          "visibilityPoints": [
+            [
+              -18.958176680014255,
+              0.7292038456087165,
+              -19.88918373662071
+            ],
+            [
+              -18.958203976899014,
+              0.8464755576666533,
+              -17.561292994931055
+            ],
+            [
+              -18.958231273783774,
+              0.96374726972459,
+              -15.233402253241401
+            ],
+            [
+              -17.50139990619784,
+              0.7291984917344807,
+              -19.88916638472145
+            ],
+            [
+              -17.5014272030826,
+              0.8464702037924174,
+              -17.561275643031795
+            ],
+            [
+              -17.50145449996736,
+              0.9637419158503542,
+              -15.233384901342141
+            ],
+            [
+              -16.04462313238142,
+              0.7291931378602449,
+              -19.88914903282219
+            ],
+            [
+              -16.04465042926618,
+              0.8464648499181816,
+              -17.561258291132535
+            ],
+            [
+              -16.04467772615094,
+              0.9637365619761183,
+              -15.233367549442882
+            ],
+            [
+              -18.336367218374257,
+              1.7533432960401956,
+              -19.780898793993
+            ],
+            [
+              -18.336398969031894,
+              1.8897491171678105,
+              -17.07318827673992
+            ],
+            [
+              -18.33641663761621,
+              1.9656561355242494,
+              -15.566403373881826
+            ],
+            [
+              -17.50139262551501,
+              1.753340227382704,
+              -19.780888848478163
+            ],
+            [
+              -17.501424376172647,
+              1.889746048510319,
+              -17.073178331225083
+            ],
+            [
+              -17.501442044756963,
+              1.965653066866758,
+              -15.566393428366988
+            ],
+            [
+              -16.666418184647608,
+              1.7533371587257713,
+              -19.780878902965135
+            ],
+            [
+              -16.66644993530524,
+              1.8897429798533862,
+              -17.073168385712055
+            ],
+            [
+              -16.666467603889558,
+              1.9656499982098252,
+              -15.56638348285396
+            ]
+          ]
+        },
+        "rows": [
+          {
+            "paint": "colormap",
+            "A": {
+              "interior": {
+                "hull": {
+                  "n": 33285,
+                  "min": 0,
+                  "p10": 1.9278,
+                  "p50": 8.354199999999999,
+                  "p90": 19.8488,
+                  "max": 68.8476
+                },
+                "turret": {
+                  "n": 15910,
+                  "min": 0,
+                  "p10": 2.8556,
+                  "p50": 11.996,
+                  "p90": 20.7766,
+                  "max": 60.84759999999999
+                }
+              },
+              "silhouette": {
+                "pairs": 319,
+                "foreground": {
+                  "n": 319,
+                  "min": 0.2142,
+                  "p10": 0.9839555555555555,
+                  "p50": 12.677244444444442,
+                  "p90": 19.523755555555553,
+                  "max": 33.629377777777776
+                },
+                "background": {
+                  "n": 319,
+                  "min": 0.5228888888888888,
+                  "p10": 3.4229777777777777,
+                  "p50": 21.999711111111107,
+                  "p90": 38.60691111111111,
+                  "max": 49.776933333333325
+                },
+                "signedY": {
+                  "n": 319,
+                  "min": -40.130088888888885,
+                  "p10": -27.479377777777774,
+                  "p50": -14.196088888888886,
+                  "p90": 11.263266666666667,
+                  "max": 26.72144444444444
+                },
+                "absoluteY": {
+                  "n": 319,
+                  "min": 0.014444444444444704,
+                  "p10": 2.5713333333333317,
+                  "p50": 15.482355555555554,
+                  "p90": 27.479377777777774,
+                  "max": 40.130088888888885
+                },
+                "normalized": {
+                  "n": 319,
+                  "min": 0.0016724320640121046,
+                  "p10": 0.09018632938259252,
+                  "p50": 0.5092503567630707,
+                  "p90": 0.8869199979104906,
+                  "max": 0.9341144661963979
+                },
+                "weakBelow8": 74,
+                "weakFraction": 0.23197492163009403,
+                "fgBrighter": 86
+              },
+              "sectors": {
+                "left": {
+                  "pairs": 93,
+                  "foreground": {
+                    "n": 93,
+                    "min": 0.2142,
+                    "p10": 0.4364222222222222,
+                    "p50": 13.922333333333334,
+                    "p90": 20.2378,
+                    "max": 25.356355555555552
+                  },
+                  "background": {
+                    "n": 93,
+                    "min": 2.4716888888888895,
+                    "p10": 4.152044444444445,
+                    "p50": 22.849955555555553,
+                    "p90": 48.49873333333332,
+                    "max": 49.776933333333325
+                  },
+                  "signedY": {
+                    "n": 93,
+                    "min": -40.130088888888885,
+                    "p10": -33.187977777777775,
+                    "p50": -19.087511111111112,
+                    "p90": 10.871911111111109,
+                    "max": 15.268266666666664
+                  },
+                  "absoluteY": {
+                    "n": 93,
+                    "min": 0.06368888888888335,
+                    "p10": 4.625844444444446,
+                    "p50": 19.087511111111112,
+                    "p90": 33.187977777777775,
+                    "max": 40.130088888888885
+                  },
+                  "normalized": {
+                    "n": 93,
+                    "min": 0.0016724320640121046,
+                    "p10": 0.10676739394579751,
+                    "p50": 0.5172832105105006,
+                    "p90": 0.9144949786510006,
+                    "max": 0.9341144661963979
+                  },
+                  "weakBelow8": 15,
+                  "weakFraction": 0.16129032258064516,
+                  "fgBrighter": 25
+                },
+                "right": {
+                  "pairs": 94,
+                  "foreground": {
+                    "n": 94,
+                    "min": 0.9126444444444444,
+                    "p10": 1.2771777777777775,
+                    "p50": 5.1084,
+                    "p90": 17.841666666666665,
+                    "max": 33.629377777777776
+                  },
+                  "background": {
+                    "n": 94,
+                    "min": 0.5228888888888888,
+                    "p10": 1.9644000000000001,
+                    "p50": 21.023333333333326,
+                    "p90": 28.916244444444445,
+                    "max": 35.12171111111111
+                  },
+                  "signedY": {
+                    "n": 94,
+                    "min": -30.590799999999994,
+                    "p10": -26.011622222222222,
+                    "p50": -16.5082,
+                    "p90": 14.541755555555554,
+                    "max": 26.72144444444444
+                  },
+                  "absoluteY": {
+                    "n": 94,
+                    "min": 0.014444444444444704,
+                    "p10": 2.462622222222222,
+                    "p50": 17.181333333333335,
+                    "p90": 26.47166666666667,
+                    "max": 30.590799999999994
+                  },
+                  "normalized": {
+                    "n": 94,
+                    "min": 0.002890687538913154,
+                    "p10": 0.14861956710817334,
+                    "p50": 0.6891336612581871,
+                    "p90": 0.8679792956459961,
+                    "max": 0.9044423080654106
+                  },
+                  "weakBelow8": 19,
+                  "weakFraction": 0.20212765957446807,
+                  "fgBrighter": 30
+                },
+                "bottom": {
+                  "pairs": 74,
+                  "foreground": {
+                    "n": 74,
+                    "min": 0.6742444444444443,
+                    "p10": 0.9839555555555555,
+                    "p50": 13.61262222222222,
+                    "p90": 19.619444444444444,
+                    "max": 27.197600000000005
+                  },
+                  "background": {
+                    "n": 74,
+                    "min": 13.252355555555557,
+                    "p10": 17.841088888888887,
+                    "p50": 24.020088888888885,
+                    "p90": 32.15973333333333,
+                    "max": 35.23773333333333
+                  },
+                  "signedY": {
+                    "n": 74,
+                    "min": -31.8362,
+                    "p10": -26.3696,
+                    "p50": -14.728000000000002,
+                    "p90": 0.30168888888888645,
+                    "max": 5.139200000000002
+                  },
+                  "absoluteY": {
+                    "n": 74,
+                    "min": 0.30168888888888645,
+                    "p10": 2.9600222222222214,
+                    "p50": 13.889533333333329,
+                    "p90": 26.3696,
+                    "max": 31.8362
+                  },
+                  "normalized": {
+                    "n": 74,
+                    "min": 0.007554082131168095,
+                    "p10": 0.07466846497475473,
+                    "p50": 0.3248598662986254,
+                    "p90": 0.8943173569101909,
+                    "max": 0.9216114824026344
+                  },
+                  "weakBelow8": 22,
+                  "weakFraction": 0.2972972972972973,
+                  "fgBrighter": 8
+                },
+                "top": {
+                  "pairs": 58,
+                  "foreground": {
+                    "n": 58,
+                    "min": 8.053133333333331,
+                    "p10": 10.099133333333334,
+                    "p50": 13.962444444444442,
+                    "p90": 17.072044444444447,
+                    "max": 20.638111111111108
+                  },
+                  "background": {
+                    "n": 58,
+                    "min": 1.3786666666666667,
+                    "p10": 2.820622222222222,
+                    "p50": 17.932333333333332,
+                    "p90": 41.29777777777778,
+                    "max": 44.01882222222221
+                  },
+                  "signedY": {
+                    "n": 58,
+                    "min": -33.43286666666666,
+                    "p10": -26.304133333333336,
+                    "p50": -3.9837111111111074,
+                    "p90": 11.263266666666667,
+                    "max": 16.984133333333332
+                  },
+                  "absoluteY": {
+                    "n": 58,
+                    "min": 0.2596000000000007,
+                    "p10": 2.3465555555555575,
+                    "p50": 11.263266666666667,
+                    "p90": 26.304133333333336,
+                    "max": 33.43286666666666
+                  },
+                  "normalized": {
+                    "n": 58,
+                    "min": 0.00910702508524683,
+                    "p10": 0.07584822177634831,
+                    "p50": 0.43045084149686635,
+                    "p90": 0.625430032283785,
+                    "max": 0.7457383086138313
+                  },
+                  "weakBelow8": 18,
+                  "weakFraction": 0.3103448275862069,
+                  "fgBrighter": 23
+                }
+              }
+            },
+            "B": {
+              "interior": {
+                "hull": {
+                  "n": 33285,
+                  "min": 0,
+                  "p10": 2.9278,
+                  "p50": 10.4946,
+                  "p90": 21.564,
+                  "max": 69.1324
+                },
+                "turret": {
+                  "n": 15910,
+                  "min": 0,
+                  "p10": 3.8556,
+                  "p50": 13.995999999999999,
+                  "p90": 22.776600000000002,
+                  "max": 62.7754
+                }
+              },
+              "silhouette": {
+                "pairs": 319,
+                "foreground": {
+                  "n": 319,
+                  "min": 0.8648222222222223,
+                  "p10": 2.1182444444444446,
+                  "p50": 14.573577777777777,
+                  "p90": 21.06393333333334,
+                  "max": 34.57353333333333
+                },
+                "background": {
+                  "n": 319,
+                  "min": 0.5228888888888888,
+                  "p10": 3.4229777777777777,
+                  "p50": 21.999711111111107,
+                  "p90": 38.60691111111111,
+                  "max": 49.776933333333325
+                },
+                "signedY": {
+                  "n": 319,
+                  "min": -39.328111111111106,
+                  "p10": -26.310333333333325,
+                  "p50": -12.427844444444446,
+                  "p90": 13.135977777777779,
+                  "max": 27.824533333333324
+                },
+                "absoluteY": {
+                  "n": 319,
+                  "min": 0.07197777777777503,
+                  "p10": 2.7001777777777782,
+                  "p50": 15.03902222222222,
+                  "p90": 26.320177777777776,
+                  "max": 39.328111111111106
+                },
+                "normalized": {
+                  "n": 319,
+                  "min": 0.001543662192000254,
+                  "p10": 0.08022968263190955,
+                  "p50": 0.4929939085156944,
+                  "p90": 0.8232665766636579,
+                  "max": 0.894367441581546
+                },
+                "weakBelow8": 72,
+                "weakFraction": 0.22570532915360503,
+                "fgBrighter": 92
+              },
+              "sectors": {
+                "left": {
+                  "pairs": 93,
+                  "foreground": {
+                    "n": 93,
+                    "min": 0.8648222222222223,
+                    "p10": 1.1981555555555556,
+                    "p50": 15.454266666666664,
+                    "p90": 21.650333333333336,
+                    "max": 26.665933333333335
+                  },
+                  "background": {
+                    "n": 93,
+                    "min": 2.4716888888888895,
+                    "p10": 4.152044444444445,
+                    "p50": 22.849955555555553,
+                    "p90": 48.49873333333332,
+                    "max": 49.776933333333325
+                  },
+                  "signedY": {
+                    "n": 93,
+                    "min": -39.328111111111106,
+                    "p10": -31.307111111111116,
+                    "p50": -18.25682222222222,
+                    "p90": 12.77728888888889,
+                    "max": 17.0058
+                  },
+                  "absoluteY": {
+                    "n": 93,
+                    "min": 0.07197777777777503,
+                    "p10": 4.907800000000002,
+                    "p50": 18.25682222222222,
+                    "p90": 31.307111111111116,
+                    "max": 39.328111111111106
+                  },
+                  "normalized": {
+                    "n": 93,
+                    "min": 0.001543662192000254,
+                    "p10": 0.10806223299550485,
+                    "p50": 0.5321881335358031,
+                    "p90": 0.8536772490831813,
+                    "max": 0.894367441581546
+                  },
+                  "weakBelow8": 15,
+                  "weakFraction": 0.16129032258064516,
+                  "fgBrighter": 27
+                },
+                "right": {
+                  "pairs": 94,
+                  "foreground": {
+                    "n": 94,
+                    "min": 1.9196444444444443,
+                    "p10": 2.4833555555555558,
+                    "p50": 6.505466666666667,
+                    "p90": 19.4926,
+                    "max": 34.57353333333333
+                  },
+                  "background": {
+                    "n": 94,
+                    "min": 0.5228888888888888,
+                    "p10": 1.9644000000000001,
+                    "p50": 21.023333333333326,
+                    "p90": 28.916244444444445,
+                    "max": 35.12171111111111
+                  },
+                  "signedY": {
+                    "n": 94,
+                    "min": -29.52795555555555,
+                    "p10": -24.789844444444444,
+                    "p50": -14.625822222222219,
+                    "p90": 16.438666666666666,
+                    "max": 27.824533333333324
+                  },
+                  "absoluteY": {
+                    "n": 94,
+                    "min": 0.5481777777777808,
+                    "p10": 3.3288666666666673,
+                    "p50": 17.33017777777778,
+                    "p90": 25.282111111111107,
+                    "max": 29.52795555555555
+                  },
+                  "normalized": {
+                    "n": 94,
+                    "min": 0.007754096928097674,
+                    "p10": 0.18367737307722964,
+                    "p50": 0.6761980930532085,
+                    "p90": 0.8124482069511075,
+                    "max": 0.8893243568165423
+                  },
+                  "weakBelow8": 19,
+                  "weakFraction": 0.20212765957446807,
+                  "fgBrighter": 32
+                },
+                "bottom": {
+                  "pairs": 74,
+                  "foreground": {
+                    "n": 74,
+                    "min": 1.721622222222222,
+                    "p10": 2.221333333333333,
+                    "p50": 15.2074,
+                    "p90": 21.150355555555553,
+                    "max": 28.237266666666667
+                  },
+                  "background": {
+                    "n": 74,
+                    "min": 13.252355555555557,
+                    "p10": 17.841088888888887,
+                    "p50": 23.980733333333333,
+                    "p90": 32.15973333333333,
+                    "max": 35.23773333333333
+                  },
+                  "signedY": {
+                    "n": 74,
+                    "min": -30.955333333333336,
+                    "p10": -25.465111111111106,
+                    "p50": -12.450511111111112,
+                    "p90": 1.419666666666668,
+                    "max": 6.9088222222222235
+                  },
+                  "absoluteY": {
+                    "n": 74,
+                    "min": 0.12875555555555707,
+                    "p10": 1.6503111111111082,
+                    "p50": 12.427844444444446,
+                    "p90": 25.465111111111106,
+                    "max": 30.955333333333336
+                  },
+                  "normalized": {
+                    "n": 74,
+                    "min": 0.0034886297404180507,
+                    "p10": 0.045418017738125885,
+                    "p50": 0.2885440378835897,
+                    "p90": 0.8164800458349212,
+                    "max": 0.8647185366508083
+                  },
+                  "weakBelow8": 23,
+                  "weakFraction": 0.3108108108108108,
+                  "fgBrighter": 8
+                },
+                "top": {
+                  "pairs": 58,
+                  "foreground": {
+                    "n": 58,
+                    "min": 9.908422222222221,
+                    "p10": 12.1552,
+                    "p50": 15.850888888888887,
+                    "p90": 18.714822222222224,
+                    "max": 22.193666666666665
+                  },
+                  "background": {
+                    "n": 58,
+                    "min": 1.3786666666666667,
+                    "p10": 2.820622222222222,
+                    "p50": 17.932333333333332,
+                    "p90": 41.29777777777778,
+                    "max": 44.01882222222221
+                  },
+                  "signedY": {
+                    "n": 58,
+                    "min": -31.49673333333333,
+                    "p10": -24.439444444444447,
+                    "p50": -2.38848888888889,
+                    "p90": 13.135977777777779,
+                    "max": 18.57133333333333
+                  },
+                  "absoluteY": {
+                    "n": 58,
+                    "min": 0.08086666666666176,
+                    "p10": 1.0962888888888855,
+                    "p50": 12.077844444444445,
+                    "p90": 24.439444444444447,
+                    "max": 31.49673333333333
+                  },
+                  "normalized": {
+                    "n": 58,
+                    "min": 0.0023803776813589275,
+                    "p10": 0.03265137821736821,
+                    "p50": 0.3802899206394087,
+                    "p90": 0.6637539995470205,
+                    "max": 0.7654505981014006
+                  },
+                  "weakBelow8": 15,
+                  "weakFraction": 0.25862068965517243,
+                  "fgBrighter": 25
+                }
+              }
+            },
+            "pairs": {
+              "absoluteContrastDelta": {
+                "n": 319,
+                "min": -2.657755555555555,
+                "p10": -1.927666666666667,
+                "p50": -1.1900000000000013,
+                "p90": 1.8969111111111125,
+                "max": 2.5393777777777764
+              },
+              "improvedAbove1": 84,
+              "worsenedAbove1": 187,
+              "within1": 48,
+              "pairedBackgroundYDelta": {
+                "n": 319,
+                "min": -0.1669555555555533,
+                "p10": 0,
+                "p50": 0,
+                "p90": 0,
+                "max": 0.11111111111111072
+              }
+            },
+            "background": 0,
+            "highLuma": {
+              "n": 49195,
+              "min": 0,
+              "p10": 0.9999999999999996,
+              "p50": 1.9277999999999995,
+              "p90": 2.2126,
+              "max": 3.643
+            },
+            "clipA": 0,
+            "clipB": 0
+          },
+          {
+            "paint": "colormap_11",
+            "A": {
+              "interior": {
+                "hull": {
+                  "n": 33285,
+                  "min": 0,
+                  "p10": 2.9278,
+                  "p50": 31.7834,
+                  "p90": 73.5628,
+                  "max": 98.84360000000001
+                },
+                "turret": {
+                  "n": 15910,
+                  "min": 0,
+                  "p10": 8.859599999999999,
+                  "p50": 38.638999999999996,
+                  "p90": 76.4946,
+                  "max": 97.631
+                }
+              },
+              "silhouette": {
+                "pairs": 319,
+                "foreground": {
+                  "n": 319,
+                  "min": 0.2222222222222222,
+                  "p10": 1.6742444444444444,
+                  "p50": 37.53184444444444,
+                  "p90": 72.70822222222222,
+                  "max": 85.17655555555558
+                },
+                "background": {
+                  "n": 319,
+                  "min": 0.5228888888888888,
+                  "p10": 3.4229777777777777,
+                  "p50": 21.999711111111107,
+                  "p90": 38.60691111111111,
+                  "max": 50.97482222222222
+                },
+                "signedY": {
+                  "n": 319,
+                  "min": -29.72508888888889,
+                  "p10": -22.917577777777776,
+                  "p50": 15.724866666666665,
+                  "p90": 52.53304444444444,
+                  "max": 79.65124444444447
+                },
+                "absoluteY": {
+                  "n": 319,
+                  "min": 0.21331111111111056,
+                  "p10": 8.087755555555555,
+                  "p50": 23.962,
+                  "p90": 52.53304444444444,
+                  "max": 79.65124444444447
+                },
+                "normalized": {
+                  "n": 319,
+                  "min": 0.002949186980886268,
+                  "p10": 0.12384119732586737,
+                  "p50": 0.5602430181124183,
+                  "p90": 0.8902928686776052,
+                  "max": 0.961920460735862
+                },
+                "weakBelow8": 31,
+                "weakFraction": 0.09717868338557993,
+                "fgBrighter": 199
+              },
+              "sectors": {
+                "left": {
+                  "pairs": 93,
+                  "foreground": {
+                    "n": 93,
+                    "min": 0.2222222222222222,
+                    "p10": 0.6742444444444444,
+                    "p50": 48.70140000000001,
+                    "p90": 75.82646666666668,
+                    "max": 85.17655555555558
+                  },
+                  "background": {
+                    "n": 93,
+                    "min": 2.4716888888888895,
+                    "p10": 4.192288888888889,
+                    "p50": 22.31088888888889,
+                    "p90": 47.434999999999995,
+                    "max": 50.97482222222222
+                  },
+                  "signedY": {
+                    "n": 93,
+                    "min": -25.926044444444447,
+                    "p10": -21.342977777777776,
+                    "p50": 18.3988,
+                    "p90": 59.55380000000001,
+                    "max": 79.65124444444447
+                  },
+                  "absoluteY": {
+                    "n": 93,
+                    "min": 0.2910666666666586,
+                    "p10": 9.384777777777778,
+                    "p50": 23.16215555555556,
+                    "p90": 59.55380000000001,
+                    "max": 79.65124444444447
+                  },
+                  "normalized": {
+                    "n": 93,
+                    "min": 0.002949186980886268,
+                    "p10": 0.09174930799407247,
+                    "p50": 0.58812823260589,
+                    "p90": 0.9049340354048022,
+                    "max": 0.9386207612914192
+                  },
+                  "weakBelow8": 7,
+                  "weakFraction": 0.07526881720430108,
+                  "fgBrighter": 58
+                },
+                "right": {
+                  "pairs": 94,
+                  "foreground": {
+                    "n": 94,
+                    "min": 1.2217777777777779,
+                    "p10": 2.3012444444444444,
+                    "p50": 13.322777777777778,
+                    "p90": 59.37386666666666,
+                    "max": 71.05906666666667
+                  },
+                  "background": {
+                    "n": 94,
+                    "min": 0.5228888888888888,
+                    "p10": 1.9644000000000001,
+                    "p50": 21.023333333333326,
+                    "p90": 28.916244444444445,
+                    "max": 35.12171111111111
+                  },
+                  "signedY": {
+                    "n": 94,
+                    "min": -29.70904444444444,
+                    "p10": -25.116044444444444,
+                    "p50": -2.716333333333333,
+                    "p90": 50.67708888888888,
+                    "max": 69.68955555555554
+                  },
+                  "absoluteY": {
+                    "n": 94,
+                    "min": 1.232400000000002,
+                    "p10": 9.429688888888888,
+                    "p50": 21.165200000000002,
+                    "p90": 50.67708888888888,
+                    "max": 69.68955555555554
+                  },
+                  "normalized": {
+                    "n": 94,
+                    "min": 0.023916928586461172,
+                    "p10": 0.30940164882590127,
+                    "p50": 0.6933610289558294,
+                    "p90": 0.8955910410970264,
+                    "max": 0.961920460735862
+                  },
+                  "weakBelow8": 8,
+                  "weakFraction": 0.0851063829787234,
+                  "fgBrighter": 46
+                },
+                "bottom": {
+                  "pairs": 74,
+                  "foreground": {
+                    "n": 74,
+                    "min": 0.6666666666666666,
+                    "p10": 1.6023555555555555,
+                    "p50": 31.937511111111114,
+                    "p90": 74.95915555555555,
+                    "max": 79.90548888888888
+                  },
+                  "background": {
+                    "n": 74,
+                    "min": 13.252355555555557,
+                    "p10": 17.841088888888887,
+                    "p50": 23.053066666666666,
+                    "p90": 32.15973333333333,
+                    "max": 35.4916
+                  },
+                  "signedY": {
+                    "n": 74,
+                    "min": -29.72508888888889,
+                    "p10": -25.915977777777776,
+                    "p50": 14.816133333333337,
+                    "p90": 49.217711111111115,
+                    "max": 56.62084444444444
+                  },
+                  "absoluteY": {
+                    "n": 74,
+                    "min": 3.1817777777777785,
+                    "p10": 11.838533333333334,
+                    "p50": 26.693755555555548,
+                    "p90": 49.217711111111115,
+                    "max": 56.62084444444444
+                  },
+                  "normalized": {
+                    "n": 74,
+                    "min": 0.07050155053591872,
+                    "p10": 0.2332882646614967,
+                    "p50": 0.48044013062418733,
+                    "p90": 0.8405164579823681,
+                    "max": 0.9210244854181113
+                  },
+                  "weakBelow8": 5,
+                  "weakFraction": 0.06756756756756757,
+                  "fgBrighter": 43
+                },
+                "top": {
+                  "pairs": 58,
+                  "foreground": {
+                    "n": 58,
+                    "min": 10.6458,
+                    "p10": 26.117622222222224,
+                    "p50": 44.264399999999995,
+                    "p90": 70.23053333333333,
+                    "max": 76.4383111111111
+                  },
+                  "background": {
+                    "n": 58,
+                    "min": 1.3786666666666667,
+                    "p10": 2.820622222222222,
+                    "p50": 18.195244444444445,
+                    "p90": 41.29777777777778,
+                    "max": 44.01882222222221
+                  },
+                  "signedY": {
+                    "n": 58,
+                    "min": -27.96111111111111,
+                    "p10": -0.32486666666666864,
+                    "p50": 28.15475555555555,
+                    "p90": 62.404177777777775,
+                    "max": 72.22399999999999
+                  },
+                  "absoluteY": {
+                    "n": 58,
+                    "min": 0.21331111111111056,
+                    "p10": 4.652666666666661,
+                    "p50": 28.15475555555555,
+                    "p90": 62.404177777777775,
+                    "max": 72.22399999999999
+                  },
+                  "normalized": {
+                    "n": 58,
+                    "min": 0.004888731573036843,
+                    "p10": 0.06477860502988167,
+                    "p50": 0.45120258262576096,
+                    "p90": 0.8845276248867832,
+                    "max": 0.9073114981368077
+                  },
+                  "weakBelow8": 11,
+                  "weakFraction": 0.1896551724137931,
+                  "fgBrighter": 52
+                }
+              }
+            },
+            "B": {
+              "interior": {
+                "hull": {
+                  "n": 33285,
+                  "min": 0,
+                  "p10": 4.1404,
+                  "p50": 32.5708,
+                  "p90": 73.9238,
+                  "max": 99.7714
+                },
+                "turret": {
+                  "n": 15910,
+                  "min": 0,
+                  "p10": 10.3622,
+                  "p50": 39.3582,
+                  "p90": 77.06939999999999,
+                  "max": 98.4184
+                }
+              },
+              "silhouette": {
+                "pairs": 319,
+                "foreground": {
+                  "n": 319,
+                  "min": 0.7853555555555555,
+                  "p10": 2.9835111111111114,
+                  "p50": 38.038422222222216,
+                  "p90": 73.02537777777776,
+                  "max": 85.57375555555556
+                },
+                "background": {
+                  "n": 319,
+                  "min": 0.5228888888888888,
+                  "p10": 3.4229777777777777,
+                  "p50": 21.999711111111107,
+                  "p90": 38.60691111111111,
+                  "max": 50.958777777777776
+                },
+                "signedY": {
+                  "n": 319,
+                  "min": -28.812577777777772,
+                  "p10": -21.870644444444444,
+                  "p50": 16.994466666666668,
+                  "p90": 53.35864444444444,
+                  "max": 80.04844444444446
+                },
+                "absoluteY": {
+                  "n": 319,
+                  "min": 0.09811111111111614,
+                  "p10": 8.320666666666668,
+                  "p50": 23.842177777777774,
+                  "p90": 53.35864444444444,
+                  "max": 80.04844444444446
+                },
+                "normalized": {
+                  "n": 319,
+                  "min": 0.0009898790195198373,
+                  "p10": 0.13033779729212136,
+                  "p50": 0.5409744470084165,
+                  "p90": 0.8606686483007999,
+                  "max": 0.9621317333487881
+                },
+                "weakBelow8": 31,
+                "weakFraction": 0.09717868338557993,
+                "fgBrighter": 203
+              },
+              "sectors": {
+                "left": {
+                  "pairs": 93,
+                  "foreground": {
+                    "n": 93,
+                    "min": 0.7853555555555555,
+                    "p10": 1.3082444444444443,
+                    "p50": 49.10617777777778,
+                    "p90": 76.39004444444443,
+                    "max": 85.57375555555556
+                  },
+                  "background": {
+                    "n": 93,
+                    "min": 2.4716888888888895,
+                    "p10": 4.192288888888889,
+                    "p50": 22.31088888888889,
+                    "p90": 47.411377777777766,
+                    "max": 50.958777777777776
+                  },
+                  "signedY": {
+                    "n": 93,
+                    "min": -24.54488888888889,
+                    "p10": -20.208688888888886,
+                    "p50": 18.74015555555554,
+                    "p90": 60.136377777777774,
+                    "max": 80.04844444444446
+                  },
+                  "absoluteY": {
+                    "n": 93,
+                    "min": 0.09811111111111614,
+                    "p10": 10.154533333333326,
+                    "p50": 22.363355555555554,
+                    "p90": 60.136377777777774,
+                    "max": 80.04844444444446
+                  },
+                  "normalized": {
+                    "n": 93,
+                    "min": 0.0009898790195198373,
+                    "p10": 0.09854858049878791,
+                    "p50": 0.5762060128745599,
+                    "p90": 0.8611888089437613,
+                    "max": 0.9033170551488117
+                  },
+                  "weakBelow8": 7,
+                  "weakFraction": 0.07526881720430108,
+                  "fgBrighter": 59
+                },
+                "right": {
+                  "pairs": 94,
+                  "foreground": {
+                    "n": 94,
+                    "min": 2.1262666666666665,
+                    "p10": 3.594466666666667,
+                    "p50": 14.108577777777777,
+                    "p90": 59.65937777777778,
+                    "max": 71.4954888888889
+                  },
+                  "background": {
+                    "n": 94,
+                    "min": 0.5228888888888888,
+                    "p10": 1.9644000000000001,
+                    "p50": 21.023333333333326,
+                    "p90": 28.916244444444445,
+                    "max": 35.12171111111111
+                  },
+                  "signedY": {
+                    "n": 94,
+                    "min": -28.812577777777772,
+                    "p10": -23.86931111111111,
+                    "p50": -1.3758666666666666,
+                    "p90": 51.145155555555554,
+                    "max": 70.09375555555556
+                  },
+                  "absoluteY": {
+                    "n": 94,
+                    "min": 0.659288888888895,
+                    "p10": 10.691133333333333,
+                    "p50": 20.71928888888889,
+                    "p90": 51.145155555555554,
+                    "max": 70.09375555555556
+                  },
+                  "normalized": {
+                    "n": 94,
+                    "min": 0.009340468710941106,
+                    "p10": 0.281611907175468,
+                    "p50": 0.6318499757642293,
+                    "p90": 0.8971317807708076,
+                    "max": 0.9621317333487881
+                  },
+                  "weakBelow8": 9,
+                  "weakFraction": 0.09574468085106383,
+                  "fgBrighter": 46
+                },
+                "bottom": {
+                  "pairs": 74,
+                  "foreground": {
+                    "n": 74,
+                    "min": 1.8009555555555556,
+                    "p10": 2.840755555555556,
+                    "p50": 32.699244444444446,
+                    "p90": 75.10993333333334,
+                    "max": 80.23882222222221
+                  },
+                  "background": {
+                    "n": 74,
+                    "min": 13.252355555555557,
+                    "p10": 17.841088888888887,
+                    "p50": 23.053066666666666,
+                    "p90": 32.15973333333333,
+                    "max": 35.49962222222222
+                  },
+                  "signedY": {
+                    "n": 74,
+                    "min": -28.75717777777778,
+                    "p10": -24.869177777777775,
+                    "p50": 15.577866666666669,
+                    "p90": 49.61375555555556,
+                    "max": 56.8989111111111
+                  },
+                  "absoluteY": {
+                    "n": 74,
+                    "min": 1.9841999999999977,
+                    "p10": 9.594600000000002,
+                    "p50": 25.657844444444446,
+                    "p90": 49.61375555555556,
+                    "max": 56.8989111111111
+                  },
+                  "normalized": {
+                    "n": 74,
+                    "min": 0.0566077210271287,
+                    "p10": 0.23637405984143506,
+                    "p50": 0.47333375913811354,
+                    "p90": 0.7505100907724517,
+                    "max": 0.8499995291796353
+                  },
+                  "weakBelow8": 5,
+                  "weakFraction": 0.06756756756756757,
+                  "fgBrighter": 43
+                },
+                "top": {
+                  "pairs": 58,
+                  "foreground": {
+                    "n": 58,
+                    "min": 12.494,
+                    "p10": 27.554177777777777,
+                    "p50": 45.16437777777778,
+                    "p90": 70.7142,
+                    "max": 76.81888888888889
+                  },
+                  "background": {
+                    "n": 58,
+                    "min": 1.3786666666666667,
+                    "p10": 2.820622222222222,
+                    "p50": 18.195244444444445,
+                    "p90": 41.29777777777778,
+                    "max": 44.01882222222221
+                  },
+                  "signedY": {
+                    "n": 58,
+                    "min": -26.11291111111111,
+                    "p10": 0.8334888888888905,
+                    "p50": 29.075288888888895,
+                    "p90": 63.01513333333334,
+                    "max": 72.60457777777778
+                  },
+                  "absoluteY": {
+                    "n": 58,
+                    "min": 0.29851111111110384,
+                    "p10": 5.620444444444445,
+                    "p50": 29.075288888888895,
+                    "p90": 63.01513333333334,
+                    "max": 72.60457777777778
+                  },
+                  "normalized": {
+                    "n": 58,
+                    "min": 0.003516966292576009,
+                    "p10": 0.07765318635352403,
+                    "p50": 0.4616498668493444,
+                    "p90": 0.885063337499668,
+                    "max": 0.907801214957221
+                  },
+                  "weakBelow8": 10,
+                  "weakFraction": 0.1724137931034483,
+                  "fgBrighter": 55
+                }
+              }
+            },
+            "pairs": {
+              "absoluteContrastDelta": {
+                "n": 319,
+                "min": -2.523022222222222,
+                "p10": -1.3404666666666665,
+                "p50": 0.3972000000000122,
+                "p90": 0.9763777777777847,
+                "max": 1.5228888888888896
+              },
+              "improvedAbove1": 30,
+              "worsenedAbove1": 74,
+              "within1": 215,
+              "pairedBackgroundYDelta": {
+                "n": 319,
+                "min": -0.08748888888888473,
+                "p10": 0,
+                "p50": 0,
+                "p90": 0,
+                "max": 0.11111111111111427
+              }
+            },
+            "background": 0,
+            "highLuma": {
+              "n": 49195,
+              "min": 0,
+              "p10": 0.07219999999999871,
+              "p50": 0.9278000000000013,
+              "p90": 1.9278,
+              "max": 3.212600000000002
+            },
+            "clipA": 0,
+            "clipB": 0
+          },
+          {
+            "paint": "colormap_29",
+            "A": {
+              "interior": {
+                "hull": {
+                  "n": 33285,
+                  "min": 0,
+                  "p10": 0,
+                  "p50": 1,
+                  "p90": 9.1404,
+                  "max": 99.0694
+                },
+                "turret": {
+                  "n": 15910,
+                  "min": 0,
+                  "p10": 0,
+                  "p50": 1.1404,
+                  "p90": 12.995999999999999,
+                  "max": 95.83160000000001
+                }
+              },
+              "silhouette": {
+                "pairs": 319,
+                "foreground": {
+                  "n": 319,
+                  "min": 0.1111111111111111,
+                  "p10": 0.539511111111111,
+                  "p50": 1.3012444444444444,
+                  "p90": 18.62533333333333,
+                  "max": 65.30131111111112
+                },
+                "background": {
+                  "n": 319,
+                  "min": 0.6023555555555555,
+                  "p10": 3.4229777777777777,
+                  "p50": 21.999711111111107,
+                  "p90": 38.60691111111111,
+                  "max": 49.776933333333325
+                },
+                "signedY": {
+                  "n": 319,
+                  "min": -49.1263111111111,
+                  "p10": -32.25657777777778,
+                  "p50": -19.390666666666664,
+                  "p90": 0.06862222222222059,
+                  "max": 41.88753333333334
+                },
+                "absoluteY": {
+                  "n": 319,
+                  "min": 0.016622222222222427,
+                  "p10": 2.4035777777777776,
+                  "p50": 20.031355555555553,
+                  "p90": 32.82595555555555,
+                  "max": 49.1263111111111
+                },
+                "normalized": {
+                  "n": 319,
+                  "min": 0.0010705992235381801,
+                  "p10": 0.25348539128563086,
+                  "p50": 0.7986980933593888,
+                  "p90": 0.9295345238553824,
+                  "max": 0.961710005929002
+                },
+                "weakBelow8": 70,
+                "weakFraction": 0.219435736677116,
+                "fgBrighter": 35
+              },
+              "sectors": {
+                "left": {
+                  "pairs": 93,
+                  "foreground": {
+                    "n": 93,
+                    "min": 0.1111111111111111,
+                    "p10": 0.3489333333333333,
+                    "p50": 0.817,
+                    "p90": 4.300799999999999,
+                    "max": 7.204399999999999
+                  },
+                  "background": {
+                    "n": 93,
+                    "min": 2.4716888888888895,
+                    "p10": 4.192288888888889,
+                    "p50": 22.750933333333332,
+                    "p90": 48.33235555555555,
+                    "max": 49.776933333333325
+                  },
+                  "signedY": {
+                    "n": 93,
+                    "min": -49.1263111111111,
+                    "p10": -46.64193333333333,
+                    "p50": -21.627155555555557,
+                    "p90": -3.0811777777777776,
+                    "max": 2.0669333333333326
+                  },
+                  "absoluteY": {
+                    "n": 93,
+                    "min": 0.7959777777777783,
+                    "p10": 3.0811777777777776,
+                    "p50": 21.627155555555557,
+                    "p90": 46.64193333333333,
+                    "max": 49.1263111111111
+                  },
+                  "normalized": {
+                    "n": 93,
+                    "min": 0.09355516957674383,
+                    "p10": 0.4833411206555728,
+                    "p50": 0.8958480555766951,
+                    "p90": 0.9476093665127373,
+                    "max": 0.961710005929002
+                  },
+                  "weakBelow8": 19,
+                  "weakFraction": 0.20430107526881722,
+                  "fgBrighter": 2
+                },
+                "right": {
+                  "pairs": 94,
+                  "foreground": {
+                    "n": 94,
+                    "min": 0.18197777777777777,
+                    "p10": 0.6506222222222222,
+                    "p50": 1.4912444444444444,
+                    "p90": 6.894111111111111,
+                    "max": 33.629377777777776
+                  },
+                  "background": {
+                    "n": 94,
+                    "min": 0.6023555555555555,
+                    "p10": 1.9644000000000001,
+                    "p50": 21.023333333333326,
+                    "p90": 28.916244444444445,
+                    "max": 35.12171111111111
+                  },
+                  "signedY": {
+                    "n": 94,
+                    "min": -31.019777777777772,
+                    "p10": -26.57533333333334,
+                    "p50": -18.56253333333333,
+                    "p90": 0.3488000000000002,
+                    "max": 26.72144444444444
+                  },
+                  "absoluteY": {
+                    "n": 94,
+                    "min": 0.016622222222222427,
+                    "p10": 0.8397333333333331,
+                    "p50": 19.014733333333332,
+                    "p90": 26.606844444444445,
+                    "max": 31.019777777777772
+                  },
+                  "normalized": {
+                    "n": 94,
+                    "min": 0.005603415986216265,
+                    "p10": 0.1244385363464634,
+                    "p50": 0.7518306813421745,
+                    "p90": 0.899930489488537,
+                    "max": 0.9287506757672471
+                  },
+                  "weakBelow8": 26,
+                  "weakFraction": 0.2765957446808511,
+                  "fgBrighter": 13
+                },
+                "bottom": {
+                  "pairs": 74,
+                  "foreground": {
+                    "n": 74,
+                    "min": 0.3409111111111111,
+                    "p10": 0.539511111111111,
+                    "p50": 1.126711111111111,
+                    "p90": 2.9116222222222223,
+                    "max": 10.360977777777777
+                  },
+                  "background": {
+                    "n": 74,
+                    "min": 13.252355555555557,
+                    "p10": 17.841088888888887,
+                    "p50": 23.93348888888889,
+                    "p90": 32.15973333333333,
+                    "max": 35.23773333333333
+                  },
+                  "signedY": {
+                    "n": 74,
+                    "min": -34.476,
+                    "p10": -30.596599999999995,
+                    "p50": -22.70413333333333,
+                    "p90": -15.40511111111111,
+                    "max": -11.990911111111112
+                  },
+                  "absoluteY": {
+                    "n": 74,
+                    "min": 11.990911111111112,
+                    "p10": 15.40511111111111,
+                    "p50": 22.61531111111111,
+                    "p90": 30.596599999999995,
+                    "max": 34.476
+                  },
+                  "normalized": {
+                    "n": 74,
+                    "min": 0.3894946442448883,
+                    "p10": 0.6832855833074017,
+                    "p50": 0.8820272584744412,
+                    "p90": 0.9317972150949925,
+                    "max": 0.9462399864903374
+                  },
+                  "weakBelow8": 0,
+                  "weakFraction": 0,
+                  "fgBrighter": 0
+                },
+                "top": {
+                  "pairs": 58,
+                  "foreground": {
+                    "n": 58,
+                    "min": 0.6978666666666666,
+                    "p10": 0.817,
+                    "p50": 14.507399999999999,
+                    "p90": 39.388955555555555,
+                    "max": 65.30131111111112
+                  },
+                  "background": {
+                    "n": 58,
+                    "min": 1.3866888888888889,
+                    "p10": 2.820622222222222,
+                    "p50": 17.90068888888889,
+                    "p90": 41.29777777777778,
+                    "max": 44.01882222222221
+                  },
+                  "signedY": {
+                    "n": 58,
+                    "min": -37.90142222222222,
+                    "p10": -27.175644444444437,
+                    "p50": -2.6296,
+                    "p90": 18.584311111111113,
+                    "max": 41.88753333333334
+                  },
+                  "absoluteY": {
+                    "n": 58,
+                    "min": 0.06862222222222059,
+                    "p10": 1.7421777777777778,
+                    "p50": 11.116911111111104,
+                    "p90": 29.886533333333325,
+                    "max": 41.88753333333334
+                  },
+                  "normalized": {
+                    "n": 58,
+                    "min": 0.0010705992235381801,
+                    "p10": 0.0510705243813106,
+                    "p50": 0.4735485160078158,
+                    "p90": 0.7568230398748967,
+                    "max": 0.8947550118161814
+                  },
+                  "weakBelow8": 25,
+                  "weakFraction": 0.43103448275862066,
+                  "fgBrighter": 20
+                }
+              }
+            },
+            "B": {
+              "interior": {
+                "hull": {
+                  "n": 33285,
+                  "min": 0,
+                  "p10": 1.4252,
+                  "p50": 3.1404,
+                  "p90": 11.3202,
+                  "max": 99.984
+                },
+                "turret": {
+                  "n": 15910,
+                  "min": 0,
+                  "p10": 1,
+                  "p50": 3.8504,
+                  "p90": 14.996,
+                  "max": 95.83160000000001
+                }
+              },
+              "silhouette": {
+                "pairs": 319,
+                "foreground": {
+                  "n": 319,
+                  "min": 0.7617333333333334,
+                  "p10": 1.7446666666666664,
+                  "p50": 3.4355333333333338,
+                  "p90": 20.1176,
+                  "max": 66.01624444444445
+                },
+                "background": {
+                  "n": 319,
+                  "min": 0.6023555555555555,
+                  "p10": 3.4229777777777777,
+                  "p50": 21.999711111111107,
+                  "p90": 38.60691111111111,
+                  "max": 49.776933333333325
+                },
+                "signedY": {
+                  "n": 319,
+                  "min": -47.13477777777777,
+                  "p10": -30.660022222222217,
+                  "p50": -18.08331111111111,
+                  "p90": 2.484244444444445,
+                  "max": 42.60246666666667
+                },
+                "absoluteY": {
+                  "n": 319,
+                  "min": 0.07493333333333219,
+                  "p10": 1.1089555555555553,
+                  "p50": 18.939088888888886,
+                  "p90": 31.27486666666667,
+                  "max": 47.13477777777777
+                },
+                "normalized": {
+                  "n": 319,
+                  "min": 0.0009533140905117318,
+                  "p10": 0.10014079503820662,
+                  "p50": 0.7011845174139784,
+                  "p90": 0.8536458346457816,
+                  "max": 0.930875339634669
+                },
+                "weakBelow8": 74,
+                "weakFraction": 0.23197492163009403,
+                "fgBrighter": 53
+              },
+              "sectors": {
+                "left": {
+                  "pairs": 93,
+                  "foreground": {
+                    "n": 93,
+                    "min": 0.7617333333333334,
+                    "p10": 1.1186888888888888,
+                    "p50": 3.348044444444445,
+                    "p90": 6.116777777777777,
+                    "max": 9.029555555555554
+                  },
+                  "background": {
+                    "n": 93,
+                    "min": 2.4716888888888895,
+                    "p10": 4.192288888888889,
+                    "p50": 22.849955555555553,
+                    "p90": 48.364,
+                    "max": 49.776933333333325
+                  },
+                  "signedY": {
+                    "n": 93,
+                    "min": -47.13477777777777,
+                    "p10": -44.15068888888889,
+                    "p50": -20.35144444444444,
+                    "p90": -0.5597555555555545,
+                    "max": 4.526533333333331
+                  },
+                  "absoluteY": {
+                    "n": 93,
+                    "min": 0.07957777777777864,
+                    "p10": 0.7889777777777787,
+                    "p50": 20.35144444444444,
+                    "p90": 44.15068888888889,
+                    "max": 47.13477777777777
+                  },
+                  "normalized": {
+                    "n": 93,
+                    "min": 0.006529178920652588,
+                    "p10": 0.08905806318031237,
+                    "p50": 0.8062729999552312,
+                    "p90": 0.8731423483173668,
+                    "max": 0.930875339634669
+                  },
+                  "weakBelow8": 20,
+                  "weakFraction": 0.21505376344086022,
+                  "fgBrighter": 5
+                },
+                "right": {
+                  "pairs": 94,
+                  "foreground": {
+                    "n": 94,
+                    "min": 1.0312,
+                    "p10": 2.0467999999999997,
+                    "p50": 3.427511111111111,
+                    "p90": 7.842777777777777,
+                    "max": 34.644977777777775
+                  },
+                  "background": {
+                    "n": 94,
+                    "min": 0.6023555555555555,
+                    "p10": 1.9644000000000001,
+                    "p50": 21.023333333333326,
+                    "p90": 28.916244444444445,
+                    "max": 35.12171111111111
+                  },
+                  "signedY": {
+                    "n": 94,
+                    "min": -29.892933333333332,
+                    "p10": -25.194622222222215,
+                    "p50": -16.870511111111114,
+                    "p90": 2.571733333333333,
+                    "max": 27.824533333333324
+                  },
+                  "absoluteY": {
+                    "n": 94,
+                    "min": 0.12524444444444427,
+                    "p10": 1.8169555555555545,
+                    "p50": 18.001333333333328,
+                    "p90": 25.34553333333334,
+                    "max": 29.892933333333332
+                  },
+                  "normalized": {
+                    "n": 94,
+                    "min": 0.0067366912429922595,
+                    "p10": 0.24587437452506922,
+                    "p50": 0.6586195736450654,
+                    "p90": 0.7980676894777893,
+                    "max": 0.8661123358919344
+                  },
+                  "weakBelow8": 29,
+                  "weakFraction": 0.30851063829787234,
+                  "fgBrighter": 22
+                },
+                "bottom": {
+                  "pairs": 74,
+                  "foreground": {
+                    "n": 74,
+                    "min": 1.1342888888888887,
+                    "p10": 2.094622222222222,
+                    "p50": 3.007133333333334,
+                    "p90": 5.0701111111111095,
+                    "max": 11.583199999999998
+                  },
+                  "background": {
+                    "n": 74,
+                    "min": 13.252355555555557,
+                    "p10": 17.841088888888887,
+                    "p50": 24.020088888888885,
+                    "p90": 32.15973333333333,
+                    "max": 35.23773333333333
+                  },
+                  "signedY": {
+                    "n": 74,
+                    "min": -32.46084444444444,
+                    "p10": -28.858488888888893,
+                    "p50": -21.664466666666666,
+                    "p90": -13.064644444444443,
+                    "max": -9.57097777777778
+                  },
+                  "absoluteY": {
+                    "n": 74,
+                    "min": 9.57097777777778,
+                    "p10": 13.064644444444443,
+                    "p50": 20.71617777777778,
+                    "p90": 28.858488888888893,
+                    "max": 32.46084444444444
+                  },
+                  "normalized": {
+                    "n": 74,
+                    "min": 0.31998763779775463,
+                    "p10": 0.5336857418297981,
+                    "p50": 0.752636668947518,
+                    "p90": 0.839570001367754,
+                    "max": 0.8990172641303465
+                  },
+                  "weakBelow8": 0,
+                  "weakFraction": 0,
+                  "fgBrighter": 0
+                },
+                "top": {
+                  "pairs": 58,
+                  "foreground": {
+                    "n": 58,
+                    "min": 2.2926444444444445,
+                    "p10": 3.324422222222223,
+                    "p50": 16.133955555555556,
+                    "p90": 40.349733333333326,
+                    "max": 66.01624444444445
+                  },
+                  "background": {
+                    "n": 58,
+                    "min": 1.3786666666666667,
+                    "p10": 2.820622222222222,
+                    "p50": 17.829244444444445,
+                    "p90": 41.29777777777778,
+                    "max": 44.01882222222221
+                  },
+                  "signedY": {
+                    "n": 58,
+                    "min": -35.885688888888886,
+                    "p10": -24.93564444444444,
+                    "p50": -0.22893333333333388,
+                    "p90": 20.041600000000003,
+                    "max": 42.60246666666667
+                  },
+                  "absoluteY": {
+                    "n": 58,
+                    "min": 0.07493333333333219,
+                    "p10": 0.2622000000000009,
+                    "p50": 9.432066666666667,
+                    "p90": 30.70944444444445,
+                    "max": 42.60246666666667
+                  },
+                  "normalized": {
+                    "n": 58,
+                    "min": 0.0009533140905117318,
+                    "p10": 0.015797752166328245,
+                    "p50": 0.3610715586095768,
+                    "p90": 0.7355686833563917,
+                    "max": 0.8119864542347393
+                  },
+                  "weakBelow8": 25,
+                  "weakFraction": 0.43103448275862066,
+                  "fgBrighter": 26
+                }
+              }
+            },
+            "pairs": {
+              "absoluteContrastDelta": {
+                "n": 319,
+                "min": -3.236933333333334,
+                "p10": -2.491244444444444,
+                "p50": -1.5867555555555555,
+                "p90": 1.1353111111111005,
+                "max": 3.1810888888888895
+              },
+              "improvedAbove1": 37,
+              "worsenedAbove1": 236,
+              "within1": 46,
+              "pairedBackgroundYDelta": {
+                "n": 319,
+                "min": -0.08748888888888917,
+                "p10": 0,
+                "p50": 0,
+                "p90": 0.015600000000000946,
+                "max": 0.21419999999999817
+              }
+            },
+            "background": 0,
+            "highLuma": {
+              "n": 49195,
+              "min": 0,
+              "p10": 1,
+              "p50": 1.9278,
+              "p90": 2.9278,
+              "max": 4.212599999999999
+            },
+            "clipA": 0,
+            "clipB": 0
+          }
+        ]
+      },
+      {
+        "pose": {
+          "kind": "open",
+          "position": [
+            35,
+            0.012852519750595093,
+            -32.49961853027344
+          ],
+          "quaternion": [
+            -0.000016766965927672572,
+            0.000002281739625686896,
+            0.0000010122369076270843,
+            1
+          ],
+          "turretYaw": 0,
+          "camera": [
+            31,
+            3.912852519750595,
+            -37.49961853027344
+          ],
+          "target": [
+            35,
+            1.1128525197505952,
+            -32.49961853027344
+          ],
+          "cameraOffset": [
+            -4,
+            2.8,
+            -5
+          ],
+          "fov": 55,
+          "roofDistanceFromGround": null,
+          "sunOccluderFromGround": null,
+          "sunSamples": [
+            {
+              "at": [
+                34.9999963558094,
+                1.8128525187348343,
+                -32.49967889134246
+              ],
+              "blocked": false,
+              "distance": null
+            },
+            {
+              "at": [
+                34.299993717337045,
+                1.3128242747897008,
+                -33.299658929461465
+              ],
+              "blocked": false,
+              "distance": null
+            },
+            {
+              "at": [
+                35.6999937173196,
+                1.31282710894592,
+                -33.299665318379944
+              ],
+              "blocked": false,
+              "distance": null
+            },
+            {
+              "at": [
+                34.30000101884954,
+                1.3128779290880601,
+                -31.699658930377748
+              ],
+              "blocked": false,
+              "distance": null
+            },
+            {
+              "at": [
+                35.70000101883209,
+                1.3128807632442794,
+                -31.699665319296223
+              ],
+              "blocked": false,
+              "distance": null
+            }
+          ],
+          "floor": [
+            35,
+            0.04999618530273438,
+            -32.5
+          ],
+          "clearVolumeRayCount": 18,
+          "visibilityPoints": [
+            [
+              33.54321102071544,
+              0.7876099746655161,
+              -34.83048062152375
+            ],
+            [
+              33.543221657388884,
+              0.7876881369984693,
+              -32.499637865633524
+            ],
+            [
+              33.54323229406232,
+              0.7877662993314226,
+              -30.168795109743304
+            ],
+            [
+              34.99998779462688,
+              0.7876129237604833,
+              -34.830487269543774
+            ],
+            [
+              34.99999843130033,
+              0.7876910860934365,
+              -32.49964451365356
+            ],
+            [
+              35.000009067973764,
+              0.7877692484263897,
+              -30.168801757763333
+            ],
+            [
+              36.456764568538325,
+              0.7876158728554504,
+              -34.83049391756381
+            ],
+            [
+              36.45677520521176,
+              0.7876940351884038,
+              -32.49965116167358
+            ],
+            [
+              36.45678584188521,
+              0.787772197521357,
+              -30.168808405783366
+            ],
+            [
+              34.16501667709695,
+              1.805013477099186,
+              -34.670849521972166
+            ],
+            [
+              34.16502904925515,
+              1.8051043924360617,
+              -31.959705338458548
+            ],
+            [
+              34.16503593410532,
+              1.8051549849407513,
+              -30.451009671340437
+            ],
+            [
+              34.99999127001066,
+              1.805015167419497,
+              -34.67085333238974
+            ],
+            [
+              35.00000364216887,
+              1.8051060827563727,
+              -31.95970914887612
+            ],
+            [
+              35.000010527019036,
+              1.8051566752610624,
+              -30.45101348175801
+            ],
+            [
+              35.83496571093253,
+              1.8050168577395003,
+              -34.67085714280662
+            ],
+            [
+              35.83497808309074,
+              1.805107773076376,
+              -31.959712959292997
+            ],
+            [
+              35.834984967940905,
+              1.8051583655810657,
+              -30.45101729217489
+            ]
+          ]
+        },
+        "rows": [
+          {
+            "paint": "colormap",
+            "A": {
+              "interior": {
+                "hull": {
+                  "n": 32558,
+                  "min": 0,
+                  "p10": 17.7834,
+                  "p50": 43.7016,
+                  "p90": 69.6266,
+                  "max": 201.62980000000002
+                },
+                "turret": {
+                  "n": 14951,
+                  "min": 0,
+                  "p10": 13.7806,
+                  "p50": 51.986399999999996,
+                  "p90": 75.69479999999999,
+                  "max": 197.345
+                }
+              },
+              "silhouette": {
+                "pairs": 307,
+                "foreground": {
+                  "n": 307,
+                  "min": 0.2142,
+                  "p10": 6.1483333333333325,
+                  "p50": 41.440444444444445,
+                  "p90": 63.84979999999999,
+                  "max": 115.74677777777778
+                },
+                "background": {
+                  "n": 307,
+                  "min": 1.9820444444444445,
+                  "p10": 14.926977777777775,
+                  "p50": 53.1434,
+                  "p90": 110.5252888888889,
+                  "max": 171.22646666666665
+                },
+                "signedY": {
+                  "n": 307,
+                  "min": -143.96015555555556,
+                  "p10": -59.47566666666667,
+                  "p50": -17.660977777777774,
+                  "p90": 17.317177777777772,
+                  "max": 80.1305111111111
+                },
+                "absoluteY": {
+                  "n": 307,
+                  "min": 0.003800000000001802,
+                  "p10": 5.52902222222221,
+                  "p50": 22.903333333333364,
+                  "p90": 63.49068888888887,
+                  "max": 143.96015555555556
+                },
+                "normalized": {
+                  "n": 307,
+                  "min": 0.00007454992119946074,
+                  "p10": 0.07497492404189979,
+                  "p50": 0.2788236959707421,
+                  "p90": 0.7648570831706011,
+                  "max": 0.9549020479687338
+                },
+                "weakBelow8": 51,
+                "weakFraction": 0.16612377850162866,
+                "fgBrighter": 86
+              },
+              "sectors": {
+                "left": {
+                  "pairs": 94,
+                  "foreground": {
+                    "n": 94,
+                    "min": 0.2142,
+                    "p10": 0.6506222222222222,
+                    "p50": 25.07293333333333,
+                    "p90": 59.39808888888889,
+                    "max": 76.27806666666666
+                  },
+                  "background": {
+                    "n": 94,
+                    "min": 6.098511111111111,
+                    "p10": 10.705644444444443,
+                    "p50": 71.98742222222222,
+                    "p90": 104.36051111111111,
+                    "max": 152.95324444444446
+                  },
+                  "signedY": {
+                    "n": 94,
+                    "min": -105.96600000000002,
+                    "p10": -63.49068888888887,
+                    "p50": -20.07802222222222,
+                    "p90": -4.04111111111111,
+                    "max": 12.232733333333336
+                  },
+                  "absoluteY": {
+                    "n": 94,
+                    "min": 1.3482222222222333,
+                    "p10": 7.485333333333332,
+                    "p50": 19.695533333333334,
+                    "p90": 63.49068888888887,
+                    "max": 105.96600000000002
+                  },
+                  "normalized": {
+                    "n": 94,
+                    "min": 0.008703578523579353,
+                    "p10": 0.1538946477542418,
+                    "p50": 0.35177753429979874,
+                    "p90": 0.8611085382846863,
+                    "max": 0.9549020479687338
+                  },
+                  "weakBelow8": 13,
+                  "weakFraction": 0.13829787234042554,
+                  "fgBrighter": 7
+                },
+                "right": {
+                  "pairs": 91,
+                  "foreground": {
+                    "n": 91,
+                    "min": 21.528466666666667,
+                    "p10": 25.13897777777778,
+                    "p50": 48.40231111111111,
+                    "p90": 79.71297777777777,
+                    "max": 115.74677777777778
+                  },
+                  "background": {
+                    "n": 91,
+                    "min": 27.272644444444445,
+                    "p10": 37.261266666666664,
+                    "p50": 65.26213333333332,
+                    "p90": 112.91533333333334,
+                    "max": 171.22646666666665
+                  },
+                  "signedY": {
+                    "n": 91,
+                    "min": -143.96015555555556,
+                    "p10": -66.12802222222223,
+                    "p50": -17.660977777777774,
+                    "p90": 16.575777777777773,
+                    "max": 80.1305111111111
+                  },
+                  "absoluteY": {
+                    "n": 91,
+                    "min": 0.392399999999995,
+                    "p10": 5.70408888888889,
+                    "p50": 22.326533333333337,
+                    "p90": 66.6654222222222,
+                    "max": 143.96015555555556
+                  },
+                  "normalized": {
+                    "n": 91,
+                    "min": 0.004087632469570722,
+                    "p10": 0.05816200437334191,
+                    "p50": 0.2442865094863605,
+                    "p90": 0.5105481210797681,
+                    "max": 0.7264143481075152
+                  },
+                  "weakBelow8": 13,
+                  "weakFraction": 0.14285714285714285,
+                  "fgBrighter": 32
+                },
+                "bottom": {
+                  "pairs": 65,
+                  "foreground": {
+                    "n": 65,
+                    "min": 12.718422222222223,
+                    "p10": 19.545888888888886,
+                    "p50": 33.40173333333333,
+                    "p90": 50.23433333333334,
+                    "max": 99.40393333333331
+                  },
+                  "background": {
+                    "n": 65,
+                    "min": 1.9820444444444445,
+                    "p10": 12.152577777777775,
+                    "p50": 29.340555555555554,
+                    "p90": 51.41695555555555,
+                    "max": 93.64197777777778
+                  },
+                  "signedY": {
+                    "n": 65,
+                    "min": -51.415600000000005,
+                    "p10": -27.825377777777778,
+                    "p50": 3.9887999999999906,
+                    "p90": 29.672466666666672,
+                    "max": 79.1562888888889
+                  },
+                  "absoluteY": {
+                    "n": 65,
+                    "min": 0.003800000000001802,
+                    "p10": 0.8127777777777752,
+                    "p50": 10.066977777777787,
+                    "p90": 39.92153333333334,
+                    "max": 79.1562888888889
+                  },
+                  "normalized": {
+                    "n": 65,
+                    "min": 0.00007454992119946074,
+                    "p10": 0.011283951737080647,
+                    "p50": 0.15643615280310463,
+                    "p90": 0.5655972435696107,
+                    "max": 0.9065905957175657
+                  },
+                  "weakBelow8": 25,
+                  "weakFraction": 0.38461538461538464,
+                  "fgBrighter": 38
+                },
+                "top": {
+                  "pairs": 57,
+                  "foreground": {
+                    "n": 57,
+                    "min": 9.241888888888887,
+                    "p10": 41.47548888888889,
+                    "p50": 54.05793333333333,
+                    "p90": 66.31966666666666,
+                    "max": 72.16162222222223
+                  },
+                  "background": {
+                    "n": 57,
+                    "min": 28.636577777777777,
+                    "p10": 31.22097777777778,
+                    "p50": 97.70582222222222,
+                    "p90": 115.95704444444442,
+                    "max": 123.04135555555555
+                  },
+                  "signedY": {
+                    "n": 57,
+                    "min": -72.97953333333334,
+                    "p10": -62.44519999999999,
+                    "p50": -39.04304444444445,
+                    "p90": 24.458422222222225,
+                    "max": 30.799777777777788
+                  },
+                  "absoluteY": {
+                    "n": 57,
+                    "min": 11.638999999999989,
+                    "p10": 19.19913333333333,
+                    "p50": 39.04304444444445,
+                    "p90": 62.44519999999999,
+                    "max": 72.97953333333334
+                  },
+                  "normalized": {
+                    "n": 57,
+                    "min": 0.09235605949595488,
+                    "p10": 0.20302059103903833,
+                    "p50": 0.2827965727608111,
+                    "p90": 0.452772263614255,
+                    "max": 0.5300909140119486
+                  },
+                  "weakBelow8": 0,
+                  "weakFraction": 0,
+                  "fgBrighter": 9
+                }
+              }
+            },
+            "B": {
+              "interior": {
+                "hull": {
+                  "n": 32558,
+                  "min": 0,
+                  "p10": 18.8556,
+                  "p50": 44.1308,
+                  "p90": 69.9836,
+                  "max": 201.62980000000002
+                },
+                "turret": {
+                  "n": 14951,
+                  "min": 0,
+                  "p10": 14.4986,
+                  "p50": 52.6294,
+                  "p90": 76.2808,
+                  "max": 197.4172
+                }
+              },
+              "silhouette": {
+                "pairs": 307,
+                "foreground": {
+                  "n": 307,
+                  "min": 0.5711555555555555,
+                  "p10": 7.298666666666666,
+                  "p50": 42.17097777777777,
+                  "p90": 64.19115555555555,
+                  "max": 116.07208888888889
+                },
+                "background": {
+                  "n": 307,
+                  "min": 1.9820444444444445,
+                  "p10": 14.926977777777775,
+                  "p50": 53.1434,
+                  "p90": 110.5252888888889,
+                  "max": 171.22646666666665
+                },
+                "signedY": {
+                  "n": 307,
+                  "min": -142.95257777777778,
+                  "p10": -58.67546666666668,
+                  "p50": -16.717822222222225,
+                  "p90": 17.88877777777777,
+                  "max": 80.42417777777777
+                },
+                "absoluteY": {
+                  "n": 307,
+                  "min": 0.11386666666666656,
+                  "p10": 5.376577777777776,
+                  "p50": 22.65217777777778,
+                  "p90": 63.138288888888894,
+                  "max": 142.95257777777778
+                },
+                "normalized": {
+                  "n": 307,
+                  "min": 0.001724233079701024,
+                  "p10": 0.07035362041745935,
+                  "p50": 0.2783013450911623,
+                  "p90": 0.6848078154731737,
+                  "max": 0.9356775305980578
+                },
+                "weakBelow8": 51,
+                "weakFraction": 0.16612377850162866,
+                "fgBrighter": 91
+              },
+              "sectors": {
+                "left": {
+                  "pairs": 94,
+                  "foreground": {
+                    "n": 94,
+                    "min": 0.5711555555555555,
+                    "p10": 1.3012444444444444,
+                    "p50": 25.223266666666667,
+                    "p90": 59.985288888888896,
+                    "max": 76.73793333333333
+                  },
+                  "background": {
+                    "n": 94,
+                    "min": 6.098511111111111,
+                    "p10": 10.737866666666667,
+                    "p50": 71.98742222222222,
+                    "p90": 104.36051111111111,
+                    "max": 152.95324444444446
+                  },
+                  "signedY": {
+                    "n": 94,
+                    "min": -105.33155555555558,
+                    "p10": -62.681266666666644,
+                    "p50": -19.721066666666665,
+                    "p90": -3.62028888888889,
+                    "max": 12.407133333333334
+                  },
+                  "absoluteY": {
+                    "n": 94,
+                    "min": 0.920400000000015,
+                    "p10": 6.169377777777777,
+                    "p50": 18.563599999999997,
+                    "p90": 62.681266666666644,
+                    "max": 105.33155555555558
+                  },
+                  "normalized": {
+                    "n": 94,
+                    "min": 0.005925365968387845,
+                    "p10": 0.1445273427014739,
+                    "p50": 0.3450792083312918,
+                    "p90": 0.7843647312445247,
+                    "max": 0.9356775305980578
+                  },
+                  "weakBelow8": 14,
+                  "weakFraction": 0.14893617021276595,
+                  "fgBrighter": 7
+                },
+                "right": {
+                  "pairs": 91,
+                  "foreground": {
+                    "n": 91,
+                    "min": 22.147444444444446,
+                    "p10": 25.870622222222224,
+                    "p50": 49.04535555555555,
+                    "p90": 79.9516888888889,
+                    "max": 116.07208888888889
+                  },
+                  "background": {
+                    "n": 91,
+                    "min": 27.272644444444445,
+                    "p10": 37.261266666666664,
+                    "p50": 65.26213333333332,
+                    "p90": 112.91533333333334,
+                    "max": 171.22646666666665
+                  },
+                  "signedY": {
+                    "n": 91,
+                    "min": -142.95257777777778,
+                    "p10": -65.62773333333334,
+                    "p50": -17.208511111111108,
+                    "p90": 16.90911111111111,
+                    "max": 80.42417777777777
+                  },
+                  "absoluteY": {
+                    "n": 91,
+                    "min": 1.2023999999999972,
+                    "p10": 6.052488888888888,
+                    "p50": 22.65217777777778,
+                    "p90": 66.90324444444444,
+                    "max": 142.95257777777778
+                  },
+                  "normalized": {
+                    "n": 91,
+                    "min": 0.012420603676046903,
+                    "p10": 0.05957114033575768,
+                    "p50": 0.23909408235623222,
+                    "p90": 0.5067176791097904,
+                    "max": 0.7174583926734485
+                  },
+                  "weakBelow8": 13,
+                  "weakFraction": 0.14285714285714285,
+                  "fgBrighter": 32
+                },
+                "bottom": {
+                  "pairs": 65,
+                  "foreground": {
+                    "n": 65,
+                    "min": 12.972288888888889,
+                    "p10": 20.32322222222222,
+                    "p50": 34.11608888888888,
+                    "p90": 50.68622222222221,
+                    "max": 99.75286666666665
+                  },
+                  "background": {
+                    "n": 65,
+                    "min": 1.9820444444444445,
+                    "p10": 12.152577777777775,
+                    "p50": 29.340555555555554,
+                    "p90": 51.41695555555555,
+                    "max": 93.64197777777778
+                  },
+                  "signedY": {
+                    "n": 65,
+                    "min": -50.95453333333335,
+                    "p10": -27.46762222222223,
+                    "p50": 4.448711111111102,
+                    "p90": 30.053488888888886,
+                    "max": 79.48904444444445
+                  },
+                  "absoluteY": {
+                    "n": 65,
+                    "min": 0.11386666666666656,
+                    "p10": 1.343666666666664,
+                    "p50": 9.786222222222214,
+                    "p90": 40.30197777777778,
+                    "max": 79.48904444444445
+                  },
+                  "normalized": {
+                    "n": 65,
+                    "min": 0.001724233079701024,
+                    "p10": 0.026483531067395965,
+                    "p50": 0.15515505830632337,
+                    "p90": 0.590393357956789,
+                    "max": 0.9073164101863268
+                  },
+                  "weakBelow8": 24,
+                  "weakFraction": 0.36923076923076925,
+                  "fgBrighter": 43
+                },
+                "top": {
+                  "pairs": 57,
+                  "foreground": {
+                    "n": 57,
+                    "min": 11.161977777777777,
+                    "p10": 42.229644444444446,
+                    "p50": 54.81997777777778,
+                    "p90": 66.82784444444445,
+                    "max": 72.54264444444445
+                  },
+                  "background": {
+                    "n": 57,
+                    "min": 28.636577777777777,
+                    "p10": 31.274022222222218,
+                    "p50": 97.70582222222222,
+                    "p90": 115.95704444444442,
+                    "max": 123.25555555555555
+                  },
+                  "signedY": {
+                    "n": 57,
+                    "min": -72.18615555555556,
+                    "p10": -61.79471111111111,
+                    "p50": -38.49028888888889,
+                    "p90": 24.895288888888885,
+                    "max": 31.292488888888872
+                  },
+                  "absoluteY": {
+                    "n": 57,
+                    "min": 11.091022222222215,
+                    "p10": 17.437399999999997,
+                    "p50": 38.49028888888889,
+                    "p90": 61.79471111111111,
+                    "max": 72.18615555555556
+                  },
+                  "normalized": {
+                    "n": 57,
+                    "min": 0.08762680618712357,
+                    "p10": 0.20051200599326732,
+                    "p50": 0.2783013450911623,
+                    "p90": 0.4050721616451126,
+                    "max": 0.46325445626782197
+                  },
+                  "weakBelow8": 0,
+                  "weakFraction": 0,
+                  "fgBrighter": 9
+                }
+              }
+            },
+            "pairs": {
+              "absoluteContrastDelta": {
+                "n": 307,
+                "min": -2.40433333333333,
+                "p10": -0.9683555555555756,
+                "p50": -0.5475333333333197,
+                "p90": 0.6590888888888955,
+                "max": 1.5470888888888865
+              },
+              "improvedAbove1": 4,
+              "worsenedAbove1": 26,
+              "within1": 277,
+              "pairedBackgroundYDelta": {
+                "n": 307,
+                "min": -0.10308888888888745,
+                "p10": 0,
+                "p50": 0,
+                "p90": 0,
+                "max": 0.3172888888888892
+              }
+            },
+            "background": 0,
+            "highLuma": {
+              "n": 47509,
+              "min": 0,
+              "p10": 0,
+              "p50": 0.71520000000001,
+              "p90": 1.0000000000000036,
+              "max": 2.9278000000000004
+            },
+            "clipA": 0,
+            "clipB": 0
+          },
+          {
+            "paint": "colormap_11",
+            "A": {
+              "interior": {
+                "hull": {
+                  "n": 32558,
+                  "min": 0,
+                  "p10": 23.8556,
+                  "p50": 101.937,
+                  "p90": 200.643,
+                  "max": 254.99999999999997
+                },
+                "turret": {
+                  "n": 14951,
+                  "min": 0,
+                  "p10": 33.855599999999995,
+                  "p50": 119.1456,
+                  "p90": 212.28999999999996,
+                  "max": 254.99999999999997
+                }
+              },
+              "silhouette": {
+                "pairs": 307,
+                "foreground": {
+                  "n": 307,
+                  "min": 0.2142,
+                  "p10": 12.450822222222222,
+                  "p50": 94.1814,
+                  "p90": 176.67988888888885,
+                  "max": 237.06206666666665
+                },
+                "background": {
+                  "n": 307,
+                  "min": 1.9820444444444445,
+                  "p10": 14.926977777777775,
+                  "p50": 53.1434,
+                  "p90": 110.60173333333334,
+                  "max": 171.22646666666665
+                },
+                "signedY": {
+                  "n": 307,
+                  "min": -131.77471111111112,
+                  "p10": -36.47557777777779,
+                  "p50": 20.285666666666664,
+                  "p90": 112.99942222222225,
+                  "max": 207.2036
+                },
+                "absoluteY": {
+                  "n": 307,
+                  "min": 0.0027333333333281473,
+                  "p10": 6.2671333333333195,
+                  "p50": 40.138955555555576,
+                  "p90": 114.39802222222222,
+                  "max": 207.2036
+                },
+                "normalized": {
+                  "n": 307,
+                  "min": 0.00004492696081520396,
+                  "p10": 0.07237404027614493,
+                  "p50": 0.33824380259019593,
+                  "p90": 0.7289626812976019,
+                  "max": 0.9335826300980894
+                },
+                "weakBelow8": 41,
+                "weakFraction": 0.13355048859934854,
+                "fgBrighter": 199
+              },
+              "sectors": {
+                "left": {
+                  "pairs": 94,
+                  "foreground": {
+                    "n": 94,
+                    "min": 0.2142,
+                    "p10": 0.8728444444444443,
+                    "p50": 58.52993333333333,
+                    "p90": 181.48706666666664,
+                    "max": 216.1410222222222
+                  },
+                  "background": {
+                    "n": 94,
+                    "min": 6.098511111111111,
+                    "p10": 10.714244444444445,
+                    "p50": 71.78882222222222,
+                    "p90": 104.00248888888888,
+                    "max": 152.95324444444446
+                  },
+                  "signedY": {
+                    "n": 94,
+                    "min": -82.30862222222223,
+                    "p10": -33.900933333333334,
+                    "p50": 4.367177777777783,
+                    "p90": 89.78413333333332,
+                    "max": 129.95177777777775
+                  },
+                  "absoluteY": {
+                    "n": 94,
+                    "min": 1.9572888888888968,
+                    "p10": 8.579955555555555,
+                    "p50": 27.390444444444427,
+                    "p90": 89.78413333333332,
+                    "max": 129.95177777777775
+                  },
+                  "normalized": {
+                    "n": 94,
+                    "min": 0.01106758204389029,
+                    "p10": 0.1071857544917986,
+                    "p50": 0.3725527643866702,
+                    "p90": 0.8418644435200862,
+                    "max": 0.9335826300980894
+                  },
+                  "weakBelow8": 9,
+                  "weakFraction": 0.09574468085106383,
+                  "fgBrighter": 50
+                },
+                "right": {
+                  "pairs": 91,
+                  "foreground": {
+                    "n": 91,
+                    "min": 25.7916,
+                    "p10": 32.56384444444444,
+                    "p50": 80.03364444444443,
+                    "p90": 174.21544444444444,
+                    "max": 237.06206666666665
+                  },
+                  "background": {
+                    "n": 91,
+                    "min": 27.272644444444445,
+                    "p10": 37.26466666666667,
+                    "p50": 65.26213333333332,
+                    "p90": 112.91533333333334,
+                    "max": 171.22646666666665
+                  },
+                  "signedY": {
+                    "n": 91,
+                    "min": -131.77471111111112,
+                    "p10": -52.096977777777774,
+                    "p50": 11.046622222222211,
+                    "p90": 112.99942222222225,
+                    "max": 144.5028444444444
+                  },
+                  "absoluteY": {
+                    "n": 91,
+                    "min": 1.180022222222206,
+                    "p10": 6.221199999999996,
+                    "p50": 40.138955555555576,
+                    "p90": 122.0224,
+                    "max": 144.5028444444444
+                  },
+                  "normalized": {
+                    "n": 91,
+                    "min": 0.006547273444869885,
+                    "p10": 0.042377322469635416,
+                    "p50": 0.2982363381412335,
+                    "p90": 0.5436286687097078,
+                    "max": 0.6978912601267203
+                  },
+                  "weakBelow8": 15,
+                  "weakFraction": 0.16483516483516483,
+                  "fgBrighter": 56
+                },
+                "bottom": {
+                  "pairs": 65,
+                  "foreground": {
+                    "n": 65,
+                    "min": 16.465022222222224,
+                    "p10": 22.776888888888887,
+                    "p50": 89.61326666666668,
+                    "p90": 147.21175555555556,
+                    "max": 215.8779111111111
+                  },
+                  "background": {
+                    "n": 65,
+                    "min": 1.9820444444444445,
+                    "p10": 13.665355555555553,
+                    "p50": 29.545088888888888,
+                    "p90": 51.41695555555555,
+                    "max": 93.64197777777778
+                  },
+                  "signedY": {
+                    "n": 65,
+                    "min": -46.68195555555556,
+                    "p10": -23.05,
+                    "p50": 59.91297777777777,
+                    "p90": 124.73124444444444,
+                    "max": 207.2036
+                  },
+                  "absoluteY": {
+                    "n": 65,
+                    "min": 0.0027333333333281473,
+                    "p10": 5.140466666666661,
+                    "p50": 59.91297777777777,
+                    "p90": 124.73124444444444,
+                    "max": 207.2036
+                  },
+                  "normalized": {
+                    "n": 65,
+                    "min": 0.00004492696081520396,
+                    "p10": 0.09510712916344063,
+                    "p50": 0.5490780093215442,
+                    "p90": 0.7616947229810395,
+                    "max": 0.918650226358025
+                  },
+                  "weakBelow8": 11,
+                  "weakFraction": 0.16923076923076924,
+                  "fgBrighter": 51
+                },
+                "top": {
+                  "pairs": 57,
+                  "foreground": {
+                    "n": 57,
+                    "min": 28.0886,
+                    "p10": 71.99995555555556,
+                    "p50": 133.09313333333333,
+                    "p90": 180.67139999999998,
+                    "max": 193.1534888888889
+                  },
+                  "background": {
+                    "n": 57,
+                    "min": 27.295666666666662,
+                    "p10": 31.85173333333334,
+                    "p50": 97.47993333333334,
+                    "p90": 115.95704444444442,
+                    "max": 124.38213333333334
+                  },
+                  "signedY": {
+                    "n": 57,
+                    "min": -40.37193333333333,
+                    "p10": -32.71582222222223,
+                    "p50": 43.52495555555555,
+                    "p90": 113.69595555555556,
+                    "max": 140.8043777777778
+                  },
+                  "absoluteY": {
+                    "n": 57,
+                    "min": 1.4889333333333212,
+                    "p10": 7.93362222222224,
+                    "p50": 43.52495555555555,
+                    "p90": 113.69595555555556,
+                    "max": 140.8043777777778
+                  },
+                  "normalized": {
+                    "n": 57,
+                    "min": 0.006677843914144174,
+                    "p10": 0.07170033929681319,
+                    "p50": 0.1975291889980377,
+                    "p90": 0.6304180082838288,
+                    "max": 0.6847203949707621
+                  },
+                  "weakBelow8": 6,
+                  "weakFraction": 0.10526315789473684,
+                  "fgBrighter": 42
+                }
+              }
+            },
+            "B": {
+              "interior": {
+                "hull": {
+                  "n": 32558,
+                  "min": 0,
+                  "p10": 24.5066,
+                  "p50": 102.1456,
+                  "p90": 200.72439999999997,
+                  "max": 254.99999999999997
+                },
+                "turret": {
+                  "n": 14951,
+                  "min": 0,
+                  "p10": 34.294,
+                  "p50": 119.3714,
+                  "p90": 212.35819999999998,
+                  "max": 254.99999999999997
+                }
+              },
+              "silhouette": {
+                "pairs": 307,
+                "foreground": {
+                  "n": 307,
+                  "min": 0.539511111111111,
+                  "p10": 13.315644444444446,
+                  "p50": 94.57815555555555,
+                  "p90": 176.86077777777777,
+                  "max": 237.17317777777777
+                },
+                "background": {
+                  "n": 307,
+                  "min": 1.9820444444444445,
+                  "p10": 14.926977777777775,
+                  "p50": 53.1434,
+                  "p90": 110.60173333333334,
+                  "max": 171.22646666666665
+                },
+                "signedY": {
+                  "n": 307,
+                  "min": -131.1638888888889,
+                  "p10": -35.88722222222222,
+                  "p50": 20.99155555555555,
+                  "p90": 113.07888888888888,
+                  "max": 207.24326666666667
+                },
+                "absoluteY": {
+                  "n": 307,
+                  "min": 0.6769777777777719,
+                  "p10": 6.270800000000001,
+                  "p50": 39.68693333333335,
+                  "p90": 114.50597777777779,
+                  "max": 207.24326666666667
+                },
+                "normalized": {
+                  "n": 307,
+                  "min": 0.004202557256828808,
+                  "p10": 0.07055293051664228,
+                  "p50": 0.3332150499262901,
+                  "p90": 0.6956934529175932,
+                  "max": 0.91866453039338
+                },
+                "weakBelow8": 43,
+                "weakFraction": 0.14006514657980457,
+                "fgBrighter": 199
+              },
+              "sectors": {
+                "left": {
+                  "pairs": 94,
+                  "foreground": {
+                    "n": 94,
+                    "min": 0.539511111111111,
+                    "p10": 1.6345777777777777,
+                    "p50": 59.17253333333333,
+                    "p90": 181.80435555555556,
+                    "max": 216.24411111111107
+                  },
+                  "background": {
+                    "n": 94,
+                    "min": 6.098511111111111,
+                    "p10": 10.817333333333332,
+                    "p50": 71.78882222222222,
+                    "p90": 104.00248888888888,
+                    "max": 152.95324444444446
+                  },
+                  "signedY": {
+                    "n": 94,
+                    "min": -81.44380000000001,
+                    "p10": -33.170844444444434,
+                    "p50": 4.81219999999999,
+                    "p90": 89.89524444444444,
+                    "max": 130.11013333333332
+                  },
+                  "absoluteY": {
+                    "n": 94,
+                    "min": 1.4810666666666705,
+                    "p10": 7.90571111111111,
+                    "p50": 27.76357777777777,
+                    "p90": 89.89524444444444,
+                    "max": 130.11013333333332
+                  },
+                  "normalized": {
+                    "n": 94,
+                    "min": 0.012811948044044334,
+                    "p10": 0.10637487238583826,
+                    "p50": 0.3728017254246012,
+                    "p90": 0.7611406212350615,
+                    "max": 0.9047706295016021
+                  },
+                  "weakBelow8": 10,
+                  "weakFraction": 0.10638297872340426,
+                  "fgBrighter": 50
+                },
+                "right": {
+                  "pairs": 91,
+                  "foreground": {
+                    "n": 91,
+                    "min": 26.28373333333333,
+                    "p10": 32.96804444444444,
+                    "p50": 80.20862222222222,
+                    "p90": 174.26268888888887,
+                    "max": 237.17317777777777
+                  },
+                  "background": {
+                    "n": 91,
+                    "min": 27.272644444444445,
+                    "p10": 37.26466666666667,
+                    "p50": 65.26213333333332,
+                    "p90": 112.91533333333334,
+                    "max": 171.22646666666665
+                  },
+                  "signedY": {
+                    "n": 91,
+                    "min": -131.1638888888889,
+                    "p10": -51.52582222222222,
+                    "p50": 11.142133333333327,
+                    "p90": 113.07888888888888,
+                    "max": 144.6934222222222
+                  },
+                  "absoluteY": {
+                    "n": 91,
+                    "min": 0.7591999999999928,
+                    "p10": 6.160266666666665,
+                    "p50": 39.68693333333335,
+                    "p90": 122.10186666666664,
+                    "max": 144.6934222222222
+                  },
+                  "normalized": {
+                    "n": 91,
+                    "min": 0.004202557256828808,
+                    "p10": 0.043500011754472594,
+                    "p50": 0.29269137464186934,
+                    "p90": 0.5442984298932254,
+                    "max": 0.692416340785154
+                  },
+                  "weakBelow8": 15,
+                  "weakFraction": 0.16483516483516483,
+                  "fgBrighter": 56
+                },
+                "bottom": {
+                  "pairs": 65,
+                  "foreground": {
+                    "n": 65,
+                    "min": 17.647,
+                    "p10": 23.784466666666667,
+                    "p50": 90.16895555555556,
+                    "p90": 147.44155555555554,
+                    "max": 215.91757777777778
+                  },
+                  "background": {
+                    "n": 65,
+                    "min": 1.9820444444444445,
+                    "p10": 13.665355555555553,
+                    "p50": 29.545088888888888,
+                    "p90": 51.41695555555555,
+                    "max": 93.64197777777778
+                  },
+                  "signedY": {
+                    "n": 65,
+                    "min": -46.50755555555556,
+                    "p10": -22.161111111111115,
+                    "p50": 60.34939999999999,
+                    "p90": 124.96104444444443,
+                    "max": 207.24326666666667
+                  },
+                  "absoluteY": {
+                    "n": 65,
+                    "min": 0.6769777777777719,
+                    "p10": 5.656866666666666,
+                    "p50": 60.34939999999999,
+                    "p90": 124.96104444444443,
+                    "max": 207.24326666666667
+                  },
+                  "normalized": {
+                    "n": 65,
+                    "min": 0.01100531118976855,
+                    "p10": 0.09660588346194379,
+                    "p50": 0.5526177545474816,
+                    "p90": 0.7619467231013349,
+                    "max": 0.91866453039338
+                  },
+                  "weakBelow8": 12,
+                  "weakFraction": 0.18461538461538463,
+                  "fgBrighter": 51
+                },
+                "top": {
+                  "pairs": 57,
+                  "foreground": {
+                    "n": 57,
+                    "min": 28.826133333333328,
+                    "p10": 72.61893333333333,
+                    "p50": 133.12477777777778,
+                    "p90": 180.98868888888884,
+                    "max": 193.1534888888889
+                  },
+                  "background": {
+                    "n": 57,
+                    "min": 27.295666666666662,
+                    "p10": 31.85173333333334,
+                    "p50": 97.47993333333334,
+                    "p90": 115.95704444444442,
+                    "max": 124.46159999999999
+                  },
+                  "signedY": {
+                    "n": 57,
+                    "min": -39.903422222222204,
+                    "p10": -32.31206666666667,
+                    "p50": 43.69993333333332,
+                    "p90": 114.04546666666668,
+                    "max": 140.85964444444448
+                  },
+                  "absoluteY": {
+                    "n": 57,
+                    "min": 1.0767111111111092,
+                    "p10": 7.5927111111111,
+                    "p50": 43.69993333333332,
+                    "p90": 114.04546666666668,
+                    "max": 140.85964444444448
+                  },
+                  "normalized": {
+                    "n": 57,
+                    "min": 0.004820121869935094,
+                    "p10": 0.07055293051664228,
+                    "p50": 0.20169955546727178,
+                    "p90": 0.6308355665010639,
+                    "max": 0.6849678987309866
+                  },
+                  "weakBelow8": 6,
+                  "weakFraction": 0.10526315789473684,
+                  "fgBrighter": 42
+                }
+              }
+            },
+            "pairs": {
+              "absoluteContrastDelta": {
+                "n": 307,
+                "min": -1.6818222222222197,
+                "p10": -0.6742444444444455,
+                "p50": 0.1423111111110984,
+                "p90": 0.42839999999998213,
+                "max": 1.3570888888888888
+              },
+              "improvedAbove1": 6,
+              "worsenedAbove1": 12,
+              "within1": 289,
+              "pairedBackgroundYDelta": {
+                "n": 307,
+                "min": -0.07946666666667568,
+                "p10": 0,
+                "p50": 0,
+                "p90": 0,
+                "max": 0.3172888888888892
+              }
+            },
+            "background": 0,
+            "highLuma": {
+              "n": 47509,
+              "min": -1.0000000000000284,
+              "p10": 0,
+              "p50": 0.07220000000000937,
+              "p90": 0.9278000000000048,
+              "max": 2.643
+            },
+            "clipA": 725,
+            "clipB": 732
+          },
+          {
+            "paint": "colormap_29",
+            "A": {
+              "interior": {
+                "hull": {
+                  "n": 32558,
+                  "min": 0,
+                  "p10": 4.999999999999999,
+                  "p50": 14.9278,
+                  "p90": 45.6532,
+                  "max": 254.99999999999997
+                },
+                "turret": {
+                  "n": 14951,
+                  "min": 0,
+                  "p10": 4.9277999999999995,
+                  "p50": 14.9278,
+                  "p90": 62.2808,
+                  "max": 230.69119999999998
+                }
+              },
+              "silhouette": {
+                "pairs": 307,
+                "foreground": {
+                  "n": 307,
+                  "min": 0.13473333333333334,
+                  "p10": 0.9044888888888889,
+                  "p50": 16.278355555555553,
+                  "p90": 55.28997777777777,
+                  "max": 144.88706666666667
+                },
+                "background": {
+                  "n": 307,
+                  "min": 1.9820444444444445,
+                  "p10": 14.926977777777775,
+                  "p50": 53.1434,
+                  "p90": 110.5252888888889,
+                  "max": 171.22646666666665
+                },
+                "signedY": {
+                  "n": 307,
+                  "min": -149.4993111111111,
+                  "p10": -86.59548888888887,
+                  "p50": -28.224711111111112,
+                  "p90": 5.056288888888886,
+                  "max": 104.23304444444445
+                },
+                "absoluteY": {
+                  "n": 307,
+                  "min": 0.40006666666666746,
+                  "p10": 9.249933333333331,
+                  "p50": 30.34153333333333,
+                  "p90": 87.95764444444445,
+                  "max": 149.4993111111111
+                },
+                "normalized": {
+                  "n": 307,
+                  "min": 0.005834846484586097,
+                  "p10": 0.1613250221948733,
+                  "p50": 0.5654519066622429,
+                  "p90": 0.8679830351258836,
+                  "max": 0.9849508297302145
+                },
+                "weakBelow8": 22,
+                "weakFraction": 0.07166123778501629,
+                "fgBrighter": 35
+              },
+              "sectors": {
+                "left": {
+                  "pairs": 94,
+                  "foreground": {
+                    "n": 94,
+                    "min": 0.13473333333333334,
+                    "p10": 0.3489333333333333,
+                    "p50": 4.792933333333333,
+                    "p90": 19.240866666666665,
+                    "max": 39.639799999999994
+                  },
+                  "background": {
+                    "n": 94,
+                    "min": 6.098511111111111,
+                    "p10": 10.705644444444443,
+                    "p50": 72.01906666666667,
+                    "p90": 104.0352,
+                    "max": 153.06435555555558
+                  },
+                  "signedY": {
+                    "n": 94,
+                    "min": -143.8113777777778,
+                    "p10": -94.53722222222223,
+                    "p50": -53.659022222222234,
+                    "p90": -9.166400000000001,
+                    "max": -3.5505333333333358
+                  },
+                  "absoluteY": {
+                    "n": 94,
+                    "min": 3.5505333333333358,
+                    "p10": 9.166400000000001,
+                    "p50": 51.06706666666666,
+                    "p90": 94.53722222222223,
+                    "max": 143.8113777777778
+                  },
+                  "normalized": {
+                    "n": 94,
+                    "min": 0.23358362133997662,
+                    "p10": 0.5479640066845248,
+                    "p50": 0.7829551145303054,
+                    "p90": 0.9078810090180324,
+                    "max": 0.9849508297302145
+                  },
+                  "weakBelow8": 6,
+                  "weakFraction": 0.06382978723404255,
+                  "fgBrighter": 0
+                },
+                "right": {
+                  "pairs": 91,
+                  "foreground": {
+                    "n": 91,
+                    "min": 13.855777777777776,
+                    "p10": 15.913244444444441,
+                    "p50": 24.85708888888889,
+                    "p90": 53.53102222222222,
+                    "max": 115.0322888888889
+                  },
+                  "background": {
+                    "n": 91,
+                    "min": 27.272644444444445,
+                    "p10": 37.261266666666664,
+                    "p50": 65.26213333333332,
+                    "p90": 112.91533333333334,
+                    "max": 171.22646666666665
+                  },
+                  "signedY": {
+                    "n": 91,
+                    "min": -149.4993111111111,
+                    "p10": -90.86855555555555,
+                    "p50": -30.599533333333337,
+                    "p90": 5.3700888888888585,
+                    "max": 79.83640000000001
+                  },
+                  "absoluteY": {
+                    "n": 91,
+                    "min": 0.8947555555555482,
+                    "p10": 11.360977777777777,
+                    "p50": 34.55000000000001,
+                    "p90": 90.86855555555555,
+                    "max": 149.4993111111111
+                  },
+                  "normalized": {
+                    "n": 91,
+                    "min": 0.005834846484586097,
+                    "p10": 0.11146825546317853,
+                    "p50": 0.43304535367579683,
+                    "p90": 0.7073059517035638,
+                    "max": 0.7717867671370574
+                  },
+                  "weakBelow8": 7,
+                  "weakFraction": 0.07692307692307693,
+                  "fgBrighter": 13
+                },
+                "bottom": {
+                  "pairs": 65,
+                  "foreground": {
+                    "n": 65,
+                    "min": 2.3409111111111107,
+                    "p10": 3.904488888888889,
+                    "p50": 12.133844444444442,
+                    "p90": 30.910733333333333,
+                    "max": 55.28997777777777
+                  },
+                  "background": {
+                    "n": 65,
+                    "min": 1.9820444444444445,
+                    "p10": 9.04208888888889,
+                    "p50": 29.340555555555554,
+                    "p90": 51.41695555555555,
+                    "max": 93.64197777777778
+                  },
+                  "signedY": {
+                    "n": 65,
+                    "min": -54.32851111111112,
+                    "p10": -36.191488888888884,
+                    "p50": -20.238488888888888,
+                    "p90": 11.360199999999999,
+                    "max": 32.63035555555555
+                  },
+                  "absoluteY": {
+                    "n": 65,
+                    "min": 0.40006666666666746,
+                    "p10": 8.608,
+                    "p50": 21.08368888888889,
+                    "p90": 36.191488888888884,
+                    "max": 54.32851111111112
+                  },
+                  "normalized": {
+                    "n": 65,
+                    "min": 0.008641764930361399,
+                    "p10": 0.1613250221948733,
+                    "p50": 0.5631040581601942,
+                    "p90": 0.7523598884907122,
+                    "max": 0.789826506052287
+                  },
+                  "weakBelow8": 6,
+                  "weakFraction": 0.09230769230769231,
+                  "fgBrighter": 11
+                },
+                "top": {
+                  "pairs": 57,
+                  "foreground": {
+                    "n": 57,
+                    "min": 0.7295111111111111,
+                    "p10": 12.149444444444445,
+                    "p50": 34.34624444444445,
+                    "p90": 124.96393333333332,
+                    "max": 144.88706666666667
+                  },
+                  "background": {
+                    "n": 57,
+                    "min": 28.747688888888888,
+                    "p10": 30.9792,
+                    "p50": 97.70582222222222,
+                    "p90": 115.95704444444442,
+                    "max": 122.29566666666668
+                  },
+                  "signedY": {
+                    "n": 57,
+                    "min": -105.28937777777779,
+                    "p10": -84.68624444444444,
+                    "p50": -40.58239999999999,
+                    "p90": 36.83726666666666,
+                    "max": 104.23304444444445
+                  },
+                  "absoluteY": {
+                    "n": 57,
+                    "min": 0.6293555555555486,
+                    "p10": 14.627911111111104,
+                    "p50": 49.59964444444445,
+                    "p90": 88.72942222222221,
+                    "max": 105.28937777777779
+                  },
+                  "normalized": {
+                    "n": 57,
+                    "min": 0.009797148756771084,
+                    "p10": 0.07300944897081382,
+                    "p50": 0.45249477096095264,
+                    "p90": 0.7781350206595867,
+                    "max": 0.92444404690292
+                  },
+                  "weakBelow8": 3,
+                  "weakFraction": 0.05263157894736842,
+                  "fgBrighter": 11
+                }
+              }
+            },
+            "B": {
+              "interior": {
+                "hull": {
+                  "n": 32558,
+                  "min": 0,
+                  "p10": 6.9277999999999995,
+                  "p50": 16.3294,
+                  "p90": 46.254599999999996,
+                  "max": 254.99999999999997
+                },
+                "turret": {
+                  "n": 14951,
+                  "min": 0,
+                  "p10": 5.9277999999999995,
+                  "p50": 16.5656,
+                  "p90": 62.995999999999995,
+                  "max": 230.9038
+                }
+              },
+              "silhouette": {
+                "pairs": 307,
+                "foreground": {
+                  "n": 307,
+                  "min": 0.5711555555555555,
+                  "p10": 2.4113333333333333,
+                  "p50": 17.663422222222223,
+                  "p90": 56.22566666666666,
+                  "max": 145.04586666666665
+                },
+                "background": {
+                  "n": 307,
+                  "min": 1.9820444444444445,
+                  "p10": 14.926977777777775,
+                  "p50": 53.1434,
+                  "p90": 110.5252888888889,
+                  "max": 171.22646666666665
+                },
+                "signedY": {
+                  "n": 307,
+                  "min": -148.26951111111111,
+                  "p10": -84.4848222222222,
+                  "p50": -26.382399999999997,
+                  "p90": 5.770333333333326,
+                  "max": 104.39184444444443
+                },
+                "absoluteY": {
+                  "n": 307,
+                  "min": 0.9111777777777839,
+                  "p10": 8.617600000000003,
+                  "p50": 28.459688888888888,
+                  "p90": 85.98973333333333,
+                  "max": 148.26951111111111
+                },
+                "normalized": {
+                  "n": 307,
+                  "min": 0.011516690621048988,
+                  "p10": 0.15516344482991434,
+                  "p50": 0.5327454798707519,
+                  "p90": 0.773352753229542,
+                  "max": 0.9608015790063514
+                },
+                "weakBelow8": 24,
+                "weakFraction": 0.0781758957654723,
+                "fgBrighter": 36
+              },
+              "sectors": {
+                "left": {
+                  "pairs": 94,
+                  "foreground": {
+                    "n": 94,
+                    "min": 0.5711555555555555,
+                    "p10": 1.0231777777777777,
+                    "p50": 5.8165555555555555,
+                    "p90": 20.7884,
+                    "max": 40.425155555555556
+                  },
+                  "background": {
+                    "n": 94,
+                    "min": 6.098511111111111,
+                    "p10": 10.737866666666667,
+                    "p50": 72.01906666666667,
+                    "p90": 104.0352,
+                    "max": 153.06435555555558
+                  },
+                  "signedY": {
+                    "n": 94,
+                    "min": -141.86008888888892,
+                    "p10": -93.35511111111113,
+                    "p50": -51.97617777777779,
+                    "p90": -8.634599999999994,
+                    "max": -3.058844444444447
+                  },
+                  "absoluteY": {
+                    "n": 94,
+                    "min": 3.058844444444447,
+                    "p10": 8.634599999999994,
+                    "p50": 49.408288888888876,
+                    "p90": 93.35511111111113,
+                    "max": 141.86008888888892
+                  },
+                  "normalized": {
+                    "n": 94,
+                    "min": 0.19493073591847498,
+                    "p10": 0.5163373739301962,
+                    "p50": 0.7161960153063816,
+                    "p90": 0.8583606917115948,
+                    "max": 0.9608015790063514
+                  },
+                  "weakBelow8": 6,
+                  "weakFraction": 0.06382978723404255,
+                  "fgBrighter": 0
+                },
+                "right": {
+                  "pairs": 91,
+                  "foreground": {
+                    "n": 91,
+                    "min": 15.800066666666664,
+                    "p10": 17.49442222222222,
+                    "p50": 25.73751111111111,
+                    "p90": 53.86435555555555,
+                    "max": 115.62764444444446
+                  },
+                  "background": {
+                    "n": 91,
+                    "min": 27.272644444444445,
+                    "p10": 37.261266666666664,
+                    "p50": 65.26213333333332,
+                    "p90": 112.91533333333334,
+                    "max": 171.22646666666665
+                  },
+                  "signedY": {
+                    "n": 91,
+                    "min": -148.26951111111111,
+                    "p10": -88.89204444444442,
+                    "p50": -29.58335555555556,
+                    "p90": 5.9730222222222125,
+                    "max": 80.3522888888889
+                  },
+                  "absoluteY": {
+                    "n": 91,
+                    "min": 1.776200000000017,
+                    "p10": 11.218022222222224,
+                    "p50": 33.99597777777778,
+                    "p90": 88.89204444444442,
+                    "max": 148.26951111111111
+                  },
+                  "normalized": {
+                    "n": 91,
+                    "min": 0.011516690621048988,
+                    "p10": 0.10503264966608579,
+                    "p50": 0.40622973378766103,
+                    "p90": 0.6874556542771538,
+                    "max": 0.7596419276955899
+                  },
+                  "weakBelow8": 7,
+                  "weakFraction": 0.07692307692307693,
+                  "fgBrighter": 13
+                },
+                "bottom": {
+                  "pairs": 65,
+                  "foreground": {
+                    "n": 65,
+                    "min": 2.9915333333333334,
+                    "p10": 5.792488888888889,
+                    "p50": 13.86291111111111,
+                    "p90": 31.275266666666667,
+                    "max": 56.22566666666666
+                  },
+                  "background": {
+                    "n": 65,
+                    "min": 1.9820444444444445,
+                    "p10": 9.073733333333333,
+                    "p50": 29.340555555555554,
+                    "p90": 51.41695555555555,
+                    "max": 93.64197777777778
+                  },
+                  "signedY": {
+                    "n": 65,
+                    "min": -54.058600000000006,
+                    "p10": -35.52482222222222,
+                    "p50": -18.680666666666664,
+                    "p90": 12.763955555555555,
+                    "max": 33.566044444444444
+                  },
+                  "absoluteY": {
+                    "n": 65,
+                    "min": 0.9948444444444426,
+                    "p10": 6.576799999999999,
+                    "p50": 19.61897777777778,
+                    "p90": 35.52482222222222,
+                    "max": 54.058600000000006
+                  },
+                  "normalized": {
+                    "n": 65,
+                    "min": 0.021216860503691874,
+                    "p10": 0.12692106340885073,
+                    "p50": 0.5040733572428563,
+                    "p90": 0.6697488144973374,
+                    "max": 0.7980687700115165
+                  },
+                  "weakBelow8": 8,
+                  "weakFraction": 0.12307692307692308,
+                  "fgBrighter": 11
+                },
+                "top": {
+                  "pairs": 57,
+                  "foreground": {
+                    "n": 57,
+                    "min": 2.570711111111111,
+                    "p10": 14.331555555555553,
+                    "p50": 35.729,
+                    "p90": 125.21837777777779,
+                    "max": 145.04586666666665
+                  },
+                  "background": {
+                    "n": 57,
+                    "min": 28.739666666666665,
+                    "p10": 31.0304,
+                    "p50": 97.70582222222222,
+                    "p90": 115.95704444444442,
+                    "max": 122.65262222222223
+                  },
+                  "signedY": {
+                    "n": 57,
+                    "min": -103.77991111111112,
+                    "p10": -82.76455555555556,
+                    "p50": -39.79331111111112,
+                    "p90": 37.73544444444444,
+                    "max": 104.39184444444443
+                  },
+                  "absoluteY": {
+                    "n": 57,
+                    "min": 0.9111777777777839,
+                    "p10": 14.207088888888876,
+                    "p50": 48.949022222222226,
+                    "p90": 86.5473111111111,
+                    "max": 104.39184444444443
+                  },
+                  "normalized": {
+                    "n": 57,
+                    "min": 0.01385207004040126,
+                    "p10": 0.07466711044117753,
+                    "p50": 0.44389115914245125,
+                    "p90": 0.7430286002888682,
+                    "max": 0.8225079477216531
+                  },
+                  "weakBelow8": 3,
+                  "weakFraction": 0.05263157894736842,
+                  "fgBrighter": 12
+                }
+              }
+            },
+            "pairs": {
+              "absoluteContrastDelta": {
+                "n": 307,
+                "min": -2.4435555555555553,
+                "p10": -2.0623999999999967,
+                "p50": -1.2141999999999982,
+                "p90": 0.27806666666663205,
+                "max": 2.0317777777777746
+              },
+              "improvedAbove1": 12,
+              "worsenedAbove1": 167,
+              "within1": 128,
+              "pairedBackgroundYDelta": {
+                "n": 307,
+                "min": -0.103088888888891,
+                "p10": 0,
+                "p50": 0,
+                "p90": 0.00802222222221971,
+                "max": 0.35695555555555813
+              }
+            },
+            "background": 0,
+            "highLuma": {
+              "n": 47509,
+              "min": -0.7152000000000385,
+              "p10": 0.2126000000000019,
+              "p50": 1.2126000000000001,
+              "p90": 2,
+              "max": 3.0000000000000036
+            },
+            "clipA": 58,
+            "clipB": 58
+          }
+        ]
+      }
+    ],
+    "note": "Candidate only; direct specular remains .25, only indirect response differs. Actual green/light/dark pack paints. No production writes."
+  },
+  "finalEnvironment": {
+    "renderer": "ANGLE (NVIDIA, NVIDIA GeForce GTX 760 (0x00001187) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "vendor": "Google Inc. (NVIDIA)",
+    "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "maxSamples": 8,
+    "timerQuery": true,
+    "harnessLocked": true,
+    "fullscreenBlocked": true,
+    "manual": true,
+    "audioVolume": 0,
+    "memory": {
+      "geometries": 134,
+      "textures": 157,
+      "programs": 41,
+      "jsHeapUsed": 105372494
+    }
+  },
+  "finished": "2026-12-09T10:06:13.301Z",
+  "captureComplete": true,
+  "runtimeClean": true
+}

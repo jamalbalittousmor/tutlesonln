@@ -277,15 +277,50 @@ function crop(source, bbox, pad = 14) {
   const w = Math.min(W - x, bbox.w + pad * 2), h = Math.min(H - y, bbox.h + pad * 2);
   const c = canvas(w, h); c.getContext('2d').drawImage(source, x, y, w, h, 0, 0, w, h); return c;
 }
-function paintSheet(items, bbox) {
+function paintSheet(items, bbox, labels=['dark .92','dark .5']) {
   const crops = items.map(item => [crop(pixelCanvas(item.base), bbox), crop(pixelCanvas(item.test), bbox)]);
   const w = crops[0][0].width, h = crops[0][0].height, c = canvas(w * 2, (h + 22) * items.length), ctx = c.getContext('2d');
   ctx.fillStyle = '#171a1d'; ctx.fillRect(0, 0, c.width, c.height); ctx.font = '12px sans-serif';
   for (let row = 0; row < items.length; row++) for (let col = 0; col < 2; col++) {
-    ctx.fillStyle = '#ffffff'; ctx.fillText(items[row].name + (col ? ' | dark .5' : ' | dark .92'), col * w + 5, row * (h + 22) + 15);
+    ctx.fillStyle = '#ffffff'; ctx.fillText(items[row].name + ' | '+labels[col], col * w + 5, row * (h + 22) + 15);
     ctx.drawImage(crops[row][col], col * w, row * (h + 22) + 22);
   }
   return c;
+}
+
+export async function environmentShape(){
+  const b=app.battle,p=b.player,images={},poses=[],owned=[],u={value:.25};
+  const pieces=[[p.hullMesh,p.hullMeta],[p.turretMesh,p.turretMeta]].map(([mesh,meta])=>{
+    const src=mesh.material,clone=src.clone(),prior=src.onBeforeCompile;
+    clone.onBeforeCompile=(s,r)=>{prior.call(src,s,r);const marker='reflectedLight.indirectSpecular *= paintSpecularStrength;';
+      invariant(s.fragmentShader.includes(marker),'No isolated indirect paint lobe');s.uniforms.qaSkyLevel=u;
+      s.fragmentShader='uniform float qaSkyLevel;\n'+s.fragmentShader.replace(marker,'reflectedLight.indirectSpecular *= qaSkyLevel;');};
+    clone.customProgramCacheKey=()=>src.customProgramCacheKey()+'|t063-sky-lobe';return {mesh,meta,src,clone};});
+  const paints=[];let offset;
+  try{
+    for(const id of ['colormap','colormap_11','colormap_29']){const item=app.man.paints.find(x=>x.id===id),im=await getImage(item.file);
+      const maps=id==='colormap'?pieces.map(q=>q.src.map):await Promise.all(pieces.map(q=>rebuiltPaint(q.meta,im,q.src.map,.92)));
+      if(id!=='colormap')owned.push(...maps);paints.push({id,maps});}
+    const all=Array.from({length:W*H},(_,i)=>i);
+    for(const kind of ['bridge','open']){
+      pieces.forEach(q=>{q.mesh.material=q.src;});const pose=place(kind,offset);offset=pose.cameraOffset;
+      const native=capture(),sets=sampleSets(geometryMask().ids),rows=[],sheet=[];
+      // The clones were allocated while the player was still spawn-protected.
+      // Match the actual post-activate material (opaque, live tint, no flash).
+      pieces.forEach(q=>{q.clone.transparent=q.src.transparent;q.clone.depthWrite=q.src.depthWrite;q.clone.opacity=q.src.opacity;
+        q.clone.color.copy(q.src.color);q.clone.emissive.copy(q.src.emissive);q.mesh.material=q.clone;});
+      for(const paint of paints){pieces.forEach((q,i)=>q.clone.map=paint.maps[i]);u.value=.25;const A=capture();
+        if(paint.id==='colormap'){const identity=difference(native,A,all);invariant(identity.maxRGB<=1,'Diagnostic hook changed the native frame: '+JSON.stringify(identity));}
+        u.value=1;const B=capture();u.value=.25;invariant(difference(A,capture(),all).maxRGB===0,'Sky lobe did not return');
+        const fg=[...sets.hull,...sets.turret],row={paint:paint.id,A:readings(A,sets),B:readings(B,sets),pairs:pairChange(A,B,sets),
+          background:backgroundChange(A,B,sets).far.maxRGB,highLuma:q(fg.map(i=>luma(B,i)-luma(A,i))),
+          clipA:fg.filter(i=>Math.max(A[4*i],A[4*i+1],A[4*i+2])>=250).length,clipB:fg.filter(i=>Math.max(B[4*i],B[4*i+1],B[4*i+2])>=250).length};
+        invariant(row.background<=1,'Distant background changed in tank-only A/B');rows.push(row);sheet.push({name:paint.id,base:A,test:B});
+      }
+      images[kind+'-indirect-spec']=png(paintSheet(sheet,sets.bbox,['sky .25','sky 1']));poses.push({pose,rows});
+    }
+  }finally{for(const q of pieces){q.mesh.material=q.src;q.clone.dispose();}for(const t of owned)t.dispose();}
+  return {poses,images,note:'Candidate only; direct specular remains .25, only indirect response differs. Actual green/light/dark pack paints. No production writes.'};
 }
 
 export async function run() {

@@ -17,7 +17,7 @@
 | `942001b` | этап 2: базис осевых FX, единый linear→OutputPass, live skin |
 | `389482c` | этап 3: specular краски, усиленный контакт, теневая фара |
 | `e96c457` | этап 4: общий presenter Рельсы/Твинса, свет отрезка, все фазы и LocalTransport |
-| checkpoint | этап 5: limiter/focus/fixed steering/timers + evidence, браузерная приёмка не закончена |
+| `30c35ab` | checkpoint этапа 5: limiter/focus/fixed steering/timers + evidence, браузерная приёмка не закончена |
 
 Если после сжатия `git status` не пуст — это ожидаемо только для новых правок; сверять с коммитами выше. `main` не трогать, `archive/` и `refs/` только читать, push/merge не делать.
 

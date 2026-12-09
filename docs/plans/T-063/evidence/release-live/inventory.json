@@ -1,0 +1,13 @@
+{
+  "label": "t063-live-release",
+  "files": {
+    ".gitattributes": "60d2d65db952072d0d743369600add02a6716d09854053b3b3bea3ccbb1381fb",
+    "inputs.zip": "0ac320f6d140ba79419cfe65a8d041ecb9c3f419fd45b2abe3d40440f8b462e3",
+    "live-gfx.json": "ffc73e770f1df27554f308ea448269369a0beee349d117a9f5c0f72fc9148393",
+    "live-gfx.png": "fbd7ecf071f5ff70e31b6933fa4aadea5727d6f921512d2c259860f4f1f61c25",
+    "tank-closeup.png": "f17cd6fb327108d92592ac1da4507781d8424ee4d2e9a6c6741f281a5f08364d",
+    "night-headlights.png": "b7c820422da1d52df2e67593a74b0a7497c1fefdc9e2f1ab57f128e7d7988069",
+    "night-nitro.png": "b055620f00d4a1bcf6586aa9f4148128a667134010f036a211436260a9c73f0d",
+    "night-off.png": "23fc9cdbacd3b1ab8867ec823803993541ec3b3972c85a17c39d910813360b95"
+  }
+}

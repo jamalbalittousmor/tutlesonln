@@ -1,0 +1,12 @@
+{
+  "label": "t063-events-release",
+  "files": {
+    "report.json": "7aa8c94df6d5bc398584fa8841cb286819af7cc613f89ac3ce1f36e3cea84610",
+    "qa-source.zip": "9ba75c60561147e589f2f8e47f614bd89754ad8a9527e9a9b3687799b284841c",
+    "game-source.zip": "1014efeeaa79fa978b645275c7dc74f324f0117edd387fe7efff1c6318b0fe43",
+    "pickup-0.png": "51b2705641e3c8574800d9cb1ebedd692285fa43de0791647a296219e4bcb64f",
+    "pickup-6.png": "f9a096b66775cc08b6578e83b3d28ce84b906a905501fae99f97d0f3dfdb8762",
+    "pickup-12.png": "67175167c8b621499cf430e55c67534683f7b878010263ae78d874cdb89a0539",
+    ".gitattributes": "14b9452dd9d122cc5405e59f7a3bf37399b2d12824ae19996db23327a4dc2cd0"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "label": "t063-release-fps-standard",
+  "files": {
+    "report.json": "22a01902b4907a9920c52936839ed2e4378a57c8187dd8a7a568dbb1a70d3b91",
+    "qa-source.zip": "eaec19fe71bd9198297dde4afbecf1b2631a2f79cc2761c08495742955857a1c",
+    "game-source.zip": "1014efeeaa79fa978b645275c7dc74f324f0117edd387fe7efff1c6318b0fe43",
+    ".gitattributes": "14b9452dd9d122cc5405e59f7a3bf37399b2d12824ae19996db23327a4dc2cd0"
+  }
+}

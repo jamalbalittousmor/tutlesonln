@@ -1,0 +1,17 @@
+{
+  "label": "t063-network-release",
+  "files": {
+    "report.json": "eaeed05d340dc6ad5e9167f851218e49b127960465befd77b41d9ec117dcdada",
+    "qa-source.zip": "7023d267eac3292cab4041708d28710303ad62dbf76dbd80f9a7c7878bc02c2c",
+    "game-source.zip": "1014efeeaa79fa978b645275c7dc74f324f0117edd387fe7efff1c6318b0fe43",
+    "sun-no-shadows-initial.png": "78294ae956b365f8443825a579c2209c226e8768fcc6d264dc7385edcb73f9df",
+    "sun-shadows-on.png": "bba7e6f9b37070e1fd733ab7ed39af04df0133590bec797fde551976903ce79a",
+    "sun-no-shadows-return.png": "78294ae956b365f8443825a579c2209c226e8768fcc6d264dc7385edcb73f9df",
+    "pickup-classic-peak.png": "7ab8d0f87ba1e7588a5bb71ef9968caddfbb5ba24356b4c3a3b2051bdb4cd8af",
+    "pickup-lit-peak.png": "d6c00c89de7bfdf0ce641ce55f9341704494daf315f29b39f5ca05333ffbf787",
+    "pickup-gi-peak.png": "312f9e55f85cf54cc6b3372cb7b6ffce7b77f2a20695a96e2a9cd3a0fdbb41dc",
+    "pickup-host-peak.png": "d8b708d42ce331d8758584fe160bb8972eb9c88013c421888fa824e307471156",
+    "pickup-guest-peak.png": "1d68a8141f11fe5249dbf577b9f46a12d4d9b9518134c690a75182b817859747",
+    ".gitattributes": "14b9452dd9d122cc5405e59f7a3bf37399b2d12824ae19996db23327a4dc2cd0"
+  }
+}

@@ -90,13 +90,30 @@ def verify():
     for aa,bb in zip(a,b):
         positions=[dist(x['p'],y['p']) for x,y in zip(aa['positions'],bb['positions']) if x['tick']==y['tick']];assert len(positions)>=36 and max(positions)<.03
     moon=report('corpus')['run']['rows'][2];assert moon['name']=='moon-zero' and moon['commonSamples']>=100 and moon['moonSignal']>1 and moon['sunIntensity']==0
-    live=load(BASE/'live/live-gfx.json');assert live['ok'] and len(live['checks'])==81 and all(c['pass'] for c in live['checks'])
-    assert not any(live[k] for k in ('errors','missing','requestFailures')) and all('ApplyFXAA' in w for w in live['warnings'])
-    with ZipFile(BASE/'live/inputs.zip') as z: assert {n:sha256(z.read(n)).hexdigest() for n in z.namelist()}==live['codeSHA256']
+    for name in ('live','release-live'):
+        live=load(BASE/name/'live-gfx.json');assert live['ok'] and len(live['checks'])==81 and all(c['pass'] for c in live['checks'])
+        assert not any(live[k] for k in ('errors','missing','requestFailures')) and all('ApplyFXAA' in w for w in live['warnings'])
+        with ZipFile(BASE/name/'inputs.zip') as z: assert {n:sha256(z.read(n)).hexdigest() for n in z.namelist()}==live['codeSHA256']
     tap=(BASE/'integration-node.tap').read_bytes();assert b'# pass 236' in tap and b'# fail 0' in tap
+    tap=(BASE/'release/node.tap').read_bytes();assert b'# pass 237' in tap and b'# fail 0' in tap
+    cold,warm=[report('first-fx/integration-held-'+a) for a in ['cold','warm']]
+    assert cold['sourceHashes']==warm['sourceHashes'] and cold['run']['recipes']==warm['run']['recipes'] and len(cold['run']['recipes'])==61
+    assert [r['run']['stats']['uploads'] for r in (cold,warm)]==[15,0]
+    for name,is_normal in [('preload-before',False),('preload-after-A',True),('preload-after-B',True)]:
+        r=report('first-fx/'+name)['run'];assert not r['stats']['readbacks'] and not r['stats']['links']
+        assert ('pack:tank/smoke' in r['setup']['fxKeys'])==is_normal and ('pack:tank/smoke+' in r['setup']['fxKeys'])!=is_normal
+        ops=[c['method'] for c in r['liveGL'] if any('fx.batch:pack:tank/smoke|blend=1' in t['owners'] for t in c.get('textures',[]))]
+        assert ops==([] if is_normal else ['texStorage2D','texSubImage2D','generateMipmap'])
+    release=report('release/events')['run'];assert release['applied']==release['boxDelta']==2 and release['cue']['endFrame']==20
+    assert all(not e['newPrograms'] and e['followingGaps'][0]<50 for e in release['events'] if e['name'].startswith(('pickup','hide-wreck','respawn')))
+    assert [r['style'] for r in report('release/network')['pickups']]==['classic','lit','gi']
+    assert len(report('release/match')['run']['windows'])==3
+    for name in ('fps-standard','fps-unlocked'):
+        cells=report('release/'+name)['run']['summary'];assert all(55<r['simHz']<65 for r in cells)
+        assert all(r['drawHz']>65 if name=='fps-unlocked' else abs(r['drawHz']-r['rafHz'])<1 for r in cells if r['limit']==0)
     print(f'PASS: {packets} inventories, {entries} SHA-256 entries; original experiment inputs, near/far, independent lamp, seams, events, real muzzle.')
 
-def compare_git_game(revision):
+def compare_git_game(revision,packets):
     def git(*a): return subprocess.check_output(['git','-C',str(ROOT),*a])
     rev=git('rev-parse','--verify','--end-of-options',revision+'^{commit}').decode().strip()
     paths=git('ls-tree','-r','--name-only',rev,'--','game/js','game/assets/tuning').decode().splitlines()
@@ -104,14 +121,16 @@ def compare_git_game(revision):
     # from Windows. Only normalize EOL for this additional semantic comparison.
     norm=lambda b:b.replace(b'\r\n',b'\n')
     modules={p:norm(git('show',rev+':'+p)) for p in paths}
-    for packet in ('match/after','events/integrated','final-network'):
+    for packet in packets:
         with ZipFile(BASE/packet/'game-source.zip') as z:
             assert set(z.namelist())==set(paths),packet
             for p,h in modules.items(): assert norm(z.read(p))==h,(packet,p)
-    print(f'PASS: {len(paths)} JS/tuning inputs in each of three core integration runs match {rev} modulo CRLF.')
+    print(f'PASS: {len(paths)} JS/tuning inputs in each of {len(packets)} integration runs match {rev} modulo CRLF.')
 
 if __name__=='__main__':
     if not __debug__: raise SystemExit('Do not disable assertions with python -O')
     ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('--game-at',metavar='COMMIT',help='compare the three accepted core snapshots to a Git revision')
+    ap.add_argument('--release-at',metavar='COMMIT',help='compare final snapshots including corrected smoke preload to a Git revision')
     opt=ap.parse_args();verify()
-    if opt.game_at: compare_git_game(opt.game_at)
+    if opt.game_at: compare_git_game(opt.game_at,('match/after','events/integrated','final-network'))
+    if opt.release_at: compare_git_game(opt.release_at,('release/match','release/events','release/network','release/fps-unlocked'))

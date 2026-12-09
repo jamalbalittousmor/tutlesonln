@@ -17,7 +17,7 @@ const focus = args.includes('--focus') ? value('--focus') : 'full';
 const gameRevision = args.includes('--game-revision') ? value('--game-revision') : null;
 // Explicit registry: no arbitrary paths from CLI or page content.
 const audit63 = {t063shadows:'t063-shadows.mjs', t063events:'t063-events.mjs',
-  t063aim:'t063-aim.mjs', t063materials:'t063-materials.mjs', t063delivery:'t063-delivery.mjs'};
+  t063aim:'t063-aim.mjs', t063materials:'t063-materials.mjs', t063delivery:'t063-delivery.mjs',t063match:'t063-match.mjs',t063startup:'t063-startup.mjs'};
 const module63 = Object.hasOwn(audit63,focus) ? audit63[focus] : null;
 const studyBlocks = {
   ...(module63 ? {[focus]:['run']} : {}),
@@ -76,7 +76,7 @@ const report = { label, focus, revision, started: new Date().toISOString(), node
   gameRevision:pinnedRevision,sourceSnapshot:true,
   sourceInventory:{game:[...gameInputs.keys()],qa:qaSourceFiles.map(f=>'tools/qa/'+f),scope:'Game JS/tuning and listed QA files; original assets and bundled libraries remain local checkout inputs.'},
   os: { platform: os.platform(), release: os.release(), cpu: os.cpus()[0]?.model, cores: os.cpus().length },
-  viewport: [800, 450], dpr: 1, seed: 6201, sourceHashes,
+  viewport: focus==='t063match'?[1920,1080]:[800,450], dpr: 1, seed: 6201, sourceHashes,
   safety: { headless: true, personalProfile: false, nativeInput: false, sound: false, maxPages: 1,
     renderSamplesPerVariant: 10, pauseBetweenSamplesMs: 80 },
   errors: [], warnings: [], errorStages: [], missing: [], requestFailures: [], harnessErrors: [], observations: [], shots: [], loads: [], renders: [] };
@@ -429,7 +429,7 @@ try {
   browser = await chromium.launch({ headless: true, executablePath: process.env.CHROME_EXE || 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe', args: flags, timeout: 30000 });
   report.browserVersion = browser.version();
   watchdog = setTimeout(() => { report.harnessErrors.push('12-minute watchdog'); save(); browser?.close().catch(() => {}); }, 12 * 60 * 1000);
-  const context = await browser.newContext({ viewport: { width: 800, height: 450 }, deviceScaleFactor: 1, reducedMotion: 'reduce' });
+  const context = await browser.newContext({ viewport: { width: report.viewport[0], height: report.viewport[1] }, deviceScaleFactor: 1, reducedMotion: 'reduce' });
   {
     const origin=`http://127.0.0.1:${server.address().port}/`;
     await context.route('**/*',route=>route.request().url().startsWith(origin)?route.continue():route.abort());

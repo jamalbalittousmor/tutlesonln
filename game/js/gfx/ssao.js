@@ -79,7 +79,20 @@ function autoOptOut(material) {
   const flag = material?.defines?.NO_SSAO;
   return !!material?.transparent && !(material.alphaTest > 0) && (flag === undefined || flag === false);
 }
+// Three.Material.clone() omits shader hooks. Copy our original material hook,
+// NOT the AO accessor's wrapper: that wrapper closes over the source material's
+// transparency and has a different program cache key. Otherwise warm opaque
+// clones of a protected tank compile a program the live opaque tank cannot use.
+export function warmOpacityVariant(source, transparent) {
+  const clone=source.clone();
+  if(source.__userObc) clone.onBeforeCompile=source.__userObc;
+  else if(Object.hasOwn(source,'onBeforeCompile')) clone.onBeforeCompile=source.onBeforeCompile;
+  if(Object.hasOwn(source,'customProgramCacheKey'))clone.customProgramCacheKey=source.customProgramCacheKey;
+  clone.transparent=transparent;clone.depthWrite=!transparent;clone.opacity=transparent ? 0.5 : 1;
+  return clone;
+}
 function attachOnly(sh) {
+  sh.uniforms.battleSunCascades = battleSunCascades;
   if (autoOptOut(this)) sh.fragmentShader = '#define NO_SSAO\n' + sh.fragmentShader;
   sh.uniforms.tSSAO = SSAO.tSSAO; sh.uniforms.ssaoTexel = SSAO.ssaoTexel; sh.uniforms.ssaoOn = SSAO.ssaoOn;
   sh.uniforms.ssaoStrength = SSAO.ssaoStrength; sh.uniforms.ssaoDirect = SSAO.ssaoDirect;
@@ -92,7 +105,6 @@ const NVS = /* glsl */`
 varying vec3 vN; varying vec2 vUv;
 uniform mat3 uvTransform;
 void main() {
-  sh.uniforms.battleSunCascades = battleSunCascades;
   vUv = (uvTransform * vec3(uv, 1.0)).xy;
   vec3 n = normal; vec3 p = position;
 #ifdef USE_INSTANCING

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { register } from 'node:module';
 register('./game-loader.mjs', { parentURL: import.meta.url });
 const T = await import('../../game/lib/three/three.module.js');
-const { renderNormalDepth, clearAOMaterials, hookLitMaterials } = await import('../../game/js/gfx/ssao.js');
+const { renderNormalDepth, clearAOMaterials, hookLitMaterials, warmOpacityVariant } = await import('../../game/js/gfx/ssao.js');
 const { SceneLayerPass } = await import('../../game/js/gfx/screenLighting.js');
 const { tankMaterial, SKIN } = await import('../../game/js/gfx/tankskin.js');
 
@@ -19,11 +19,20 @@ test('painted lit materials scale only direct and indirect specular, including t
     assert.match(shader.fragmentShader,/reflectedLight\.indirectSpecular \*= paintSpecularStrength/);
     assert.ok(!shader.fragmentShader.includes('reflectedLight.directDiffuse *='));
     // Three's clone deliberately omits compile hooks; warmShaders copies them.
-    const clone=m.clone(),next={uniforms:{},fragmentShader:'#include <aomap_fragment>\n#include <opaque_fragment>'};
-    clone.onBeforeCompile=m.onBeforeCompile;
+    const clone=warmOpacityVariant(m,m.transparent),next={uniforms:{},fragmentShader:'#include <aomap_fragment>\n#include <opaque_fragment>'};
     clone.onBeforeCompile(next);assert.equal(next.uniforms.paintSpecularStrength.value,.25);
     clone.dispose();m.dispose();
   }finally{Object.assign(SKIN,previous);tex.dispose();tex.userData.normalMap.dispose();tex.userData.roughnessMap.dispose();}
+});
+
+test('warm protected and active painted variants have exactly the live shader source, defines and cache key',()=>{
+  hookLitMaterials();const tex=new T.Texture(),m=tankMaterial(tex,'lit');
+  const compile=mat=>{const s={uniforms:{},fragmentShader:'#include <aomap_fragment>\n#include <opaque_fragment>'};mat.onBeforeCompile(s);return {source:s.fragmentShader,key:mat.customProgramCacheKey(),paint:s.uniforms.paintSpecularStrength.value};};
+  try{for(const initial of [true,false])for(const wanted of [false,true]){
+    m.transparent=initial;const clone=warmOpacityVariant(m,wanted),actual=compile(clone);m.transparent=wanted;
+    assert.deepEqual(actual,compile(m));assert.equal((actual.source.match(/#define NO_SSAO\b/g)||[]).length,wanted?1:0);
+    clone.dispose();
+  }}finally{m.dispose();tex.dispose();}
 });
 
 test('transparent, explicit opt-out and cloned materials compile with one AO exclusion', () => {

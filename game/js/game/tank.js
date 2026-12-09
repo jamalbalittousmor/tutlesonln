@@ -12,6 +12,7 @@ const _v = new THREE.Vector3(), _v2 = new THREE.Vector3(), _v3 = new THREE.Vecto
 const _pv = new THREE.Vector3(), _pw = new THREE.Vector3(), _pd = new THREE.Vector3(), _pf = new THREE.Vector3(), _pr = new THREE.Vector3(), _pp = new THREE.Vector3();
 const _pe = new THREE.Vector3(), _pq = new THREE.Vector3(), _pl = new THREE.Vector3(), _pt = new THREE.Vector3();
 const DOWN = new THREE.Vector3(0, -1, 0), Z_AXIS = new THREE.Vector3(0, 0, 1);
+const ghostOpacity = time => 0.45 + 0.2 * Math.sin(time * 12);
 let contactTex = null;
 // Three's visible-light count is part of its shader program key. Hiding a wreck
 // must not remove the player's (already extinguished) spot from every material
@@ -295,6 +296,9 @@ export class Tank {
     this.turretPivot.rotation.set(0, 0, 0);
     this.turretPivot.position.copy(this.hullPart.mount);
     this.setBurnt(false);
+    // The spawn is protected from its very first visible frame, including the
+    // loading-screen render. Do not compile a new transparent variant at play.
+    this.setOpacity(ghostOpacity(this.battle.time));
     setModelVisible(this, true);
     this.setHeadlights(false);
     this.selfDestructAt = 0;
@@ -584,7 +588,7 @@ export class Tank {
       const moved = Math.abs(this.input.throttle) > 0.01 || Math.abs(this.input.steer) > 0.01 || this.input.fire;
       const want = left <= 0 || (moved && this.battle.time - this.spawnTime > 0.4);
       if (want && this.canActivate()) this.activate();
-      else { this.ghost = want ? 0.05 : left; this.setOpacity(0.45 + 0.2 * Math.sin(this.battle.time * 12)); }
+      else { this.ghost = want ? 0.05 : left; this.setOpacity(ghostOpacity(this.battle.time)); }
     }
     if (this.alive) this.activeTime += dt;
     // visual effects: hit flash (white-hot blink when a shell lands), freeze tint, burn glow

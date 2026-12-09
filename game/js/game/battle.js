@@ -22,7 +22,7 @@ import { setSteeringTarget, advanceLocalSteering, resetLocalSteering } from './s
 import { loadTuning } from '../core/content.js';
 import { CAMERA_DEFAULTS } from './cameraMotion.js';
 import { ScreenMotion } from './screenMotion.js';
-import { clearAOMaterials } from '../gfx/ssao.js';
+import { clearAOMaterials, warmOpacityVariant } from '../gfx/ssao.js';
 import * as S from '../data/stats.js';
 import { audio } from '../core/audio.js';
 import { input } from '../core/input.js';
@@ -1120,8 +1120,7 @@ export class Battle extends Emitter {
     // hull translucent, then opaque again — an unreferenced program is deleted and would be compiled again)
     this._warmKeep = [];
     for (const t of this.tanks) for (const m of [t.hullMat, t.turretMat]) if (m) for (const tr of [false, true]) {
-      const c = m.clone(); c.onBeforeCompile = m.onBeforeCompile; c.customProgramCacheKey = m.customProgramCacheKey;
-      c.transparent = tr; c.depthWrite = !tr; c.opacity = tr ? 0.5 : 1; this._warmKeep.push(c); extra.push(c);
+      const c = warmOpacityVariant(m,tr); this._warmKeep.push(c); extra.push(c);
     }
     for (const m of extra) if (m) { const me = new THREE.Mesh(plane, m); me.castShadow = me.receiveShadow = true; me.frustumCulled = false; tmp.add(me); }
     if (lines) { const ln = new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), new THREE.Vector3(0, 0.01, 0)]), lines); ln.frustumCulled = false; tmp.add(ln); this._warmLine = ln.geometry; }
@@ -1145,6 +1144,10 @@ export class Battle extends Emitter {
     finally { this.player?.setHeadlights(headlights); }
     r.setRenderTarget(prev); rt && rt.dispose();
     this.scene.remove(tmp); this._warmKeep.push(decal); this._warmPlane = plane;
+    // r.compile(scene) cannot see fullscreen passes or the alpha-aware normal
+    // prepass. Exercise the actual output chain once BEFORE exposing the battle.
+    // No extra simulation tick, readback or forced gl.finish on the game thread.
+    R.render(this.scene,this.cam);
     this.warmMs = Math.round(performance.now() - t0);
   }
 

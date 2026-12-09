@@ -1,0 +1,12 @@
+{
+  "label": "t063-events-key",
+  "files": {
+    "report.json": "38bea5d4fd373940e75e2cfc43d85b9455fcd8e39c03fbb7f0872e6d26ba5c14",
+    "qa-source.zip": "7ecf05c92e084c005f7d04a41d5462046187734c1f61c8601adaa4b5fde90430",
+    "game-source.zip": "2556d1b9c86632180aa6e3bdc59d5ee082f1102a520278bbc66d376c36a08c2e",
+    "pickup-0.png": "823ee0a37764403d0166fd039486ee683fdc06578f0369647b149b7b0dbf0329",
+    "pickup-6.png": "f74d49ac7817874ada24eb8f9524d29cae45675b1a562d5f131d689cce09557d",
+    "pickup-12.png": "2393119cccc5a3a937c9f924327b10e3c0c826e0c8ffe62d35ddb485346889b7",
+    ".gitattributes": "14b9452dd9d122cc5405e59f7a3bf37399b2d12824ae19996db23327a4dc2cd0"
+  }
+}

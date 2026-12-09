@@ -1,0 +1,2775 @@
+{
+  "label": "t062-stage4-final-01",
+  "focus": "stage4",
+  "revision": "9a92ac4dac45545b8c7e0a952a547ff08f605f0a",
+  "started": "2026-12-09T00:16:43.050Z",
+  "node": "v22.14.0",
+  "os": {
+    "platform": "win32",
+    "release": "10.0.19041",
+    "cpu": "Intel(R) Core(TM) i5-3330 CPU @ 3.00GHz",
+    "cores": 4
+  },
+  "viewport": [
+    800,
+    450
+  ],
+  "dpr": 1,
+  "seed": 6201,
+  "sourceHashes": {
+    "game/js/gfx/fxProfiles.js": "78223aac9c65c034deb065b2e3820c3a351cf45f6d99dd81d5586c8b3e66f9e2",
+    "game/js/gfx/railFX.js": "3e56f9d8ce62598da384f24148ed727031215939e4bf48086286b26f3d5db69e",
+    "game/js/gfx/railLight.js": "b63a2c2cbd55cc4324ab59b72b0c18b820fade8373d3ac76cce41d20e1cbd0b7",
+    "game/assets/tuning/camera.json": "718a260658bd3ecce31ea32545e92d2483da585285f46868c5c9e179619d074d",
+    "game/assets/tuning/physics.json": "9819d53f1c4e826e69452b255235fc8c746f9963f761eee442c6afd1ece88eeb",
+    "game/js/core/assets.js": "0cd6d5ab617d33f9f6d60dd2a944025971801d974c6a2a211c53054093e3958f",
+    "game/js/core/audio.js": "03a5aa9d93992f610e20f213be91a1cf9aa78d645c138a7905482ee8f31bef2a",
+    "game/js/core/content.js": "49280a56d56ca8a0a246244f89fa86fd3c9d16f93fa35978f4e20046d30414ff",
+    "game/js/core/input.js": "cc7e676669a67009072757b2dd8eafe1a77acfed66a23e0595c916150909be58",
+    "game/js/core/profile.js": "dc7ca31af1c77f1f4cb3c5eb2e056e0ca9ae4f6c3534cb2bbbc1e90aaa24d1f1",
+    "game/js/core/settings.js": "41ba3267844d0078acae7870ec1081c1863e09595faa3d2764114b50a97aafa9",
+    "game/js/core/storageVersion.js": "32d63d7303cbd59f579c9a32ae5953d01062fa12832d4ab67ef895fc9062df1b",
+    "game/js/core/util.js": "a81d000b5ea71a5e726b34f7803e29d4a2f7c9a8689dc03e9d0178da33a1bbe5",
+    "game/js/data/stats.js": "3a467a47bdc40f94f45b6e8bae67632c997e26949aab855cfa4ea46d4dc2eecd",
+    "game/js/data/stats2012.js": "e06cd82ac38736e57d4027c0cc6c699858600b1cae0969e45a539fb20b6cc54e",
+    "game/js/game/ai.js": "c0eea00d15a529e461eba490e346862dd8c0652c28242aae67471cd449c6e4ab",
+    "game/js/game/aiming.js": "2aaa8d80c8a4b3b31d2b910514ef46b18be70a8c51eef47a21f1fbbdd1f2eda5",
+    "game/js/game/battle.js": "d5592e29eaab7a4539e6d9a0ab7c5c16a8bc8c1db285711e3a9ce1e1409cdbaa",
+    "game/js/game/bonuses.js": "e2e858bbfe4abf7e2909c1eddbc8679a8bfaaabc9889d5eb1cdf496b2f4a6c7a",
+    "game/js/game/camera.js": "a8bc7f9f31906cfb6db5bf311f699df90ec12d1b06205bfb67e429c301c521f1",
+    "game/js/game/cameraMotion.js": "ab08fc3edb6d2386e05f8f5128a72202709cc9fe2aa5bf9039548df70f3ded8f",
+    "game/js/game/ctf.js": "d42149a2c471cd6a5999b4b24226c0ca82b5cacc0efd493ad12950bf9650335a",
+    "game/js/game/nav.js": "8248cf9c53671f98bb9cc4a6310d834addf499e1c7b8baa6ab05650931665251",
+    "game/js/game/physics.js": "16d5843f40018f4978afebb4dc5eed6102cf85e6b46db349fd4fb1cb08f9a7c9",
+    "game/js/game/screenMotion.js": "f01f05e4df830432f1969cf9fd0f557eaa3aa93ae447ee5e4ce799277f9d83fc",
+    "game/js/game/tank.js": "95c4c3e4cb692ae0ce12969668d318d947b35d3961f48d08ada2b8269234ed14",
+    "game/js/game/weapons.js": "839900bd4c4d426c24e6a5592133318f65222618282f4f5c6ee76a1f386c1e73",
+    "game/js/gfx/effects.js": "15e0ab693608644db242262ad78a7a602d67cb29de5aac6dbb9a69d58846c43e",
+    "game/js/gfx/hangar.js": "433617e51bf3c9693f50bc5e708c12e8ab1e9c9d39b9bbe6ad176cc9378277fa",
+    "game/js/gfx/mapbuild.js": "2f9d136f158bdda74839ba38a1961d88b0698bc97ab3093366f67734041c1122",
+    "game/js/gfx/models.js": "a761eb8ba6c5c3a133669ad0f3d4e85627b287f18985190143dbc5c93e1b08ff",
+    "game/js/gfx/outline.js": "adecbea69eb10eee721b5d6a2231b646225f89431dea7535a0fa477ef622736a",
+    "game/js/gfx/parser3ds.js": "a109851528b0e57739cc5e6cec961dff4c29862025e2ec5dacacfa858be96632",
+    "game/js/gfx/renderer.js": "c092b928263b6f25fb0d15af6fe5ebb1ca209e06c9fe531817593eb4731f149c",
+    "game/js/gfx/screenLighting.js": "ff7b240935d61d1e8cbf8f83adbed5f3896ecbfc70217b642eeb30e02b934e1d",
+    "game/js/gfx/sky.js": "c7b1d1c246f7195749666ea0d9412a7e40a3923b4eb717194de49a0ff4d9183f",
+    "game/js/gfx/ssao.js": "08d6b7ca868371a74fa9cd4cdfdf78f2586f3b1d4376e4d848c8e1ed9e71df52",
+    "game/js/gfx/tankskin.js": "977619376dceb843ccf3b9ba43948395ef64748e4573b97908a99681bb64126e",
+    "game/js/gfx/texquality.js": "5bf631dd788ae089e829fc1cc4cb4c321631272e5c7020cc12e8233408e0204c",
+    "game/js/gfx/thumbs.js": "dc609f6695451bf47ef84e9a012036c935bba34770931ac2876948f91394d4ac",
+    "game/js/gfx/tod.js": "c86f1f9e1bdc2b2ed9fadaa4a263770904cc1d6b7c83f24fb83f6a45f47143d2",
+    "game/js/main.js": "4773d024fdca0d57900f7acf3c04ab4bf7712136fe7b64e26407a9df6efafa7f",
+    "game/js/net/battleNet.js": "13f518b7f9f794467205a265b40d9c6760d70635aa27077917bbd11c5910bde3",
+    "game/js/net/controller.js": "4b4f392a825aa4dae1e017185b1ff9b4d37a5aa0d834f696b76ca4b431d66a82",
+    "game/js/net/protocol.js": "ed0272b72111e8e5b3ed81eefaacdae8ef7e6a57f65ee6755fdb3e7f23406241",
+    "game/js/net/resume.js": "b473a00a9a95d805c713cbf396c008dad4f3961d634b3be5b99143d7059c0198",
+    "game/js/net/roomRules.js": "2f26f1fc730b1340381f3da2dbc5d2dd555ec42411472e1427784b8e95a08e2e",
+    "game/js/net/session.js": "6708ce3b875b29f607a759db2142c204660359516154cf76484da950e111d4a5",
+    "game/js/net/snapshot.js": "fb429d79b1a7f87c4cce28b09287c879c0843ebcb09b299a2089add8ba3af600",
+    "game/js/net/transport.js": "6e08cab0a4a151b52909212a825bd7ab9fad2cec1dbd057364d9dc63b9e16958",
+    "game/js/ui/hangar.js": "8a158be618b6cb2ae71df69b041e22e6eb750d51ae855dd442e14ac43c4cb9af",
+    "game/js/ui/hud.js": "d420585ac7152d56db5fc9d8599e3139877448c58002178249809b88cae54d78",
+    "game/js/ui/icons.js": "fa12161819142494cb9faaa4bf75501172a1dff1f1c2669a3f5f52a58c995e40",
+    "game/js/ui/netgarage.js": "f9ff592e6f79fc39be116935a1b7b3f7fbc35e6ad472c34a8401c1339b806acf",
+    "game/js/ui/netlobby.js": "a841b44b167ae8c5c96aa15692f0df17891f238d4a2e46b41821bd0cb4e106dd",
+    "game/js/ui/play.js": "eafa889e59623a809f04f12621b3370afa4d8afba8befa7e3653b586a58a50ec",
+    "game/js/ui/settings.js": "e2f644ab17bc9094e194fb092d765ce53c0f0bb05cf01576daaaa1fa3557692f",
+    "game/js/ui/shell.js": "0c14b0d17d44b576fce1cbee634cce30f75e3499eed8b51ad596ec35b2e3eecc",
+    "game/js/ui/windows.js": "0b86301ef8461404daf6312de3f0cd3f84a87fcc535d7be0216a911bf7d80457",
+    "tools/qa/audit-page.mjs": "858686f61e20d610112183a2a770147785f9b3aa2dc1e12bf19ceaa79b3cfd3e",
+    "tools/qa/audit-baseline.mjs": "c0df568632fcd2956a5cd9f1aa184e1acfb9076f83093ae81126eba1b6041541",
+    "tools/qa/browserHarness.mjs": "15f89671f62b31b8c9a2389ef6d968d0a4eaf84f02ecd052cb33ff0d346dbfe2",
+    "tools/qa/light-study.mjs": "09c20ff5f5a48a341f603424ddfbecc1d982d00703fd6de95a88767431ec71f4",
+    "tools/qa/stage-four.mjs": "598f079fff39fb9b9846ebb0f78a270e276ff965ab7fa137a060c206f8aebadf",
+    "tools/qa/effects.test.mjs": "07bd49a687bf991f952c98ab382ff7c764223541393a6b6e9fa6465f153d89bb",
+    "tools/qa/rail-light.test.mjs": "8a655cc6e347dff858d20e956c129bf508426f210f496f9b86b40652eba40c35",
+    "tools/qa/gameModules.mjs": "a8590f5c5b494da47435cdb01f653051dbd07dc16dedca4b58d723c937825cc6"
+  },
+  "safety": {
+    "headless": true,
+    "personalProfile": false,
+    "nativeInput": false,
+    "sound": false,
+    "maxPages": 1,
+    "browserClosed": true,
+    "serverClosed": true
+  },
+  "errors": [],
+  "warnings": [],
+  "errorStages": [],
+  "missing": [],
+  "requestFailures": [],
+  "harnessErrors": [],
+  "observations": [
+    {
+      "name": "environment",
+      "data": {
+        "renderer": "ANGLE (NVIDIA, NVIDIA GeForce GTX 760 (0x00001187) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "vendor": "Google Inc. (NVIDIA)",
+        "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "maxSamples": 8,
+        "timerQuery": true,
+        "harnessLocked": true,
+        "fullscreenBlocked": true,
+        "manual": true,
+        "audioVolume": 0,
+        "memory": {
+          "geometries": 0,
+          "textures": 0,
+          "programs": 0,
+          "jsHeapUsed": 12990307
+        }
+      }
+    }
+  ],
+  "shots": [
+    {
+      "name": "rail-line-5-off",
+      "file": "rail-line-5-off.png"
+    },
+    {
+      "name": "rail-line-5-on",
+      "file": "rail-line-5-on.png"
+    },
+    {
+      "name": "rail-line-45-off",
+      "file": "rail-line-45-off.png"
+    },
+    {
+      "name": "rail-line-45-on",
+      "file": "rail-line-45-on.png"
+    },
+    {
+      "name": "rail-line-500-off",
+      "file": "rail-line-500-off.png"
+    },
+    {
+      "name": "rail-line-500-on",
+      "file": "rail-line-500-on.png"
+    },
+    {
+      "name": "rail-wall-off",
+      "file": "rail-wall-off.png"
+    },
+    {
+      "name": "rail-wall-on",
+      "file": "rail-wall-on.png"
+    },
+    {
+      "name": "rail-m0-charge",
+      "file": "rail-m0-charge.png"
+    },
+    {
+      "name": "rail-m0-shot",
+      "file": "rail-m0-shot.png"
+    },
+    {
+      "name": "rail-m1-charge",
+      "file": "rail-m1-charge.png"
+    },
+    {
+      "name": "rail-m1-shot",
+      "file": "rail-m1-shot.png"
+    },
+    {
+      "name": "rail-m2-charge",
+      "file": "rail-m2-charge.png"
+    },
+    {
+      "name": "rail-m2-shot",
+      "file": "rail-m2-shot.png"
+    },
+    {
+      "name": "rail-m3-charge",
+      "file": "rail-m3-charge.png"
+    },
+    {
+      "name": "rail-m3-shot",
+      "file": "rail-m3-shot.png"
+    },
+    {
+      "name": "rail-m3-tail",
+      "file": "rail-m3-tail.png"
+    },
+    {
+      "name": "twins-m3-flight",
+      "file": "twins-m3-flight.png"
+    }
+  ],
+  "loads": [],
+  "renders": [],
+  "launchArgs": [
+    "--mute-audio",
+    "--disable-background-networking",
+    "--disable-component-update",
+    "--disable-sync",
+    "--num-raster-threads=1"
+  ],
+  "browserVersion": "158.0.8127.108",
+  "environment": {
+    "renderer": "ANGLE (NVIDIA, NVIDIA GeForce GTX 760 (0x00001187) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "vendor": "Google Inc. (NVIDIA)",
+    "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "maxSamples": 8,
+    "timerQuery": true,
+    "harnessLocked": true,
+    "fullscreenBlocked": true,
+    "manual": true,
+    "audioVolume": 0,
+    "memory": {
+      "geometries": 0,
+      "textures": 0,
+      "programs": 0,
+      "jsHeapUsed": 12990307
+    }
+  },
+  "software": false,
+  "start": {
+    "map": "summer_2042",
+    "roster": [
+      {
+        "hull": "viking",
+        "hullMod": 3,
+        "turret": "thunder",
+        "turretMod": 3,
+        "paint": "colormap",
+        "skin": null
+      },
+      {
+        "hull": "mammoth",
+        "hullMod": 2,
+        "turret": "thunder",
+        "turretMod": 1,
+        "paint": "colormap_11",
+        "skin": null
+      },
+      {
+        "hull": "dictator",
+        "hullMod": 1,
+        "turret": "firebird",
+        "turretMod": 1,
+        "paint": "colormap_29",
+        "skin": null
+      },
+      {
+        "hull": "hunter",
+        "hullMod": 1,
+        "turret": "firebird",
+        "turretMod": 0,
+        "paint": "colormap_1",
+        "skin": null
+      }
+    ],
+    "gfx": {
+      "gScale": 1,
+      "gMSAA": 4,
+      "gPostAA": "off",
+      "gAniso": 16,
+      "gMipBias": 0,
+      "gTexUp": 2,
+      "gShadows": 2048,
+      "gShadowDist": 60,
+      "gShadowSoft": "soft",
+      "gShadowFar": true,
+      "gAO": "gtao",
+      "gAOStrength": 0.5,
+      "gContactShadows": true,
+      "gContactStrength": 0.65,
+      "gGI": "off",
+      "gGIStrength": 0.35,
+      "gBloom": false,
+      "gBloomStrength": 0.2,
+      "gSharpen": 0.15,
+      "gEnv": true,
+      "gFog": "light",
+      "gDynLights": true,
+      "gTankStyle": "modern",
+      "gFx": "high",
+      "gDecals": true,
+      "gSky": true,
+      "gLit": true,
+      "gDetail": 0.35,
+      "gPBR": "full",
+      "gTone": "off",
+      "gExposure": 1,
+      "gSaturation": 1,
+      "gContrast": 1,
+      "gVignette": 0
+    },
+    "seed": 6201,
+    "mapsReady": 138,
+    "missing": 0,
+    "differences": [],
+    "shadowResolution": 2048,
+    "exposure": 1.2,
+    "sceneEnvironment": 0.32,
+    "tankMaterialEnvironment": 0.12,
+    "explicitTankEnv": false
+  },
+  "railLine": {
+    "readings": [
+      {
+        "length": 5,
+        "s": 0.05,
+        "point": [
+          0.25,
+          0,
+          1.5
+        ],
+        "camera": [
+          0.25,
+          7,
+          10
+        ],
+        "offY": 32.93877551020408,
+        "onY": 53.805420408163236,
+        "deltaY": 20.866644897959155,
+        "samplePixels": [
+          147597,
+          147598,
+          147599,
+          147600,
+          147601,
+          147602,
+          147603,
+          148397,
+          148398,
+          148399,
+          148400,
+          148401,
+          148402,
+          148403,
+          149197,
+          149198,
+          149199,
+          149200,
+          149201,
+          149202,
+          149203,
+          149997,
+          149998,
+          149999,
+          150000,
+          150001,
+          150002,
+          150003,
+          150797,
+          150798,
+          150799,
+          150800,
+          150801,
+          150802,
+          150803,
+          151597,
+          151598,
+          151599,
+          151600,
+          151601,
+          151602,
+          151603,
+          152397,
+          152398,
+          152399,
+          152400,
+          152401,
+          152402,
+          152403
+        ],
+        "contribution": {
+          "changedPixels": 66174,
+          "maxRGB": 50,
+          "meanDeltaY": 2.658636232222011
+        },
+        "returnToOff": {
+          "changedPixels": 0,
+          "maxRGB": 0,
+          "meanDeltaY": 0
+        },
+        "calls": {
+          "off": 8,
+          "on": 10
+        },
+        "selected": {
+          "count": 1,
+          "keys": [
+            "[\"qa:line\",0,0,1]",
+            ""
+          ]
+        }
+      },
+      {
+        "length": 5,
+        "s": 0.25,
+        "point": [
+          1.25,
+          0,
+          1.5
+        ],
+        "camera": [
+          1.25,
+          7,
+          10
+        ],
+        "offY": 32.93877551020408,
+        "onY": 53.805420408163236,
+        "deltaY": 20.866644897959155,
+        "samplePixels": [
+          147597,
+          147598,
+          147599,
+          147600,
+          147601,
+          147602,
+          147603,
+          148397,
+          148398,
+          148399,
+          148400,
+          148401,
+          148402,
+          148403,
+          149197,
+          149198,
+          149199,
+          149200,
+          149201,
+          149202,
+          149203,
+          149997,
+          149998,
+          149999,
+          150000,
+          150001,
+          150002,
+          150003,
+          150797,
+          150798,
+          150799,
+          150800,
+          150801,
+          150802,
+          150803,
+          151597,
+          151598,
+          151599,
+          151600,
+          151601,
+          151602,
+          151603,
+          152397,
+          152398,
+          152399,
+          152400,
+          152401,
+          152402,
+          152403
+        ],
+        "contribution": {
+          "changedPixels": 66149,
+          "maxRGB": 50,
+          "meanDeltaY": 2.6584040077775657
+        },
+        "returnToOff": {
+          "changedPixels": 0,
+          "maxRGB": 0,
+          "meanDeltaY": 0
+        },
+        "calls": {
+          "off": 8,
+          "on": 10
+        },
+        "selected": {
+          "count": 1,
+          "keys": [
+            "[\"qa:line\",0,0,2]",
+            ""
+          ]
+        }
+      },
+      {
+        "length": 5,
+        "s": 0.5,
+        "point": [
+          2.5,
+          0,
+          1.5
+        ],
+        "camera": [
+          2.5,
+          7,
+          10
+        ],
+        "offY": 32.93877551020408,
+        "onY": 53.805420408163236,
+        "deltaY": 20.866644897959155,
+        "samplePixels": [
+          147597,
+          147598,
+          147599,
+          147600,
+          147601,
+          147602,
+          147603,
+          148397,
+          148398,
+          148399,
+          148400,
+          148401,
+          148402,
+          148403,
+          149197,
+          149198,
+          149199,
+          149200,
+          149201,
+          149202,
+          149203,
+          149997,
+          149998,
+          149999,
+          150000,
+          150001,
+          150002,
+          150003,
+          150797,
+          150798,
+          150799,
+          150800,
+          150801,
+          150802,
+          150803,
+          151597,
+          151598,
+          151599,
+          151600,
+          151601,
+          151602,
+          151603,
+          152397,
+          152398,
+          152399,
+          152400,
+          152401,
+          152402,
+          152403
+        ],
+        "contribution": {
+          "changedPixels": 66166,
+          "maxRGB": 50,
+          "meanDeltaY": 2.658811903888674
+        },
+        "returnToOff": {
+          "changedPixels": 0,
+          "maxRGB": 0,
+          "meanDeltaY": 0
+        },
+        "calls": {
+          "off": 8,
+          "on": 10
+        },
+        "selected": {
+          "count": 1,
+          "keys": [
+            "[\"qa:line\",0,0,3]",
+            ""
+          ]
+        }
+      },
+      {
+        "length": 5,
+        "s": 0.75,
+        "point": [
+          3.75,
+          0,
+          1.5
+        ],
+        "camera": [
+          3.75,
+          7,
+          10
+        ],
+        "offY": 32.93877551020408,
+        "onY": 53.805420408163236,
+        "deltaY": 20.866644897959155,
+        "samplePixels": [
+          147597,
+          147598,
+          147599,
+          147600,
+          147601,
+          147602,
+          147603,
+          148397,
+          148398,
+          148399,
+          148400,
+          148401,
+          148402,
+          148403,
+          149197,
+          149198,
+          149199,
+          149200,
+          149201,
+          149202,
+          149203,
+          149997,
+          149998,
+          149999,
+          150000,
+          150001,
+          150002,
+          150003,
+          150797,
+          150798,
+          150799,
+          150800,
+          150801,
+          150802,
+          150803,
+          151597,
+          151598,
+          151599,
+          151600,
+          151601,
+          151602,
+          151603,
+          152397,
+          152398,
+          152399,
+          152400,
+          152401,
+          152402,
+          152403
+        ],
+        "contribution": {
+          "changedPixels": 66182,
+          "maxRGB": 50,
+          "meanDeltaY": 2.6586133738886613
+        },
+        "returnToOff": {
+          "changedPixels": 0,
+          "maxRGB": 0,
+          "meanDeltaY": 0
+        },
+        "calls": {
+          "off": 8,
+          "on": 10
+        },
+        "selected": {
+          "count": 1,
+          "keys": [
+            "[\"qa:line\",0,0,4]",
+            ""
+          ]
+        }
+      },
+      {
+        "length": 5,
+        "s": 0.95,
+        "point": [
+          4.75,
+          0,
+          1.5
+        ],
+        "camera": [
+          4.75,
+          7,
+          10
+        ],
+        "offY": 32.93877551020408,
+        "onY": 53.805420408163236,
+        "deltaY": 20.866644897959155,
+        "samplePixels": [
+          147597,
+          147598,
+          147599,
+          147600,
+          147601,
+          147602,
+          147603,
+          148397,
+          148398,
+          148399,
+          148400,
+          148401,
+          148402,
+          148403,
+          149197,
+          149198,
+          149199,
+          149200,
+          149201,
+          149202,
+          149203,
+          149997,
+          149998,
+          149999,
+          150000,
+          150001,
+          150002,
+          150003,
+          150797,
+          150798,
+          150799,
+          150800,
+          150801,
+          150802,
+          150803,
+          151597,
+          151598,
+          151599,
+          151600,
+          151601,
+          151602,
+          151603,
+          152397,
+          152398,
+          152399,
+          152400,
+          152401,
+          152402,
+          152403
+        ],
+        "contribution": {
+          "changedPixels": 66175,
+          "maxRGB": 50,
+          "meanDeltaY": 2.6585636627775657
+        },
+        "returnToOff": {
+          "changedPixels": 0,
+          "maxRGB": 0,
+          "meanDeltaY": 0
+        },
+        "calls": {
+          "off": 8,
+          "on": 10
+        },
+        "selected": {
+          "count": 1,
+          "keys": [
+            "[\"qa:line\",0,0,5]",
+            ""
+          ]
+        }
+      },
+      {
+        "length": 45,
+        "s": 0.05,
+        "point": [
+          2.25,
+          0,
+          1.5
+        ],
+        "camera": [
+          2.25,
+          7,
+          10
+        ],
+        "offY": 32.93877551020408,
+        "onY": 53.805420408163236,
+        "deltaY": 20.866644897959155,
+        "samplePixels": [
+          147597,
+          147598,
+          147599,
+          147600,
+          147601,
+          147602,
+          147603,
+          148397,
+          148398,
+          148399,
+          148400,
+          148401,
+          148402,
+          148403,
+          149197,
+          149198,
+          149199,
+          149200,
+          149201,
+          149202,
+          149203,
+          149997,
+          149998,
+          149999,
+          150000,
+          150001,
+          150002,
+          150003,
+          150797,
+          150798,
+          150799,
+          150800,
+          150801,
+          150802,
+          150803,
+          151597,
+          151598,
+          151599,
+          151600,
+          151601,
+          151602,
+          151603,
+          152397,
+          152398,
+          152399,
+          152400,
+          152401,
+          152402,
+          152403
+        ],
+        "contribution": {
+          "changedPixels": 89558,
+          "maxRGB": 62,
+          "meanDeltaY": 4.102057097221252
+        },
+        "returnToOff": {
+          "changedPixels": 0,
+          "maxRGB": 0,
+          "meanDeltaY": 0
+        },
+        "calls": {
+          "off": 8,
+          "on": 10
+        },
+        "selected": {
+          "count": 1,
+          "keys": [
+            "[\"qa:line\",0,0,6]",
+            ""
+          ]
+        }
+      },
+      {
+        "length": 45,
+        "s": 0.25,
+        "point": [
+          11.25,
+          0,
+          1.5
+        ],
+        "camera": [
+          11.25,
+          7,
+          10
+        ],
+        "offY": 32.93877551020408,
+        "onY": 53.805420408163236,
+        "deltaY": 20.866644897959155,
+        "samplePixels": [
+          147597,
+          147598,
+          147599,
+          147600,
+          147601,
+          147602,
+          147603,
+          148397,
+          148398,
+          148399,
+          148400,
+          148401,
+          148402,
+          148403,
+          149197,
+          149198,
+          149199,
+          149200,
+          149201,
+          149202,
+          149203,
+          149997,
+          149998,
+          149999,
+          150000,
+          150001,
+          150002,
+          150003,
+          150797,
+          150798,
+          150799,
+          150800,
+          150801,
+          150802,
+          150803,
+          151597,
+          151598,
+          151599,
+          151600,
+          151601,
+          151602,
+          151603,
+          152397,
+          152398,
+          152399,
+          152400,
+          152401,
+          152402,
+          152403
+        ],
+        "contribution": {
+          "changedPixels": 116319,
+          "maxRGB": 62,
+          "meanDeltaY": 5.705453624443582
+        },
+        "returnToOff": {
+          "changedPixels": 0,
+          "maxRGB": 0,
+          "meanDeltaY": 0
+        },
+        "calls": {
+          "off": 8,
+          "on": 10
+        },
+        "selected": {
+          "count": 1,
+          "keys": [
+            "[\"qa:line\",0,0,7]",
+            ""
+          ]
+        }
+      },
+      {
+        "length": 45,
+        "s": 0.5,
+        "point": [
+          22.5,
+          0,
+          1.5
+        ],
+        "camera": [
+          22.5,
+          7,
+          10
+        ],
+        "offY": 32.93877551020408,
+        "onY": 53.805420408163236,
+        "deltaY": 20.866644897959155,
+        "samplePixels": [
+          147597,
+          147598,
+          147599,
+          147600,
+          147601,
+          147602,
+          147603,
+          148397,
+          148398,
+          148399,
+          148400,
+          148401,
+          148402,
+          148403,
+          149197,
+          149198,
+          149199,
+          149200,
+          149201,
+          149202,
+          149203,
+          149997,
+          149998,
+          149999,
+          150000,
+          150001,
+          150002,
+          150003,
+          150797,
+          150798,
+          150799,
+          150800,
+          150801,
+          150802,
+          150803,
+          151597,
+          151598,
+          151599,
+          151600,
+          151601,
+          151602,
+          151603,
+          152397,
+          152398,
+          152399,
+          152400,
+          152401,
+          152402,
+          152403
+        ],
+        "contribution": {
+          "changedPixels": 116319,
+          "maxRGB": 62,
+          "meanDeltaY": 5.705453624443582
+        },
+        "returnToOff": {
+          "changedPixels": 0,
+          "maxRGB": 0,
+          "meanDeltaY": 0
+        },
+        "calls": {
+          "off": 8,
+          "on": 10
+        },
+        "selected": {
+          "count": 1,
+          "keys": [
+            "[\"qa:line\",0,0,8]",
+            ""
+          ]
+        }
+      },
+      {
+        "length": 45,
+        "s": 0.75,
+        "point": [
+          33.75,
+          0,
+          1.5
+        ],
+        "camera": [
+          33.75,
+          7,
+          10
+        ],
+        "offY": 32.93877551020408,
+        "onY": 53.805420408163236,
+        "deltaY": 20.866644897959155,
+        "samplePixels": [
+          147597,
+          147598,
+          147599,
+          147600,
+          147601,
+          147602,
+          147603,
+          148397,
+          148398,
+          148399,
+          148400,
+          148401,
+          148402,
+          148403,
+          149197,
+          149198,
+          149199,
+          149200,
+          149201,
+          149202,
+          149203,
+          149997,
+          149998,
+          149999,
+          150000,
+          150001,
+          150002,
+          150003,
+          150797,
+          150798,
+          150799,
+          150800,
+          150801,
+          150802,
+          150803,
+          151597,
+          151598,
+          151599,
+          151600,
+          151601,
+          151602,
+          151603,
+          152397,
+          152398,
+          152399,
+          152400,
+          152401,
+          152402,
+          152403
+        ],
+        "contribution": {
+          "changedPixels": 116319,
+          "maxRGB": 62,
+          "meanDeltaY": 5.705361232221359
+        },
+        "returnToOff": {
+          "changedPixels": 0,
+          "maxRGB": 0,
+          "meanDeltaY": 0
+        },
+        "calls": {
+          "off": 8,
+          "on": 10
+        },
+        "selected": {
+          "count": 1,
+          "keys": [
+            "[\"qa:line\",0,0,9]",
+            ""
+          ]
+        }
+      },
+      {
+        "length": 45,
+        "s": 0.95,
+        "point": [
+          42.75,
+          0,
+          1.5
+        ],
+        "camera": [
+          42.75,
+          7,
+          10
+        ],
+        "offY": 32.93877551020408,
+        "onY": 53.805420408163236,
+        "deltaY": 20.866644897959155,
+        "samplePixels": [
+          147597,
+          147598,
+          147599,
+          147600,
+          147601,
+          147602,
+          147603,
+          148397,
+          148398,
+          148399,
+          148400,
+          148401,
+          148402,
+          148403,
+          149197,
+          149198,
+          149199,
+          149200,
+          149201,
+          149202,
+          149203,
+          149997,
+          149998,
+          149999,
+          150000,
+          150001,
+          150002,
+          150003,
+          150797,
+          150798,
+          150799,
+          150800,
+          150801,
+          150802,
+          150803,
+          151597,
+          151598,
+          151599,
+          151600,
+          151601,
+          151602,
+          151603,
+          152397,
+          152398,
+          152399,
+          152400,
+          152401,
+          152402,
+          152403
+        ],
+        "contribution": {
+          "changedPixels": 89638,
+          "maxRGB": 62,
+          "meanDeltaY": 4.103855856110126
+        },
+        "returnToOff": {
+          "changedPixels": 0,
+          "maxRGB": 0,
+          "meanDeltaY": 0
+        },
+        "calls": {
+          "off": 8,
+          "on": 10
+        },
+        "selected": {
+          "count": 1,
+          "keys": [
+            "[\"qa:line\",0,0,10]",
+            ""
+          ]
+        }
+      },
+      {
+        "length": 500,
+        "s": 0.05,
+        "point": [
+          25,
+          0,
+          1.5
+        ],
+        "camera": [
+          25,
+          7,
+          10
+        ],
+        "offY": 32.93877551020408,
+        "onY": 53.805420408163236,
+        "deltaY": 20.866644897959155,
+        "samplePixels": [
+          147597,
+          147598,
+          147599,
+          147600,
+          147601,
+          147602,
+          147603,
+          148397,
+          148398,
+          148399,
+          148400,
+          148401,
+          148402,
+          148403,
+          149197,
+          149198,
+          149199,
+          149200,
+          149201,
+          149202,
+          149203,
+          149997,
+          149998,
+          149999,
+          150000,
+          150001,
+          150002,
+          150003,
+          150797,
+          150798,
+          150799,
+          150800,
+          150801,
+          150802,
+          150803,
+          151597,
+          151598,
+          151599,
+          151600,
+          151601,
+          151602,
+          151603,
+          152397,
+          152398,
+          152399,
+          152400,
+          152401,
+          152402,
+          152403
+        ],
+        "contribution": {
+          "changedPixels": 116319,
+          "maxRGB": 62,
+          "meanDeltaY": 5.705453624443582
+        },
+        "returnToOff": {
+          "changedPixels": 0,
+          "maxRGB": 0,
+          "meanDeltaY": 0
+        },
+        "calls": {
+          "off": 8,
+          "on": 10
+        },
+        "selected": {
+          "count": 1,
+          "keys": [
+            "[\"qa:line\",0,0,11]",
+            ""
+          ]
+        }
+      },
+      {
+        "length": 500,
+        "s": 0.25,
+        "point": [
+          125,
+          0,
+          1.5
+        ],
+        "camera": [
+          125,
+          7,
+          10
+        ],
+        "offY": 32.93877551020408,
+        "onY": 53.805420408163236,
+        "deltaY": 20.866644897959155,
+        "samplePixels": [
+          147597,
+          147598,
+          147599,
+          147600,
+          147601,
+          147602,
+          147603,
+          148397,
+          148398,
+          148399,
+          148400,
+          148401,
+          148402,
+          148403,
+          149197,
+          149198,
+          149199,
+          149200,
+          149201,
+          149202,
+          149203,
+          149997,
+          149998,
+          149999,
+          150000,
+          150001,
+          150002,
+          150003,
+          150797,
+          150798,
+          150799,
+          150800,
+          150801,
+          150802,
+          150803,
+          151597,
+          151598,
+          151599,
+          151600,
+          151601,
+          151602,
+          151603,
+          152397,
+          152398,
+          152399,
+          152400,
+          152401,
+          152402,
+          152403
+        ],
+        "contribution": {
+          "changedPixels": 116319,
+          "maxRGB": 62,
+          "meanDeltaY": 5.705361232221359
+        },
+        "returnToOff": {
+          "changedPixels": 0,
+          "maxRGB": 0,
+          "meanDeltaY": 0
+        },
+        "calls": {
+          "off": 8,
+          "on": 10
+        },
+        "selected": {
+          "count": 1,
+          "keys": [
+            "[\"qa:line\",0,0,12]",
+            ""
+          ]
+        }
+      },
+      {
+        "length": 500,
+        "s": 0.5,
+        "point": [
+          250,
+          0,
+          1.5
+        ],
+        "camera": [
+          250,
+          7,
+          10
+        ],
+        "offY": 32.93877551020408,
+        "onY": 53.805420408163236,
+        "deltaY": 20.866644897959155,
+        "samplePixels": [
+          147597,
+          147598,
+          147599,
+          147600,
+          147601,
+          147602,
+          147603,
+          148397,
+          148398,
+          148399,
+          148400,
+          148401,
+          148402,
+          148403,
+          149197,
+          149198,
+          149199,
+          149200,
+          149201,
+          149202,
+          149203,
+          149997,
+          149998,
+          149999,
+          150000,
+          150001,
+          150002,
+          150003,
+          150797,
+          150798,
+          150799,
+          150800,
+          150801,
+          150802,
+          150803,
+          151597,
+          151598,
+          151599,
+          151600,
+          151601,
+          151602,
+          151603,
+          152397,
+          152398,
+          152399,
+          152400,
+          152401,
+          152402,
+          152403
+        ],
+        "contribution": {
+          "changedPixels": 116319,
+          "maxRGB": 62,
+          "meanDeltaY": 5.705361232221359
+        },
+        "returnToOff": {
+          "changedPixels": 0,
+          "maxRGB": 0,
+          "meanDeltaY": 0
+        },
+        "calls": {
+          "off": 8,
+          "on": 10
+        },
+        "selected": {
+          "count": 1,
+          "keys": [
+            "[\"qa:line\",0,0,13]",
+            ""
+          ]
+        }
+      },
+      {
+        "length": 500,
+        "s": 0.75,
+        "point": [
+          375,
+          0,
+          1.5
+        ],
+        "camera": [
+          375,
+          7,
+          10
+        ],
+        "offY": 32.93877551020408,
+        "onY": 53.805420408163236,
+        "deltaY": 20.866644897959155,
+        "samplePixels": [
+          147597,
+          147598,
+          147599,
+          147600,
+          147601,
+          147602,
+          147603,
+          148397,
+          148398,
+          148399,
+          148400,
+          148401,
+          148402,
+          148403,
+          149197,
+          149198,
+          149199,
+          149200,
+          149201,
+          149202,
+          149203,
+          149997,
+          149998,
+          149999,
+          150000,
+          150001,
+          150002,
+          150003,
+          150797,
+          150798,
+          150799,
+          150800,
+          150801,
+          150802,
+          150803,
+          151597,
+          151598,
+          151599,
+          151600,
+          151601,
+          151602,
+          151603,
+          152397,
+          152398,
+          152399,
+          152400,
+          152401,
+          152402,
+          152403
+        ],
+        "contribution": {
+          "changedPixels": 116319,
+          "maxRGB": 62,
+          "meanDeltaY": 5.705361232221359
+        },
+        "returnToOff": {
+          "changedPixels": 0,
+          "maxRGB": 0,
+          "meanDeltaY": 0
+        },
+        "calls": {
+          "off": 8,
+          "on": 10
+        },
+        "selected": {
+          "count": 1,
+          "keys": [
+            "[\"qa:line\",0,0,14]",
+            ""
+          ]
+        }
+      },
+      {
+        "length": 500,
+        "s": 0.95,
+        "point": [
+          475,
+          0,
+          1.5
+        ],
+        "camera": [
+          475,
+          7,
+          10
+        ],
+        "offY": 32.93877551020408,
+        "onY": 53.805420408163236,
+        "deltaY": 20.866644897959155,
+        "samplePixels": [
+          147597,
+          147598,
+          147599,
+          147600,
+          147601,
+          147602,
+          147603,
+          148397,
+          148398,
+          148399,
+          148400,
+          148401,
+          148402,
+          148403,
+          149197,
+          149198,
+          149199,
+          149200,
+          149201,
+          149202,
+          149203,
+          149997,
+          149998,
+          149999,
+          150000,
+          150001,
+          150002,
+          150003,
+          150797,
+          150798,
+          150799,
+          150800,
+          150801,
+          150802,
+          150803,
+          151597,
+          151598,
+          151599,
+          151600,
+          151601,
+          151602,
+          151603,
+          152397,
+          152398,
+          152399,
+          152400,
+          152401,
+          152402,
+          152403
+        ],
+        "contribution": {
+          "changedPixels": 116319,
+          "maxRGB": 62,
+          "meanDeltaY": 5.705453624443582
+        },
+        "returnToOff": {
+          "changedPixels": 0,
+          "maxRGB": 0,
+          "meanDeltaY": 0
+        },
+        "calls": {
+          "off": 8,
+          "on": 10
+        },
+        "selected": {
+          "count": 1,
+          "keys": [
+            "[\"qa:line\",0,0,15]",
+            ""
+          ]
+        }
+      }
+    ],
+    "controls": {
+      "open": {
+        "offY": 32.93877551020408,
+        "onY": 42.05304489795918,
+        "deltaY": 9.114269387755101,
+        "samplePixels": [
+          125997,
+          125998,
+          125999,
+          126000,
+          126001,
+          126002,
+          126003,
+          126797,
+          126798,
+          126799,
+          126800,
+          126801,
+          126802,
+          126803,
+          127597,
+          127598,
+          127599,
+          127600,
+          127601,
+          127602,
+          127603,
+          128397,
+          128398,
+          128399,
+          128400,
+          128401,
+          128402,
+          128403,
+          129197,
+          129198,
+          129199,
+          129200,
+          129201,
+          129202,
+          129203,
+          129997,
+          129998,
+          129999,
+          130000,
+          130001,
+          130002,
+          130003,
+          130797,
+          130798,
+          130799,
+          130800,
+          130801,
+          130802,
+          130803
+        ],
+        "contribution": {
+          "changedPixels": 116319,
+          "maxRGB": 62,
+          "meanDeltaY": 5.705453624443582
+        },
+        "returnToOff": {
+          "changedPixels": 0,
+          "maxRGB": 0,
+          "meanDeltaY": 0
+        },
+        "calls": {
+          "off": 8,
+          "on": 10
+        },
+        "selected": {
+          "count": 1,
+          "keys": [
+            "[\"qa:line\",0,0,16]",
+            ""
+          ]
+        }
+      },
+      "blocked": {
+        "offY": 32.89795918367347,
+        "onY": 32.89795918367347,
+        "deltaY": 0,
+        "samplePixels": [
+          125997,
+          125998,
+          125999,
+          126000,
+          126001,
+          126002,
+          126003,
+          126797,
+          126798,
+          126799,
+          126800,
+          126801,
+          126802,
+          126803,
+          127597,
+          127598,
+          127599,
+          127600,
+          127601,
+          127602,
+          127603,
+          128397,
+          128398,
+          128399,
+          128400,
+          128401,
+          128402,
+          128403,
+          129197,
+          129198,
+          129199,
+          129200,
+          129201,
+          129202,
+          129203,
+          129997,
+          129998,
+          129999,
+          130000,
+          130001,
+          130002,
+          130003,
+          130797,
+          130798,
+          130799,
+          130800,
+          130801,
+          130802,
+          130803
+        ],
+        "contribution": {
+          "changedPixels": 54251,
+          "maxRGB": 62,
+          "meanDeltaY": 2.7361860933329125
+        },
+        "returnToOff": {
+          "changedPixels": 0,
+          "maxRGB": 0,
+          "meanDeltaY": 0
+        },
+        "calls": {
+          "off": 10,
+          "on": 12
+        },
+        "selected": {
+          "count": 1,
+          "keys": [
+            "[\"qa:line\",0,0,16]",
+            ""
+          ]
+        }
+      },
+      "moved": {
+        "offY": 32.93877551020408,
+        "onY": 42.05304489795918,
+        "deltaY": 9.114269387755101,
+        "samplePixels": [
+          125997,
+          125998,
+          125999,
+          126000,
+          126001,
+          126002,
+          126003,
+          126797,
+          126798,
+          126799,
+          126800,
+          126801,
+          126802,
+          126803,
+          127597,
+          127598,
+          127599,
+          127600,
+          127601,
+          127602,
+          127603,
+          128397,
+          128398,
+          128399,
+          128400,
+          128401,
+          128402,
+          128403,
+          129197,
+          129198,
+          129199,
+          129200,
+          129201,
+          129202,
+          129203,
+          129997,
+          129998,
+          129999,
+          130000,
+          130001,
+          130002,
+          130003,
+          130797,
+          130798,
+          130799,
+          130800,
+          130801,
+          130802,
+          130803
+        ],
+        "contribution": {
+          "changedPixels": 85659,
+          "maxRGB": 62,
+          "meanDeltaY": 4.175513699999078
+        },
+        "returnToOff": {
+          "changedPixels": 0,
+          "maxRGB": 0,
+          "meanDeltaY": 0
+        },
+        "calls": {
+          "off": 10,
+          "on": 12
+        },
+        "selected": {
+          "count": 1,
+          "keys": [
+            "[\"qa:line\",0,0,16]",
+            ""
+          ]
+        }
+      },
+      "degenerate": {
+        "offY": 32.93877551020408,
+        "onY": 53.78501224489793,
+        "deltaY": 20.846236734693846,
+        "samplePixels": [
+          147597,
+          147598,
+          147599,
+          147600,
+          147601,
+          147602,
+          147603,
+          148397,
+          148398,
+          148399,
+          148400,
+          148401,
+          148402,
+          148403,
+          149197,
+          149198,
+          149199,
+          149200,
+          149201,
+          149202,
+          149203,
+          149997,
+          149998,
+          149999,
+          150000,
+          150001,
+          150002,
+          150003,
+          150797,
+          150798,
+          150799,
+          150800,
+          150801,
+          150802,
+          150803,
+          151597,
+          151598,
+          151599,
+          151600,
+          151601,
+          151602,
+          151603,
+          152397,
+          152398,
+          152399,
+          152400,
+          152401,
+          152402,
+          152403
+        ],
+        "contribution": {
+          "changedPixels": 33316,
+          "maxRGB": 50,
+          "meanDeltaY": 1.0792288927777676
+        },
+        "returnToOff": {
+          "changedPixels": 0,
+          "maxRGB": 0,
+          "meanDeltaY": 0
+        },
+        "calls": {
+          "off": 8,
+          "on": 10
+        },
+        "selected": {
+          "count": 1,
+          "keys": [
+            "[\"qa:line\",0,0,17]",
+            ""
+          ]
+        }
+      },
+      "quota": {
+        "activeSlots": 3,
+        "rendered": 2,
+        "keys": [
+          "[\"qa:line\",0,0,20]",
+          "[\"qa:line\",0,0,19]"
+        ],
+        "strips": 3
+      },
+      "policy": [
+        {
+          "name": "high",
+          "pass": true,
+          "count": 2,
+          "calls": 10
+        },
+        {
+          "name": "dynamic-off",
+          "pass": true,
+          "count": 0,
+          "calls": 8
+        },
+        {
+          "name": "ao-only",
+          "pass": true,
+          "count": 2,
+          "calls": 8
+        },
+        {
+          "name": "no-gbuffer",
+          "pass": false,
+          "count": 0,
+          "calls": 3
+        },
+        {
+          "name": "classic",
+          "pass": false,
+          "count": 0,
+          "calls": 3
+        },
+        {
+          "name": "high-return",
+          "pass": true,
+          "count": 2,
+          "calls": 10
+        }
+      ],
+      "behindCamera": {
+        "offY": 32.93877551020408,
+        "onY": 32.93877551020408,
+        "deltaY": 0,
+        "samplePixels": [
+          177996,
+          177997,
+          177998,
+          177999,
+          178000,
+          178001,
+          178002,
+          178796,
+          178797,
+          178798,
+          178799,
+          178800,
+          178801,
+          178802,
+          179596,
+          179597,
+          179598,
+          179599,
+          179600,
+          179601,
+          179602,
+          180396,
+          180397,
+          180398,
+          180399,
+          180400,
+          180401,
+          180402,
+          181196,
+          181197,
+          181198,
+          181199,
+          181200,
+          181201,
+          181202,
+          181996,
+          181997,
+          181998,
+          181999,
+          182000,
+          182001,
+          182002,
+          182796,
+          182797,
+          182798,
+          182799,
+          182800,
+          182801,
+          182802
+        ],
+        "contribution": {
+          "changedPixels": 0,
+          "maxRGB": 0,
+          "meanDeltaY": 0
+        },
+        "returnToOff": {
+          "changedPixels": 0,
+          "maxRGB": 0,
+          "meanDeltaY": 0
+        },
+        "calls": {
+          "off": 8,
+          "on": 8
+        },
+        "selected": {
+          "count": 0,
+          "keys": [
+            "",
+            ""
+          ]
+        }
+      },
+      "fade": [
+        {
+          "age": 0,
+          "deltaY": 23.876534693877566
+        },
+        {
+          "age": 0.2,
+          "deltaY": 20.885579591836716
+        },
+        {
+          "age": 0.4,
+          "deltaY": 13.714832653061237
+        },
+        {
+          "age": 0.6,
+          "deltaY": 4.88855102040813
+        },
+        {
+          "age": 0.79,
+          "deltaY": 0.029085714285713493
+        },
+        {
+          "age": 0.8,
+          "deltaY": 0
+        }
+      ],
+      "budget": {
+        "samples": {
+          "off": [
+            {
+              "submitMs": 0.5999999046325684,
+              "completedMs": 0.5999999046325684,
+              "gpuMs": 1.301568,
+              "disjoint": false
+            },
+            {
+              "submitMs": 0.5,
+              "completedMs": 0.5,
+              "gpuMs": 1.310976,
+              "disjoint": false
+            },
+            {
+              "submitMs": 0.5999999046325684,
+              "completedMs": 0.7000000476837158,
+              "gpuMs": 1.305056,
+              "disjoint": false
+            },
+            {
+              "submitMs": 0.5,
+              "completedMs": 0.7000000476837158,
+              "gpuMs": 1.31168,
+              "disjoint": false
+            },
+            {
+              "submitMs": 0.5,
+              "completedMs": 0.5,
+              "gpuMs": 1.318592,
+              "disjoint": false
+            },
+            {
+              "submitMs": 0.7999999523162842,
+              "completedMs": 0.7999999523162842,
+              "gpuMs": 1.311104,
+              "disjoint": false
+            },
+            {
+              "submitMs": 0.5999999046325684,
+              "completedMs": 0.5999999046325684,
+              "gpuMs": 1.304544,
+              "disjoint": false
+            },
+            {
+              "submitMs": 0.5,
+              "completedMs": 0.5,
+              "gpuMs": 1.306016,
+              "disjoint": false
+            },
+            {
+              "submitMs": 0.5,
+              "completedMs": 0.5,
+              "gpuMs": 1.3016,
+              "disjoint": false
+            },
+            {
+              "submitMs": 0.5999999046325684,
+              "completedMs": 0.6999998092651367,
+              "gpuMs": 1.302976,
+              "disjoint": false
+            },
+            {
+              "submitMs": 0.5,
+              "completedMs": 0.5,
+              "gpuMs": 1.393312,
+              "disjoint": false
+            },
+            {
+              "submitMs": 0.5,
+              "completedMs": 0.5999999046325684,
+              "gpuMs": 1.308256,
+              "disjoint": false
+            }
+          ],
+          "on": [
+            {
+              "submitMs": 0.7999999523162842,
+              "completedMs": 0.7999999523162842,
+              "gpuMs": 2.141376,
+              "disjoint": false
+            },
+            {
+              "submitMs": 0.6999998092651367,
+              "completedMs": 0.6999998092651367,
+              "gpuMs": 2.138624,
+              "disjoint": false
+            },
+            {
+              "submitMs": 0.6999998092651367,
+              "completedMs": 0.6999998092651367,
+              "gpuMs": 2.14656,
+              "disjoint": false
+            },
+            {
+              "submitMs": 1,
+              "completedMs": 1,
+              "gpuMs": 2.137952,
+              "disjoint": false
+            },
+            {
+              "submitMs": 1.4000000953674316,
+              "completedMs": 1.4000000953674316,
+              "gpuMs": 2.140064,
+              "disjoint": false
+            },
+            {
+              "submitMs": 0.9000000953674316,
+              "completedMs": 0.9000000953674316,
+              "gpuMs": 2.1456,
+              "disjoint": false
+            },
+            {
+              "submitMs": 0.7000000476837158,
+              "completedMs": 0.7999999523162842,
+              "gpuMs": 2.130592,
+              "disjoint": false
+            },
+            {
+              "submitMs": 0.5999999046325684,
+              "completedMs": 0.5999999046325684,
+              "gpuMs": 2.13808,
+              "disjoint": false
+            },
+            {
+              "submitMs": 0.7000000476837158,
+              "completedMs": 0.7000000476837158,
+              "gpuMs": 2.144064,
+              "disjoint": false
+            },
+            {
+              "submitMs": 0.7000000476837158,
+              "completedMs": 0.7000000476837158,
+              "gpuMs": 2.137216,
+              "disjoint": false
+            },
+            {
+              "submitMs": 0.7000000476837158,
+              "completedMs": 0.7000000476837158,
+              "gpuMs": 2.128416,
+              "disjoint": false
+            },
+            {
+              "submitMs": 0.5999999046325684,
+              "completedMs": 0.5999999046325684,
+              "gpuMs": 2.131104,
+              "disjoint": false
+            }
+          ]
+        },
+        "gpu": {
+          "off": {
+            "n": 12,
+            "p50": 1.308256,
+            "p95": 1.393312,
+            "p99": 1.393312,
+            "max": 1.393312
+          },
+          "on": {
+            "n": 12,
+            "p50": 2.138624,
+            "p95": 2.14656,
+            "p99": 2.14656,
+            "max": 2.14656
+          }
+        },
+        "note": "Two segments, fixed neutral receiver, warm isolated 800x450; no claim about long battle frame tails."
+      }
+    },
+    "conditions": {
+      "gfx": {
+        "gScale": 1,
+        "gMSAA": 4,
+        "gPostAA": "off",
+        "gAniso": 16,
+        "gMipBias": 0,
+        "gTexUp": 2,
+        "gShadows": 2048,
+        "gShadowDist": 60,
+        "gShadowSoft": "soft",
+        "gShadowFar": true,
+        "gAO": "gtao",
+        "gAOStrength": 0.5,
+        "gContactShadows": true,
+        "gContactStrength": 0.65,
+        "gGI": "off",
+        "gGIStrength": 0.35,
+        "gBloom": false,
+        "gBloomStrength": 0.2,
+        "gSharpen": 0.15,
+        "gEnv": true,
+        "gFog": "light",
+        "gDynLights": true,
+        "gTankStyle": "modern",
+        "gFx": "high",
+        "gDecals": true,
+        "gSky": true,
+        "gLit": true,
+        "gDetail": 0.35,
+        "gPBR": "full",
+        "gTone": "off",
+        "gExposure": 1,
+        "gSaturation": 1,
+        "gContrast": 1,
+        "gVignette": 0
+      },
+      "receiver": "neutral opaque plane, 49 display pixels per receiver",
+      "visibility": "eight screen-depth tests; offscreen hidden geometry remains unproven"
+    }
+  },
+  "railPhases": {
+    "rows": [
+      {
+        "mod": 0,
+        "chargePower": 1.6921545140126408,
+        "shotPower": 32.97008825231482,
+        "chargeContribution": {
+          "changedPixels": 8979,
+          "maxRGB": 17,
+          "meanDeltaY": 0.1007355633333299
+        },
+        "chargeLights": [
+          {
+            "power": 1.6921545140126408,
+            "color": [
+              1,
+              1,
+              1
+            ],
+            "pos": [
+              -17.50001357050889,
+              10.699472425298941,
+              -21.08936062112091
+            ]
+          }
+        ],
+        "shotLights": [
+          {
+            "power": 32.97008825231482,
+            "color": [
+              1,
+              1,
+              1
+            ],
+            "pos": [
+              -17.50001100008714,
+              10.699877887459936,
+              -21.089272876256874
+            ]
+          }
+        ],
+        "event": {
+          "kind": "shot",
+          "id": "qa:player",
+          "weapon": "railgun",
+          "mod": 0,
+          "p": [
+            -17.50001100008714,
+            10.699877887459936,
+            -21.089272876256874
+          ],
+          "d": [
+            -0.000004429264127562181,
+            0.0000154936844164859,
+            -0.9999999998701639
+          ],
+          "end": [
+            -17.500207706933566,
+            10.700565973271317,
+            -65.5000013250806
+          ],
+          "fxV": 1,
+          "generation": 0,
+          "shotSeq": 1,
+          "tick": 157
+        },
+        "particlesAtShot": 12,
+        "duplicate": {
+          "accepted": false,
+          "before": 12,
+          "after": 12
+        },
+        "tailSegments": 1,
+        "expiredSegments": 0
+      },
+      {
+        "mod": 1,
+        "chargePower": 1.6921545140126408,
+        "shotPower": 32.97008825231482,
+        "chargeContribution": {
+          "changedPixels": 7168,
+          "maxRGB": 17,
+          "meanDeltaY": 0.0655191733333269
+        },
+        "chargeLights": [
+          {
+            "power": 1.6921545140126408,
+            "color": [
+              0.583532,
+              0.630264,
+              1
+            ],
+            "pos": [
+              -17.50001357050889,
+              10.699472425298941,
+              -21.08936062112091
+            ]
+          }
+        ],
+        "shotLights": [
+          {
+            "power": 32.97008825231482,
+            "color": [
+              0.54709,
+              0.484194,
+              1
+            ],
+            "pos": [
+              -17.50001100008714,
+              10.699877887459936,
+              -21.089272876256874
+            ]
+          }
+        ],
+        "event": {
+          "kind": "shot",
+          "id": "qa:player",
+          "weapon": "railgun",
+          "mod": 1,
+          "p": [
+            -17.50001100008714,
+            10.699877887459936,
+            -21.089272876256874
+          ],
+          "d": [
+            -0.000004429264127562181,
+            0.0000154936844164859,
+            -0.9999999998701639
+          ],
+          "end": [
+            -17.500207706933566,
+            10.700565973271317,
+            -65.5000013250806
+          ],
+          "fxV": 1,
+          "generation": 3.6666666666666585,
+          "shotSeq": 1,
+          "tick": 377
+        },
+        "particlesAtShot": 12,
+        "duplicate": {
+          "accepted": false,
+          "before": 12,
+          "after": 12
+        },
+        "tailSegments": 1,
+        "expiredSegments": 0
+      },
+      {
+        "mod": 2,
+        "chargePower": 1.6921545140126408,
+        "shotPower": 32.97008825231482,
+        "chargeContribution": {
+          "changedPixels": 8067,
+          "maxRGB": 17,
+          "meanDeltaY": 0.0702503249999975
+        },
+        "chargeLights": [
+          {
+            "power": 1.6921545140126408,
+            "color": [
+              1,
+              0.583532,
+              0.862224
+            ],
+            "pos": [
+              -17.50001357050889,
+              10.699472425298941,
+              -21.08936062112091
+            ]
+          }
+        ],
+        "shotLights": [
+          {
+            "power": 32.97008825231482,
+            "color": [
+              0.906634,
+              0.404604,
+              1
+            ],
+            "pos": [
+              -17.50001100008714,
+              10.699877887459936,
+              -21.089272876256874
+            ]
+          }
+        ],
+        "event": {
+          "kind": "shot",
+          "id": "qa:player",
+          "weapon": "railgun",
+          "mod": 2,
+          "p": [
+            -17.50001100008714,
+            10.699877887459936,
+            -21.089272876256874
+          ],
+          "d": [
+            -0.000004429264127562181,
+            0.0000154936844164859,
+            -0.9999999998701639
+          ],
+          "end": [
+            -17.500207706933566,
+            10.700565973271317,
+            -65.5000013250806
+          ],
+          "fxV": 1,
+          "generation": 7.333333333333313,
+          "shotSeq": 1,
+          "tick": 597
+        },
+        "particlesAtShot": 12,
+        "duplicate": {
+          "accepted": false,
+          "before": 12,
+          "after": 12
+        },
+        "tailSegments": 1,
+        "expiredSegments": 0
+      },
+      {
+        "mod": 3,
+        "chargePower": 1.6921545140126408,
+        "shotPower": 32.97008825231482,
+        "chargeContribution": {
+          "changedPixels": 8031,
+          "maxRGB": 17,
+          "meanDeltaY": 0.08194861611111068
+        },
+        "chargeLights": [
+          {
+            "power": 1.6921545140126408,
+            "color": [
+              1,
+              0.78178,
+              0.497497
+            ],
+            "pos": [
+              -17.500014791212013,
+              10.699472425298293,
+              -21.08936062111621
+            ]
+          }
+        ],
+        "shotLights": [
+          {
+            "power": 32.97008825231482,
+            "color": [
+              1,
+              0.494439,
+              0.265164
+            ],
+            "pos": [
+              -17.500012220790268,
+              10.699877887464032,
+              -21.089272876251467
+            ]
+          }
+        ],
+        "event": {
+          "kind": "shot",
+          "id": "qa:player",
+          "weapon": "railgun",
+          "mod": 3,
+          "p": [
+            -17.500012220790268,
+            10.699877887464032,
+            -21.089272876251467
+          ],
+          "d": [
+            -0.000004429264127562181,
+            0.0000154936844164859,
+            -0.9999999998701639
+          ],
+          "end": [
+            -17.50020892763669,
+            10.700565973275413,
+            -65.50000132507519
+          ],
+          "fxV": 1,
+          "generation": 11.000000000000126,
+          "shotSeq": 1,
+          "tick": 817
+        },
+        "particlesAtShot": 12,
+        "duplicate": {
+          "accepted": false,
+          "before": 12,
+          "after": 12
+        },
+        "tailSegments": 1,
+        "expiredSegments": 0
+      }
+    ],
+    "note": "Actual equipment M0-M3 and ordinary charge/firing ticks. Exact world damage equivalence is checked separately by CPU fixtures."
+  },
+  "twinsFlight": {
+    "rows": [
+      {
+        "mod": 0,
+        "before": {
+          "pos": [
+            0.667959442138672,
+            51.85634342193603,
+            -5.291469319661458
+          ],
+          "light": [
+            0.667959442138672,
+            51.85634342193603,
+            -5.291469319661458
+          ],
+          "color": [
+            0.180798,
+            0.5486,
+            1
+          ]
+        },
+        "after": {
+          "pos": [
+            0.667959442138672,
+            51.85634342193603,
+            -7.7914693196614575
+          ],
+          "light": [
+            0.667959442138672,
+            51.85634342193603,
+            -7.7914693196614575
+          ]
+        },
+        "remainingLights": 0,
+        "pool": 12
+      },
+      {
+        "mod": 1,
+        "before": {
+          "pos": [
+            0.667959442138672,
+            51.85634342193603,
+            -5.291469319661458
+          ],
+          "light": [
+            0.667959442138672,
+            51.85634342193603,
+            -5.291469319661458
+          ],
+          "color": [
+            0.180805,
+            0.418007,
+            1
+          ]
+        },
+        "after": {
+          "pos": [
+            0.667959442138672,
+            51.85634342193603,
+            -7.7914693196614575
+          ],
+          "light": [
+            0.667959442138672,
+            51.85634342193603,
+            -7.7914693196614575
+          ]
+        },
+        "remainingLights": 0,
+        "pool": 12
+      },
+      {
+        "mod": 2,
+        "before": {
+          "pos": [
+            0.667959442138672,
+            51.85634342193603,
+            -5.291469319661458
+          ],
+          "light": [
+            0.667959442138672,
+            51.85634342193603,
+            -5.291469319661458
+          ],
+          "color": [
+            0.213377,
+            1,
+            0.519757
+          ]
+        },
+        "after": {
+          "pos": [
+            0.667959442138672,
+            51.85634342193603,
+            -7.7914693196614575
+          ],
+          "light": [
+            0.667959442138672,
+            51.85634342193603,
+            -7.7914693196614575
+          ]
+        },
+        "remainingLights": 0,
+        "pool": 12
+      },
+      {
+        "mod": 3,
+        "before": {
+          "pos": [
+            0.667959442138672,
+            51.85634342193603,
+            -5.291469319661458
+          ],
+          "light": [
+            0.667959442138672,
+            51.85634342193603,
+            -5.291469319661458
+          ],
+          "color": [
+            0.183999,
+            1,
+            0.180317
+          ]
+        },
+        "after": {
+          "pos": [
+            0.667959442138672,
+            51.85634342193603,
+            -7.7914693196614575
+          ],
+          "light": [
+            0.667959442138672,
+            51.85634342193603,
+            -7.7914693196614575
+          ]
+        },
+        "remainingLights": 0,
+        "pool": 12
+      }
+    ],
+    "note": "Ordinary projectile motion at an elevated empty fixture; no camera/physics tuning change."
+  },
+  "finalEnvironment": {
+    "renderer": "ANGLE (NVIDIA, NVIDIA GeForce GTX 760 (0x00001187) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "vendor": "Google Inc. (NVIDIA)",
+    "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "maxSamples": 8,
+    "timerQuery": true,
+    "harnessLocked": true,
+    "fullscreenBlocked": true,
+    "manual": true,
+    "audioVolume": 0,
+    "memory": {
+      "geometries": 183,
+      "textures": 231,
+      "programs": 45,
+      "jsHeapUsed": 70902339
+    }
+  },
+  "finished": "2026-12-09T00:17:03.688Z",
+  "captureComplete": true,
+  "runtimeClean": true
+}

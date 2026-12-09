@@ -1,0 +1,9 @@
+{
+  "files": {
+    "report.zip": "1448c3775f2207eaddaf77216d872d92300272118e0f81ff515392cb970ea37c",
+    "source.zip": "0f0df1add177c0eea2fa426bc701459a1c252b2b5fd05737449869b337406afd",
+    "summary.json": "2caadf5f0e1e4e754d8d02a899c81631089d09b6a469961b182afa27ab501523",
+    ".gitattributes": "6c649cc6a0117b02e2b8bc21fc38fed090cfdcdd06f892684ebbf6c85bab0501"
+  },
+  "note": "Full trace in report.zip; current game JS+tuning and loader included. Static plane, no historical handling target."
+}

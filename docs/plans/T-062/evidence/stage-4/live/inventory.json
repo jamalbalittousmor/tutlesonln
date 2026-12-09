@@ -1,0 +1,14 @@
+{
+  "checks": 81,
+  "files": {
+    "live-gfx.json": "1ab80f9e1eb8c22cfbaeab3868d15ae2e0f0c3bb77f087a06ed3aa5b8bd57541",
+    ".gitattributes": "60d2d65db952072d0d743369600add02a6716d09854053b3b3bea3ccbb1381fb",
+    "live-gfx.png": "a3ab6dc52b2b2dd9cac1122ed83258f6eb4e83e983b024a8e5547244d69b203d",
+    "tank-closeup.png": "0a90d0c277b6cae820bd21f80809f4c8168d64e1c7825e70234089f60a6d1d65",
+    "night-headlights.png": "252bc166abc350406ed68017650dd66ebf719fab5e68a41df003c858b08466a0",
+    "night-nitro.png": "dc80c778c262f49cf95baa746979bdd1a95e555b02a419c43563d8e0cc9e9901",
+    "night-off.png": "5932d49fe2f7c5460a20cdb06a99f912765ea61d95a72fa3de6c5a5c70348570",
+    "qa-source.zip": "6ca3d0dcae4f43792aa33d4e50432e032c9c5648e963942ac55de17c23cb0d09"
+  },
+  "note": "SwiftShader correctness; live run before explicit fullscreen shader warm-up. reviewed/warm packages cover subsequent rail pass change."
+}

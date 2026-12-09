@@ -1,7 +1,7 @@
 // One WebGL renderer for the whole game (battle + hangar). v3: every graphics option is separate (see core/settings.js):
 // render scale, MSAA, SMAA/FXAA, ambient occlusion (GTAO/SAO), bloom, tone mapping (Neutral/AgX/ACES/Reinhard),
 // exposure, colour grading, vignette, contrast-adaptive sharpening (AMD CAS), shadow quality.
-// Chain: Render (MSAA, HDR half-float) → AO → Bloom → Output (tone map + sRGB) → SMAA/FXAA → Final (CAS + grading + vignette + dither).
+// Chain: geometry/AO → opaque HDR → optional GI/rail light → transparent → Bloom → Output → AA → Final.
 import * as THREE from 'three';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
@@ -13,6 +13,7 @@ import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 import { installShaderPatches } from './texquality.js';
 import { AOPrePass, NormalDepthPass, SSAO, installSSAOChunks, hookLitMaterials } from './ssao.js';
 import { ContactOcclusionPass, DiffuseBouncePass, SceneLayerPass } from './screenLighting.js';
+import { RailLightPass } from './railLight.js';
 
 export const TONE = {
   off: THREE.NoToneMapping, neutral: THREE.NeutralToneMapping, agx: THREE.AgXToneMapping,
@@ -92,6 +93,7 @@ export class Renderer {
     const prev = this.g;
     const oldScale = this.extraScale;
     this.g = { ...g }; this.extraScale = extraScale;
+    if (this.passes.rail) this.passes.rail.lightsEnabled = !!g.gLit && g.gDynLights !== false;
     this.qName = g.gLit ? 'lit' : 'classic';
     this.q = { shadows: g.gLit ? Math.min(4096, g.gShadows | 0) : 0 };
     const sm = this.r.shadowMap;
@@ -161,17 +163,33 @@ export class Renderer {
     }
     if (g.gLit && (g.gContactShadows || g.gGI === 'ssgi')) {
       if (!geometry) { geometry = new NormalDepthPass(scene, camera); c.addPass(geometry); }
-      this.passes.geometry = geometry;
       if (g.gContactShadows) {
         const contact = new ContactOcclusionPass(geometry, camera, g.gContactStrength ?? 0.65);
         c.addPass(contact); this.passes.contact = contact;
       }
     }
-    c.addPass(g.gLit && g.gGI === 'ssgi' ? new SceneLayerPass(scene, camera) : new RenderPass(scene, camera));
-    if (g.gLit && g.gGI === 'ssgi') {
+    // AO-only also owns a usable G-buffer. Rail lighting never creates one itself.
+    if (geometry) this.passes.geometry = geometry;
+    const hasGI = g.gLit && g.gGI === 'ssgi';
+    const railLight = g.gLit && geometry ? new RailLightPass(geometry, camera, scene) : null;
+    if (railLight) {
+      railLight.lightsEnabled = g.gDynLights !== false; this.passes.rail = railLight;
+      if (!hasGI) {
+        // With no live rail, keep the original one-scene draw path, including
+        // transparent casters. Enabling dynamic lights costs no draws by itself.
+        const full = new RenderPass(scene, camera); c.addPass(full); this.passes.scene = full;
+      }
+    }
+    const opaque = hasGI || railLight ? new SceneLayerPass(scene, camera) : new RenderPass(scene, camera);
+    opaque.enabled = !railLight || !!hasGI; c.addPass(opaque); this.passes.opaque = opaque;
+    if (hasGI) {
       const gi = new DiffuseBouncePass(geometry, camera, g.gGIStrength ?? 0.35);
       c.addPass(gi); this.passes.gi = gi;
-      c.addPass(new SceneLayerPass(scene, camera, true));
+    }
+    if (railLight) c.addPass(railLight);
+    if (hasGI || railLight) {
+      const transparent = new SceneLayerPass(scene, camera, true); transparent.enabled = !!hasGI;
+      c.addPass(transparent); this.passes.transparent = transparent;
     }
     if (g.gLit && g.gBloom) {
       const b = new UnrealBloomPass(new THREE.Vector2(w, h), g.gBloomStrength ?? 0.3, 0.45, 0.92);
@@ -197,6 +215,15 @@ export class Renderer {
       f.enabled = needFinal; c.addPass(f); this.passes.final = f;
     }
     this.composer = c;
+    if (this.passes.rail && scene.userData.railFX) this.passes.rail.warm(this.r);
+  }
+  prepare(scene, camera) {
+    // Called behind the battle loading screen; render() also handles later rebuilds.
+    if (this._rebuild || scene !== this.scene || camera !== this.camera ||
+        this.size.x !== this.canvas.clientWidth || this.size.y !== this.canvas.clientHeight) {
+      camera.aspect = this.canvas.clientWidth / Math.max(1, this.canvas.clientHeight);
+      camera.updateProjectionMatrix(); this._build(scene, camera);
+    }
   }
   // per-scene exposure (scene.userData.exposure) times the user's exposure
   render(scene, camera) {
@@ -225,6 +252,14 @@ export class Renderer {
       }
       if (this.passes.contact) this.passes.contact.strength = Math.max(0, Math.min(1, this.g.gContactStrength ?? 0.65));
       if (this.passes.gi) this.passes.gi.strength = Math.max(0, Math.min(1, this.g.gGIStrength ?? 0.35));
+      if (this.passes.rail) {
+        const rail = this.passes.rail;
+        rail.lightsEnabled = !!this.g.gLit && this.g.gDynLights !== false; rail.update();
+        if (this.passes.scene) {
+          const split = rail.activeCount > 0;
+          this.passes.scene.enabled = !split; this.passes.opaque.enabled = split; this.passes.transparent.enabled = split;
+        }
+      }
       this.composer.render();
     } else this.r.render(scene, camera);
   }

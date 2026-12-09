@@ -28,7 +28,8 @@ export function makeSnapshot(b, session, seq) {
   const mines = b.bonuses.mines.map(m => ({ id: m.netId ||= 'mine:' + ++b.netMineNo, owner: m.owner.netId, team: m.team, p: xyz(m.pos), q: xyzw(m.group.quaternion), t: m.t, armT: m.armT }));
   const flags = b.flags ? Object.values(b.flags.f).map(f => ({ team: f.team, state: f.state, p: xyz(f.pos), carrier: f.carrier?.netId || null })) : [];
   const projectiles = (b.projectiles?.list || []).map(p => ({ id: p.netId ||= 'projectile:' + ++b.netProjectileNo,
-    p: xyz(p.pos), d: xyz(p.dir), speed: p.speed, weapon: p.owner?.loadout?.turret || 'smoky', mod: p.owner?.loadout?.turretMod | 0 || 0 }));
+    p: xyz(p.pos), d: xyz(p.dir), speed: p.speed, weapon: p.owner?.loadout?.turret || 'smoky',
+    mod: p.twinsMod ?? p.owner?.weapon?.fxMod ?? (p.owner?.loadout?.turretMod | 0 || 0) }));
   return { seq, tick: b.netTick || 0, time: num(b.time), roundStart: b.roundStart, roundNo: b.roundNo, restartAt: b.restartAt || 0,
     state: b.state, paused: b.paused, timeLeft: b.timeLeft, score: { ...b.score }, tanks, bonuses, mines, flags, projectiles };
 }
@@ -38,7 +39,7 @@ export class BattleSync {
     this.off = []; this.builds = new Map(); this.replacements = []; this.history = new InputHistory(); this.buffer = new SnapshotBuffer();
     this.acc = 0; this.sendAcc = 1; this.snapAcc = 0; this.seq = 0; this.latest = null; this.ownSeq = 0;
     this.correction = new THREE.Vector3(); this.boxes = new Map(); this.mines = new Map();
-    this.projectiles = new Map(); this.streamSounds = new Map();
+    this.projectiles = new Map(); this.retiredProjectiles = new Set(); this.streamSounds = new Map();
     battle.netSync = this; battle.netClient = !this.host; battle.netSession = session; battle.netBoxNo = 0; battle.netMineNo = 0; battle.netProjectileNo = 0;
     const on = (source, ev, fn) => this.off.push(source.on(ev, fn));
     if (this.host) {
@@ -155,6 +156,7 @@ export class BattleSync {
   }
   receive(s) {
     if (!validSnapshot(s) || this.disposed) return;
+    if (this.latest && (s.seq <= this.latest.seq || s.tick < this.latest.tick)) return;
     this.latest = s; this.buffer.push(s, performance.now());
     const known = new Set(s.tanks.map(t => t.id));
     for (const t of this.b.tanks.slice()) if (!known.has(t.netId) && !t.isPlayer) this.destroy(t);
@@ -173,7 +175,9 @@ export class BattleSync {
         }
         continue;
       }
-      if (loadoutKey(t.loadout) !== loadoutKey(state.card.loadout)) { t.pendingLoadout = state.card.loadout; this.prepareRebuild(t); continue; }
+      if (loadoutKey(t.loadout) !== loadoutKey(state.card.loadout)) {
+        this.b.fx.rail.stopCharge(t.weapon); t.pendingLoadout = state.card.loadout; this.prepareRebuild(t); continue;
+      }
       this.applyTank(t, state);
     }
     this.applyWorld(s);
@@ -194,6 +198,12 @@ export class BattleSync {
     t.setOpacity(s.ghost > 0 ? 0.6 : 1);
     b.physics.setTankGhost(t.colliders, s.ghost > 0); if (!s.alive) b.physics.setTankWreck(t.colliders);
     if (s.w) for (const key of ['reload', 'ammo', 'fuel', 'charge', 'active', 'state', 'pressT', 'scopeT', 'aimPitch', 'reach', 'healMode']) if (Object.hasOwn(s.w, key)) t.weapon[key] = s.w[key];
+    if (t.weapon.id === 'railgun') {
+      if (newSpawn || !s.alive || t.weapon.charge < 0) b.fx.rail.stopCharge(t.weapon, newSpawn);
+      // Charge samples describe elapsed fixed ticks, rather than a new animation.
+      t.weapon.fxChargeTick = t.weapon.charge >= 0 && Number.isSafeInteger(this.latest?.tick) ?
+        this.latest.tick - Math.round(t.weapon.charge / STEP) : null;
+    }
     t.weapon.target = s.w?.target ? this.find(s.w.target) : null;
     if (t.isPlayer && s.alive && !newSpawn && !force) {
       const saved = { ...t.input };
@@ -226,10 +236,18 @@ export class BattleSync {
       const lamp = new THREE.Mesh(b.bonuses.lampGeo, new THREE.MeshBasicMaterial({ color: data.team === 'blue' ? 0x3388ff : 0xff3322 })); lamp.position.y = 0.17; g.add(lamp); b.scene.add(g);
       return { group: g, lamp };
     }, (m, data) => { assignVec(m.group.position, data.p); m.group.quaternion.fromArray(data.q); }, m => { b.scene.remove(m.group); m.lamp.material.dispose(); });
-    this.syncObjects(s.projectiles || [], this.projectiles, data => {
+    this.syncObjects((s.projectiles || []).filter(p => !this.retiredProjectiles.has(p.id)), this.projectiles, data => {
       const pos = vec(data.p), sprite = b.fx.spawn('fx/' + data.weapon + '/m' + data.mod + '/shot.png', { pos, size: 1, life: 99, fade: false, frame: 0 });
-      return { sprite, pos, weapon: data.weapon };
-    }, (p, data) => { p.pos.fromArray(data.p); p.sprite?.pos.copy(p.pos); p.dir = vec(data.d); p.speed = data.speed; p.age = 0; }, p => { if (p.sprite) p.sprite.life = p.sprite.t; });
+      return { sprite, pos, weapon: data.weapon, mod: data.mod };
+    }, (p, data) => {
+      if (p.weapon !== data.weapon || p.mod !== data.mod) {
+        b.fx.releaseLight(p); if (p.sprite) p.sprite.life = p.sprite.t;
+        p.sprite = b.fx.spawn('fx/' + data.weapon + '/m' + data.mod + '/shot.png', { pos: p.pos, size: 1, life: 99, fade: false, frame: 0 });
+      }
+      p.weapon = data.weapon; p.mod = data.mod; p.pos.fromArray(data.p); p.sprite?.pos.copy(p.pos);
+      p.dir = vec(data.d); p.speed = data.speed; p.age = 0;
+      if (p.weapon === 'twins') b.fx.rail.twinsLight(p.pos, p.mod, p);
+    }, p => { b.fx.releaseLight(p); if (p.sprite) p.sprite.life = p.sprite.t; });
   }
   syncObjects(list, map, create, update, remove) {
     const ids = new Set(list.map(x => x.id)); for (const [id, x] of map) if (!ids.has(id)) { remove(x); map.delete(id); }
@@ -270,9 +288,12 @@ export class BattleSync {
       if (other.kick > 0) { other.kick = Math.max(0, other.kick - dt * 6); other.turretMesh.position.z = other.kick * other.kick * 0.14; }
     }
     for (const p of this.projectiles.values()) {
+      const advance = Math.max(0, Math.min(dt, .12 - p.age));
       p.age += dt;
-      if (p.sprite && p.age < 0.12) p.sprite.pos.addScaledVector(p.dir, p.speed * dt);
-      if (p.weapon === 'ricochet') b.fx.flash(p.pos, 0xffaa44, 7, 0.1, 6, p);
+      p.pos.addScaledVector(p.dir, p.speed * advance); p.sprite?.pos.copy(p.pos);
+      if (p.age >= .12) b.fx.releaseLight(p);
+      else if (p.weapon === 'twins') b.fx.rail.twinsLight(p.pos, p.mod, p);
+      else if (p.weapon === 'ricochet') b.fx.flash(p.pos, 0xffaa44, 7, 0.1, 6, p);
     }
     if (b.flags) for (const f of Object.values(b.flags.f)) if (f.carrier) {
       const mount = f.carrier.turretPart.flagMount.clone(); f.carrier.turretPivot.localToWorld(mount); f.mesh.position.copy(mount);
@@ -288,12 +309,28 @@ export class BattleSync {
         audio.play('bounce', { pos: point, vol: 0.6 }); return;
       }
       if (onTank) b.fx.tankHit(point, normal.clone().negate(), 0.2);
+      if (e.weapon === 'twins') {
+        if (e.projectileId) {
+          const projectile = this.projectiles.get(e.projectileId);
+          if (projectile) { b.fx.releaseLight(projectile); if (projectile.sprite) projectile.sprite.life = projectile.sprite.t; this.projectiles.delete(e.projectileId); }
+          this.retiredProjectiles.add(e.projectileId);
+          if (this.retiredProjectiles.size > 512) this.retiredProjectiles.delete(this.retiredProjectiles.values().next().value);
+        }
+        b.fx.spawn('fx/twins/m' + e.mod + '/explosion.png', { pos: point.clone().addScaledVector(normal, .3), size: 2.6, life: .4, fade: false });
+        b.fx.rail.twinsLight(point, e.mod, null, 10, .12, 8);
+        audio.play('twinsHit', { pos: point, vol: .8 }); return;
+      }
       b.impact(point, normal, e.weapon, { fxMod: e.mod }, onTank); return;
     }
     if (e.kind === 'shot') {
-      const p = vec(e.p), d = vec(e.d); if (t) t.kick = 1;
-      if (t?.isPlayer) b.tcam.addShake(Math.min(.7, .12 + (t.ts.recoil || 0) * .11));
+      const p = vec(e.p), d = vec(e.d);
       const mod = Math.max(0, Math.min(3, (e.mod ?? t?.weapon?.fxMod ?? 0) | 0));
+      if (e.weapon === 'railgun') {
+        const age = e.fxV === 1 && Number.isSafeInteger(this.latest?.tick) ? Math.max(0, Math.min(.8, (this.latest.tick - e.tick) * STEP)) : 0;
+        if (!b.fx.rail.shot({ ...e, mod }, age)) return;
+      }
+      if (t) t.kick = 1;
+      if (t?.isPlayer) b.tcam.addShake(Math.min(.7, .12 + (t.ts.recoil || 0) * .11));
       const original = name => 'fx/' + e.weapon + '/m' + mod + '/' + name + '.png';
       const pack = id => b.fx.has(id + '/m' + mod) ? 'pack:' + id + '/m' + mod : (b.fx.has(id) ? 'pack:' + id : null);
       if (e.weapon === 'smoky' || e.weapon === 'thunder') {
@@ -304,13 +341,8 @@ export class BattleSync {
       } else if (e.weapon === 'twins' || e.weapon === 'ricochet') {
         const twins = e.weapon === 'twins';
         b.fx.spawn(original('charge'), { pos: p.clone().addScaledVector(d, twins ? 0.3 : 0.35), size: twins ? 1.3 : 1.6, life: twins ? 0.16 : 0.18, fade: false });
-        b.fx.flash(p, twins ? 0x88aaff : 0xffaa44, twins ? 14 : 10, twins ? .07 : .08, twins ? 9 : 8);
-      } else if (e.weapon === 'railgun') {
-        const beam = pack('rail/beam'), axis = vec(e.end).sub(p);
-        b.fx.spawn(beam || 'proc:beam', { pos: p, axis, size: beam ? 0.9 : 0.75, life: 0.8, frame: 0, color: beam ? [1.2, 1.2, 1.3] : [0.45, 0.7, 1.5], fadeStart: 0.15 });
-        b.fx.spawn('proc:beam', { pos: p, axis, size: 0.18, life: 0.45, color: [1.6, 1.8, 2.4], fadeStart: 0.2 });
-        b.fx.spawn('proc:glow', { pos: p, size: 1.6, life: 0.2, color: [0.8, 0.9, 1.6] });
-        b.fx.flash(p, 0x99ccff, 30, 0.15, 14);
+        if (twins) b.fx.rail.twinsLight(p, mod, t?.weapon || null, 14, .07, 9);
+        else b.fx.flash(p, 0xffaa44, 10, .08, 8);
       } else if (e.weapon === 'shaft') {
         const trail = pack('shaft/trail'), muzzle = pack('shaft/muzzle');
         b.fx.spawn(original('shot'), { pos: p.clone().addScaledVector(d, 0.4), size: 1.6, life: 0.12, fade: false, frame: 0 });
@@ -321,7 +353,7 @@ export class BattleSync {
       audio.play(({ railgun: 'railShot', shaft: 'shaftShot' })[e.weapon] || e.weapon, { pos: p, vol: 0.8 }); return;
     }
     if (e.kind === 'damage' && t) { if (t.isPlayer && !e.dot) b.tcam.addShake(Math.min(.9, e.d / 35)); b.emit('damage', t, e.d, src, e.wid, { dot: e.dot, point: e.p ? vec(e.p) : null }); return; }
-    if (e.kind === 'kill' && t) { b.fx.bigExplosion(t.centerWorld(new THREE.Vector3())); audio.play('tankBoom', { pos: t.curPos, vol: 1 }); b.feed({ who: src || t, target: src && src !== t ? t : null, kind: src && src !== t ? 'kill' : 'self', weapon: e.wid, text: 'самоуничтожился' }); b.emit('kill', t, src, e.wid); if (t.isPlayer) b.emit('death', t, src); }
+    if (e.kind === 'kill' && t) { b.fx.rail.stopCharge(t.weapon); b.fx.bigExplosion(t.centerWorld(new THREE.Vector3())); audio.play('tankBoom', { pos: t.curPos, vol: 1 }); b.feed({ who: src || t, target: src && src !== t ? t : null, kind: src && src !== t ? 'kill' : 'self', weapon: e.wid, text: 'самоуничтожился' }); b.emit('kill', t, src, e.wid); if (t.isPlayer) b.emit('death', t, src); }
     if (e.kind === 'flag') { b.feed({ who: t, text: ({ take: 'взял флаг', lose: 'потерял флаг', return: 'вернул флаг', capture: 'захватил флаг' })[e.action] }); audio.play(({ take: 'flagTake', lose: 'flagLost', return: 'flagReturn', capture: 'flagCapture' })[e.action], { ui: true, vol: 0.8 }); }
     if (e.kind === 'pickup') {
       if (t?.isPlayer) audio.play('pickup', { ui: true, vol: 0.8 });
@@ -335,6 +367,9 @@ export class BattleSync {
   dispose() {
     if (this.disposed) return; this.disposed = true; for (const off of this.off) off(); this.off = [];
     for (const sound of this.streamSounds.values()) sound.stop(); this.streamSounds.clear();
+    for (const t of this.b.tanks) this.b.fx.rail.stopCharge(t.weapon, true);
+    for (const p of this.projectiles.values()) { this.b.fx.releaseLight(p); if (p.sprite) p.sprite.life = p.sprite.t; } this.projectiles.clear();
+    this.retiredProjectiles.clear();
     for (const mine of this.mines.values()) { this.b.scene.remove(mine.group); mine.lamp.material.dispose(); } this.mines.clear();
     if (this.host) { this.session.onRequest = null; this.session.onEnterPlayer = null; }
     this.b.netSync = null;

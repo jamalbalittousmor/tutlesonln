@@ -1,0 +1,17 @@
+{
+  "label": "t062-stage4-line-final-02",
+  "files": {
+    "report.json": "5cb7ecce60e04ae1471cd1e05303258577f8b00a8d37ba0bd23a6a725cd230f6",
+    "qa-source.zip": "08dfc39e4a324d2a76cb8b2cc9f87f20131690184c73dc0575046a77643be65e",
+    "game-source.zip": "f155189dfe4377f24fc5e7373f329ce5380f97a7aec7edf57842cb6ad8382c94",
+    "rail-line-5-off.png": "f06a5f081fcfde0d83052a247f3bf06ed04b57acac42a12e53fba8204a125ce7",
+    "rail-line-5-on.png": "f6dbd9cc430a483b754652cfa11b9a88e200a6455621c8b12a51e5d5d0eb1ced",
+    "rail-line-45-off.png": "f06a5f081fcfde0d83052a247f3bf06ed04b57acac42a12e53fba8204a125ce7",
+    "rail-line-45-on.png": "0c264dfe6e0d9cfd0ef34a14ec2f08f0a219173327249641ad68b499ea22de66",
+    "rail-line-500-off.png": "812f16213a1ff95976b02e84f651f0374733ea5ff88b390ad2719d7a65df0c5f",
+    "rail-line-500-on.png": "bdebdced47ac6a189d3bc72bada975bc924bcb4a73320bf75449be6ba12a61ac",
+    "rail-wall-off.png": "bee7663a0a098609a9514901f73ea0905e7ed9d6904c9ad6d94adf086ee116b5",
+    "rail-wall-on.png": "a390b9e027a1dd48aa9190faf606e940747fd207201a1ca65e719aacdfb949d0",
+    ".gitattributes": "14b9452dd9d122cc5405e59f7a3bf37399b2d12824ae19996db23327a4dc2cd0"
+  }
+}

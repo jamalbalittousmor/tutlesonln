@@ -4,6 +4,7 @@
 import * as THREE from 'three';
 import { getTexture, getImage } from '../core/assets.js';
 import { rand } from '../core/util.js';
+import { RailFX } from './railFX.js';
 
 const _n = new THREE.Vector3(), UPV = new THREE.Vector3(0, 1, 0), ZAXIS = new THREE.Vector3(0, 0, 1);
 
@@ -149,6 +150,7 @@ export class FX {
     if (this.lit) this.ensureLights();
     this.extra = [];
     this.flames = new Map();
+    this.rail = new RailFX(this); this.scene.userData.railFX = this;
     this.density = 1; this.decalsOn = true;
     this.packReady = loadFxPack();
   }
@@ -232,6 +234,13 @@ export class FX {
     let l = owner ? this.lights.find(x => x.userData.owner === owner && x.userData.t < x.userData.life) : null;
     if (!l) l = this.lights.find(x => x.userData.t >= x.userData.life) || this.lights.reduce((a, b) => (a.userData.t / a.userData.life > b.userData.t / b.userData.life ? a : b));
     l.position.copy(pos); l.color.set(color); l.distance = dist; l.userData.t = 0; l.userData.life = life; l.userData.i0 = intensity; l.intensity = intensity; l.userData.owner = owner; l.userData.fresh = true;
+    return l;
+  }
+  releaseLight(owner) {
+    if (!owner) return;
+    for (const l of this.lights) if (l.userData.owner === owner) {
+      l.intensity = 0; l.userData.t = l.userData.life; l.userData.owner = null; l.userData.fresh = false;
+    }
   }
   // v4: a material like the scorch decals' (shader warm-up)
   decalMaterial() { const tex = this._scorchTex || (this._scorchTex = PROC.scorch()); return new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4, opacity: 0.85 }); }
@@ -323,6 +332,7 @@ export class FX {
     this.spawn('pack:dust', { pos, vel: new THREE.Vector3(rand(-0.4, 0.4), rand(0.3, 0.9), rand(-0.4, 0.4)), size: rand(0.7, 1.1) * (0.6 + k * 0.6), grow: 1.6, life: rand(0.7, 1.2), rot: rand(0, 6), spin: rand(-0.6, 0.6), color, alpha: 0.32 * k, drag: 1.5, fadeStart: 0.2 }, false);
   }
   update(dt) {
+    this.rail.update(dt);
     for (const b of this.batches.values()) b.update(dt);
     // Two centroids per flame stream share the existing twelve-light pool. No light
     // per particle, and the stream continues illuminating after the trigger is released.
@@ -343,11 +353,12 @@ export class FX {
       }
     }
     for (const l of this.lights) {
-      const u = l.userData; if (this.dynLights === false || u.t >= u.life) { l.intensity = 0; continue; }
+      const u = l.userData; if (!this.lit || this.dynLights === false || u.t >= u.life) { l.intensity = 0; u.owner = null; continue; }
       if (u.fresh) { u.fresh = false; continue; }
       u.t += dt; const k = Math.max(0, 1 - u.t / u.life);
       // v7: continuous sources (owner) hold full power until refreshed; bursts fade with an ease-out (brighter peak)
       l.intensity = u.i0 * (u.owner ? Math.min(1, k * 2.5) : k * k * (3 - 2 * k));
+      if (u.t >= u.life) u.owner = null;
     }
     for (let i = this.decals.length - 1; i >= 0; i--) {
       const d = this.decals[i]; d.t += dt;
@@ -357,6 +368,7 @@ export class FX {
     for (let i = this.extra.length - 1; i >= 0; i--) { const e = this.extra[i]; if (e.update(dt) === false) { e.dispose && e.dispose(); this.extra.splice(i, 1); } }
   }
   clear() {
+    this.rail.clear();
     for (const b of this.batches.values()) b.clear();
     this.flames.clear(); for (const e of this.extra) e.dispose?.(); this.extra.length = 0;
     for (const l of this.lights) { l.intensity = 0; l.userData.t = l.userData.life; l.userData.owner = null; }
@@ -366,6 +378,7 @@ export class FX {
   }
   dispose() {
     this.clear();
+    if (this.scene.userData.railFX === this) delete this.scene.userData.railFX;
     for (const b of this.batches.values()) b.dispose(this.scene);
     for (const l of this.lights) this.scene.remove(l);
     for (const d of [...this.decals, ...(this._decalPool || [])]) { this.scene.remove(d.m); d.m.material.dispose(); }

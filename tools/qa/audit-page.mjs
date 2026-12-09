@@ -359,9 +359,9 @@ export async function skinComparison() {
   graphics(); await p.refreshSkin();
   return result;
 }
-export async function equip(turret) {
+export async function equip(turret, mod = 3) {
   const b = app.battle, old = b.player, t = new Tank(b, { isPlayer: true, name: 'QA',
-    loadout: { ...old.loadout, turret, turretMod: 3, skin: null } });
+    loadout: { ...old.loadout, turret, turretMod: mod, skin: null } });
   await t.build(b.man, b.quality); t.rankIdx = 12; t.netId = 'qa:player';
   t.paintName = 'Зелёная'; t.weapon = createWeapon(t, b); await b.fx.preload(t.weapon.fxFiles());
   old.weapon.dispose(); b.physics.removeBody(old.body, old.colliders); b.scene.remove(old.root, old.contactShadow);

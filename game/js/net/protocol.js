@@ -135,10 +135,16 @@ export function validEvent(e) {
   const weapon = v => TURRETS.includes(v) || ['mine', 'fall', 'self'].includes(v);
   switch (e.kind) {
     case 'impact': return vector(e.p) && vector(e.n) && weapon(e.weapon) && Number.isInteger(e.mod) && finite(e.mod, 0, 3) &&
-      (e.tank === undefined || typeof e.tank === 'boolean') && (e.bounce === undefined || typeof e.bounce === 'boolean');
-    case 'shot': return validId(e.id) && vector(e.p) && vector(e.d) && weapon(e.weapon) &&
-      (e.mod === undefined || (Number.isInteger(e.mod) && finite(e.mod, 0, 3))) &&
-      (!['railgun', 'shaft'].includes(e.weapon) || vector(e.end));
+      (e.tank === undefined || typeof e.tank === 'boolean') && (e.bounce === undefined || typeof e.bounce === 'boolean') &&
+      (e.projectileId === undefined || validId(e.projectileId));
+    case 'shot': {
+      const tagged = ['fxV', 'generation', 'shotSeq', 'tick'].some(key => Object.hasOwn(e, key));
+      return validId(e.id) && vector(e.p) && vector(e.d) && weapon(e.weapon) &&
+        (e.mod === undefined || (Number.isInteger(e.mod) && finite(e.mod, 0, 3))) &&
+        (!['railgun', 'shaft'].includes(e.weapon) || vector(e.end)) &&
+        (!tagged || e.fxV === 1 && (finite(e.generation, 0, 1e9) || validId(e.generation)) &&
+          Number.isSafeInteger(e.shotSeq) && e.shotSeq >= 0 && Number.isSafeInteger(e.tick) && e.tick >= 0 && vector(e.end));
+    }
     case 'damage': return validId(e.id) && (e.src == null || validId(e.src)) && finite(e.d, 0, 1e6) && weapon(e.wid) && (e.p == null || vector(e.p));
     case 'kill': return validId(e.id) && (e.src == null || validId(e.src)) && weapon(e.wid);
     case 'flag': return ['take', 'lose', 'return', 'capture'].includes(e.action) && ['red', 'blue'].includes(e.team) && (e.id == null || validId(e.id));

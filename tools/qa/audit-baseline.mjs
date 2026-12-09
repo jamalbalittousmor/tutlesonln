@@ -25,10 +25,15 @@ const studyBlocks = {
   stage3lamp: ['stage3lamp'],
   stage3budget: ['lampBudget'],
   stage3final: ['stage3spec','stage3contact','stage3lamp','lampBudget'],
+  stage4line: ['railLine'],
+  stage4fx: ['railPhases','twinsFlight'],
+  stage4: ['railLine','railPhases','twinsFlight'],
+  stage4warm: ['railWarm'],
 };
 const study = Object.hasOwn(studyBlocks, focus);
+const stage4 = focus.startsWith('stage4');
 const stage1 = ['stage1','stage1net','stage3net'].includes(focus);
-if (!study && !stage1 && !['full', 'visual', 'lighting'].includes(focus)) throw Error('Unknown focus');
+if (!study && !stage1 && !['full', 'visual', 'lighting','stage4net'].includes(focus)) throw Error('Unknown focus');
 if (!/^[a-zA-Z0-9_-]+$/.test(label)) throw Error('Invalid label');
 const out = path.join(root, 'qa/out/t061', label);
 if (fs.existsSync(path.join(out, 'report.json'))) throw Error('Choose a new label; existing evidence is immutable.');
@@ -36,13 +41,19 @@ fs.mkdirSync(out, { recursive: true });
 fs.mkdirSync(path.join(out, 'source'), { recursive: true });
 for (const file of ['audit-page.mjs', 'audit-baseline.mjs', 'browserHarness.mjs']) fs.copyFileSync(path.join(root, 'tools/qa', file), path.join(out, 'source', file));
 if (study) fs.copyFileSync(path.join(root,'tools/qa/light-study.mjs'),path.join(out,'source/light-study.mjs'));
+if (stage4) for (const file of ['stage-four.mjs','effects.test.mjs','rail-light.test.mjs','gameModules.mjs']) {
+  if(fs.existsSync(path.join(root,'tools/qa',file))) fs.copyFileSync(path.join(root,'tools/qa',file),path.join(out,'source',file));
+}
 if (focus === 'cadence') fs.copyFileSync(path.join(root,'tools/qa/frame-recorder.js'),path.join(out,'source/frame-recorder.js'));
 const require = createRequire(path.join(process.env.TO2011_QA_DEPS || path.join(root, '../to2011-agent'), 'package.json'));
 const { chromium } = require('playwright-core');
 const revision = execFileSync('git', ['rev-parse', 'HEAD'], { cwd: root, encoding: 'utf8' }).trim();
-const sourceFiles = execFileSync('git', ['ls-files', 'game/js', 'game/assets/tuning', 'tools/qa/audit-page.mjs'], { cwd: root, encoding: 'utf8' }).trim().split(/\r?\n/).filter(Boolean);
+const sourceFiles = execFileSync('git', ['ls-files', '--cached', '--others', '--exclude-standard', '--', 'game/js', 'game/assets/tuning', 'tools/qa/audit-page.mjs'], { cwd: root, encoding: 'utf8' }).trim().split(/\r?\n/).filter(Boolean);
 sourceFiles.push('tools/qa/audit-page.mjs', 'tools/qa/audit-baseline.mjs', 'tools/qa/browserHarness.mjs');
 if (study) sourceFiles.push('tools/qa/light-study.mjs');
+if (stage4) for(const file of ['stage-four.mjs','effects.test.mjs','rail-light.test.mjs','gameModules.mjs']) {
+  if(fs.existsSync(path.join(root,'tools/qa',file))) sourceFiles.push('tools/qa/'+file);
+}
 if (focus === 'cadence') sourceFiles.push('tools/qa/frame-recorder.js');
 const sourceHashes = Object.fromEntries([...new Set(sourceFiles)].map(f => [f, createHash('sha256').update(fs.readFileSync(path.join(root, f))).digest('hex')]));
 const report = { label, focus, revision, started: new Date().toISOString(), node: process.version,
@@ -67,6 +78,7 @@ const server = http.createServer((req, res) => {
     let file;
     if (tail === '/__qa/audit-page.mjs') file = path.join(root, 'tools/qa/audit-page.mjs');
     else if (study && tail === '/__qa/light-study.mjs') file=path.join(root,'tools/qa/light-study.mjs');
+    else if (stage4 && tail === '/__qa/stage-four.mjs') file=path.join(root,'tools/qa/stage-four.mjs');
     else {
       if (tail.endsWith('/')) tail += 'index.html';
       file = path.resolve(root, 'game', '.' + tail);
@@ -205,6 +217,98 @@ async function stageOne(context, init) {
   }
   await guest.evaluate(()=>__net.leave()); await guest.close(); await page.evaluate(()=>__net.leave());
 }
+async function stageFourNetwork(context,init){
+  stage='stage4-local-session';const guest=await context.newPage();report.safety.maxPages=2;
+  try{
+    await init(guest);
+    for(const pg of [page,guest])await pg.evaluate(()=>{
+      qa.graphics({gLit:true,gAO:'gtao',gContactShadows:true,gDynLights:true,gFx:'high'});__app.goNet();
+    });
+    const code=await page.evaluate(async()=>{
+      __net.setIdentity({name:'QA rail host',loadout:{hull:'hornet',hullMod:3,turret:'railgun',turretMod:3,paint:'colormap',skin:null},rank:12});
+      await __net.host('QA rail host',{transport:'local',mapId:'summer_2042',mode:'DM',bots:0,timeLimit:10,supplies:'all'});return __net.code;
+    });
+    await guest.evaluate(async code=>{
+      __net.setIdentity({name:'QA twins guest',loadout:{hull:'hornet',hullMod:3,turret:'twins',turretMod:3,paint:'colormap',skin:null},rank:12});
+      await __net.join(code,'QA twins guest');
+    },code);
+    await page.waitForFunction(()=>__net.players.size===2);await page.evaluate(()=>__net.startMatch());
+    const playing=pg=>pg.waitForFunction(()=>__app.battle?.netSync&&__net.localJoined&&__app.battle.state==='play');
+    await playing(page);await guest.evaluate(()=>__net.enterMatch());await playing(guest);
+    for(const pg of [page,guest])await pg.evaluate(()=>{
+      const b=__app.battle;b.bonuses.timer=1e6;b.cfg.gold=false;window.__stage4Shots=[];
+      const rail=b.fx.rail,original=rail.shot;rail.shot=function(event,age=0){
+        const accepted=original.call(this,event,age);__stage4Shots.push({event:structuredClone(event),age,accepted});return accepted;
+      };
+    });
+    const advanceBoth=async frames=>{
+      for(let left=frames;left>0;left-=4){const n=Math.min(left,4);await call('advanceNetwork',n);await qa(guest,'advance',n);}
+    };
+    await advanceBoth(20);
+    await page.evaluate(()=>{
+      const b=__app.battle;for(const [i,t] of b.tanks.entries()){
+        t.spawn(new t.curPos.constructor(i*10,45,0),0);t.activate();t.update(0,1);
+      }b.fx.clear();qa.camera([8,51,12],[0,46,-5],55);
+    });
+    await advanceBoth(8);
+    const duration=await page.evaluate(()=>__app.battle.player.weapon.s.charge);
+    await call('beginShot');await advanceBoth(Math.floor(duration*.6*60));
+    report.localRail={charge:{}};
+    for(const [role,pg] of [['host',page],['guest',guest]]){
+      const state=await pg.evaluate(()=>{
+        const b=__app.battle,t=b.tanks.find(t=>t.loadout.turret==='railgun'),q=t&&b.fx.rail.charges.get(t.weapon);
+        return {phase:t?.weapon.charge,present:!!q,particles:q?.particles.length,color:q?.color.toArray(),
+          lights:b.fx.lights.filter(l=>l.intensity>0).map(l=>({power:l.intensity,color:l.color.toArray()}))};
+      });report.localRail.charge[role]=state;
+      insist(state.present&&state.particles===4,'Network charge not restored on '+role+' '+JSON.stringify(state));
+    }
+    await advanceBoth(Math.ceil(duration*.4*60)+4);
+    await guest.waitForFunction(()=>__stage4Shots.some(x=>x.accepted));
+    report.localRail.shots={};
+    for(const [role,pg] of [['host',page],['guest',guest]]){
+      const row=await pg.evaluate(()=>{
+        const b=__app.battle,records=__stage4Shots.filter(x=>x.accepted),record=records[0];
+        const count=()=>[...b.fx.batches.values()].reduce((n,q)=>n+q.list.filter(p=>p.t<p.life).length,0);
+        const before=count();b.netSync.effect(record.event);const after=count();
+        const late={...record.event,shotSeq:record.event.shotSeq+10000,tick:Math.max(0,(b.netSync.latest?.tick??b.netTick)-60)};
+        // Only the guest has a snapshot timeline. Host dedup is still tested above.
+        let expired=null;if(b.netClient){const n=count();b.netSync.effect(late);expired={before:n,after:count()};}
+        return {record,acceptedBeforeReplay:records.length,duplicate:{before,after},expired,
+          activeSegments:b.fx.rail.segments.filter(s=>s.age<s.life).map(s=>({key:s.key,start:s.start.toArray(),end:s.end.toArray(),color:s.color.toArray(),age:s.age}))};
+      });
+      report.localRail.shots[role]=row;
+      insist(row.acceptedBeforeReplay===1&&row.duplicate.before===row.duplicate.after&&(!row.expired||row.expired.before===row.expired.after),'Network shot duplicate/expiry '+role);
+      await shot('rail-network-'+role,pg);
+    }
+    insist(JSON.stringify(report.localRail.shots.host.record.event)===JSON.stringify(report.localRail.shots.guest.record.event),'Host/guest rail payload differs');
+    note('local-rail-stage4',report.localRail);
+    // Hold the guest trigger through actual input delivery, then release it.
+    await guest.evaluate(()=>{__input.enabled=true;__input.down.add('Space');qa.advance(1);});
+    await advanceBoth(12);
+    report.localTwins={};
+    for(const [role,pg] of [['host',page],['guest',guest]]){
+      const state=await pg.evaluate(()=>{
+        const b=__app.battle,projectiles=b.netClient?[...b.netSync.projectiles.values()]:b.projectiles.list;
+        return {projectiles:projectiles.filter(p=>p.weapon==='twins'||p.owner?.loadout.turret==='twins').map(p=>{
+          const lamp=b.fx.lights.find(l=>l.userData.owner===p&&l.intensity>0);
+          return {pos:(p.sprite?.pos??p.pos).toArray(),light:lamp?.position.toArray(),color:lamp?.color.toArray(),power:lamp?.intensity};
+        }),pool:b.fx.lights.length};
+      });report.localTwins[role]=state;
+      insist(state.projectiles.length>0&&state.projectiles.every(p=>p.power>0&&p.light.every((x,i)=>Math.abs(x-p.pos[i])<1e-4)),'Guest Twins projectile light '+role+' '+JSON.stringify(state));
+    }
+    await guest.evaluate(()=>{__input.down.delete('Space');qa.advance(1);});
+    await advanceBoth(100);
+    for(const [role,pg] of [['host',page],['guest',guest]]){
+      const expired=await pg.evaluate(()=>{
+        const b=__app.battle;return {segments:b.fx.rail.segments.filter(s=>s.age<s.life).length,
+          projectiles:b.netClient?b.netSync.projectiles.size:b.projectiles.list.length};
+      });report.localTwins[role].expired=expired;insist(!expired.segments&&!expired.projectiles,'Network transient not removed '+role);
+    }
+    note('local-twins-stage4',report.localTwins);
+  }finally{
+    await guest.evaluate(()=>__net.leave()).catch(()=>{});await guest.close();await page.evaluate(()=>__net.leave());
+  }
+}
 try {
   await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
   const flags = ['--mute-audio', '--disable-background-networking', '--disable-component-update', '--disable-sync', '--num-raster-threads=1'];
@@ -214,7 +318,7 @@ try {
   report.browserVersion = browser.version();
   watchdog = setTimeout(() => { report.harnessErrors.push('12-minute watchdog'); save(); browser?.close().catch(() => {}); }, 12 * 60 * 1000);
   const context = await browser.newContext({ viewport: { width: 800, height: 450 }, deviceScaleFactor: 1, reducedMotion: 'reduce' });
-  if (stage1) {
+  {
     const origin=`http://127.0.0.1:${server.address().port}/`;
     await context.route('**/*',route=>route.request().url().startsWith(origin)?route.continue():route.abort());
   }
@@ -251,11 +355,13 @@ try {
   if (!report.environment.harnessLocked || !report.environment.fullscreenBlocked || !report.environment.manual) throw Error('Safety invariant failed');
   if(stage1) {
     await stageOne(context,init);
+  } else if(focus==='stage4net') {
+    await stageFourNetwork(context,init);
   } else if(study) {
     // Sequential; no visible browser, external navigation, native input or screenshots while timing.
     delete report.safety.renderSamplesPerVariant; delete report.safety.pauseBetweenSamplesMs;
     if (focus === 'cadence') await page.addScriptTag({path:path.join(root, 'tools/qa/frame-recorder.js')});
-    await page.evaluate(async()=>{window.study=await import('/__qa/light-study.mjs');});
+    await page.evaluate(async stage4=>{window.study=await import(stage4?'/__qa/stage-four.mjs':'/__qa/light-study.mjs');},stage4);
     for(const name of ['start', ...studyBlocks[focus]]) {
       stage=name;const part=await page.evaluate(async k=>await window.study[k](),name);
       for(const [id,png] of Object.entries(part.images||{})){fs.writeFileSync(path.join(out,id+'.png'),Buffer.from(png,'base64'));report.shots.push({name:id,file:id+'.png'});}

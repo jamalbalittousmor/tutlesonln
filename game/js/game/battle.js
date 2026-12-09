@@ -1099,6 +1099,7 @@ export class Battle extends Emitter {
   async warmShaders() {
     const R = this.app.R; if (!R || !R.r || !this.scene || !this.cam) return;
     const t0 = performance.now();
+    R.prepare?.(this.scene, this.cam);
     // materials that are not in the scene yet hang on tiny meshes of a temporary group
     const tmp = new THREE.Group(); const plane = new THREE.PlaneGeometry(0.02, 0.02);
     const extra = [];

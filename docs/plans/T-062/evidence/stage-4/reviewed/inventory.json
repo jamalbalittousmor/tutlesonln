@@ -1,0 +1,27 @@
+{
+  "label": "t062-stage4-reviewed-01",
+  "files": {
+    "report.json": "998c07feeba77bd2b18ba3edec368cf2184c5a4ed3f9c5a199d1534941162a12",
+    "qa-source.zip": "a56ae309b1186292eb23d6ef934ad692e8e9731e0925e05680c7aeb2fa22b068",
+    "game-source.zip": "2cae09a07e6859dd3532e174c2f91c47e545a278b21c139d290cdef16ff7b747",
+    "rail-line-5-off.png": "993982ae03870955568c2f68d620b1a54973dcb9c8f7fd81e88868f38ccb6640",
+    "rail-line-5-on.png": "0986f881e42c8df39a77c052625949806fc5af8493cb7eeb9ce1af6bea80f169",
+    "rail-line-45-off.png": "993982ae03870955568c2f68d620b1a54973dcb9c8f7fd81e88868f38ccb6640",
+    "rail-line-45-on.png": "b4835fc1f7618f074a86d57a8daf3f9ab6728dc3062312f1cc96ac727e0b20d2",
+    "rail-line-500-off.png": "f055bda88b48b68758c93fcf1183b27742108a9a0751a4f8149c9166a1e5090a",
+    "rail-line-500-on.png": "35915da83de459237faacb030ffdf54d0757745793974350405b026c394f8d24",
+    "rail-wall-off.png": "621c849c426198e09b65b3283eecb05677bf7ed10040050267f0fcd7ab79aff5",
+    "rail-wall-on.png": "e809fbb31d9f5f818f17b9a7d14ce24840f3ba7f7aa69ba3dd77bf99d3cc088a",
+    "rail-m0-charge.png": "5bf66ad7f54e8caee2e7d6fd5b00b409b72d28e1cb8e5ca5a2b29fd90f4d5f4c",
+    "rail-m0-shot.png": "14b2f18c7324528c83d59c81cafadd9a1e18e84984af052cb00b533df7b38067",
+    "rail-m1-charge.png": "89da559868f6f649a380a91f41943a224155cade21e69d03ff3b71eadbe95598",
+    "rail-m1-shot.png": "9ef0c45923abb194edb6cfe8374bb212f0352e28a56065dcf54210d61cbafcae",
+    "rail-m2-charge.png": "10c5c9c49708705a8cb05a1a9648b7e237c097ec1e32615a13f74185b1334dbb",
+    "rail-m2-shot.png": "bb6ea7fb79dd214df6c02ec4a6453cf080c9a2fe6e8dcd20a9094538200dd917",
+    "rail-m3-charge.png": "2e3cfcba59f219a6a3f0db6971cde867ec4f2d588591097f806e8e7cf4d985c3",
+    "rail-m3-shot.png": "57b445ec0b764667721b9a3ba0132aa522eed30247114228216e44463fb989e3",
+    "rail-m3-tail.png": "8b1bbf4303a36e0eb87b2d377f20a24258ea5cb4081b8aced50b1689a9a351cf",
+    "twins-m3-flight.png": "b67c43e98c639f20c0f71290d4635592b5f34dcea2896f46f5da0e521cdd8131",
+    ".gitattributes": "14b9452dd9d122cc5405e59f7a3bf37399b2d12824ae19996db23327a4dc2cd0"
+  }
+}

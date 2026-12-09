@@ -59,6 +59,7 @@ class Weapon {
     this.t = tank; this.b = battle; this.s = tank.ts; this.id = this.s.id;
     this.fxMod = this.s.skin ? 3 : this.s.mod;
     this.reload = 0; this.prevFire = false;
+    this.shotSeq = 0; this.fxId = tank.netId || (tank.fxId ||= 'local:' + (battle.fxTankNo = (battle.fxTankNo || 0) + 1));
   }
   fx(name) { return 'fx/' + this.fxDir + '/m' + this.fxMod + '/' + name + '.png'; }
   get fxDir() { return this.id; }
@@ -132,8 +133,11 @@ class Weapon {
   }
   impactFx(point, normal, kind, onTank = false) { this.b.impact(point, normal, kind, this, onTank); }
   networkShot(muzzle, dir, end = null) {
-    if (this.b.netSync?.host) this.b.emit('netEffect', { kind: 'shot', id: this.t.netId, weapon: this.id, mod: this.fxMod,
-      p: muzzle.toArray(), d: dir.toArray(), end: (end || muzzle.clone().addScaledVector(dir, 120)).toArray() });
+    const event = { kind: 'shot', id: this.t.netId || this.fxId, weapon: this.id, mod: this.fxMod,
+      p: muzzle.toArray(), d: dir.toArray(), end: (end || muzzle.clone().addScaledVector(dir, 120)).toArray(),
+      fxV: 1, generation: Number.isFinite(this.t.spawnTime) ? this.t.spawnTime : 0, shotSeq: ++this.shotSeq, tick: this.b.netTick || 0 };
+    if (this.b.netSync?.host) this.b.emit('netEffect', event);
+    return event;
   }
 }
 
@@ -170,10 +174,12 @@ class Cannon extends Weapon {
 
 // ------------------------------------------------------------------ Railgun
 class Railgun extends Weapon {
-  constructor(t, b) { super(t, b); this.charge = -1; this.chargeFx = null; this.snd = null; }
+  constructor(t, b) { super(t, b); this.charge = -1; this.snd = null; this.fxChargeTick = null; }
   packFx() { return ['rail/beam', 'rail/charge1', 'rail/charge2', 'rail/charge3'].map(id => this.pfx(id)).filter(Boolean); }
   reset() { super.reset(); this.charge = -1; this.stopLoops(); }
-  stopLoops() { if (this.snd) { this.snd.stop(0.04); this.snd = null; } }
+  stopLoops() { this.b.fx.rail.stopCharge(this); if (this.snd) { this.snd.stop(0.04); this.snd = null; } }
+  dispose() { this.stopLoops(); this.b.fx.rail.stopCharge(this, true); }
+  frame(dt) { this.b.fx.rail.charge(this, dt); }
   get reloadAfterShot() { return Math.max(0, this.s.reload - this.s.charge); }
   energy() {
     if (this.charge >= 0) return 0;
@@ -191,25 +197,12 @@ class Railgun extends Weapon {
     if (this.coolDown(dt)) return;
     if (fire && this.t.alive) {
       this.charge = 0;
+      this.fxChargeTick = this.b.netTick || 0;
       const vol = settings.get('bgShots') || this.t.isPlayer ? 1 : 0;
       if (audio.has('rail')) {
         const at = audio.at.rail ?? 0.95;
         this.snd = audio.play('rail', { pos: this.t.worldMuzzle(0), vol, vary: 0, offset: Math.max(0, at - s.charge), delay: Math.max(0, s.charge - at) });
       } else audio.play('railCharge', { pos: this.t.worldMuzzle(0), vol: 0.8 * vol, vary: 0 });
-      // charging glow + converging sparks
-      const self = this;
-      this.b.fx.spawn('proc:glow', { pos: this.t.worldMuzzle(0), size: 0.3, grow: 4, life: s.charge, color: [0.6, 0.8, 1.6], alpha: 0.9, fadeStart: 0.95, update: (p) => { self.t.worldMuzzle(0, p.pos); } });
-      for (let k = 1; k <= 3; k++) { const id = this.pfx('rail/charge' + k); if (id) this.b.fx.spawn('pack:' + id, { pos: this.t.worldMuzzle(0), size: 1.1 + k * 0.35, life: s.charge, rot: k * 2.1, spin: (k & 1 ? 1 : -1) * 3, alpha: 0.85, fadeIn: 0.3, fadeStart: 0.97, update: (p) => { self.t.worldMuzzle(0, p.pos); } }); }
-      for (let i = 0; i < 14; i++) {
-        const delay = Math.random() * 0.8;
-        this.b.fx.spawn('proc:glow', { pos: this.t.worldMuzzle(0), size: 0.12, life: s.charge, color: [0.6, 0.85, 1.6], alpha: 0, fade: false, update: (p) => {
-          const k = (p.t - delay) / (s.charge - delay);
-          if (k < 0) { p.alpha = 0; return; }
-          const m = self.t.worldMuzzle(0, _a);
-          const r = (1 - k) * 1.6; const ang = i * 2.4 + k * 6;
-          p.pos.set(m.x + Math.cos(ang) * r, m.y + Math.sin(ang) * r * 0.6, m.z + Math.sin(ang) * r); p.alpha = k;
-        } });
-      }
     }
   }
   energyText() { return null; }
@@ -234,36 +227,19 @@ class Railgun extends Weapon {
       else if (b.isAlly(t, v.t)) { /* passes through allies */ }
     }
     this.recoil(dir, s.recoil);
-    this.networkShot(muzzle, dir, end);
+    const event = this.networkShot(muzzle, dir, end);
     if (!audio.has('rail')) audio.play('railShot', { pos: muzzle, vol: settings.get('bgShots') || t.isPlayer ? 1 : 0 });
-    b.fx.flash(muzzle, 0x99ccff, 30, 0.15, 14);
-    // beam + spiral trail
-    const len = muzzle.distanceTo(end);
-    const beamId = this.pfx('rail/beam');
-    if (beamId) {
-      b.fx.spawn('pack:' + beamId, { pos: muzzle, axis: _c.subVectors(end, muzzle), size: 0.9, life: 0.8, frame: 0, color: [1.2, 1.2, 1.3], fadeStart: 0.15 });
-      b.fx.spawn('proc:beam', { pos: muzzle, axis: _c.subVectors(end, muzzle), size: 0.18, life: 0.45, color: [1.6, 1.8, 2.4], fadeStart: 0.2 });
-    } else {
-      b.fx.spawn('proc:beam', { pos: muzzle, axis: _c.subVectors(end, muzzle), size: 0.75, life: 0.9, color: [0.45, 0.7, 1.5], fadeStart: 0.12 });
-      b.fx.spawn('proc:beam', { pos: muzzle, axis: _c.subVectors(end, muzzle), size: 0.22, life: 0.6, color: [1.8, 1.9, 2.3], fadeStart: 0.25 });
-    }
-    const n = Math.min(260, Math.floor(len / 0.28));
-    const side = new THREE.Vector3().crossVectors(dir, UP); if (side.lengthSq() < 1e-4) side.set(1, 0, 0); side.normalize();
-    const up2 = new THREE.Vector3().crossVectors(side, dir).normalize();
-    for (let i = 0; i < n; i++) {
-      const f = i / n; const ang = i * 0.55; const r = 0.22;
-      const p = muzzle.clone().lerp(end, f).addScaledVector(side, Math.cos(ang) * r).addScaledVector(up2, Math.sin(ang) * r);
-      const v = side.clone().multiplyScalar(Math.cos(ang) * 0.4).addScaledVector(up2, Math.sin(ang) * 0.4);
-      b.fx.spawn('proc:glow', { pos: p, vel: v, size: 0.3, grow: 1.6, life: 0.8 + f * 0.6, color: [0.45, 0.7, 1.5], alpha: 0.9, fadeStart: 0.25 });
-    }
-    b.fx.spawn('proc:glow', { pos: muzzle, size: 1.6, life: 0.2, color: [0.8, 0.9, 1.6] });
+    b.fx.rail.shot(event);
   }
 }
 
 // ------------------------------------------------------------------ projectiles: Twins / Ricochet
 export class Projectiles {
   constructor(b) { this.b = b; this.list = []; }
-  add(p) { this.list.push(p); return p; }
+  add(p) {
+    if (this.b.netSync?.host && !p.netId) p.netId = 'projectile:' + (this.b.netProjectileNo = (this.b.netProjectileNo || 0) + 1);
+    this.list.push(p); return p;
+  }
   step(dt) {
     const b = this.b;
     for (let i = this.list.length - 1; i >= 0; i--) {
@@ -288,11 +264,15 @@ export class Projectiles {
         p.pos.addScaledVector(p.dir, seg); p.dist += seg; remain -= seg;
         if (p.dist >= p.maxDist) { p.dead = true; p.onExpire && p.onExpire(p); }
       }
-      if (p.light && !p.dead) b.fx.flash(p.pos, p.light.color, p.light.intensity, 0.1, p.light.dist, p);
-      if (p.dead) { if (p.vis) for (const v of p.vis) v.life = v.t; this.list.splice(i, 1); }
+      if (!p.dead && p.twinsMod != null) b.fx.rail.twinsLight(p.pos, p.twinsMod, p);
+      else if (p.light && !p.dead) b.fx.flash(p.pos, p.light.color, p.light.intensity, 0.1, p.light.dist, p);
+      if (p.dead) { b.fx.releaseLight(p); if (p.vis) for (const v of p.vis) v.life = v.t; this.list.splice(i, 1); }
     }
   }
-  clear() { for (const p of this.list) if (p.vis) for (const v of p.vis) v.life = v.t; this.list.length = 0; }
+  clear() {
+    for (const p of this.list) { this.b.fx.releaseLight(p); if (p.vis) for (const v of p.vis) v.life = v.t; }
+    this.list.length = 0;
+  }
 }
 
 class Twins extends Weapon {
@@ -310,20 +290,22 @@ class Twins extends Weapon {
     const dir = this.aimDir(origin, fwd, s.maxDist);
     b.fx.spawn(this.fx('charge'), { pos: muzzle.clone().addScaledVector(dir, 0.3), size: 1.3, life: 0.16, fade: false });
     audio.play('twins', { pos: muzzle, vol: settings.get('bgShots') || t.isPlayer ? 0.7 : 0 });
-    b.fx.flash(muzzle, 0x88aaff, 14, 0.07, 9, this); // v9: plasma muzzle light
+    b.fx.rail.twinsLight(muzzle, this.fxMod, this, 14, .07, 9);
     this.recoil(dir, s.recoil);
     this.networkShot(muzzle, dir);
-    const p = { pos: origin.clone(), dir: dir.clone(), speed: s.speed, dist: 0, maxDist: s.range[1], radius: s.radius, ownerBody: t.body, owner: t };
+    const p = { pos: origin.clone(), dir: dir.clone(), speed: s.speed, dist: 0, maxDist: s.range[1], radius: s.radius, ownerBody: t.body, owner: t, twinsMod: this.fxMod };
     const vis = b.fx.spawn(this.fx('shot'), { pos: p.pos, size: 0.95, life: 99, fade: false, frame: 0, update: (q) => q.pos.copy(p.pos) });
     p.vis = [vis];
     p.onHit = (p, h, tank) => {
-      if (b.netSync?.host) b.emit('netEffect', { kind: 'impact', p: h.point.toArray(), n: h.normal.toArray(), weapon: 'twins', mod: self.fxMod, tank: !!tank });
+      b.fx.releaseLight(p);
+      if (b.netSync?.host) b.emit('netEffect', { kind: 'impact', p: h.point.toArray(), n: h.normal.toArray(), weapon: 'twins', mod: self.fxMod, tank: !!tank, projectileId: p.netId });
       if (tank) b.damage(tank, randIn(s.dmg) * falloff(s.range, p.dist), t, 'twins', { point: h.point, dir: p.dir, impulse: s.impulse });
       b.fx.spawn(self.fx('explosion'), { pos: h.point.clone().addScaledVector(h.normal, 0.3), size: 2.6, life: 0.4, fade: false });
-      b.fx.flash(h.point, 0x88aaff, 10, 0.12, 8);
+      b.fx.rail.twinsLight(h.point, self.fxMod, null, 10, .12, 8);
       audio.play('twinsHit', { pos: h.point, vol: 0.8 });
     };
-    p.onExpire = (p) => { b.fx.spawn(self.fx('fade'), { pos: p.pos, size: 1.2, life: 0.3, fade: false }); };
+    p.onExpire = (p) => { b.fx.releaseLight(p); b.fx.spawn(self.fx('fade'), { pos: p.pos, size: 1.2, life: 0.3, fade: false }); };
+    b.fx.rail.twinsLight(p.pos, p.twinsMod, p);
     b.projectiles.add(p);
   }
 }

@@ -1,0 +1,33 @@
+{
+  "archive": "pre-integration.zip",
+  "sha256": "e09e947defca05e7dfc50876ae15c82f67ea06b87eeae6c437023f9b8635417e",
+  "files": {
+    "cpu-current.json": "5152f642ad9fae0a136e45f8081bbf1880a7f064dab0e0a8d206e0816a6b86ba",
+    "cpu-real-edge-after.json": "f91a96ce37b6f027dc9d6f7220bd2e37edc102bc7544c2bb6353879d89855aab",
+    "cpu-real-edge-before.json": "b352239753b03e7ec109107d721cb6d935fc4bb0a440dfce7b38f01b699d4c86",
+    "gpu-baseline/.gitattributes": "14b9452dd9d122cc5405e59f7a3bf37399b2d12824ae19996db23327a4dc2cd0",
+    "gpu-baseline/144-drive.png": "c45914fb882ae7d714fe1756d37035a74eda07b9fd230e054f416988ad872c53",
+    "gpu-baseline/144-rest.png": "c8019930963a33163b148d597a91315a6a1326db48f6b00699e270d11c065779",
+    "gpu-baseline/30-drive.png": "98592195b7fcf133c2d2a4dac2f03956229201445457606751486ddc56f3eb61",
+    "gpu-baseline/30-rest.png": "d9f9da19fd769fad3dbfdc723a21c233670de1e395cd1a721802cb890f5fa6b8",
+    "gpu-baseline/60-drive.png": "5085f15f58bcacb3232a833038a346d2f199ecf11a9386090e8ec43ff942ca2b",
+    "gpu-baseline/60-rest.png": "494b913c38e3c6b9b6063a83bfe8088db81e8d4c04512c3fdb27b21030304465",
+    "gpu-baseline/game-source.zip": "62b1a0902f2b9f06fd7617f7fd11947e4b2a15146c707df883bb5de1955d25ad",
+    "gpu-baseline/inventory.json": "5879b8a31e5cdd24094a2ff6494ab93178cd53bf9f653ab98a55224674802a9f",
+    "gpu-baseline/qa-source.zip": "f074495d2362943cae3880e85b0947615608538ba368e430b8b39ec075744a8c",
+    "gpu-baseline/report.json": "3e97791ecfbf60eba3f5ef9afa50a1cbee7611efe503e7f409c81307454934fa",
+    "gpu-candidate/.gitattributes": "14b9452dd9d122cc5405e59f7a3bf37399b2d12824ae19996db23327a4dc2cd0",
+    "gpu-candidate/144-drive.png": "1d7627a3de090f24c0cb0dda5c17a0f7506568cb2b3e85f6238ccda43d6ad45a",
+    "gpu-candidate/144-rest.png": "03d7dc5d4ae8991e06bc69ee61ef4f2d8d8edacc232d253437dda09fc5008d69",
+    "gpu-candidate/30-drive.png": "59d4db33d69e44fd46d0f6afd073eef38dedb591bd41b842d628d8a2d6b16b6f",
+    "gpu-candidate/30-rest.png": "9524b32a9ba800969530a3064a2387e5d0df5918d7af9845feadb6cc89414a9e",
+    "gpu-candidate/60-drive.png": "26e998e19df198a9c99fe9d76ba598c3bd42f2d2eeeb2d9bef033abab9099f5e",
+    "gpu-candidate/60-rest.png": "a5aad5914b33f99f00799bef43242e7194f75b31fdfebc9811ed27dc3c0eb23a",
+    "gpu-candidate/game-source.zip": "391938de3f1ecdb389687d54c68ecfedb7775836632e9ff4c0f0f990a0eab419",
+    "gpu-candidate/inventory.json": "cdfa3d669aa15fc889b50727dba4ebdf52294cfb39f74d0b987ec5495a66a809",
+    "gpu-candidate/qa-source.zip": "f074495d2362943cae3880e85b0947615608538ba368e430b8b39ec075744a8c",
+    "gpu-candidate/report.json": "edc66523dba9c74757d301c34b1faa6ee8ad34b1b01de28b5a16b665b6933ff6",
+    "node-third.tap": "04172edbc7e7fc7df20e8b7360880bc37f4a38ca7db52691f487eb107dd15571"
+  },
+  "scope": "All original child CPU/GPU evidence predating integration, lossless."
+}

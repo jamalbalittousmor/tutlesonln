@@ -1,0 +1,15 @@
+{
+  "label": "t063-aim-integrated01",
+  "files": {
+    "report.json": "625962d2b043af7ef1c4e4543a0232bebaa8864e6f2cc74ce62c62944aebf91e",
+    "qa-source.zip": "253f10044c0343d2aac8f831fe5596373d3802b0b073b4fcb56c33aa0829b9e9",
+    "game-source.zip": "299b29367c0484fec3317e8a815d9d9904b52c29d1e8ac9e96a8aa14de0a426f",
+    "30-rest.png": "3450bb22fbca9de105719c1e4bb4f4dc2e402d9b0e7cbd57201887ed4a2ec3c4",
+    "30-drive.png": "d1e61461eececc04c8eb24513155cf9c3896c4024c25c5e5d2ceadc39095d081",
+    "60-rest.png": "8afa884d2d51ad72c30b66b7be7362b5b57779d521e3916b96911041cfd59e59",
+    "60-drive.png": "6a3f8879734dbc2d4cf8414cefe54d6d660e28e45f69d0c333adc9227b606261",
+    "144-rest.png": "0c67e3d6fd8f74ae056827848e87390d86d4bb34a0d114077d4a49c51a0bfc21",
+    "144-drive.png": "5616e43ac4b3922a60c6a2c4ebfd9ecc60fec0cb7fb948a7f98d5e93145838f0",
+    ".gitattributes": "14b9452dd9d122cc5405e59f7a3bf37399b2d12824ae19996db23327a4dc2cd0"
+  }
+}

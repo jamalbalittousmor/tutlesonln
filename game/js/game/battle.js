@@ -955,10 +955,9 @@ export class Battle extends Emitter {
         this.orbitInput(dt);
         this.updateAimTarget(dt, true);
         if (tur !== 0) inp.center = false;
-        if (tur === 0 && !inp.center && this.aimPoint) {
-          const angles = barrelAngles(this.aimSteering, t.worldMuzzle(0), t.curQuat);
-          inp.turretTo = angles.yaw;
-          inp.gunPitch = clamp(angles.pitch, -GUN_DOWN, GUN_UP);
+        if (tur === 0 && !inp.center && !this.turretLocked && this.aimAngles) {
+          inp.turretTo = this.aimAngles.yaw;
+          inp.gunPitch = clamp(this.aimAngles.pitch, -GUN_DOWN, GUN_UP);
         }
       }
     }
@@ -981,7 +980,7 @@ export class Battle extends Emitter {
   }
   updateAimTarget(dt = 0, advanceDepth = false) {
     const t = this.player, tc = this.tcam;
-    if (!t?.alive || !t.body) { this.aimDepthState = null; return; }
+    if (!t?.alive || !t.body) { this.aimDepthState = null; this.aimAngles = null; return; }
     const scope = !!t.weapon.scoping;
     const V = scope ? t.weapon.scopeDir(new THREE.Vector3()) : tc.mouseStyle ? viewDir(tc.oYaw, tc.oPitch, new THREE.Vector3()) : tc.view;
     const from = scope ? t.weapon.eyePos(new THREE.Vector3()) : tc.mouseStyle ? this.cam.position : tc.focus;
@@ -1006,7 +1005,11 @@ export class Battle extends Emitter {
       steeringPoint(from, V, h?.point, pivot, pivot.distanceTo(muzzle), this.aimSteering);
       this.aimDepthState = null;
     }
-    this.aimPrefer = barrelAngles(this.aimSteering, muzzle, t.curQuat).pitch;
+    // Solve from a single completed hull pose. The current muzzle still belongs
+    // to the real hit/prediction path; it must not feed turret yaw back into itself.
+    const physicalPivot = t.hullPart.mount.clone().applyQuaternion(t.curQuat).add(t.curPos);
+    this.aimAngles = barrelAngles(this.aimSteering, muzzle, t.curQuat, physicalPivot, t.turretPart.muzzles[0]);
+    this.aimPrefer = this.aimAngles.pitch;
   }
   // Gun marker uses the exact same obstruction and shot geometry as the weapon.
   updateAim() {

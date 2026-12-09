@@ -55,7 +55,23 @@ export function projectGunDirection(direction, camera, out = new THREE.Vector2()
   return out.set(clip.x / clip.w, clip.y / clip.w);
 }
 
-export function barrelAngles(target, muzzle, hullRotation) {
+// T-063/aim.md: solve the muzzle at the requested yaw, not at the current yaw.
+// The optional pivot/localMuzzle path matches Tank: yaw rotates the muzzle, while
+// gun pitch rotates only the shot direction. Use one physical pose for Q/pivot.
+// yaw is Tank's hullYaw + localYaw input convention (also on pitched/rolled hulls).
+export function barrelAngles(target, muzzle, hullRotation, pivot, localMuzzle) {
+  if (pivot && localMuzzle) {
+    const delta = target.clone().sub(pivot).applyQuaternion(hullRotation.clone().invert());
+    const radius = Math.hypot(delta.x, delta.z);
+    const side = THREE.MathUtils.clamp(localMuzzle.x / Math.max(.001, radius), -1, 1);
+    const localYaw = Math.atan2(-delta.x, -delta.z) + Math.asin(side);
+    const forward = Math.sqrt(Math.max(0, radius * radius - localMuzzle.x * localMuzzle.x)) + localMuzzle.z;
+    const hullForward = new THREE.Vector3(0, 0, -1).applyQuaternion(hullRotation);
+    const yaw = Math.atan2(-hullForward.x, -hullForward.z) + localYaw;
+    return { yaw: Math.atan2(Math.sin(yaw), Math.cos(yaw)),
+      pitch: Math.atan2(delta.y - localMuzzle.y, Math.max(.001, forward)) };
+  }
+  // Legacy point-origin API for callers without turret geometry.
   const delta = target.clone().sub(muzzle);
   const yaw = Math.atan2(-delta.x, -delta.z);
   delta.applyQuaternion(hullRotation.clone().invert());

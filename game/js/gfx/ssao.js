@@ -12,6 +12,7 @@
 import * as THREE from 'three';
 import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
 import { Pass } from 'three/addons/postprocessing/Pass.js';
+import { battleSunCascades } from './shadowCoverage.js';
 
 export const SSAO = {
   tSSAO: { value: null },
@@ -91,6 +92,7 @@ const NVS = /* glsl */`
 varying vec3 vN; varying vec2 vUv;
 uniform mat3 uvTransform;
 void main() {
+  sh.uniforms.battleSunCascades = battleSunCascades;
   vUv = (uvTransform * vec3(uv, 1.0)).xy;
   vec3 n = normal; vec3 p = position;
 #ifdef USE_INSTANCING

@@ -11,6 +11,7 @@ import { SMAAPass } from 'three/addons/postprocessing/SMAAPass.js';
 import { FXAAPass } from 'three/addons/postprocessing/FXAAPass.js';
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 import { installShaderPatches } from './texquality.js';
+import { battleSunCascades, installBattleSunChunks } from './shadowCoverage.js';
 import { AOPrePass, NormalDepthPass, SSAO, installSSAOChunks, hookLitMaterials } from './ssao.js';
 import { ContactOcclusionPass, DiffuseBouncePass, SceneLayerPass } from './screenLighting.js';
 import { RailLightPass } from './railLight.js';
@@ -65,7 +66,7 @@ const FinalShader = {
 export class Renderer {
   constructor(canvas) {
     this.canvas = canvas;
-    installShaderPatches(); installSSAOChunks(); hookLitMaterials();
+    installShaderPatches(); installSSAOChunks(); installBattleSunChunks(THREE.ShaderChunk); hookLitMaterials();
     this.r = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance', stencil: false });
     this.r.outputColorSpace = THREE.SRGBColorSpace;
     this.r.toneMapping = THREE.NoToneMapping;
@@ -227,6 +228,7 @@ export class Renderer {
   }
   // per-scene exposure (scene.userData.exposure) times the user's exposure
   render(scene, camera) {
+    battleSunCascades.value = scene.userData.battleSunCascades === true;
     const w = this.canvas.clientWidth, h = this.canvas.clientHeight;
     if (!w || !h) return;
     const mapped = this.r.toneMapping !== THREE.NoToneMapping;

@@ -98,7 +98,7 @@ async function propObject(libName, group, name, quality, current) {
       repairPropNormals(geo.attributes.position.array, geo.attributes.normal.array);
       geo.applyMatrix4(M);
       const transparent = p.transparency > 0.05;
-      const mat = propMaterial(p.tex, p.color, quality, {specularLevel:p.specularLevel, transparent, opacity:1-p.transparency});
+      const mat = propMaterial(p.tex, p.color, quality, {specularLevel:p.specularLevel, openShadow:p.openShadow, transparent, opacity:1-p.transparency});
       mesh.material = mat; mesh.castShadow = !transparent; mesh.receiveShadow = true;
     }
   } catch (e) { disposeObject(g); throw e; }

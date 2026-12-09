@@ -5,6 +5,7 @@ import { getJSON, getTexture, getImage } from '../core/assets.js';
 import { loadPropMesh } from './models.js';
 import { toMatrix, toVec, toQuat } from '../core/util.js';
 import { TQ, tuneMaterial, withDetail, cutoutTexture } from './texquality.js';
+import { attachSheetReceiver } from './openShadow.js';
 
 let _sharedSpriteGeo = null;
 
@@ -62,6 +63,7 @@ export function propMaterial(texPath, color, quality, opts = {}) {
     }
   } else params.color = color ? new THREE.Color(color[0], color[1], color[2]) : new THREE.Color(0.6, 0.6, 0.6);
   if (opts.transparent) { params.transparent = true; params.opacity = opts.opacity; params.depthWrite = false; params.polygonOffset = true; params.polygonOffsetFactor = -1; params.polygonOffsetUnits = -2; }
+  if (lit && opts.openShadow && !opts.transparent) params.shadowSide = THREE.DoubleSide;
   const m = lit ? new THREE.MeshStandardMaterial({ ...params, roughness: 0.92, metalness: 0.0, envMapIntensity: 0.6 }) : new THREE.MeshBasicMaterial(params);
   if (lit && opts.specularLevel != null && opts.specularLevel !== 1) {
     // The asset specifies the strength, not a new roughness or ambient level.
@@ -74,9 +76,11 @@ export function propMaterial(texPath, color, quality, opts = {}) {
     m.customProgramCacheKey=()=> 'prop-spec-level-v1';
   }
   m.userData.cutout = cutout;
+  m.userData.openShadow = !!(lit && opts.openShadow && !cutout && !opts.transparent);
   if (cutout || opts.transparent) m.defines = { NO_SSAO: 1 };
   if ((cutout || opts.transparent) && TQ.alphaToCoverage) m.alphaToCoverage = true;
   if (lit && tex) withDetail(m);
+  if (m.userData.openShadow) attachSheetReceiver(m);
   return tuneMaterial(m);
 }
 
@@ -156,9 +160,10 @@ export async function buildMap(meta, { quality = 'high', onProgress = () => {} }
       const tex = part.tex ? (override || part.tex) : null;
       const transparent = part.transparency > 0.05;
       const key = (tex || ('c:' + (part.color || [0.6, 0.6, 0.6]).map(v => v.toFixed(2)).join(','))) + (transparent ? '|t' + part.transparency.toFixed(2) : '');
-      const bucketKey=key+'|spec:'+part.specularLevel;
+      const openShadow=part.openShadow && !transparent && !(tex && /\.png$/i.test(tex)); // cutouts already cast both sides
+      const bucketKey=key+'|spec:'+part.specularLevel+'|sheet:'+Number(openShadow);
       let b = buckets.get(bucketKey);
-      if (!b) { b = { name:key, tex, color: part.color, transparency: part.transparency, specularLevel:part.specularLevel, n: 0, items: [] }; buckets.set(bucketKey, b); }
+      if (!b) { b = { name:key, tex, color: part.color, transparency: part.transparency, specularLevel:part.specularLevel, openShadow, n: 0, items: [] }; buckets.set(bucketKey, b); }
       b.items.push([part, M.clone()]); b.n += part.pos.length;
     }
   }
@@ -194,11 +199,11 @@ export async function buildMap(meta, { quality = 'high', onProgress = () => {} }
     g.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
     g.computeBoundingBox(); g.computeBoundingSphere();
     bounds.union(g.boundingBox);
-    const mat = propMaterial(b.tex, b.color, quality, {specularLevel:b.specularLevel, transparent:b.transparency > 0.05, opacity:1-b.transparency});
+    const mat = propMaterial(b.tex, b.color, quality, {specularLevel:b.specularLevel, openShadow:b.openShadow, transparent:b.transparency > 0.05, opacity:1-b.transparency});
     if (mat.userData.cutout) textureJobs.add(mat.map.userData.ready);
     const mesh = new THREE.Mesh(g, mat);
     mesh.name = b.name;
-    mesh.userData.prop = { tex: b.tex, color: b.color, transparency: b.transparency, specularLevel:b.specularLevel };
+    mesh.userData.prop = { tex: b.tex, color: b.color, transparency: b.transparency, specularLevel:b.specularLevel, openShadow:b.openShadow };
     mesh.castShadow = quality !== 'classic' && !(b.transparency > 0.05);
     mesh.receiveShadow = quality !== 'classic';
     mesh.matrixAutoUpdate = false;
@@ -251,7 +256,7 @@ export async function buildMap(meta, { quality = 'high', onProgress = () => {} }
       if (p) {
         const old = mesh.material;
         mesh.material = propMaterial(p.tex, p.color, nextQuality,
-          {specularLevel:p.specularLevel, transparent:p.transparency > 0.05, opacity:1-p.transparency});
+          {specularLevel:p.specularLevel, openShadow:p.openShadow, transparent:p.transparency > 0.05, opacity:1-p.transparency});
         mesh.castShadow = nextLit && !(p.transparency > 0.05);
         mesh.receiveShadow = nextLit;
         old?.dispose?.();

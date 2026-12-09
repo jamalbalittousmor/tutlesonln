@@ -232,10 +232,11 @@ export class Battle extends Emitter {
       else scene.background = L.horizon.clone();
     } catch (e) { console.warn('sky', e); scene.background = new THREE.Color(0x9fb8c8); }
     this.sunDir = L.dir.clone();
-    // T-059: near cascade (sharp) + far cascade (deliberately blocky, no hard cutoff at 60 m).
-    const farOn = lit && (g.gShadows | 0) > 0 && g.gShadowFar !== false;
-    const sun = this.sun = new THREE.DirectionalLight(lit ? L.sunColor : 0xfff3e2, lit ? L.sunI * (farOn ? 0.65 : 1) : 1.6);
-    const sunFar = this.sunFar = new THREE.DirectionalLight(lit ? L.sunColor : 0xffffff, lit && farOn ? L.sunI * 0.35 : 0);
+    // Shadow casters are stably sorted before other directional lights in r180.
+    // The near rig is inserted FIRST. Far supplies depth only, never extra fill.
+    scene.userData.battleSunCascades = true;
+    const sun = this.sun = new THREE.DirectionalLight(lit ? L.sunColor : 0xfff3e2, lit ? L.sunI : 1.6);
+    const sunFar = this.sunFar = new THREE.DirectionalLight(lit ? L.sunColor : 0xffffff, 0);
     // Light direction exists regardless of whether a shadow frustum will follow the camera.
     this.placeSun(sun, sun.target.position);
     this.placeSun(sunFar, sunFar.target.position);
@@ -246,7 +247,6 @@ export class Battle extends Emitter {
     this.hemi = new THREE.HemisphereLight(L.hemiSky, L.hemiGround, lit ? (env ? L.hemiEnv : L.hemiNoEnv) : 1.25);
     scene.add(this.hemi);
     scene.userData.exposure = lit ? L.exposure : 1;
-    if (lit) this.map.group.traverse(o => { const m = o.material; if (m && m.userData && m.userData.billboard) m.color.copy(L.spriteColor); });
     this.setupFog(g);
     if (this.theme === 'space') this.spaceSpin = true;
   }
@@ -271,8 +271,7 @@ export class Battle extends Emitter {
     sun.shadow.radius = 1;
     sun.shadow.camera.updateProjectionMatrix();
 
-    // Far cascade: low resolution (512–1024) over 240–360 m. Its edges are intentionally
-    // blocky, but there is no visible wall where the near map ends.
+    // Coarser depth is only consulted outside the near interior or in its transition.
     const far = this.sunFar;
     const farOn = far && g.gShadowFar !== false;
     if (far) {
@@ -342,14 +341,13 @@ export class Battle extends Emitter {
     const scene = this.scene, L = this.light; if (!scene || !L) return;
     const lit = this.quality !== 'classic';
     const env = lit && g.gEnv !== false && !!this.skyBox?.envRT;
-    const farOn = lit && (g.gShadows | 0) > 0 && g.gShadowFar !== false;
     if (this.sun) {
       this.sun.color.copy(lit ? L.sunColor : new THREE.Color(0xfff3e2));
-      this.sun.intensity = lit ? L.sunI * (farOn ? 0.65 : 1) : 1.6;
+      this.sun.intensity = lit ? L.sunI : 1.6;
     }
     if (this.sunFar) {
       this.sunFar.color.copy(lit ? L.sunColor : new THREE.Color(0xffffff));
-      this.sunFar.intensity = lit && farOn ? L.sunI * 0.35 : 0;
+      this.sunFar.intensity = 0;
     }
     if (this.hemi) {
       this.hemi.color.copy(lit ? L.hemiSky : new THREE.Color(0xbcd2e8));

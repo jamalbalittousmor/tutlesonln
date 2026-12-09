@@ -95,11 +95,5 @@ export function todLight(tod, info, { theme = null, proc = false } = {}) {
   // procedural sky (Preetham) parameters; at night the model's sun sits under the horizon (dark sky + stars)
   const procSun = night ? new THREE.Vector3(dir.x, -0.18, dir.z).normalize() : dir.clone();
   const procSky = { turbidity: over ? 14 : 2.2 + 3 * w, rayleigh: over ? 4 : 1 + 1.6 * w, mie: over ? 0.03 : 0.005, mieG: 0.8, gain: night ? 0.3 : 0.62, stars: night ? 1 : 0, grey: over ? 0.75 : 0, tint: night ? [0.55, 0.68, 1.25] : [1, 1, 1] };
-  // unlit billboards (bushes, trees): brightness relative to the default lighting, tinted by the light colour
-  const irr = sunI * Math.max(0.25, Math.sin(e * DEG)) * 0.32 + hemiEnv * 0.3 + envI * 0.55;
-  const ref = 3.75 * Math.sin(36 * DEG) * 0.32 + 0.33 * 0.3 + 0.5 * 0.55;
-  const k = clamp(irr / ref * (1.2 / exposure), 0.12, 1.25);
-  const sc = sunColor.clone(); const mx = Math.max(sc.r, sc.g, sc.b) || 1; sc.multiplyScalar(1 / mx);
-  const spriteColor = new THREE.Color(1, 1, 1).lerp(sc, night ? 0.8 : 0.45).multiplyScalar(k);
-  return { tod: t, night, spriteColor, over, dir, sunColor, sunI, hemiSky, hemiGround: ground, hemiEnv, hemiNoEnv, envI, exposure, shadowI, shadowSoft, skyTint, skySat, horizon, zenith, fogColor, fogMul: t.fog, procSun, procSky };
+  return { tod: t, night, over, dir, sunColor, sunI, hemiSky, hemiGround: ground, hemiEnv, hemiNoEnv, envI, exposure, shadowI, shadowSoft, skyTint, skySat, horizon, zenith, fogColor, fogMul: t.fog, procSun, procSky };
 }

@@ -99,6 +99,18 @@ export function loadTankPart(file, kind) {
 
 // --- props --------------------------------------------------------------------------
 const propCache = new Map();
+// Geometric edges, not UV seams. An open one-sided sheet has no back faces to
+// populate a conventional back-face shadow map from some light directions.
+// No tolerance welding: do not silently seal actual gaps in the source mesh.
+export function needsTwoSidedShadow(pos) {
+  const vertices=new Map(), edges=new Map(), stride=1+pos.length/3;
+  const vertex=i=>{const k=`${pos[i]},${pos[i+1]},${pos[i+2]}`;
+    if(!vertices.has(k))vertices.set(k,vertices.size);return vertices.get(k);};
+  const edge=(a,b)=>{if(a===b)return;const key=Math.min(a,b)*stride+Math.max(a,b);
+    const count=(edges.get(key)||0)+(a<b?1:-1);if(count===0)edges.delete(key);else edges.set(key,count);};
+  for(let i=0;i<pos.length;i+=9){const a=vertex(i),b=vertex(i+3),c=vertex(i+6);edge(a,b);edge(b,c);edge(c,a);}
+  return edges.size!==0;
+}
 // returns [{mat, tex (orig-relative path or null), color, alpha, pos, nrm, uv}] in TO units (prop local)
 export function loadPropMesh(libDir, meshFile, mats) {
   const key = libDir + '/' + meshFile;
@@ -134,7 +146,8 @@ export function loadPropMesh(libDir, meshFile, mats) {
       const pos = new Float32Array(n), nrm = new Float32Array(n), uv = new Float32Array(n / 3 * 2);
       let o = 0, ou = 0;
       for (const c of p.chunks) { pos.set(c.pos, o); nrm.set(c.nrm, o); uv.set(c.uv, ou); o += c.pos.length; ou += c.uv.length; }
-      return { mat: p.mat, tex: p.tex, color: p.color, transparency: p.transparency, specularLevel: p.specularLevel, pos, nrm, uv };
+      return { mat: p.mat, tex: p.tex, color: p.color, transparency: p.transparency, specularLevel: p.specularLevel,
+        openShadow: needsTwoSidedShadow(pos), pos, nrm, uv };
     });
   })());
   return propCache.get(key);

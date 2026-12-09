@@ -1,0 +1,33 @@
+{
+  "label": "t063-shadows-base02",
+  "files": {
+    "report.json": "68cad92e6800fa540bd44ced29605d6f6dca0b8e6076ccdbc7360a22c6ad6003",
+    "qa-source.zip": "e6693fc8585a75fb36114f4ebfdf3bda6e7c1eee9676117c377655f724b5e226",
+    "game-source.zip": "62b1a0902f2b9f06fd7617f7fd11947e4b2a15146c707df883bb5de1955d25ad",
+    "bridge-contact-zero.png": "35ac1e4cdf5e9019bda66b4bad30b13310b26ca5e57363266b791a2ca8f86a54",
+    "bridge-contact-on.png": "4ed6c5e3a69aa2074469b7e85ba1523659d4850ff7fb99e9984bff0565311a1d",
+    "real-bridge-production.png": "4ed6c5e3a69aa2074469b7e85ba1523659d4850ff7fb99e9984bff0565311a1d",
+    "real-bridge-near-only.png": "44b0363ad86e2d62e5d0bf1d7b86d03b40238934676b8fc38b87cb2b1a8949f1",
+    "real-bridge-far-only.png": "5c778f4498a97915b8431563ba4067fc8bc17f43500727103cb7dd627cbda63d",
+    "real-bridge-sun-maps-off.png": "485066b87708c91bf98d94e1dc814d88e253ae95df772d06a4dd6d39926231e6",
+    "real-bridge-return.png": "4ed6c5e3a69aa2074469b7e85ba1523659d4850ff7fb99e9984bff0565311a1d",
+    "real-bridge-gtao-off.png": "44f4a9ee973a47546c173b5ad1f75431e4533ae36640d925c752f01bb8793e04",
+    "real-bridge-contact-off.png": "35ac1e4cdf5e9019bda66b4bad30b13310b26ca5e57363266b791a2ca8f86a54",
+    "map-shade-lamp-off.png": "9baceb1e919d87f1b1dfd9db661bfecf3f3e8460b6470edfc2b5e53c15e1382d",
+    "map-shade-lamp-on.png": "3bc14fb87258740333902bdca3290de3fc64fdc7cfdb69d9df5601681d59bd81",
+    "map-shade-lamp-block-0.png": "1454ba1e28948117995695fbe0e35a6df62d7617c6778f749b6ca79e893e4944",
+    "map-shade-lamp-block-1.png": "dda063e9a87c3a0b6fee3a881255a9bd09096f445f80c378a42f2b81f2268971",
+    "fixture-production.png": "486605f738ec8b5e58c92c4e416a482fd89c4c4367fa837b6847dfc172385d7f",
+    "fixture-near-only.png": "be04f773be86df96b84c704b8ffe15a14654f4a5d8cf701d7e15237232694bda",
+    "fixture-far-only.png": "44f3c50121716784de50993e3d10b38828c9093dd89e7fcc6d5f316d5a0606c2",
+    "fixture-sun-maps-off.png": "e128f436187c77189dd9a7bbb67fbcbbf0c8501fad3aca7e752188e8f41dd01a",
+    "fixture-return.png": "486605f738ec8b5e58c92c4e416a482fd89c4c4367fa837b6847dfc172385d7f",
+    "fixture-moved.png": "a7dc9a17e5eb9967e660e559088242dbe3e3f9418195b5f70f20bc76b8c381d0",
+    "shade-spot-dark.png": "d5f6fba60a4b5ecd79ff1155df9fdd1baa7d9603564960368e3442cb38421d6b",
+    "shade-spot-blocked.png": "65e2253fcadc9140425be7a47f8d4ad70c1596c92a524d47c1c1aa2bd55f5c31",
+    "shade-spot-unshadowed.png": "5bc254be9269624ca7f6f691bffe0f5c33df71d4126ec4b8abbf83daadb41733",
+    "shade-spot-shift.png": "2f51f4eb98f28c1de72cabaea7d785c72994f6fa231adc622f5fe28a96f42abb",
+    "shade-spot-darkMoved.png": "811034ff8c801a479d0570191cddd93cf279e23eced9af792789f6b3ed1cf9a7",
+    ".gitattributes": "14b9452dd9d122cc5405e59f7a3bf37399b2d12824ae19996db23327a4dc2cd0"
+  }
+}

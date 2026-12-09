@@ -4,7 +4,7 @@
 const ID = {
   MAIN: 0x4D4D, EDIT: 0x3D3D, OBJECT: 0x4000, TRIMESH: 0x4100, VERTS: 0x4110, FACES: 0x4120, FACEMAT: 0x4130,
   UVS: 0x4140, SMOOTH: 0x4150, MATRIX: 0x4160, MATERIAL: 0xAFFF, MAT_NAME: 0xA000, MAT_DIFFUSE: 0xA020,
-  MAT_TRANSP: 0xA050, MAT_TEXMAP: 0xA200, MAP_FILE: 0xA300, MAP_USCALE: 0xA354, MAP_VSCALE: 0xA356,
+  MAT_SPEC_LEVEL: 0xA041, MAT_TRANSP: 0xA050, MAT_TEXMAP: 0xA200, MAP_FILE: 0xA300, MAP_USCALE: 0xA354, MAP_VSCALE: 0xA356,
   MAP_UOFF: 0xA358, MAP_VOFF: 0xA35A, MAP_ROT: 0xA35C, KEYF: 0xB000, NODE_HDR: 0xB010, NODE_DUMMY: 0xB011,
   PIVOT: 0xB013, POS: 0xB020, ROT: 0xB021, SCL: 0xB022, COLOR_F: 0x0010, COLOR_24: 0x0011, LIN_COLOR_24: 0x0012,
   PCT_I: 0x0030, PCT_F: 0x0031,
@@ -144,6 +144,17 @@ export function parse3DS(buffer) {
         }
         case ID.MAT_NAME: ctx.name = cstr(dv, b, e)[0]; break;
         case ID.MAT_DIFFUSE: ctx.diffuse = readColor(b, e); break;
+        case ID.MAT_SPEC_LEVEL: {
+          // 3DS integer percentage is 0..100, floating percentage is 0..1.
+          // An absent/unknown representation is not the authored value zero.
+          if (e-b < 6) break;
+          const type=dv.getUint16(b,true), size=dv.getUint32(b+2,true);
+          if(size>e-b) break;
+          const level=type===ID.PCT_I && size===8 ? dv.getUint16(b+6,true)/100 :
+            type===ID.PCT_F && size===10 ? dv.getFloat32(b+6,true) : NaN;
+          if(Number.isFinite(level)) ctx.specularLevel=Math.max(0,Math.min(1,level));
+          break;
+        }
         case ID.MAT_TRANSP: ctx.transparency = readPct(b, e) / 100; break;
         case ID.MAT_TEXMAP: walk(b, e, ctx); break;
         case ID.MAP_FILE: ctx.tex = cstr(dv, b, e)[0]; break;

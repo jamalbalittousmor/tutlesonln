@@ -1,0 +1,949 @@
+{
+  "label": "t063-materials-base02",
+  "focus": "t063materials",
+  "revision": "01b039437419d9c63ecd21261a3c7ad4cedffb20",
+  "started": "2026-12-09T06:35:21.583Z",
+  "node": "v22.14.0",
+  "gameRevision": "b34891793fca313a21dff04619006e3071b134f6",
+  "sourceSnapshot": true,
+  "sourceInventory": {
+    "game": [
+      "game/assets/tuning/camera.json",
+      "game/assets/tuning/physics.json",
+      "game/js/core/assets.js",
+      "game/js/core/audio.js",
+      "game/js/core/content.js",
+      "game/js/core/frameLimiter.js",
+      "game/js/core/input.js",
+      "game/js/core/profile.js",
+      "game/js/core/settings.js",
+      "game/js/core/storageVersion.js",
+      "game/js/core/util.js",
+      "game/js/data/stats.js",
+      "game/js/data/stats2012.js",
+      "game/js/game/ai.js",
+      "game/js/game/aiming.js",
+      "game/js/game/battle.js",
+      "game/js/game/bonuses.js",
+      "game/js/game/camera.js",
+      "game/js/game/cameraMotion.js",
+      "game/js/game/ctf.js",
+      "game/js/game/nav.js",
+      "game/js/game/physics.js",
+      "game/js/game/screenMotion.js",
+      "game/js/game/steering.js",
+      "game/js/game/tank.js",
+      "game/js/game/weapons.js",
+      "game/js/gfx/effects.js",
+      "game/js/gfx/fxProfiles.js",
+      "game/js/gfx/hangar.js",
+      "game/js/gfx/mapbuild.js",
+      "game/js/gfx/models.js",
+      "game/js/gfx/outline.js",
+      "game/js/gfx/parser3ds.js",
+      "game/js/gfx/railFX.js",
+      "game/js/gfx/railLight.js",
+      "game/js/gfx/renderer.js",
+      "game/js/gfx/screenLighting.js",
+      "game/js/gfx/sky.js",
+      "game/js/gfx/ssao.js",
+      "game/js/gfx/tankskin.js",
+      "game/js/gfx/texquality.js",
+      "game/js/gfx/thumbs.js",
+      "game/js/gfx/tod.js",
+      "game/js/main.js",
+      "game/js/net/battleNet.js",
+      "game/js/net/controller.js",
+      "game/js/net/protocol.js",
+      "game/js/net/resume.js",
+      "game/js/net/roomRules.js",
+      "game/js/net/session.js",
+      "game/js/net/snapshot.js",
+      "game/js/net/transport.js",
+      "game/js/ui/hangar.js",
+      "game/js/ui/hud.js",
+      "game/js/ui/icons.js",
+      "game/js/ui/netgarage.js",
+      "game/js/ui/netlobby.js",
+      "game/js/ui/play.js",
+      "game/js/ui/settings.js",
+      "game/js/ui/shell.js",
+      "game/js/ui/windows.js"
+    ],
+    "qa": [
+      "tools/qa/audit-page.mjs",
+      "tools/qa/audit-baseline.mjs",
+      "tools/qa/browserHarness.mjs",
+      "tools/qa/light-study.mjs",
+      "tools/qa/t063-materials.mjs",
+      "tools/qa/frame-recorder.js"
+    ],
+    "scope": "Game JS/tuning and listed QA files; original assets and bundled libraries remain local checkout inputs."
+  },
+  "os": {
+    "platform": "win32",
+    "release": "10.0.19041",
+    "cpu": "Intel(R) Core(TM) i5-3330 CPU @ 3.00GHz",
+    "cores": 4
+  },
+  "viewport": [
+    800,
+    450
+  ],
+  "dpr": 1,
+  "seed": 6201,
+  "sourceHashes": {
+    "tools/qa/audit-page.mjs": "858686f61e20d610112183a2a770147785f9b3aa2dc1e12bf19ceaa79b3cfd3e",
+    "tools/qa/audit-baseline.mjs": "54972746beae35c43258eb3753b5da281f21f72a4a5a015a52ec001360bf0476",
+    "tools/qa/browserHarness.mjs": "15f89671f62b31b8c9a2389ef6d968d0a4eaf84f02ecd052cb33ff0d346dbfe2",
+    "tools/qa/light-study.mjs": "09c20ff5f5a48a341f603424ddfbecc1d982d00703fd6de95a88767431ec71f4",
+    "tools/qa/t063-materials.mjs": "fff144e4db7f597f3a5fd2cac818b6bc06d86137e1cb695e752156728ea6b279",
+    "tools/qa/frame-recorder.js": "4f74a23547620c4182f82515ee680bb2ed5db16caa4a8ca9be92bf57241355b4",
+    "game/assets/tuning/camera.json": "40a232a8379222ff93993b171a47c733c0926c17c23cb79e65ea4369a8b90e55",
+    "game/assets/tuning/physics.json": "7bd5433adee71a73e15d26e57954eaef33f3d6ba97e2ee6d72abdc27dfabb8c4",
+    "game/js/core/assets.js": "0cd6d5ab617d33f9f6d60dd2a944025971801d974c6a2a211c53054093e3958f",
+    "game/js/core/audio.js": "03a5aa9d93992f610e20f213be91a1cf9aa78d645c138a7905482ee8f31bef2a",
+    "game/js/core/content.js": "49280a56d56ca8a0a246244f89fa86fd3c9d16f93fa35978f4e20046d30414ff",
+    "game/js/core/frameLimiter.js": "04bef5d6382d4e4a97cb5d044646f2548cbd7557adf57b8d790b163334c64c0b",
+    "game/js/core/input.js": "cef9c8688e4a682dc9f77cf723edd8ee103ee925e4dc6d1551b79ddf834654c9",
+    "game/js/core/profile.js": "20046ee3ac917d6e90273f7f59e5b6761bb722fb404283aa1db3cd69fbde3441",
+    "game/js/core/settings.js": "fba79200db07dbac3b8164012d66ef7d81c004d471d2796533195d0d662a31d8",
+    "game/js/core/storageVersion.js": "1808605ca4f5689828df8d39f91ad06699e4906895aa493c87a075754c88d07f",
+    "game/js/core/util.js": "a81d000b5ea71a5e726b34f7803e29d4a2f7c9a8689dc03e9d0178da33a1bbe5",
+    "game/js/data/stats.js": "3a467a47bdc40f94f45b6e8bae67632c997e26949aab855cfa4ea46d4dc2eecd",
+    "game/js/data/stats2012.js": "e06cd82ac38736e57d4027c0cc6c699858600b1cae0969e45a539fb20b6cc54e",
+    "game/js/game/ai.js": "c0eea00d15a529e461eba490e346862dd8c0652c28242aae67471cd449c6e4ab",
+    "game/js/game/aiming.js": "556ae836693d4f106e915abc106809b89f8412c171d9689aaf16b6469f6144d8",
+    "game/js/game/battle.js": "cd7e17b0150b7e8b1af7d2b6997e272f34c3a85bbe11d41d77bb52a389e772e2",
+    "game/js/game/bonuses.js": "9fe6b75d6ee28806d47d69faa6d964cb6d367ebb998789a120472721474980a8",
+    "game/js/game/camera.js": "1698992b6a5082fce4dbef62c81a72b81da99c28c58b4fcddfabce5849971404",
+    "game/js/game/cameraMotion.js": "883e1935340069af957a6d496e7e401a22389ad347f3b8f39a733421bdf25c52",
+    "game/js/game/ctf.js": "d42149a2c471cd6a5999b4b24226c0ca82b5cacc0efd493ad12950bf9650335a",
+    "game/js/game/nav.js": "8248cf9c53671f98bb9cc4a6310d834addf499e1c7b8baa6ab05650931665251",
+    "game/js/game/physics.js": "3c4e1203fd1099a485052083a4363e39a321a81323db66bd310ab20c24bbd885",
+    "game/js/game/screenMotion.js": "b5c1c9002723e66005fdd0862f362062eb6867e3946649cf581cfeee65103510",
+    "game/js/game/steering.js": "7babb80b59fdae5dac5eb46a1b7fc6923f15422f0ecbcd9223c7089a89704f6b",
+    "game/js/game/tank.js": "5a79b5823d158781a238effac58f38d959c25a998c1383056fdf60a7dc0389ad",
+    "game/js/game/weapons.js": "8644fcf69ca1b7c46a981859ec186342a9c35b5a14bb5d5285416eae9daec575",
+    "game/js/gfx/effects.js": "eb41ed98b95f0b1a28f2a2f04a0e1e4eadc4eebaa157e3eeced78be20e7029cd",
+    "game/js/gfx/fxProfiles.js": "78223aac9c65c034deb065b2e3820c3a351cf45f6d99dd81d5586c8b3e66f9e2",
+    "game/js/gfx/hangar.js": "c5744e91784f78fc52601e6d9e521ff71102f38c2768485d59e8dfef6f806c3d",
+    "game/js/gfx/mapbuild.js": "da8d56ce7c02bdb2c654a18037eace1477636bb82cb20fe41bbd1429fe61a531",
+    "game/js/gfx/models.js": "a761eb8ba6c5c3a133669ad0f3d4e85627b287f18985190143dbc5c93e1b08ff",
+    "game/js/gfx/outline.js": "adecbea69eb10eee721b5d6a2231b646225f89431dea7535a0fa477ef622736a",
+    "game/js/gfx/parser3ds.js": "a109851528b0e57739cc5e6cec961dff4c29862025e2ec5dacacfa858be96632",
+    "game/js/gfx/railFX.js": "3e56f9d8ce62598da384f24148ed727031215939e4bf48086286b26f3d5db69e",
+    "game/js/gfx/railLight.js": "4abb7edc27c0cc87f979e0787d2a12ca1ef06095da2ba8cf4785e06d8dbc2d25",
+    "game/js/gfx/renderer.js": "0b8389f91b646c621f9d1cab2e2e8a4e61ed3e95ed6392c3d96099299ee31a02",
+    "game/js/gfx/screenLighting.js": "929b6042e132185307e565125c036f3c00c02cd5ba2ebb915199c2d87ae66230",
+    "game/js/gfx/sky.js": "c7b1d1c246f7195749666ea0d9412a7e40a3923b4eb717194de49a0ff4d9183f",
+    "game/js/gfx/ssao.js": "d0e0f34fa856e21406866f6fe24566ded1b8cd0dd89ee685537be031dacf7340",
+    "game/js/gfx/tankskin.js": "35b2aa9f5e874ea165a8dafd36a5d3f7513ee78e27092232fb75d7cfe3fcac45",
+    "game/js/gfx/texquality.js": "66c92df89f2e39ce3c66777861f97b00e65d22c85b5bc153382418d334d085b1",
+    "game/js/gfx/thumbs.js": "dc609f6695451bf47ef84e9a012036c935bba34770931ac2876948f91394d4ac",
+    "game/js/gfx/tod.js": "021dce1f9e4e310f9ea1c258ee1d148ade45f5b40078b508ec93d2ac0efdc70e",
+    "game/js/main.js": "827b91c6a1f27fc57505bebd59d9a65c8affb67e833d6cb32fa1a274490a0f71",
+    "game/js/net/battleNet.js": "22062ede39664d5baa393b35654dbb7f390e34ad03a36a50a0e7e39a08baa418",
+    "game/js/net/controller.js": "ffc55b74125bd3f66afe9b2a6a19c201380018349983f9d81c12a5d0b83d5b94",
+    "game/js/net/protocol.js": "eadf93f62e513ebb2c2ead9c5fc55da0f61e1361e77d166bedd6caca178c122a",
+    "game/js/net/resume.js": "7924cb315e42564c6a039bf0b3beb6a293696804aa4537633b90a803196ea45a",
+    "game/js/net/roomRules.js": "dd8cf61edaf586fd4d2e85a7e50253b7e28187c749a59061b987197fb09c9b4f",
+    "game/js/net/session.js": "720efe5820d5bcbd418432eb0ef08054ba4d08cc1f6647925f741a79ab3f4210",
+    "game/js/net/snapshot.js": "cab05fb6a92bae59a143c8e830658060e4cf0c0fc84b9bcd140701e159507660",
+    "game/js/net/transport.js": "7962cddb04f300ccf78858bb978765894d494793aa8f35228cfd74459874f0a7",
+    "game/js/ui/hangar.js": "cdee8e165346c8a6e1e8c35161aa3b9ac66146320a2e9f44ef20b195ed8f9977",
+    "game/js/ui/hud.js": "c7aa17c8d5319444c65625f571227c5780a24276cde513c6bad42bd4e1185336",
+    "game/js/ui/icons.js": "fa12161819142494cb9faaa4bf75501172a1dff1f1c2669a3f5f52a58c995e40",
+    "game/js/ui/netgarage.js": "ced82644b78f942cc7fbaf65dac88b5094920d55dc79cc9158c6f10d7f6c5250",
+    "game/js/ui/netlobby.js": "28ccbd60b4313a00233ead841bfd25e2c1c38c80facd3bee260c7e3e80a76638",
+    "game/js/ui/play.js": "456ade4222cd3a21bcd7b5507bd5141e0e246dfa199f2f60ba16c13f31f8acf9",
+    "game/js/ui/settings.js": "bfb3c10c2ce72d1ef9080f355e8fcdec2f889a2eeb41147dbf0647de51eeec72",
+    "game/js/ui/shell.js": "0c14b0d17d44b576fce1cbee634cce30f75e3499eed8b51ad596ec35b2e3eecc",
+    "game/js/ui/windows.js": "0aeca6a614410fbdab61f0a0763c318c83273e2fdb2d542b6ce7dc6370e0c5c4"
+  },
+  "safety": {
+    "headless": true,
+    "personalProfile": false,
+    "nativeInput": false,
+    "sound": false,
+    "maxPages": 1,
+    "browserClosed": true,
+    "serverClosed": true
+  },
+  "errors": [],
+  "warnings": [],
+  "errorStages": [],
+  "missing": [],
+  "requestFailures": [],
+  "harnessErrors": [],
+  "observations": [
+    {
+      "name": "environment",
+      "data": {
+        "renderer": "ANGLE (NVIDIA, NVIDIA GeForce GTX 760 (0x00001187) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "vendor": "Google Inc. (NVIDIA)",
+        "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "maxSamples": 8,
+        "timerQuery": true,
+        "harnessLocked": true,
+        "fullscreenBlocked": true,
+        "manual": true,
+        "audioVolume": 0,
+        "memory": {
+          "geometries": 0,
+          "textures": 0,
+          "programs": 0,
+          "jsHeapUsed": 12946873
+        }
+      }
+    }
+  ],
+  "shots": [
+    {
+      "name": "map-tree-day",
+      "file": "map-tree-day.png"
+    },
+    {
+      "name": "map-tree-direct-off",
+      "file": "map-tree-direct-off.png"
+    },
+    {
+      "name": "tree-lit",
+      "file": "tree-lit.png"
+    },
+    {
+      "name": "tree-in-shadow",
+      "file": "tree-in-shadow.png"
+    },
+    {
+      "name": "tree-half-shadow",
+      "file": "tree-half-shadow.png"
+    },
+    {
+      "name": "tank-and-wall",
+      "file": "tank-and-wall.png"
+    }
+  ],
+  "loads": [],
+  "renders": [],
+  "launchArgs": [
+    "--mute-audio",
+    "--disable-background-networking",
+    "--disable-component-update",
+    "--disable-sync",
+    "--num-raster-threads=1"
+  ],
+  "browserVersion": "158.0.8127.108",
+  "environment": {
+    "renderer": "ANGLE (NVIDIA, NVIDIA GeForce GTX 760 (0x00001187) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "vendor": "Google Inc. (NVIDIA)",
+    "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "maxSamples": 8,
+    "timerQuery": true,
+    "harnessLocked": true,
+    "fullscreenBlocked": true,
+    "manual": true,
+    "audioVolume": 0,
+    "memory": {
+      "geometries": 0,
+      "textures": 0,
+      "programs": 0,
+      "jsHeapUsed": 12946873
+    }
+  },
+  "software": false,
+  "start": {
+    "map": "summer_2042",
+    "roster": [
+      {
+        "hull": "viking",
+        "hullMod": 3,
+        "turret": "thunder",
+        "turretMod": 3,
+        "paint": "colormap",
+        "skin": null
+      },
+      {
+        "hull": "mammoth",
+        "hullMod": 2,
+        "turret": "thunder",
+        "turretMod": 1,
+        "paint": "colormap_11",
+        "skin": null
+      },
+      {
+        "hull": "dictator",
+        "hullMod": 1,
+        "turret": "firebird",
+        "turretMod": 1,
+        "paint": "colormap_29",
+        "skin": null
+      },
+      {
+        "hull": "hunter",
+        "hullMod": 1,
+        "turret": "firebird",
+        "turretMod": 0,
+        "paint": "colormap_1",
+        "skin": null
+      }
+    ],
+    "gfx": {
+      "gScale": 1,
+      "gMSAA": 4,
+      "gPostAA": "off",
+      "gAniso": 16,
+      "gMipBias": 0,
+      "gTexUp": 2,
+      "gShadows": 2048,
+      "gShadowDist": 60,
+      "gShadowSoft": "soft",
+      "gShadowFar": true,
+      "gAO": "gtao",
+      "gAOStrength": 0.5,
+      "gContactShadows": true,
+      "gContactStrength": 0.65,
+      "gGI": "off",
+      "gGIStrength": 0.35,
+      "gBloom": false,
+      "gBloomStrength": 0.2,
+      "gSharpen": 0.15,
+      "gEnv": true,
+      "gFog": "light",
+      "gDynLights": true,
+      "gTankStyle": "modern",
+      "gFx": "high",
+      "gDecals": true,
+      "gSky": true,
+      "gLit": true,
+      "gDetail": 0.35,
+      "gPBR": "full",
+      "gTone": "off",
+      "gExposure": 1,
+      "gSaturation": 1,
+      "gContrast": 1,
+      "gVignette": 0
+    },
+    "seed": 6201,
+    "mapsReady": 138,
+    "missing": 0,
+    "differences": [],
+    "shadowResolution": 2048,
+    "exposure": 1.2,
+    "sceneEnvironment": 0.32,
+    "tankMaterialEnvironment": 0.12,
+    "explicitTankEnv": false
+  },
+  "run": {
+    "tree": {
+      "texture": "lib/elements_v1/wood1.png",
+      "instances": 13,
+      "material": "MeshBasicMaterial",
+      "receives": false,
+      "origin": [
+        -71.53350067138672,
+        6.01200008392334,
+        -80.56092071533203
+      ],
+      "eye": [
+        -63.15850100340322,
+        11.170999870665373,
+        -69.84092114031314
+      ],
+      "target": [
+        -71.53350067138672,
+        9.026999955661596,
+        -80.56092071533203
+      ],
+      "directContribution": {
+        "n": 4850,
+        "mean": -0.005032659793814444,
+        "meanAbs": 0.005032659793814444,
+        "p50": 0,
+        "max": 2.927800000000005
+      }
+    },
+    "foliage": [
+      {
+        "type": "map",
+        "yaw": 0,
+        "visibleSamples": 11839,
+        "sun": {
+          "n": 11839,
+          "mean": 0,
+          "meanAbs": 0,
+          "p50": 0,
+          "max": 0
+        },
+        "shadow": {
+          "n": 11839,
+          "mean": 0,
+          "meanAbs": 0,
+          "p50": 0,
+          "max": 0
+        },
+        "spot": {
+          "n": 11839,
+          "mean": 0,
+          "meanAbs": 0,
+          "p50": 0,
+          "max": 0
+        },
+        "spotShadow": {
+          "n": 11839,
+          "mean": 0,
+          "meanAbs": 0,
+          "p50": 0,
+          "max": 0
+        },
+        "returnControl": {
+          "n": 11839,
+          "mean": 0,
+          "meanAbs": 0,
+          "p50": 0,
+          "max": 0
+        },
+        "split": {
+          "coveredVsAmbient": {
+            "n": 4650,
+            "mean": 0,
+            "meanAbs": 0,
+            "p50": 0,
+            "max": 0
+          },
+          "openVsSun": {
+            "n": 4580,
+            "mean": 0,
+            "meanAbs": 0,
+            "p50": 0,
+            "max": 0
+          },
+          "shadowSignal": {
+            "n": 4650,
+            "mean": 0,
+            "meanAbs": 0,
+            "p50": 0,
+            "max": 0
+          }
+        }
+      },
+      {
+        "type": "map",
+        "yaw": 90,
+        "visibleSamples": 11839,
+        "sun": {
+          "n": 11839,
+          "mean": 0,
+          "meanAbs": 0,
+          "p50": 0,
+          "max": 0
+        },
+        "shadow": {
+          "n": 11839,
+          "mean": 0,
+          "meanAbs": 0,
+          "p50": 0,
+          "max": 0
+        },
+        "spot": {
+          "n": 11839,
+          "mean": 0,
+          "meanAbs": 0,
+          "p50": 0,
+          "max": 0
+        },
+        "spotShadow": {
+          "n": 11839,
+          "mean": 0,
+          "meanAbs": 0,
+          "p50": 0,
+          "max": 0
+        },
+        "returnControl": {
+          "n": 11839,
+          "mean": 0,
+          "meanAbs": 0,
+          "p50": 0,
+          "max": 0
+        },
+        "split": {
+          "coveredVsAmbient": {
+            "n": 3819,
+            "mean": 0,
+            "meanAbs": 0,
+            "p50": 0,
+            "max": 0
+          },
+          "openVsSun": {
+            "n": 5408,
+            "mean": 0,
+            "meanAbs": 0,
+            "p50": 0,
+            "max": 0
+          },
+          "shadowSignal": {
+            "n": 3819,
+            "mean": 0,
+            "meanAbs": 0,
+            "p50": 0,
+            "max": 0
+          }
+        }
+      },
+      {
+        "type": "classic",
+        "yaw": 0,
+        "visibleSamples": 11839,
+        "sun": {
+          "n": 11839,
+          "mean": 0,
+          "meanAbs": 0,
+          "p50": 0,
+          "max": 0
+        },
+        "shadow": {
+          "n": 11839,
+          "mean": 0,
+          "meanAbs": 0,
+          "p50": 0,
+          "max": 0
+        },
+        "spot": {
+          "n": 11839,
+          "mean": 0,
+          "meanAbs": 0,
+          "p50": 0,
+          "max": 0
+        },
+        "spotShadow": {
+          "n": 11839,
+          "mean": 0,
+          "meanAbs": 0,
+          "p50": 0,
+          "max": 0
+        },
+        "returnControl": {
+          "n": 11839,
+          "mean": 0,
+          "meanAbs": 0,
+          "p50": 0,
+          "max": 0
+        },
+        "split": {
+          "coveredVsAmbient": {
+            "n": 4650,
+            "mean": 0,
+            "meanAbs": 0,
+            "p50": 0,
+            "max": 0
+          },
+          "openVsSun": {
+            "n": 4580,
+            "mean": 0,
+            "meanAbs": 0,
+            "p50": 0,
+            "max": 0
+          },
+          "shadowSignal": {
+            "n": 4650,
+            "mean": 0,
+            "meanAbs": 0,
+            "p50": 0,
+            "max": 0
+          }
+        }
+      },
+      {
+        "type": "classic",
+        "yaw": 90,
+        "visibleSamples": 11839,
+        "sun": {
+          "n": 11839,
+          "mean": 0,
+          "meanAbs": 0,
+          "p50": 0,
+          "max": 0
+        },
+        "shadow": {
+          "n": 11839,
+          "mean": 0,
+          "meanAbs": 0,
+          "p50": 0,
+          "max": 0
+        },
+        "spot": {
+          "n": 11839,
+          "mean": 0,
+          "meanAbs": 0,
+          "p50": 0,
+          "max": 0
+        },
+        "spotShadow": {
+          "n": 11839,
+          "mean": 0,
+          "meanAbs": 0,
+          "p50": 0,
+          "max": 0
+        },
+        "returnControl": {
+          "n": 11839,
+          "mean": 0,
+          "meanAbs": 0,
+          "p50": 0,
+          "max": 0
+        },
+        "split": {
+          "coveredVsAmbient": {
+            "n": 3819,
+            "mean": 0,
+            "meanAbs": 0,
+            "p50": 0,
+            "max": 0
+          },
+          "openVsSun": {
+            "n": 5408,
+            "mean": 0,
+            "meanAbs": 0,
+            "p50": 0,
+            "max": 0
+          },
+          "shadowSignal": {
+            "n": 3819,
+            "mean": 0,
+            "meanAbs": 0,
+            "p50": 0,
+            "max": 0
+          }
+        }
+      }
+    ],
+    "wallAngles": [
+      {
+        "eyeDegrees": 0,
+        "luma": 104.74683471074374,
+        "withoutSpec": 101.61069421487598,
+        "specular": {
+          "n": 121,
+          "mean": 3.13614049586777,
+          "meanAbs": 3.13614049586777,
+          "p50": 3.072199999999995,
+          "max": 5.144400000000019
+        }
+      },
+      {
+        "eyeDegrees": 45,
+        "luma": 109.59481652892562,
+        "withoutSpec": 102.80008429752064,
+        "specular": {
+          "n": 121,
+          "mean": 6.794732231404959,
+          "meanAbs": 6.794732231404959,
+          "p50": 6.144400000000019,
+          "max": 11.003999999999998
+        }
+      },
+      {
+        "eyeDegrees": 68,
+        "luma": 124.48848760330584,
+        "withoutSpec": 105.08568099173554,
+        "specular": {
+          "n": 121,
+          "mean": 19.40280661157025,
+          "meanAbs": 19.40280661157025,
+          "p50": 18.791399999999996,
+          "max": 30.00800000000001
+        }
+      },
+      {
+        "eyeDegrees": 80,
+        "luma": 146.76721322314052,
+        "withoutSpec": 106.4632578512397,
+        "specular": {
+          "n": 121,
+          "mean": 40.303955371900805,
+          "meanAbs": 40.303955371900805,
+          "p50": 39.007999999999996,
+          "max": 54.084199999999996
+        }
+      }
+    ],
+    "mapFace": {
+      "batch": "lib/elements_v1/ow_2.jpg",
+      "triangle": 107,
+      "firstHit": [
+        -14.07065312012764,
+        11.450297875504189,
+        -21.9902810733375
+      ],
+      "eye": [
+        -14.139587481722822,
+        11.563745307922364,
+        -22.597769361990792
+      ],
+      "target": [
+        -17.500009536743164,
+        10.063745307922364,
+        -17.499969482421875
+      ],
+      "fov": 58,
+      "roiBottomUp": [
+        180870,
+        180874,
+        180878,
+        180882,
+        180886,
+        180890,
+        180894,
+        180898,
+        180902,
+        180906,
+        180910,
+        180914,
+        180918,
+        180922,
+        180926,
+        184070,
+        184074,
+        184078,
+        184082,
+        184086,
+        184090,
+        184094,
+        184098,
+        184102,
+        184106,
+        184110,
+        184114,
+        184118,
+        184122,
+        187270,
+        187274,
+        187278,
+        187282,
+        187286,
+        187290,
+        187294,
+        187298,
+        187302,
+        187306,
+        187310,
+        187314,
+        187318,
+        187322,
+        190470,
+        190474,
+        190478,
+        190482,
+        190486,
+        190490,
+        190494,
+        190498,
+        190502,
+        190506,
+        190510,
+        190514,
+        190518,
+        193670,
+        193674,
+        193678,
+        193682,
+        193686,
+        193690,
+        193694,
+        193698,
+        193702,
+        193706,
+        193710,
+        193714,
+        193718,
+        196870,
+        196874,
+        196878,
+        196882,
+        196886,
+        196890,
+        196894,
+        196898,
+        196902,
+        196906,
+        196910,
+        196914,
+        200070,
+        200074,
+        200078,
+        200082,
+        200086,
+        200090,
+        200094,
+        200098,
+        200102,
+        200106,
+        200110,
+        200114,
+        203270,
+        203274,
+        203278,
+        203282,
+        203286,
+        203290,
+        203294,
+        203298,
+        203302,
+        203306,
+        203310,
+        206470,
+        206474,
+        206478,
+        206482,
+        206486,
+        206490,
+        206494,
+        206498,
+        206502,
+        206506,
+        209670,
+        209674,
+        209678,
+        209682,
+        209686,
+        209690,
+        209694,
+        209698,
+        209702,
+        209706,
+        212870,
+        212874,
+        212878,
+        212882,
+        212886,
+        212890,
+        212894,
+        212898,
+        212902,
+        216070,
+        216074,
+        216078,
+        216082,
+        216086,
+        216090,
+        216094,
+        216098,
+        216102,
+        219270,
+        219274,
+        219278,
+        219282,
+        219286,
+        219290,
+        219294,
+        219298,
+        222470,
+        222474,
+        222478,
+        222482,
+        222486,
+        222490,
+        222494,
+        222498,
+        225670,
+        225674,
+        225678,
+        225682,
+        225686,
+        225690,
+        225694
+      ],
+      "beautyY": {
+        "n": 165,
+        "p50": 168.09519999999998,
+        "p95": 181.2448,
+        "p99": 184.4522,
+        "max": 188.2448
+      },
+      "fields": {
+        "hookIdentity": {
+          "n": 165,
+          "meanDrop": 0,
+          "p95Drop": 0,
+          "maxAbsRGB": 0,
+          "changedAbove2": 0
+        },
+        "noDirectSpec": {
+          "n": 165,
+          "meanDrop": 6.88797212121212,
+          "p95Drop": 8.7192,
+          "maxAbsRGB": 12,
+          "changedAbove2": 165
+        },
+        "noIndirectSpec": {
+          "n": 165,
+          "meanDrop": 0.3013212121212122,
+          "p95Drop": 0.927800000000019,
+          "maxAbsRGB": 1,
+          "changedAbove2": 0
+        },
+        "noDirectDiffuse": {
+          "n": 165,
+          "meanDrop": 91.93408969696966,
+          "p95Drop": 103.7582,
+          "maxAbsRGB": 116,
+          "changedAbove2": 165
+        },
+        "sceneEnvZero": {
+          "n": 165,
+          "meanDrop": 4.478569696969696,
+          "p95Drop": 5.06819999999999,
+          "maxAbsRGB": 6,
+          "changedAbove2": 165
+        },
+        "roundTrip": {
+          "n": 165,
+          "meanDrop": 0,
+          "p95Drop": 0,
+          "maxAbsRGB": 0,
+          "changedAbove2": 0
+        }
+      }
+    },
+    "rebuild": {
+      "classic": "MeshBasicMaterial",
+      "restored": "MeshBasicMaterial",
+      "receive": false,
+      "treeDelta": {
+        "n": 4856,
+        "mean": -4.699493080724865,
+        "meanAbs": 4.699493080724865,
+        "p50": -4.5708000000000055,
+        "max": 11.570799999999963
+      },
+      "mapBatches": 107,
+      "worldIntensities": [
+        2.4375,
+        1.3125,
+        2.4375,
+        1.3125
+      ]
+    },
+    "notes": "Y-prime /255, bottom-up ID masks. Map-tree direct-off holds TOD tint fixed; not a new midnight map. Synthetic roof hides only direct light. No FPS claims."
+  },
+  "finalEnvironment": {
+    "renderer": "ANGLE (NVIDIA, NVIDIA GeForce GTX 760 (0x00001187) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "vendor": "Google Inc. (NVIDIA)",
+    "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "maxSamples": 8,
+    "timerQuery": true,
+    "harnessLocked": true,
+    "fullscreenBlocked": true,
+    "manual": true,
+    "audioVolume": 0,
+    "memory": {
+      "geometries": 144,
+      "textures": 181,
+      "programs": 36,
+      "jsHeapUsed": 52883644
+    }
+  },
+  "finished": "2026-12-09T06:35:36.978Z",
+  "captureComplete": true,
+  "runtimeClean": true
+}

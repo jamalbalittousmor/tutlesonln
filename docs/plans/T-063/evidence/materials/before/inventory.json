@@ -1,0 +1,15 @@
+{
+  "label": "t063-materials-base02",
+  "files": {
+    "report.json": "6f29d82d66ff8ac1bc5975193a163da5036b311eedde4e702ef9e9e98385c43d",
+    "qa-source.zip": "b77836282c8efb094cb3c787359636c062370ab4ce8db0302f683517649b2dd8",
+    "game-source.zip": "62b1a0902f2b9f06fd7617f7fd11947e4b2a15146c707df883bb5de1955d25ad",
+    "map-tree-day.png": "e50018d8b4a8037e1ec821f495ee6b8a12e3c38e6c07854de9cd70131a36bac2",
+    "map-tree-direct-off.png": "7d11e039144c5563fa745455d753c403020b62805c0da28b17475ededd8fd822",
+    "tree-lit.png": "4dddb767ed7dabd0f676e51be08a63772b04dcf028ae5b40b6fad4a977f0c7f3",
+    "tree-in-shadow.png": "4dddb767ed7dabd0f676e51be08a63772b04dcf028ae5b40b6fad4a977f0c7f3",
+    "tree-half-shadow.png": "4dddb767ed7dabd0f676e51be08a63772b04dcf028ae5b40b6fad4a977f0c7f3",
+    "tank-and-wall.png": "454dd89bdbd929b03ee0707973aaf0b2b1587a0adfc88cb459a727c9dc211330",
+    ".gitattributes": "14b9452dd9d122cc5405e59f7a3bf37399b2d12824ae19996db23327a4dc2cd0"
+  }
+}

@@ -9,9 +9,10 @@ import { TQ, tuneMaterial, withDetail, cutoutTexture } from './texquality.js';
 let _sharedSpriteGeo = null;
 
 export function billboardMaterial(tex, lit) {
-  const m = new THREE.MeshBasicMaterial({ map: tex, alphaTest: 0.5, side: THREE.DoubleSide });
+  const params={ map: tex, alphaTest: 0.5, side: THREE.DoubleSide };
+  const m = lit ? new THREE.MeshLambertMaterial(params) : new THREE.MeshBasicMaterial(params);
+  if (lit) m.defines = { NO_SSAO: 1 }; // No camera-facing cards in the normal prepass.
   m.onBeforeCompile = (sh) => {
-    sh.uniforms.uTint = { value: lit ? 1.0 : 1.0 };
     sh.vertexShader = sh.vertexShader.replace('#include <project_vertex>', `
       vec4 wp0 = modelMatrix * instanceMatrix * vec4(0.0, 0.0, 0.0, 1.0);
       float sx = length(instanceMatrix[0].xyz);
@@ -23,6 +24,15 @@ export function billboardMaterial(tex, lit) {
       vBbDepth = -mvPosition.z;
       gl_Position = projectionMatrix * mvPosition;`);
     sh.vertexShader = 'varying float vBbDepth;\n' + sh.vertexShader;
+    if (lit) {
+      // The two stock chunks normally use the unrotated XY card. Use its drawn
+      // position for shadows and an upright, view-independent canopy normal.
+      sh.vertexShader=sh.vertexShader.replace('#include <worldpos_vertex>', 'vec4 worldPosition=vec4(wpos,1.0);')
+        .replace('#include <defaultnormal_vertex>', 'vec3 transformedNormal=mat3(viewMatrix)*vec3(0.,1.,0.);');
+      sh.fragmentShader=sh.fragmentShader.replace('#include <normal_fragment_begin>', 'vec3 normal=normalize(vNormal);')
+        .replace('#include <lights_lambert_pars_fragment>', THREE.ShaderChunk.lights_lambert_pars_fragment
+          .replace('saturate( dot( geometryNormal, directLight.direction ) )', 'saturate(0.5 + 0.5 * dot(geometryNormal, directLight.direction))'));
+    }
     sh.fragmentShader = 'varying float vBbDepth;\n' + sh.fragmentShader.replace('#include <alphatest_fragment>', `
       // screen-door fade 2.5–7 m from the camera (no sorting needed, works with alpha test)
       float bbFade = smoothstep(2.5, 7.0, vBbDepth);
@@ -30,8 +40,7 @@ export function billboardMaterial(tex, lit) {
       if (bbFade < 0.999 && bbFade <= bbNoise) discard;
       #include <alphatest_fragment>`);
   };
-  m.customProgramCacheKey = () => 'billboard';
-  m.userData.billboard = true;
+  m.customProgramCacheKey = () => lit ? 'canopy-lit-v1' : 'billboard';
   return m;
 }
 
@@ -54,6 +63,16 @@ export function propMaterial(texPath, color, quality, opts = {}) {
   } else params.color = color ? new THREE.Color(color[0], color[1], color[2]) : new THREE.Color(0.6, 0.6, 0.6);
   if (opts.transparent) { params.transparent = true; params.opacity = opts.opacity; params.depthWrite = false; params.polygonOffset = true; params.polygonOffsetFactor = -1; params.polygonOffsetUnits = -2; }
   const m = lit ? new THREE.MeshStandardMaterial({ ...params, roughness: 0.92, metalness: 0.0, envMapIntensity: 0.6 }) : new THREE.MeshBasicMaterial(params);
+  if (lit && opts.specularLevel != null && opts.specularLevel !== 1) {
+    // The asset specifies the strength, not a new roughness or ambient level.
+    const level = { value: opts.specularLevel };
+    m.onBeforeCompile = shader => {
+      shader.uniforms.propSpecularLevel=level;
+      shader.fragmentShader='uniform float propSpecularLevel;\n'+shader.fragmentShader.replace('#include <aomap_fragment>',
+        '#include <aomap_fragment>\nreflectedLight.directSpecular *= propSpecularLevel;\nreflectedLight.indirectSpecular *= propSpecularLevel;');
+    };
+    m.customProgramCacheKey=()=> 'prop-spec-level-v1';
+  }
   m.userData.cutout = cutout;
   if (cutout || opts.transparent) m.defines = { NO_SSAO: 1 };
   if ((cutout || opts.transparent) && TQ.alphaToCoverage) m.alphaToCoverage = true;
@@ -137,8 +156,9 @@ export async function buildMap(meta, { quality = 'high', onProgress = () => {} }
       const tex = part.tex ? (override || part.tex) : null;
       const transparent = part.transparency > 0.05;
       const key = (tex || ('c:' + (part.color || [0.6, 0.6, 0.6]).map(v => v.toFixed(2)).join(','))) + (transparent ? '|t' + part.transparency.toFixed(2) : '');
-      let b = buckets.get(key);
-      if (!b) { b = { tex, color: part.color, transparency: part.transparency, n: 0, items: [] }; buckets.set(key, b); }
+      const bucketKey=key+'|spec:'+part.specularLevel;
+      let b = buckets.get(bucketKey);
+      if (!b) { b = { name:key, tex, color: part.color, transparency: part.transparency, specularLevel:part.specularLevel, n: 0, items: [] }; buckets.set(bucketKey, b); }
       b.items.push([part, M.clone()]); b.n += part.pos.length;
     }
   }
@@ -146,7 +166,7 @@ export async function buildMap(meta, { quality = 'high', onProgress = () => {} }
   onProgress(0.75);
   const group = new THREE.Group(); group.name = 'map';
   const v = new THREE.Vector3(), nm = new THREE.Matrix3();
-  for (const [key, b] of buckets) {
+  for (const b of buckets.values()) {
     const pos = new Float32Array(b.n), nrm = new Float32Array(b.n), uv = new Float32Array(b.n / 3 * 2);
     let o = 0, ou = 0;
     for (const [part, m] of b.items) {
@@ -174,11 +194,11 @@ export async function buildMap(meta, { quality = 'high', onProgress = () => {} }
     g.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
     g.computeBoundingBox(); g.computeBoundingSphere();
     bounds.union(g.boundingBox);
-    const mat = propMaterial(b.tex, b.color, quality, b.transparency > 0.05 ? { transparent: true, opacity: 1 - b.transparency } : {});
+    const mat = propMaterial(b.tex, b.color, quality, {specularLevel:b.specularLevel, transparent:b.transparency > 0.05, opacity:1-b.transparency});
     if (mat.userData.cutout) textureJobs.add(mat.map.userData.ready);
     const mesh = new THREE.Mesh(g, mat);
-    mesh.name = key;
-    mesh.userData.prop = { tex: b.tex, color: b.color, transparency: b.transparency };
+    mesh.name = b.name;
+    mesh.userData.prop = { tex: b.tex, color: b.color, transparency: b.transparency, specularLevel:b.specularLevel };
     mesh.castShadow = quality !== 'classic' && !(b.transparency > 0.05);
     mesh.receiveShadow = quality !== 'classic';
     mesh.matrixAutoUpdate = false;
@@ -196,6 +216,7 @@ export async function buildMap(meta, { quality = 'high', onProgress = () => {} }
     const mat = tuneMaterial(billboardMaterial(tex, quality !== 'classic'));
     if (TQ.alphaToCoverage) mat.alphaToCoverage = true;
     const im3 = new THREE.InstancedMesh(geo, mat, s.list.length);
+    im3.receiveShadow = quality !== 'classic';
     const mm = new THREE.Matrix4();
     s.list.forEach((p, i) => { mm.makeScale(w, h, 1); mm.setPosition(p); im3.setMatrixAt(i, mm); });
     im3.frustumCulled = false;
@@ -230,7 +251,7 @@ export async function buildMap(meta, { quality = 'high', onProgress = () => {} }
       if (p) {
         const old = mesh.material;
         mesh.material = propMaterial(p.tex, p.color, nextQuality,
-          p.transparency > 0.05 ? { transparent: true, opacity: 1 - p.transparency } : {});
+          {specularLevel:p.specularLevel, transparent:p.transparency > 0.05, opacity:1-p.transparency});
         mesh.castShadow = nextLit && !(p.transparency > 0.05);
         mesh.receiveShadow = nextLit;
         old?.dispose?.();
@@ -238,6 +259,7 @@ export async function buildMap(meta, { quality = 'high', onProgress = () => {} }
         const old = mesh.material;
         const tex = getTexture(mesh.userData.spritePath, { repeat: false });
         mesh.material = tuneMaterial(billboardMaterial(tex, nextLit));
+        mesh.receiveShadow = nextLit;
         if (TQ.alphaToCoverage) mesh.material.alphaToCoverage = true;
         old?.dispose?.();
       }

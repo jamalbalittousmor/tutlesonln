@@ -124,8 +124,8 @@ export function loadPropMesh(libDir, meshFile, mats) {
         const m = r.materials.get(g.mat);
         if (!m) continue;
         const texFile = (mats && mats[g.mat]) || defTex;
-        const k = texFile ? 't|' + texFile : (g.mat || '') + '|';
-        if (!parts.has(k)) parts.set(k, { mat: g.mat, tex: texFile ? 'lib/' + libDir + '/' + texFile : null, color: m && m.diffuse, transparency: m ? m.transparency : 0, chunks: [] });
+        const k = (texFile ? 't|' + texFile : (g.mat || '') + '|') + '|spec:' + (m.specularLevel ?? 1);
+        if (!parts.has(k)) parts.set(k, { mat: g.mat, tex: texFile ? 'lib/' + libDir + '/' + texFile : null, color: m.diffuse, transparency: m.transparency, specularLevel: m.specularLevel ?? 1, chunks: [] });
         parts.get(k).chunks.push({ pos: tris.pos.subarray(g.start * 3, (g.start + g.count) * 3), nrm: tris.nrm.subarray(g.start * 3, (g.start + g.count) * 3), uv: tris.uv.subarray(g.start * 2, (g.start + g.count) * 2) });
       }
     }
@@ -134,7 +134,7 @@ export function loadPropMesh(libDir, meshFile, mats) {
       const pos = new Float32Array(n), nrm = new Float32Array(n), uv = new Float32Array(n / 3 * 2);
       let o = 0, ou = 0;
       for (const c of p.chunks) { pos.set(c.pos, o); nrm.set(c.nrm, o); uv.set(c.uv, ou); o += c.pos.length; ou += c.uv.length; }
-      return { mat: p.mat, tex: p.tex, color: p.color, transparency: p.transparency, pos, nrm, uv };
+      return { mat: p.mat, tex: p.tex, color: p.color, transparency: p.transparency, specularLevel: p.specularLevel, pos, nrm, uv };
     });
   })());
   return propCache.get(key);

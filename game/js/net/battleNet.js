@@ -1,6 +1,6 @@
 // One adapter owns the lifecycle of a network battle. Protocol never imports this module.
 import * as THREE from 'three';
-import { Tank } from '../game/tank.js';
+import { Tank, setModelVisible } from '../game/tank.js';
 import { createWeapon } from '../game/weapons.js';
 import { advanceLocalSteering, resetLocalSteering } from '../game/steering.js';
 import { RAPIER } from '../game/physics.js';
@@ -93,7 +93,7 @@ export class BattleSync {
     if (t === this.b.player) resetLocalSteering(this.b);
     const b = this.b; if (t.body) b.physics.removeBody(t.body, t.colliders); t.body = null; t.weapon?.dispose();
     t.setHeadlights(false);
-    if (t.headlight) { t.headlight.shadow.dispose(); t.headlight.shadow.map = null; }
+    if (t.headlight) { t.headlight.removeFromParent(); t.headlight.target.removeFromParent(); t.headlight.shadow.dispose(); t.headlight.shadow.map = null; }
     b.scene.remove(t.root);
     if (t.contactShadow) {
       b.scene.remove(t.contactShadow);
@@ -191,7 +191,7 @@ export class BattleSync {
     const pos = { x: s.p[0], y: s.p[1], z: s.p[2] };
     t.body.setTranslation(pos, true); t.body.setRotation(rotation(s.q), true); t.body.setLinvel({ x: s.v[0], y: s.v[1], z: s.v[2] }, true); t.body.setAngvel({ x: s.av[0], y: s.av[1], z: s.av[2] }, true);
     if (!t.isPlayer) { t.body.setNextKinematicTranslation(pos); t.body.setNextKinematicRotation(rotation(s.q)); }
-    t.hp = s.hp; t.maxHp = s.maxHp; t.alive = s.alive; t.ghost = s.ghost; t.root.visible = s.visible;
+    t.hp = s.hp; t.maxHp = s.maxHp; t.alive = s.alive; t.ghost = s.ghost; setModelVisible(t, s.visible);
     t.spawnTime = s.spawnTime; t.deadTime = s.deadTime; t.respawnAt = s.respawnAt; t.selfDestructAt = s.selfDestructAt;
     if (t.isPlayer && (newSpawn || !s.alive || force)) resetLocalSteering(b);
     t.stats = { ...s.stats }; t.effects = { ...s.effects }; t.supplyCd = { ...s.supplyCd }; t.freeze = s.freeze; t.burn = s.burn;
@@ -370,7 +370,7 @@ export class BattleSync {
       if (e.p) {
         const box = this.boxes.get(e.boxId);
         if (box) { b.scene.remove(box.group); b.bonuses.boxes = b.bonuses.boxes.filter(x => x !== box); this.boxes.delete(e.boxId); }
-        b.bonuses.pickupVisual(e.bonus, vec(e.p));
+        b.bonuses.pickupVisual(e.bonus, vec(e.p), t);
       }
     }
   }

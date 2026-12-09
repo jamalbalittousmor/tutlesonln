@@ -10,7 +10,7 @@ import { makeSky, makeProcSky, skyInfo, SkyBox } from '../gfx/sky.js';
 import { todLight } from '../gfx/tod.js';
 import { FX } from '../gfx/effects.js';
 import { Physics, initPhysics } from './physics.js';
-import { Tank, applyPhysicsTuning } from './tank.js';
+import { Tank, applyPhysicsTuning, setModelVisible } from './tank.js';
 import { createWeapon, Projectiles } from './weapons.js';
 import { Bonuses, parachuteMaterials } from './bonuses.js';
 import { Flags, OTHER } from './ctf.js';
@@ -856,7 +856,7 @@ export class Battle extends Emitter {
       } else if (t.deadTime) {
         const since = this.time - t.deadTime;
         if (since > WRECK_TIME && t.root.visible) {
-          t.root.visible = false;
+          setModelVisible(t, false);
           if (t.body) { this.physics.removeBody(t.body, t.colliders); t.body = null; }
         }
         if (this.time >= t.respawnAt && this.state === 'play') this.respawn(t);

@@ -13,6 +13,17 @@ const _pv = new THREE.Vector3(), _pw = new THREE.Vector3(), _pd = new THREE.Vect
 const _pe = new THREE.Vector3(), _pq = new THREE.Vector3(), _pl = new THREE.Vector3(), _pt = new THREE.Vector3();
 const DOWN = new THREE.Vector3(0, -1, 0), Z_AXIS = new THREE.Vector3(0, 0, 1);
 let contactTex = null;
+// Three's visible-light count is part of its shader program key. Hiding a wreck
+// must not remove the player's (already extinguished) spot from every material
+// for 1.2 s. Park the same zero-power light; reparent without transforming its
+// local coordinates, so its original mount is exact on the next spawn.
+export function setModelVisible(t, visible) {
+  if (t.root.visible === visible) return;
+  t.root.visible = visible;
+  if (!t.headlight) return;
+  t.setHeadlights(false);
+  (visible ? t.root : t.battle.scene).add(t.headlight, t.headlight.target);
+}
 function contactShadowTexture() {
   if (contactTex) return contactTex;
   const c = document.createElement('canvas'); c.width = c.height = 64;
@@ -284,7 +295,7 @@ export class Tank {
     this.turretPivot.rotation.set(0, 0, 0);
     this.turretPivot.position.copy(this.hullPart.mount);
     this.setBurnt(false);
-    this.root.visible = true;
+    setModelVisible(this, true);
     this.setHeadlights(false);
     this.selfDestructAt = 0;
     this.activeTime = 0;

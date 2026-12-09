@@ -3,6 +3,7 @@
 import * as T from 'three';
 import { Battle } from '/js/game/battle.js';
 import { Tank } from '/js/game/tank.js';
+import * as BonusModule from '/js/game/bonuses.js';
 import { Physics } from '/js/game/physics.js';
 import { NavGrid } from '/js/game/nav.js';
 import { buildMapCollision } from '/js/gfx/mapbuild.js';
@@ -243,13 +244,14 @@ export async function advanceNetwork(frames) {
 }
 export function pickupState() {
   const p = state.pickup, { box, elapsed, events } = p;
-  const meshes = app.battle.scene.children.filter(o => !p.before.has(o) && o.isMesh && o.userData.noAO && o.renderOrder === 5);
+  const meshes = app.battle.scene.children.filter(o => !p.before.has(o) && o.isMesh && (o.userData.pickupType || (o.userData.noAO && o.renderOrder === 5)));
   const mesh = p.mesh ||= meshes[0];
   return { elapsed, events, taken: box?.taken, originalRemoved: box ? !box.group.parent : undefined,
     extra: app.battle.fx.extra.length, meshes: meshes.length, meshExists: !!mesh, attached: !!mesh?.parent,
     pos: mesh?.position.toArray(), opacity: mesh?.material.opacity, rotation: mesh?.rotation.y,
     textureReady: !!mesh?.material.map?.image, textureMissing: !!mesh?.material.map?.userData.missing };
 }
+export function pickupPeakFrame() { return BonusModule.PICKUP_CUE_SECONDS ? 6 : 66; }
 export function pickupVisibility() {
   pickupState(); const { mesh } = state.pickup;
   if (!mesh?.parent) return { attached: false, changedPixels: 0 };
@@ -273,6 +275,7 @@ export function navState() {
 export function pickupShaderControl() {
   const m = state.pickup?.mesh?.material;
   if (!m) throw Error('No actual pickup material');
+  if (state.pickup.mesh.userData.pickupType) return { intervention:'none: shared opaque material, old clone-specific define control is not applicable' };
   const originalDefines = { ...m.defines };
   const shader = { fragmentShader: 'void main() {}', uniforms: {} };
   m.onBeforeCompile(shader, app.R.r);

@@ -1,0 +1,12 @@
+{
+  "label": "t063-events-control02",
+  "files": {
+    "report.json": "385acf8cead9f6386cc32069320fec18ef976e36497adf177529123288d30e7e",
+    "qa-source.zip": "8bcfcbc9a6f9b6f257b7cbfba392d092bc53243aa2299fd9407a7d01f28b381b",
+    "game-source.zip": "2bb8dd89bcc5586ed7fe419bc80752b745bbe7338afc852c1c335716d7848e60",
+    "pickup-0.png": "562b3c7cdfdb9f5578b9bf274ef3c32240b462d598bfd3af60bb714738850203",
+    "pickup-6.png": "a5ad1e2958b7563f315d954dda2e0124765a00a050da7cc789c6893b09991012",
+    "pickup-12.png": "f0ab8531f6213870f57c842addd74e2bbb14d16e64650a408f4b14957967dc40",
+    ".gitattributes": "14b9452dd9d122cc5405e59f7a3bf37399b2d12824ae19996db23327a4dc2cd0"
+  }
+}

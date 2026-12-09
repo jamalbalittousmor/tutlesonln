@@ -11,6 +11,7 @@ const TEX = { medkit: 'medkit', armorup: 'da', damageup: 'dd', nitro: 'ds', crys
 const NY12 = { medkit: 'medkit_newyear12', armorup: 'da_newyear12', damageup: 'dd_newyear12', nitro: 'ds_newyear12', crystal: '1kr_newyear12', crystal_100: '100kr_newyear12' };
 const WEIGHTS = { medkit: 0.26, armorup: 0.25, damageup: 0.25, nitro: 0.24 }; // v3: no crystal boxes
 export const BONUS_NAMES = { medkit: 'Аптечка', armorup: 'Двойная защита', damageup: 'Двойной урон', nitro: 'Ускорение', crystal: 'Кристалл', crystal_100: 'Золотой ящик' };
+export const PICKUP_CUE_SECONDS = 1/3; // Compact opaque acknowledgement, not a gameplay timer.
 
 let boxGeo = null; let boxSize = 1;
 export async function loadBox() {
@@ -68,7 +69,7 @@ export class Bonuses {
     this.b = battle; this.boxes = []; this.mines = [];
     this.timer = 4; this.goldTimer = -1; this.goldAnnounced = false;
     this.ny = /нов(ым|ый) год/i.test(battle.meta.name) || battle.theme === 'ny';
-    this.mats = new Map();
+    this.mats = new Map(); this.pickupCues = new Set();
     const pl = Math.max(2, battle.cfg.maxPlayers || 8);
     this.interval = clamp(15 / Math.sqrt(pl / 4), 5, 14) * 1.6; // no crystal boxes any more: fewer, useful drops
   }
@@ -179,7 +180,7 @@ export class Bonuses {
   }
   clearRemote() { for (const x of this.boxes) this.b.scene.remove(x.group); this.boxes.length = 0; }
   pickup(t, x) {
-    const b = this.b; x.taken = true;
+    const b = this.b; if (x.taken) return; x.taken = true;
     const type = x.type;
     if (type === 'medkit') { t.heal(t.maxHp); t.temp = 0; }
     else if (type === 'armorup') t.effects.da += BONUS_TIME;
@@ -194,24 +195,24 @@ export class Bonuses {
     }
     t.boxes = (t.boxes || 0) + 1;
     audio.play(audio.has('pickup') || type !== 'medkit' ? 'pickup' : 'medkit', { pos: x.pos, vol: t.isPlayer ? 0.95 : 0.55, vary: 0.02 });
-    this.pickupVisual(type, x.pos);
+    this.pickupVisual(type, x.pos, t);
     b.emit('pickup', t, type, x);
   }
-  pickupVisual(type, pos) {
-    const source = this.mats.get(type); if (!source) return;
-    const material = source.clone(); material.transparent = true; material.depthWrite = false;
-    material.side = THREE.DoubleSide;
-    material.defines = { ...(material.defines || {}), NO_SSAO: 1 };
+  pickupVisual(type, pos, collector) {
+    const material = this.mats.get(type); if (!material) return;
+    // Same geometry, material and shadow-receiving variant as the landed box.
+    // Shrink the sign away; never clone/fade/dispose its shared GPU material.
     const mesh = new THREE.Mesh(boxGeo, material);
-    mesh.position.copy(pos); mesh.position.y += 0.05;
-    mesh.userData.noAO = true; mesh.frustumCulled = false; mesh.renderOrder = 5;
-    const startY = mesh.position.y; let time = 0; this.b.scene.add(mesh);
+    mesh.userData.pickupType = type; mesh.receiveShadow = true;
+    mesh.position.copy(pos);
+    const startY = mesh.position.y = Math.max(pos.y, collector ? collector.root.position.y + collector.height : pos.y);
+    let time = 0; this.pickupCues.add(mesh); this.b.scene.add(mesh);
     this.b.fx.extra.push({ update: dt => {
-      time += dt; const k = Math.min(1, time / 2.2);
-      mesh.position.y = startY + 6 * (1 - Math.pow(1 - k, 1.3)); mesh.rotation.y += dt * 1.4;
-      material.opacity = 1 - k * k;
-      return k < 1;
-    }, dispose: () => { this.b.scene.remove(mesh); material.dispose(); } });
+      time += dt; if (time+1e-9 >= PICKUP_CUE_SECONDS) return false;
+      const u = time/PICKUP_CUE_SECONDS;
+      mesh.position.y = startY + this.boxW * u * (2-u);
+      mesh.scale.setScalar(1-u*u*(3-2*u)); return true;
+    }, dispose: () => { mesh.removeFromParent(); this.pickupCues.delete(mesh); } });
   }
   // ---------------------------------------------------------------- supplies (garage items, keys 1–5)
   useSupply(t, id) {
@@ -287,6 +288,7 @@ export class Bonuses {
     this.mineMat = lit ? new THREE.MeshStandardMaterial({ color: 0x3a3d36, roughness: 0.5, metalness: 0.6 }) : new THREE.MeshLambertMaterial({ color: 0x3a3d36 });
     oldMine?.dispose?.();
     for (const x of this.boxes) if (x.box) x.box.material = this.mats.get(x.type) || this.mats.get('medkit');
+    for (const cue of this.pickupCues) cue.material = this.mats.get(cue.userData.pickupType);
     for (const m of this.mines) if (m.mesh) m.mesh.material = this.mineMat;
   }
   clear() { for (const x of this.boxes) this.b.scene.remove(x.group); this.boxes.length = 0; for (const m of this.mines) this.b.scene.remove(m.group); this.mines.length = 0; this.goldTimer = -1; }

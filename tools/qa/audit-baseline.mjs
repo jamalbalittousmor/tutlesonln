@@ -145,7 +145,7 @@ async function stageOne(context, init) {
   insist(initial.sun.every((x,i)=>Math.abs(x-initial.intended[i])<1e-6) && diff.changedPixels===0,'Sun depends on shadow history');
   report.pickups=[];
   for(const style of ['classic','lit','gi']) {
-    await call('pickupStart',style); const peak=await call('advance',65), pixels=await call('pickupVisibility');
+    await call('pickupStart',style); const peak=await call('advance',(await call('pickupPeakFrame'))-1), pixels=await call('pickupVisibility');
     await shot('pickup-'+style+'-peak'); const end=await call('advance',67); await call('pickupEnd');
     report.pickups.push({style,peak,pixels,end}); note('pickup-stage1',{style,pixels,peak});
     insist(peak.events.length===1 && peak.taken && peak.originalRemoved && pixels.changedPixels>1000 && !end.attached,'Offline pickup: '+style);
@@ -181,13 +181,13 @@ async function stageOne(context, init) {
   insist(hostNav.bots===1 && hostNav.navReady && guestNav.bots===0 && guestNav.replicas===1 && !guestNav.nav && !guestNav.navCalls && !guestNav.navCasts,'Nav ownership for local network');
   await page.evaluate(async()=>{const b=__app.battle; b.bonuses.timer=1e6; b.cfg.gold=false; await qa.advanceNetwork(30); b.bots.length=0; qa.bridgePose();});
   await call('pickupWatch'); await qa(guest,'pickupWatch'); await call('placePickup','armorup');
-  await call('advanceNetwork',66);
+  const pickupPeak=await call('pickupPeakFrame');await call('advanceNetwork',pickupPeak);
   note('host-before-pickup-wait',await page.evaluate(()=>({effect:qa.pickupState(),frame:__app.battle.frameNo, paused:__app.battle.paused,uiPaused:__app.battle.uiPaused,tanks:__app.battle.tanks.map(t=>({id:t.netId,p:t.root.position.toArray(),ghost:t.ghost,da:t.effects.da})),seq:__app.battle.netSync.seq})));
   try { await guest.waitForFunction(()=>qa.pickupState().meshes===1 && __net.activeSnapshot?.tanks.some(t=>t.effects.da>0),null,{timeout:5000}); }
   catch(e){note('guest-pickup-timeout',await guest.evaluate(()=>({effect:qa.pickupState(),state:__net.state,joined:__net.localJoined,entering:__net.entering,snapshot:__net.activeSnapshot})));throw e;}
   const view=await page.evaluate(()=>({eye:__app.battle.cam.position.toArray(), at:__app.battle.tcam.focus.toArray(),fov:__app.battle.cam.fov}));
   await qa(guest,'camera',view.eye,view.at,view.fov);
-  await qa(guest,'advance',66);
+  await qa(guest,'advance',pickupPeak);
   report.localPickup={};
   for(const [role,pg] of [['host',page],['guest',guest]]) {
     const peak=await qa(pg,'pickupState'), pixels=await qa(pg,'pickupVisibility');
@@ -529,7 +529,8 @@ try {
   for (const style of ['classic', 'lit', 'gi']) {
     const frames = [{ state: await call('pickupStart', style), frame: 1 }];
     await shot(`pickup-${style}-001`);
-    for (const [count, at] of [[29, 30], [36, 66], [67, 133]]) {
+    const shortCue=(await call('pickupPeakFrame'))===6;
+    for (const [count, at] of (shortCue?[[5,6],[6,12],[9,21]]:[[29,30],[36,66],[67,133]])) {
       const s = await call('advance', count), visibility = await call('pickupVisibility');
       frames.push({ state: s, frame: at, visibility }); await shot(`pickup-${style}-${String(at).padStart(3, '0')}`);
     }
@@ -539,7 +540,7 @@ try {
     report.pickupControls = [];
     for (const style of ['lit', 'gi']) {
       stage = `control-${style}-setup`;
-      await call('pickupStart', style); await call('advance', 65);
+      await call('pickupStart', style); await call('advance',(await call('pickupPeakFrame'))-1);
       await shot(`control-${style}-before`);
       const before = await call('pickupVisibility');
       const intervention = await call('pickupShaderControl');

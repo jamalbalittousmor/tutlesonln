@@ -1,0 +1,6463 @@
+{
+  "label": "t063-live-final02",
+  "launchArgs": [
+    "--mute-audio",
+    "--disable-background-networking",
+    "--disable-component-update",
+    "--disable-sync"
+  ],
+  "errors": [],
+  "warnings": [
+    "THREE.WebGLProgram: Program Info Log: (198,12-86): warning X3595: gradient instruction used in a loop with varying iteration; partial derivatives may have undefined value\n(198,12-86): warning X3595: gradient instruction used in a loop with varying iteration; partial derivatives may have undefined value\n(419,1): warning X4000: use of potentially uninitialized variable (f_ApplyFXAA)"
+  ],
+  "requestFailures": [],
+  "missing": [],
+  "checks": [
+    {
+      "name": "battle started with tone mapping off",
+      "pass": true,
+      "detail": {
+        "hp": 150,
+        "pos": [
+          -17.500009536743164,
+          9.012859344482422,
+          -17.499584197998047
+        ],
+        "state": "play",
+        "tone": 0,
+        "preset": "high"
+      }
+    },
+    {
+      "name": "geometric contact replaces the fallback blob",
+      "pass": true,
+      "detail": {
+        "visible": false,
+        "y": 0,
+        "geometric": true,
+        "normalY": 0
+      }
+    },
+    {
+      "name": "F toggles the player headlights",
+      "pass": true,
+      "detail": {
+        "lightsOn": true,
+        "lightsOff": false
+      }
+    },
+    {
+      "name": "live gLit=false",
+      "pass": true,
+      "detail": {
+        "sameBattle": true,
+        "state": "play",
+        "hp": 150,
+        "pos": [
+          -17.500009536743164,
+          9.012859344482422,
+          -17.499584197998047
+        ],
+        "hull": [
+          "MeshBasicMaterial"
+        ],
+        "map": [
+          "MeshBasicMaterial"
+        ],
+        "lights": 12,
+        "lit": false,
+        "decals": true,
+        "tone": 0,
+        "fog": false,
+        "env": false,
+        "aniso": 8,
+        "pixelRatio": 1,
+        "ao": false,
+        "farCast": false,
+        "farSize": 1024,
+        "farExtent": 180,
+        "shadowSize": 2048,
+        "lightPower": 0,
+        "contact": false,
+        "contactPass": false,
+        "giPass": false
+      }
+    },
+    {
+      "name": "live gLit=true",
+      "pass": true,
+      "detail": {
+        "sameBattle": true,
+        "state": "play",
+        "hp": 150,
+        "pos": [
+          -17.500009536743164,
+          9.012859344482422,
+          -17.499584197998047
+        ],
+        "hull": [
+          "MeshStandardMaterial"
+        ],
+        "map": [
+          "MeshStandardMaterial"
+        ],
+        "lights": 12,
+        "lit": true,
+        "decals": true,
+        "tone": 0,
+        "fog": false,
+        "env": true,
+        "aniso": 8,
+        "pixelRatio": 1,
+        "ao": false,
+        "farCast": true,
+        "farSize": 1024,
+        "farExtent": 180,
+        "shadowSize": 2048,
+        "lightPower": 0,
+        "contact": false,
+        "contactPass": true,
+        "giPass": false
+      }
+    },
+    {
+      "name": "live gTankStyle=classic",
+      "pass": true,
+      "detail": {
+        "sameBattle": true,
+        "state": "play",
+        "hp": 150,
+        "pos": [
+          -17.500009536743164,
+          9.012859344482422,
+          -17.499584197998047
+        ],
+        "hull": [
+          "MeshStandardMaterial"
+        ],
+        "map": [
+          "MeshStandardMaterial"
+        ],
+        "lights": 12,
+        "lit": true,
+        "decals": true,
+        "tone": 0,
+        "fog": false,
+        "env": true,
+        "aniso": 8,
+        "pixelRatio": 1,
+        "ao": false,
+        "farCast": true,
+        "farSize": 1024,
+        "farExtent": 180,
+        "shadowSize": 2048,
+        "lightPower": 0,
+        "contact": false,
+        "contactPass": true,
+        "giPass": false
+      }
+    },
+    {
+      "name": "live gTankStyle=modern",
+      "pass": true,
+      "detail": {
+        "sameBattle": true,
+        "state": "play",
+        "hp": 150,
+        "pos": [
+          -17.500009536743164,
+          9.012859344482422,
+          -17.499584197998047
+        ],
+        "hull": [
+          "MeshStandardMaterial"
+        ],
+        "map": [
+          "MeshStandardMaterial"
+        ],
+        "lights": 12,
+        "lit": true,
+        "decals": true,
+        "tone": 0,
+        "fog": false,
+        "env": true,
+        "aniso": 8,
+        "pixelRatio": 1,
+        "ao": false,
+        "farCast": true,
+        "farSize": 1024,
+        "farExtent": 180,
+        "shadowSize": 2048,
+        "lightPower": 0,
+        "contact": false,
+        "contactPass": true,
+        "giPass": false
+      }
+    },
+    {
+      "name": "live gPBR=classic",
+      "pass": true,
+      "detail": {
+        "sameBattle": true,
+        "state": "play",
+        "hp": 150,
+        "pos": [
+          -17.500009536743164,
+          9.012859344482422,
+          -17.499584197998047
+        ],
+        "hull": [
+          "MeshStandardMaterial"
+        ],
+        "map": [
+          "MeshStandardMaterial"
+        ],
+        "lights": 12,
+        "lit": true,
+        "decals": true,
+        "tone": 0,
+        "fog": false,
+        "env": true,
+        "aniso": 8,
+        "pixelRatio": 1,
+        "ao": false,
+        "farCast": true,
+        "farSize": 1024,
+        "farExtent": 180,
+        "shadowSize": 2048,
+        "lightPower": 0,
+        "contact": false,
+        "contactPass": true,
+        "giPass": false
+      }
+    },
+    {
+      "name": "live gPBR=full",
+      "pass": true,
+      "detail": {
+        "sameBattle": true,
+        "state": "play",
+        "hp": 150,
+        "pos": [
+          -17.500009536743164,
+          9.012859344482422,
+          -17.499584197998047
+        ],
+        "hull": [
+          "MeshStandardMaterial"
+        ],
+        "map": [
+          "MeshStandardMaterial"
+        ],
+        "lights": 12,
+        "lit": true,
+        "decals": true,
+        "tone": 0,
+        "fog": false,
+        "env": true,
+        "aniso": 8,
+        "pixelRatio": 1,
+        "ao": false,
+        "farCast": true,
+        "farSize": 1024,
+        "farExtent": 180,
+        "shadowSize": 2048,
+        "lightPower": 0,
+        "contact": false,
+        "contactPass": true,
+        "giPass": false
+      }
+    },
+    {
+      "name": "live gShadows=0",
+      "pass": true,
+      "detail": {
+        "sameBattle": true,
+        "state": "play",
+        "hp": 150,
+        "pos": [
+          -17.500009536743164,
+          9.012859344482422,
+          -17.499584197998047
+        ],
+        "hull": [
+          "MeshStandardMaterial"
+        ],
+        "map": [
+          "MeshStandardMaterial"
+        ],
+        "lights": 12,
+        "lit": true,
+        "decals": true,
+        "tone": 0,
+        "fog": false,
+        "env": true,
+        "aniso": 8,
+        "pixelRatio": 1,
+        "ao": false,
+        "farCast": false,
+        "farSize": 1024,
+        "farExtent": 180,
+        "shadowSize": 2048,
+        "lightPower": 0,
+        "contact": false,
+        "contactPass": true,
+        "giPass": false
+      }
+    },
+    {
+      "name": "live gShadows=2048",
+      "pass": true,
+      "detail": {
+        "sameBattle": true,
+        "state": "play",
+        "hp": 150,
+        "pos": [
+          -17.500009536743164,
+          9.012859344482422,
+          -17.499584197998047
+        ],
+        "hull": [
+          "MeshStandardMaterial"
+        ],
+        "map": [
+          "MeshStandardMaterial"
+        ],
+        "lights": 12,
+        "lit": true,
+        "decals": true,
+        "tone": 0,
+        "fog": false,
+        "env": true,
+        "aniso": 8,
+        "pixelRatio": 1,
+        "ao": false,
+        "farCast": true,
+        "farSize": 1024,
+        "farExtent": 180,
+        "shadowSize": 2048,
+        "lightPower": 0,
+        "contact": false,
+        "contactPass": true,
+        "giPass": false
+      }
+    },
+    {
+      "name": "live gShadows=4096",
+      "pass": true,
+      "detail": {
+        "sameBattle": true,
+        "state": "play",
+        "hp": 150,
+        "pos": [
+          -17.500009536743164,
+          9.012859344482422,
+          -17.499584197998047
+        ],
+        "hull": [
+          "MeshStandardMaterial"
+        ],
+        "map": [
+          "MeshStandardMaterial"
+        ],
+        "lights": 12,
+        "lit": true,
+        "decals": true,
+        "tone": 0,
+        "fog": false,
+        "env": true,
+        "aniso": 8,
+        "pixelRatio": 1,
+        "ao": false,
+        "farCast": true,
+        "farSize": 1024,
+        "farExtent": 180,
+        "shadowSize": 4096,
+        "lightPower": 0,
+        "contact": false,
+        "contactPass": true,
+        "giPass": false
+      }
+    },
+    {
+      "name": "live gShadows=2048",
+      "pass": true,
+      "detail": {
+        "sameBattle": true,
+        "state": "play",
+        "hp": 150,
+        "pos": [
+          -17.500009536743164,
+          9.012859344482422,
+          -17.499584197998047
+        ],
+        "hull": [
+          "MeshStandardMaterial"
+        ],
+        "map": [
+          "MeshStandardMaterial"
+        ],
+        "lights": 12,
+        "lit": true,
+        "decals": true,
+        "tone": 0,
+        "fog": false,
+        "env": true,
+        "aniso": 8,
+        "pixelRatio": 1,
+        "ao": false,
+        "farCast": true,
+        "farSize": 1024,
+        "farExtent": 180,
+        "shadowSize": 2048,
+        "lightPower": 0,
+        "contact": false,
+        "contactPass": true,
+        "giPass": false
+      }
+    },
+    {
+      "name": "live gShadowDist=120",
+      "pass": true,
+      "detail": {
+        "sameBattle": true,
+        "state": "play",
+        "hp": 150,
+        "pos": [
+          -17.500009536743164,
+          9.012859344482422,
+          -17.499584197998047
+        ],
+        "hull": [
+          "MeshStandardMaterial"
+        ],
+        "map": [
+          "MeshStandardMaterial"
+        ],
+        "lights": 12,
+        "lit": true,
+        "decals": true,
+        "tone": 0,
+        "fog": false,
+        "env": true,
+        "aniso": 8,
+        "pixelRatio": 1,
+        "ao": false,
+        "farCast": true,
+        "farSize": 1024,
+        "farExtent": 360,
+        "shadowSize": 2048,
+        "lightPower": 0,
+        "contact": false,
+        "contactPass": true,
+        "giPass": false
+      }
+    },
+    {
+      "name": "live gShadowDist=60",
+      "pass": true,
+      "detail": {
+        "sameBattle": true,
+        "state": "play",
+        "hp": 150,
+        "pos": [
+          -17.500009536743164,
+          9.012859344482422,
+          -17.499584197998047
+        ],
+        "hull": [
+          "MeshStandardMaterial"
+        ],
+        "map": [
+          "MeshStandardMaterial"
+        ],
+        "lights": 12,
+        "lit": true,
+        "decals": true,
+        "tone": 0,
+        "fog": false,
+        "env": true,
+        "aniso": 8,
+        "pixelRatio": 1,
+        "ao": false,
+        "farCast": true,
+        "farSize": 1024,
+        "farExtent": 180,
+        "shadowSize": 2048,
+        "lightPower": 0,
+        "contact": false,
+        "contactPass": true,
+        "giPass": false
+      }
+    },
+    {
+      "name": "live gShadowSoft=hard",
+      "pass": true,
+      "detail": {
+        "sameBattle": true,
+        "state": "play",
+        "hp": 150,
+        "pos": [
+          -17.500009536743164,
+          9.012859344482422,
+          -17.499584197998047
+        ],
+        "hull": [
+          "MeshStandardMaterial"
+        ],
+        "map": [
+          "MeshStandardMaterial"
+        ],
+        "lights": 12,
+        "lit": true,
+        "decals": true,
+        "tone": 0,
+        "fog": false,
+        "env": true,
+        "aniso": 8,
+        "pixelRatio": 1,
+        "ao": false,
+        "farCast": true,
+        "farSize": 1024,
+        "farExtent": 180,
+        "shadowSize": 2048,
+        "lightPower": 0,
+        "contact": false,
+        "contactPass": true,
+        "giPass": false
+      }
+    },
+    {
+      "name": "live gShadowSoft=soft",
+      "pass": true,
+      "detail": {
+        "sameBattle": true,
+        "state": "play",
+        "hp": 150,
+        "pos": [
+          -17.500009536743164,
+          9.012859344482422,
+          -17.499584197998047
+        ],
+        "hull": [
+          "MeshStandardMaterial"
+        ],
+        "map": [
+          "MeshStandardMaterial"
+        ],
+        "lights": 12,
+        "lit": true,
+        "decals": true,
+        "tone": 0,
+        "fog": false,
+        "env": true,
+        "aniso": 8,
+        "pixelRatio": 1,
+        "ao": false,
+        "farCast": true,
+        "farSize": 1024,
+        "farExtent": 180,
+        "shadowSize": 2048,
+        "lightPower": 0,
+        "contact": false,
+        "contactPass": true,
+        "giPass": false
+      }
+    },
+    {
+      "name": "live gShadowFar=false",
+      "pass": true,
+      "detail": {
+        "sameBattle": true,
+        "state": "play",
+        "hp": 150,
+        "pos": [
+          -17.500009536743164,
+          9.012859344482422,
+          -17.499584197998047
+        ],
+        "hull": [
+          "MeshStandardMaterial"
+        ],
+        "map": [
+          "MeshStandardMaterial"
+        ],
+        "lights": 12,
+        "lit": true,
+        "decals": true,
+        "tone": 0,
+        "fog": false,
+        "env": true,
+        "aniso": 8,
+        "pixelRatio": 1,
+        "ao": false,
+        "farCast": false,
+        "farSize": 1024,
+        "farExtent": 180,
+        "shadowSize": 2048,
+        "lightPower": 0,
+        "contact": false,
+        "contactPass": true,
+        "giPass": false
+      }
+    },
+    {
+      "name": "live gShadowFar=true",
+      "pass": true,
+      "detail": {
+        "sameBattle": true,
+        "state": "play",
+        "hp": 150,
+        "pos": [
+          -17.500009536743164,
+          9.012859344482422,
+          -17.499584197998047
+        ],
+        "hull": [
+          "MeshStandardMaterial"
+        ],
+        "map": [
+          "MeshStandardMaterial"
+        ],
+        "lights": 12,
+        "lit": true,
+        "decals": true,
+        "tone": 0,
+        "fog": false,
+        "env": true,
+        "aniso": 8,
+        "pixelRatio": 1,
+        "ao": false,
+        "farCast": true,
+        "farSize": 1024,
+        "farExtent": 180,
+        "shadowSize": 2048,
+        "lightPower": 0,
+        "contact": false,
+        "contactPass": true,
+        "giPass": false
+      }
+    },
+    {
+      "name": "live gAO=gtao",
+      "pass": true,
+      "detail": {
+        "sameBattle": true,
+        "state": "play",
+        "hp": 150,
+        "pos": [
+          -17.500009536743164,
+          9.012859344482422,
+          -17.499584197998047
+        ],
+        "hull": [
+          "MeshStandardMaterial"
+        ],
+        "map": [
+          "MeshStandardMaterial"
+        ],
+        "lights": 12,
+        "lit": true,
+        "decals": true,
+        "tone": 0,
+        "fog": false,
+        "env": true,
+        "aniso": 8,
+        "pixelRatio": 1,
+        "ao": true,
+        "farCast": true,
+        "farSize": 1024,
+        "farExtent": 180,
+        "shadowSize": 2048,
+        "lightPower": 0,
+        "contact": false,
+        "contactPass": true,
+        "giPass": false
+      }
+    },
+    {
+      "name": "live gAO=off",
+      "pass": true,
+      "detail": {
+        "sameBattle": true,
+        "state": "play",
+        "hp": 150,
+        "pos": [
+          -17.500009536743164,
+          9.012859344482422,
+          -17.499584197998047
+        ],
+        "hull": [
+          "MeshStandardMaterial"
+        ],
+        "map": [
+          "MeshStandardMaterial"
+        ],
+        "lights": 12,
+        "lit": true,
+        "decals": true,
+        "tone": 0,
+        "fog": false,
+        "env": true,
+        "aniso": 8,
+        "pixelRatio": 1,
+        "ao": false,
+        "farCast": true,
+        "farSize": 1024,
+        "farExtent": 180,
+        "shadowSize": 2048,
+        "lightPower": 0,
+        "contact": false,
+        "contactPass": true,
+        "giPass": false
+      }
+    },
+    {
+      "name": "live gBloom=true",
+      "pass": true,
+      "detail": {
+        "sameBattle": true,
+        "state": "play",
+        "hp": 150,
+        "pos": [
+          -17.500009536743164,
+          9.012859344482422,
+          -17.499584197998047
+        ],
+        "hull": [
+          "MeshStandardMaterial"
+        ],
+        "map": [
+          "MeshStandardMaterial"
+        ],
+        "lights": 12,
+        "lit": true,
+        "decals": true,
+        "tone": 0,
+        "fog": false,
+        "env": true,
+        "aniso": 8,
+        "pixelRatio": 1,
+        "ao": false,
+        "farCast": true,
+        "farSize": 1024,
+        "farExtent": 180,
+        "shadowSize": 2048,
+        "lightPower": 0,
+        "contact": false,
+        "contactPass": true,
+        "giPass": false
+      }
+    },
+    {
+      "name": "live gBloom=false",
+      "pass": true,
+      "detail": {
+        "sameBattle": true,
+        "state": "play",
+        "hp": 150,
+        "pos": [
+          -17.500009536743164,
+          9.012859344482422,
+          -17.499584197998047
+        ],
+        "hull": [
+          "MeshStandardMaterial"
+        ],
+        "map": [
+          "MeshStandardMaterial"
+        ],
+        "lights": 12,
+        "lit": true,
+        "decals": true,
+        "tone": 0,
+        "fog": false,
+        "env": true,
+        "aniso": 8,
+        "pixelRatio": 1,
+        "ao": false,
+        "farCast": true,
+        "farSize": 1024,
+        "farExtent": 180,
+        "shadowSize": 2048,
+        "lightPower": 0,
+        "contact": false,
+        "contactPass": true,
+        "giPass": false
+      }
+    },
+    {
+      "name": "live gContactShadows=false",
+      "pass": true,
+      "detail": {
+        "sameBattle": true,
+        "state": "play",
+        "hp": 150,
+        "pos": [
+          -17.500009536743164,
+          9.012859344482422,
+          -17.499584197998047
+        ],
+        "hull": [
+          "MeshStandardMaterial"
+        ],
+        "map": [
+          "MeshStandardMaterial"
+        ],
+        "lights": 12,
+        "lit": true,
+        "decals": true,
+        "tone": 0,
+        "fog": false,
+        "env": true,
+        "aniso": 8,
+        "pixelRatio": 1,
+        "ao": false,
+        "farCast": true,
+        "farSize": 1024,
+        "farExtent": 180,
+        "shadowSize": 2048,
+        "lightPower": 0,
+        "contact": false,
+        "contactPass": false,
+        "giPass": false
+      }
+    },
+    {
+      "name": "live gContactShadows=true",
+      "pass": true,
+      "detail": {
+        "sameBattle": true,
+        "state": "play",
+        "hp": 150,
+        "pos": [
+          -17.500009536743164,
+          9.012859344482422,
+          -17.499584197998047
+        ],
+        "hull": [
+          "MeshStandardMaterial"
+        ],
+        "map": [
+          "MeshStandardMaterial"
+        ],
+        "lights": 12,
+        "lit": true,
+        "decals": true,
+        "tone": 0,
+        "fog": false,
+        "env": true,
+        "aniso": 8,
+        "pixelRatio": 1,
+        "ao": false,
+        "farCast": true,
+        "farSize": 1024,
+        "farExtent": 180,
+        "shadowSize": 2048,
+        "lightPower": 0,
+        "contact": false,
+        "contactPass": true,
+        "giPass": false
+      }
+    },
+    {
+      "name": "live gContactStrength=1",
+      "pass": true,
+      "detail": {
+        "sameBattle": true,
+        "state": "play",
+        "hp": 150,
+        "pos": [
+          -17.500009536743164,
+          9.012859344482422,
+          -17.499584197998047
+        ],
+        "hull": [
+          "MeshStandardMaterial"
+        ],
+        "map": [
+          "MeshStandardMaterial"
+        ],
+        "lights": 12,
+        "lit": true,
+        "decals": true,
+        "tone": 0,
+        "fog": false,
+        "env": true,
+        "aniso": 8,
+        "pixelRatio": 1,
+        "ao": false,
+        "farCast": true,
+        "farSize": 1024,
+        "farExtent": 180,
+        "shadowSize": 2048,
+        "lightPower": 0,
+        "contact": false,
+        "contactPass": true,
+        "giPass": false
+      }
+    },
+    {
+      "name": "live gContactStrength=0.65",
+      "pass": true,
+      "detail": {
+        "sameBattle": true,
+        "state": "play",
+        "hp": 150,
+        "pos": [
+          -17.500009536743164,
+          9.012859344482422,
+          -17.499584197998047
+        ],
+        "hull": [
+          "MeshStandardMaterial"
+        ],
+        "map": [
+          "MeshStandardMaterial"
+        ],
+        "lights": 12,
+        "lit": true,
+        "decals": true,
+        "tone": 0,
+        "fog": false,
+        "env": true,
+        "aniso": 8,
+        "pixelRatio": 1,
+        "ao": false,
+        "farCast": true,
+        "farSize": 1024,
+        "farExtent": 180,
+        "shadowSize": 2048,
+        "lightPower": 0,
+        "contact": false,
+        "contactPass": true,
+        "giPass": false
+      }
+    },
+    {
+      "name": "live gGI=ssgi",
+      "pass": true,
+      "detail": {
+        "sameBattle": true,
+        "state": "play",
+        "hp": 150,
+        "pos": [
+          -17.500009536743164,
+          9.012859344482422,
+          -17.499584197998047
+        ],
+        "hull": [
+          "MeshStandardMaterial"
+        ],
+        "map": [
+          "MeshStandardMaterial"
+        ],
+        "lights": 12,
+        "lit": true,
+        "decals": true,
+        "tone": 0,
+        "fog": false,
+        "env": true,
+        "aniso": 8,
+        "pixelRatio": 1,
+        "ao": false,
+        "farCast": true,
+        "farSize": 1024,
+        "farExtent": 180,
+        "shadowSize": 2048,
+        "lightPower": 0,
+        "contact": false,
+        "contactPass": true,
+        "giPass": true
+      }
+    },
+    {
+      "name": "live gGIStrength=1",
+      "pass": true,
+      "detail": {
+        "sameBattle": true,
+        "state": "play",
+        "hp": 150,
+        "pos": [
+          -17.500009536743164,
+          9.012859344482422,
+          -17.499584197998047
+        ],
+        "hull": [
+          "MeshStandardMaterial"
+        ],
+        "map": [
+          "MeshStandardMaterial"
+        ],
+        "lights": 12,
+        "lit": true,
+        "decals": true,
+        "tone": 0,
+        "fog": false,
+        "env": true,
+        "aniso": 8,
+        "pixelRatio": 1,
+        "ao": false,
+        "farCast": true,
+        "farSize": 1024,
+        "farExtent": 180,
+        "shadowSize": 2048,
+        "lightPower": 0,
+        "contact": false,
+        "contactPass": true,
+        "giPass": true
+      }
+    },
+    {
+      "name": "live gGIStrength=0",
+      "pass": true,
+      "detail": {
+        "sameBattle": true,
+        "state": "play",
+        "hp": 150,
+        "pos": [
+          -17.500009536743164,
+          9.012859344482422,
+          -17.499584197998047
+        ],
+        "hull": [
+          "MeshStandardMaterial"
+        ],
+        "map": [
+          "MeshStandardMaterial"
+        ],
+        "lights": 12,
+        "lit": true,
+        "decals": true,
+        "tone": 0,
+        "fog": false,
+        "env": true,
+        "aniso": 8,
+        "pixelRatio": 1,
+        "ao": false,
+        "farCast": true,
+        "farSize": 1024,
+        "farExtent": 180,
+        "shadowSize": 2048,
+        "lightPower": 0,
+        "contact": false,
+        "contactPass": true,
+        "giPass": true
+      }
+    },
+    {
+      "name": "live gGI=off",
+      "pass": true,
+      "detail": {
+        "sameBattle": true,
+        "state": "play",
+        "hp": 150,
+        "pos": [
+          -17.500009536743164,
+          9.012859344482422,
+          -17.499584197998047
+        ],
+        "hull": [
+          "MeshStandardMaterial"
+        ],
+        "map": [
+          "MeshStandardMaterial"
+        ],
+        "lights": 12,
+        "lit": true,
+        "decals": true,
+        "tone": 0,
+        "fog": false,
+        "env": true,
+        "aniso": 8,
+        "pixelRatio": 1,
+        "ao": false,
+        "farCast": true,
+        "farSize": 1024,
+        "farExtent": 180,
+        "shadowSize": 2048,
+        "lightPower": 0,
+        "contact": false,
+        "contactPass": true,
+        "giPass": false
+      }
+    },
+    {
+      "name": "live gFog=normal",
+      "pass": true,
+      "detail": {
+        "sameBattle": true,
+        "state": "play",
+        "hp": 150,
+        "pos": [
+          -17.500009536743164,
+          9.012859344482422,
+          -17.499584197998047
+        ],
+        "hull": [
+          "MeshStandardMaterial"
+        ],
+        "map": [
+          "MeshStandardMaterial"
+        ],
+        "lights": 12,
+        "lit": true,
+        "decals": true,
+        "tone": 0,
+        "fog": true,
+        "env": true,
+        "aniso": 8,
+        "pixelRatio": 1,
+        "ao": false,
+        "farCast": true,
+        "farSize": 1024,
+        "farExtent": 180,
+        "shadowSize": 2048,
+        "lightPower": 0,
+        "contact": false,
+        "contactPass": true,
+        "giPass": false
+      }
+    },
+    {
+      "name": "live gFog=off",
+      "pass": true,
+      "detail": {
+        "sameBattle": true,
+        "state": "play",
+        "hp": 150,
+        "pos": [
+          -17.500009536743164,
+          9.012859344482422,
+          -17.499584197998047
+        ],
+        "hull": [
+          "MeshStandardMaterial"
+        ],
+        "map": [
+          "MeshStandardMaterial"
+        ],
+        "lights": 12,
+        "lit": true,
+        "decals": true,
+        "tone": 0,
+        "fog": false,
+        "env": true,
+        "aniso": 8,
+        "pixelRatio": 1,
+        "ao": false,
+        "farCast": true,
+        "farSize": 1024,
+        "farExtent": 180,
+        "shadowSize": 2048,
+        "lightPower": 0,
+        "contact": false,
+        "contactPass": true,
+        "giPass": false
+      }
+    },
+    {
+      "name": "live gSky=false",
+      "pass": true,
+      "detail": {
+        "sameBattle": true,
+        "state": "play",
+        "hp": 150,
+        "pos": [
+          -17.500009536743164,
+          9.012859344482422,
+          -17.499584197998047
+        ],
+        "hull": [
+          "MeshStandardMaterial"
+        ],
+        "map": [
+          "MeshStandardMaterial"
+        ],
+        "lights": 12,
+        "lit": true,
+        "decals": true,
+        "tone": 0,
+        "fog": false,
+        "env": true,
+        "aniso": 8,
+        "pixelRatio": 1,
+        "ao": false,
+        "farCast": true,
+        "farSize": 1024,
+        "farExtent": 180,
+        "shadowSize": 2048,
+        "lightPower": 0,
+        "contact": false,
+        "contactPass": true,
+        "giPass": false
+      }
+    },
+    {
+      "name": "live gSky=true",
+      "pass": true,
+      "detail": {
+        "sameBattle": true,
+        "state": "play",
+        "hp": 150,
+        "pos": [
+          -17.500009536743164,
+          9.012859344482422,
+          -17.499584197998047
+        ],
+        "hull": [
+          "MeshStandardMaterial"
+        ],
+        "map": [
+          "MeshStandardMaterial"
+        ],
+        "lights": 12,
+        "lit": true,
+        "decals": true,
+        "tone": 0,
+        "fog": false,
+        "env": true,
+        "aniso": 8,
+        "pixelRatio": 1,
+        "ao": false,
+        "farCast": true,
+        "farSize": 1024,
+        "farExtent": 180,
+        "shadowSize": 2048,
+        "lightPower": 0,
+        "contact": false,
+        "contactPass": true,
+        "giPass": false
+      }
+    },
+    {
+      "name": "live gEnv=false",
+      "pass": true,
+      "detail": {
+        "sameBattle": true,
+        "state": "play",
+        "hp": 150,
+        "pos": [
+          -17.500009536743164,
+          9.012859344482422,
+          -17.499584197998047
+        ],
+        "hull": [
+          "MeshStandardMaterial"
+        ],
+        "map": [
+          "MeshStandardMaterial"
+        ],
+        "lights": 12,
+        "lit": true,
+        "decals": true,
+        "tone": 0,
+        "fog": false,
+        "env": false,
+        "aniso": 8,
+        "pixelRatio": 1,
+        "ao": false,
+        "farCast": true,
+        "farSize": 1024,
+        "farExtent": 180,
+        "shadowSize": 2048,
+        "lightPower": 0,
+        "contact": false,
+        "contactPass": true,
+        "giPass": false
+      }
+    },
+    {
+      "name": "live gEnv=true",
+      "pass": true,
+      "detail": {
+        "sameBattle": true,
+        "state": "play",
+        "hp": 150,
+        "pos": [
+          -17.500009536743164,
+          9.012859344482422,
+          -17.499584197998047
+        ],
+        "hull": [
+          "MeshStandardMaterial"
+        ],
+        "map": [
+          "MeshStandardMaterial"
+        ],
+        "lights": 12,
+        "lit": true,
+        "decals": true,
+        "tone": 0,
+        "fog": false,
+        "env": true,
+        "aniso": 8,
+        "pixelRatio": 1,
+        "ao": false,
+        "farCast": true,
+        "farSize": 1024,
+        "farExtent": 180,
+        "shadowSize": 2048,
+        "lightPower": 0,
+        "contact": false,
+        "contactPass": true,
+        "giPass": false
+      }
+    },
+    {
+      "name": "live gDynLights=false",
+      "pass": true,
+      "detail": {
+        "sameBattle": true,
+        "state": "play",
+        "hp": 150,
+        "pos": [
+          -17.500009536743164,
+          9.012859344482422,
+          -17.499584197998047
+        ],
+        "hull": [
+          "MeshStandardMaterial"
+        ],
+        "map": [
+          "MeshStandardMaterial"
+        ],
+        "lights": 12,
+        "lit": true,
+        "decals": true,
+        "tone": 0,
+        "fog": false,
+        "env": true,
+        "aniso": 8,
+        "pixelRatio": 1,
+        "ao": false,
+        "farCast": true,
+        "farSize": 1024,
+        "farExtent": 180,
+        "shadowSize": 2048,
+        "lightPower": 0,
+        "contact": false,
+        "contactPass": true,
+        "giPass": false
+      }
+    },
+    {
+      "name": "live gDynLights=true",
+      "pass": true,
+      "detail": {
+        "sameBattle": true,
+        "state": "play",
+        "hp": 150,
+        "pos": [
+          -17.500009536743164,
+          9.012859344482422,
+          -17.499584197998047
+        ],
+        "hull": [
+          "MeshStandardMaterial"
+        ],
+        "map": [
+          "MeshStandardMaterial"
+        ],
+        "lights": 12,
+        "lit": true,
+        "decals": true,
+        "tone": 0,
+        "fog": false,
+        "env": true,
+        "aniso": 8,
+        "pixelRatio": 1,
+        "ao": false,
+        "farCast": true,
+        "farSize": 1024,
+        "farExtent": 180,
+        "shadowSize": 2048,
+        "lightPower": 0,
+        "contact": false,
+        "contactPass": true,
+        "giPass": false
+      }
+    },
+    {
+      "name": "live gFx=low",
+      "pass": true,
+      "detail": {
+        "sameBattle": true,
+        "state": "play",
+        "hp": 150,
+        "pos": [
+          -17.500009536743164,
+          9.012859344482422,
+          -17.499584197998047
+        ],
+        "hull": [
+          "MeshStandardMaterial"
+        ],
+        "map": [
+          "MeshStandardMaterial"
+        ],
+        "lights": 12,
+        "lit": true,
+        "decals": true,
+        "tone": 0,
+        "fog": false,
+        "env": true,
+        "aniso": 8,
+        "pixelRatio": 1,
+        "ao": false,
+        "farCast": true,
+        "farSize": 1024,
+        "farExtent": 180,
+        "shadowSize": 2048,
+        "lightPower": 0,
+        "contact": false,
+        "contactPass": true,
+        "giPass": false
+      }
+    },
+    {
+      "name": "live gFx=high",
+      "pass": true,
+      "detail": {
+        "sameBattle": true,
+        "state": "play",
+        "hp": 150,
+        "pos": [
+          -17.500009536743164,
+          9.012859344482422,
+          -17.499584197998047
+        ],
+        "hull": [
+          "MeshStandardMaterial"
+        ],
+        "map": [
+          "MeshStandardMaterial"
+        ],
+        "lights": 12,
+        "lit": true,
+        "decals": true,
+        "tone": 0,
+        "fog": false,
+        "env": true,
+        "aniso": 8,
+        "pixelRatio": 1,
+        "ao": false,
+        "farCast": true,
+        "farSize": 1024,
+        "farExtent": 180,
+        "shadowSize": 2048,
+        "lightPower": 0,
+        "contact": false,
+        "contactPass": true,
+        "giPass": false
+      }
+    },
+    {
+      "name": "live gDecals=false",
+      "pass": true,
+      "detail": {
+        "sameBattle": true,
+        "state": "play",
+        "hp": 150,
+        "pos": [
+          -17.500009536743164,
+          9.012859344482422,
+          -17.499584197998047
+        ],
+        "hull": [
+          "MeshStandardMaterial"
+        ],
+        "map": [
+          "MeshStandardMaterial"
+        ],
+        "lights": 12,
+        "lit": true,
+        "decals": false,
+        "tone": 0,
+        "fog": false,
+        "env": true,
+        "aniso": 8,
+        "pixelRatio": 1,
+        "ao": false,
+        "farCast": true,
+        "farSize": 1024,
+        "farExtent": 180,
+        "shadowSize": 2048,
+        "lightPower": 0,
+        "contact": false,
+        "contactPass": true,
+        "giPass": false
+      }
+    },
+    {
+      "name": "live gDecals=true",
+      "pass": true,
+      "detail": {
+        "sameBattle": true,
+        "state": "play",
+        "hp": 150,
+        "pos": [
+          -17.500009536743164,
+          9.012859344482422,
+          -17.499584197998047
+        ],
+        "hull": [
+          "MeshStandardMaterial"
+        ],
+        "map": [
+          "MeshStandardMaterial"
+        ],
+        "lights": 12,
+        "lit": true,
+        "decals": true,
+        "tone": 0,
+        "fog": false,
+        "env": true,
+        "aniso": 8,
+        "pixelRatio": 1,
+        "ao": false,
+        "farCast": true,
+        "farSize": 1024,
+        "farExtent": 180,
+        "shadowSize": 2048,
+        "lightPower": 0,
+        "contact": false,
+        "contactPass": true,
+        "giPass": false
+      }
+    },
+    {
+      "name": "live gAniso=16",
+      "pass": true,
+      "detail": {
+        "sameBattle": true,
+        "state": "play",
+        "hp": 150,
+        "pos": [
+          -17.500009536743164,
+          9.012859344482422,
+          -17.499584197998047
+        ],
+        "hull": [
+          "MeshStandardMaterial"
+        ],
+        "map": [
+          "MeshStandardMaterial"
+        ],
+        "lights": 12,
+        "lit": true,
+        "decals": true,
+        "tone": 0,
+        "fog": false,
+        "env": true,
+        "aniso": 16,
+        "pixelRatio": 1,
+        "ao": false,
+        "farCast": true,
+        "farSize": 1024,
+        "farExtent": 180,
+        "shadowSize": 2048,
+        "lightPower": 0,
+        "contact": false,
+        "contactPass": true,
+        "giPass": false
+      }
+    },
+    {
+      "name": "live gAniso=8",
+      "pass": true,
+      "detail": {
+        "sameBattle": true,
+        "state": "play",
+        "hp": 150,
+        "pos": [
+          -17.500009536743164,
+          9.012859344482422,
+          -17.499584197998047
+        ],
+        "hull": [
+          "MeshStandardMaterial"
+        ],
+        "map": [
+          "MeshStandardMaterial"
+        ],
+        "lights": 12,
+        "lit": true,
+        "decals": true,
+        "tone": 0,
+        "fog": false,
+        "env": true,
+        "aniso": 8,
+        "pixelRatio": 1,
+        "ao": false,
+        "farCast": true,
+        "farSize": 1024,
+        "farExtent": 180,
+        "shadowSize": 2048,
+        "lightPower": 0,
+        "contact": false,
+        "contactPass": true,
+        "giPass": false
+      }
+    },
+    {
+      "name": "live gMipBias=-0.5",
+      "pass": true,
+      "detail": {
+        "sameBattle": true,
+        "state": "play",
+        "hp": 150,
+        "pos": [
+          -17.500009536743164,
+          9.012859344482422,
+          -17.499584197998047
+        ],
+        "hull": [
+          "MeshStandardMaterial"
+        ],
+        "map": [
+          "MeshStandardMaterial"
+        ],
+        "lights": 12,
+        "lit": true,
+        "decals": true,
+        "tone": 0,
+        "fog": false,
+        "env": true,
+        "aniso": 8,
+        "pixelRatio": 1,
+        "ao": false,
+        "farCast": true,
+        "farSize": 1024,
+        "farExtent": 180,
+        "shadowSize": 2048,
+        "lightPower": 0,
+        "contact": false,
+        "contactPass": true,
+        "giPass": false
+      }
+    },
+    {
+      "name": "live gMipBias=0",
+      "pass": true,
+      "detail": {
+        "sameBattle": true,
+        "state": "play",
+        "hp": 150,
+        "pos": [
+          -17.500009536743164,
+          9.012859344482422,
+          -17.499584197998047
+        ],
+        "hull": [
+          "MeshStandardMaterial"
+        ],
+        "map": [
+          "MeshStandardMaterial"
+        ],
+        "lights": 12,
+        "lit": true,
+        "decals": true,
+        "tone": 0,
+        "fog": false,
+        "env": true,
+        "aniso": 8,
+        "pixelRatio": 1,
+        "ao": false,
+        "farCast": true,
+        "farSize": 1024,
+        "farExtent": 180,
+        "shadowSize": 2048,
+        "lightPower": 0,
+        "contact": false,
+        "contactPass": true,
+        "giPass": false
+      }
+    },
+    {
+      "name": "live gDetail=0.8",
+      "pass": true,
+      "detail": {
+        "sameBattle": true,
+        "state": "play",
+        "hp": 150,
+        "pos": [
+          -17.500009536743164,
+          9.012859344482422,
+          -17.499584197998047
+        ],
+        "hull": [
+          "MeshStandardMaterial"
+        ],
+        "map": [
+          "MeshStandardMaterial"
+        ],
+        "lights": 12,
+        "lit": true,
+        "decals": true,
+        "tone": 0,
+        "fog": false,
+        "env": true,
+        "aniso": 8,
+        "pixelRatio": 1,
+        "ao": false,
+        "farCast": true,
+        "farSize": 1024,
+        "farExtent": 180,
+        "shadowSize": 2048,
+        "lightPower": 0,
+        "contact": false,
+        "contactPass": true,
+        "giPass": false
+      }
+    },
+    {
+      "name": "live gDetail=0",
+      "pass": true,
+      "detail": {
+        "sameBattle": true,
+        "state": "play",
+        "hp": 150,
+        "pos": [
+          -17.500009536743164,
+          9.012859344482422,
+          -17.499584197998047
+        ],
+        "hull": [
+          "MeshStandardMaterial"
+        ],
+        "map": [
+          "MeshStandardMaterial"
+        ],
+        "lights": 12,
+        "lit": true,
+        "decals": true,
+        "tone": 0,
+        "fog": false,
+        "env": true,
+        "aniso": 8,
+        "pixelRatio": 1,
+        "ao": false,
+        "farCast": true,
+        "farSize": 1024,
+        "farExtent": 180,
+        "shadowSize": 2048,
+        "lightPower": 0,
+        "contact": false,
+        "contactPass": true,
+        "giPass": false
+      }
+    },
+    {
+      "name": "live gTexUp=2",
+      "pass": true,
+      "detail": {
+        "sameBattle": true,
+        "state": "play",
+        "hp": 150,
+        "pos": [
+          -17.500009536743164,
+          9.012859344482422,
+          -17.499584197998047
+        ],
+        "hull": [
+          "MeshStandardMaterial"
+        ],
+        "map": [
+          "MeshStandardMaterial"
+        ],
+        "lights": 12,
+        "lit": true,
+        "decals": true,
+        "tone": 0,
+        "fog": false,
+        "env": true,
+        "aniso": 8,
+        "pixelRatio": 1,
+        "ao": false,
+        "farCast": true,
+        "farSize": 1024,
+        "farExtent": 180,
+        "shadowSize": 2048,
+        "lightPower": 0,
+        "contact": false,
+        "contactPass": true,
+        "giPass": false
+      }
+    },
+    {
+      "name": "live gTexUp=0",
+      "pass": true,
+      "detail": {
+        "sameBattle": true,
+        "state": "play",
+        "hp": 150,
+        "pos": [
+          -17.500009536743164,
+          9.012859344482422,
+          -17.499584197998047
+        ],
+        "hull": [
+          "MeshStandardMaterial"
+        ],
+        "map": [
+          "MeshStandardMaterial"
+        ],
+        "lights": 12,
+        "lit": true,
+        "decals": true,
+        "tone": 0,
+        "fog": false,
+        "env": true,
+        "aniso": 8,
+        "pixelRatio": 1,
+        "ao": false,
+        "farCast": true,
+        "farSize": 1024,
+        "farExtent": 180,
+        "shadowSize": 2048,
+        "lightPower": 0,
+        "contact": false,
+        "contactPass": true,
+        "giPass": false
+      }
+    },
+    {
+      "name": "live gScale=0.8",
+      "pass": true,
+      "detail": {
+        "sameBattle": true,
+        "state": "play",
+        "hp": 150,
+        "pos": [
+          -17.500009536743164,
+          9.012859344482422,
+          -17.499584197998047
+        ],
+        "hull": [
+          "MeshStandardMaterial"
+        ],
+        "map": [
+          "MeshStandardMaterial"
+        ],
+        "lights": 12,
+        "lit": true,
+        "decals": true,
+        "tone": 0,
+        "fog": false,
+        "env": true,
+        "aniso": 8,
+        "pixelRatio": 0.8,
+        "ao": false,
+        "farCast": true,
+        "farSize": 1024,
+        "farExtent": 180,
+        "shadowSize": 2048,
+        "lightPower": 0,
+        "contact": false,
+        "contactPass": true,
+        "giPass": false
+      }
+    },
+    {
+      "name": "live gScale=1",
+      "pass": true,
+      "detail": {
+        "sameBattle": true,
+        "state": "play",
+        "hp": 150,
+        "pos": [
+          -17.500009536743164,
+          9.012859344482422,
+          -17.499584197998047
+        ],
+        "hull": [
+          "MeshStandardMaterial"
+        ],
+        "map": [
+          "MeshStandardMaterial"
+        ],
+        "lights": 12,
+        "lit": true,
+        "decals": true,
+        "tone": 0,
+        "fog": false,
+        "env": true,
+        "aniso": 8,
+        "pixelRatio": 1,
+        "ao": false,
+        "farCast": true,
+        "farSize": 1024,
+        "farExtent": 180,
+        "shadowSize": 2048,
+        "lightPower": 0,
+        "contact": false,
+        "contactPass": true,
+        "giPass": false
+      }
+    },
+    {
+      "name": "live gMSAA=0",
+      "pass": true,
+      "detail": {
+        "sameBattle": true,
+        "state": "play",
+        "hp": 150,
+        "pos": [
+          -17.500009536743164,
+          9.012859344482422,
+          -17.499584197998047
+        ],
+        "hull": [
+          "MeshStandardMaterial"
+        ],
+        "map": [
+          "MeshStandardMaterial"
+        ],
+        "lights": 12,
+        "lit": true,
+        "decals": true,
+        "tone": 0,
+        "fog": false,
+        "env": true,
+        "aniso": 8,
+        "pixelRatio": 1,
+        "ao": false,
+        "farCast": true,
+        "farSize": 1024,
+        "farExtent": 180,
+        "shadowSize": 2048,
+        "lightPower": 0,
+        "contact": false,
+        "contactPass": true,
+        "giPass": false
+      }
+    },
+    {
+      "name": "live gMSAA=2",
+      "pass": true,
+      "detail": {
+        "sameBattle": true,
+        "state": "play",
+        "hp": 150,
+        "pos": [
+          -17.500009536743164,
+          9.012859344482422,
+          -17.499584197998047
+        ],
+        "hull": [
+          "MeshStandardMaterial"
+        ],
+        "map": [
+          "MeshStandardMaterial"
+        ],
+        "lights": 12,
+        "lit": true,
+        "decals": true,
+        "tone": 0,
+        "fog": false,
+        "env": true,
+        "aniso": 8,
+        "pixelRatio": 1,
+        "ao": false,
+        "farCast": true,
+        "farSize": 1024,
+        "farExtent": 180,
+        "shadowSize": 2048,
+        "lightPower": 0,
+        "contact": false,
+        "contactPass": true,
+        "giPass": false
+      }
+    },
+    {
+      "name": "live gPostAA=fxaa",
+      "pass": true,
+      "detail": {
+        "sameBattle": true,
+        "state": "play",
+        "hp": 150,
+        "pos": [
+          -17.500009536743164,
+          9.012859344482422,
+          -17.499584197998047
+        ],
+        "hull": [
+          "MeshStandardMaterial"
+        ],
+        "map": [
+          "MeshStandardMaterial"
+        ],
+        "lights": 12,
+        "lit": true,
+        "decals": true,
+        "tone": 0,
+        "fog": false,
+        "env": true,
+        "aniso": 8,
+        "pixelRatio": 1,
+        "ao": false,
+        "farCast": true,
+        "farSize": 1024,
+        "farExtent": 180,
+        "shadowSize": 2048,
+        "lightPower": 0,
+        "contact": false,
+        "contactPass": true,
+        "giPass": false
+      }
+    },
+    {
+      "name": "live gPostAA=off",
+      "pass": true,
+      "detail": {
+        "sameBattle": true,
+        "state": "play",
+        "hp": 150,
+        "pos": [
+          -17.500009536743164,
+          9.012859344482422,
+          -17.499584197998047
+        ],
+        "hull": [
+          "MeshStandardMaterial"
+        ],
+        "map": [
+          "MeshStandardMaterial"
+        ],
+        "lights": 12,
+        "lit": true,
+        "decals": true,
+        "tone": 0,
+        "fog": false,
+        "env": true,
+        "aniso": 8,
+        "pixelRatio": 1,
+        "ao": false,
+        "farCast": true,
+        "farSize": 1024,
+        "farExtent": 180,
+        "shadowSize": 2048,
+        "lightPower": 0,
+        "contact": false,
+        "contactPass": true,
+        "giPass": false
+      }
+    },
+    {
+      "name": "live gExposure=1.2",
+      "pass": true,
+      "detail": {
+        "sameBattle": true,
+        "state": "play",
+        "hp": 150,
+        "pos": [
+          -17.500009536743164,
+          9.012859344482422,
+          -17.499584197998047
+        ],
+        "hull": [
+          "MeshStandardMaterial"
+        ],
+        "map": [
+          "MeshStandardMaterial"
+        ],
+        "lights": 12,
+        "lit": true,
+        "decals": true,
+        "tone": 0,
+        "fog": false,
+        "env": true,
+        "aniso": 8,
+        "pixelRatio": 1,
+        "ao": false,
+        "farCast": true,
+        "farSize": 1024,
+        "farExtent": 180,
+        "shadowSize": 2048,
+        "lightPower": 0,
+        "contact": false,
+        "contactPass": true,
+        "giPass": false
+      }
+    },
+    {
+      "name": "live gExposure=1",
+      "pass": true,
+      "detail": {
+        "sameBattle": true,
+        "state": "play",
+        "hp": 150,
+        "pos": [
+          -17.500009536743164,
+          9.012859344482422,
+          -17.499584197998047
+        ],
+        "hull": [
+          "MeshStandardMaterial"
+        ],
+        "map": [
+          "MeshStandardMaterial"
+        ],
+        "lights": 12,
+        "lit": true,
+        "decals": true,
+        "tone": 0,
+        "fog": false,
+        "env": true,
+        "aniso": 8,
+        "pixelRatio": 1,
+        "ao": false,
+        "farCast": true,
+        "farSize": 1024,
+        "farExtent": 180,
+        "shadowSize": 2048,
+        "lightPower": 0,
+        "contact": false,
+        "contactPass": true,
+        "giPass": false
+      }
+    },
+    {
+      "name": "live gSaturation=1.2",
+      "pass": true,
+      "detail": {
+        "sameBattle": true,
+        "state": "play",
+        "hp": 150,
+        "pos": [
+          -17.500009536743164,
+          9.012859344482422,
+          -17.499584197998047
+        ],
+        "hull": [
+          "MeshStandardMaterial"
+        ],
+        "map": [
+          "MeshStandardMaterial"
+        ],
+        "lights": 12,
+        "lit": true,
+        "decals": true,
+        "tone": 0,
+        "fog": false,
+        "env": true,
+        "aniso": 8,
+        "pixelRatio": 1,
+        "ao": false,
+        "farCast": true,
+        "farSize": 1024,
+        "farExtent": 180,
+        "shadowSize": 2048,
+        "lightPower": 0,
+        "contact": false,
+        "contactPass": true,
+        "giPass": false
+      }
+    },
+    {
+      "name": "live gSaturation=1",
+      "pass": true,
+      "detail": {
+        "sameBattle": true,
+        "state": "play",
+        "hp": 150,
+        "pos": [
+          -17.500009536743164,
+          9.012859344482422,
+          -17.499584197998047
+        ],
+        "hull": [
+          "MeshStandardMaterial"
+        ],
+        "map": [
+          "MeshStandardMaterial"
+        ],
+        "lights": 12,
+        "lit": true,
+        "decals": true,
+        "tone": 0,
+        "fog": false,
+        "env": true,
+        "aniso": 8,
+        "pixelRatio": 1,
+        "ao": false,
+        "farCast": true,
+        "farSize": 1024,
+        "farExtent": 180,
+        "shadowSize": 2048,
+        "lightPower": 0,
+        "contact": false,
+        "contactPass": true,
+        "giPass": false
+      }
+    },
+    {
+      "name": "live gContrast=1.1",
+      "pass": true,
+      "detail": {
+        "sameBattle": true,
+        "state": "play",
+        "hp": 150,
+        "pos": [
+          -17.500009536743164,
+          9.012859344482422,
+          -17.499584197998047
+        ],
+        "hull": [
+          "MeshStandardMaterial"
+        ],
+        "map": [
+          "MeshStandardMaterial"
+        ],
+        "lights": 12,
+        "lit": true,
+        "decals": true,
+        "tone": 0,
+        "fog": false,
+        "env": true,
+        "aniso": 8,
+        "pixelRatio": 1,
+        "ao": false,
+        "farCast": true,
+        "farSize": 1024,
+        "farExtent": 180,
+        "shadowSize": 2048,
+        "lightPower": 0,
+        "contact": false,
+        "contactPass": true,
+        "giPass": false
+      }
+    },
+    {
+      "name": "live gContrast=1",
+      "pass": true,
+      "detail": {
+        "sameBattle": true,
+        "state": "play",
+        "hp": 150,
+        "pos": [
+          -17.500009536743164,
+          9.012859344482422,
+          -17.499584197998047
+        ],
+        "hull": [
+          "MeshStandardMaterial"
+        ],
+        "map": [
+          "MeshStandardMaterial"
+        ],
+        "lights": 12,
+        "lit": true,
+        "decals": true,
+        "tone": 0,
+        "fog": false,
+        "env": true,
+        "aniso": 8,
+        "pixelRatio": 1,
+        "ao": false,
+        "farCast": true,
+        "farSize": 1024,
+        "farExtent": 180,
+        "shadowSize": 2048,
+        "lightPower": 0,
+        "contact": false,
+        "contactPass": true,
+        "giPass": false
+      }
+    },
+    {
+      "name": "live gVignette=0.2",
+      "pass": true,
+      "detail": {
+        "sameBattle": true,
+        "state": "play",
+        "hp": 150,
+        "pos": [
+          -17.500009536743164,
+          9.012859344482422,
+          -17.499584197998047
+        ],
+        "hull": [
+          "MeshStandardMaterial"
+        ],
+        "map": [
+          "MeshStandardMaterial"
+        ],
+        "lights": 12,
+        "lit": true,
+        "decals": true,
+        "tone": 0,
+        "fog": false,
+        "env": true,
+        "aniso": 8,
+        "pixelRatio": 1,
+        "ao": false,
+        "farCast": true,
+        "farSize": 1024,
+        "farExtent": 180,
+        "shadowSize": 2048,
+        "lightPower": 0,
+        "contact": false,
+        "contactPass": true,
+        "giPass": false
+      }
+    },
+    {
+      "name": "live gVignette=0",
+      "pass": true,
+      "detail": {
+        "sameBattle": true,
+        "state": "play",
+        "hp": 150,
+        "pos": [
+          -17.500009536743164,
+          9.012859344482422,
+          -17.499584197998047
+        ],
+        "hull": [
+          "MeshStandardMaterial"
+        ],
+        "map": [
+          "MeshStandardMaterial"
+        ],
+        "lights": 12,
+        "lit": true,
+        "decals": true,
+        "tone": 0,
+        "fog": false,
+        "env": true,
+        "aniso": 8,
+        "pixelRatio": 1,
+        "ao": false,
+        "farCast": true,
+        "farSize": 1024,
+        "farExtent": 180,
+        "shadowSize": 2048,
+        "lightPower": 0,
+        "contact": false,
+        "contactPass": true,
+        "giPass": false
+      }
+    },
+    {
+      "name": "live gSharpen=0.5",
+      "pass": true,
+      "detail": {
+        "sameBattle": true,
+        "state": "play",
+        "hp": 150,
+        "pos": [
+          -17.500009536743164,
+          9.012859344482422,
+          -17.499584197998047
+        ],
+        "hull": [
+          "MeshStandardMaterial"
+        ],
+        "map": [
+          "MeshStandardMaterial"
+        ],
+        "lights": 12,
+        "lit": true,
+        "decals": true,
+        "tone": 0,
+        "fog": false,
+        "env": true,
+        "aniso": 8,
+        "pixelRatio": 1,
+        "ao": false,
+        "farCast": true,
+        "farSize": 1024,
+        "farExtent": 180,
+        "shadowSize": 2048,
+        "lightPower": 0,
+        "contact": false,
+        "contactPass": true,
+        "giPass": false
+      }
+    },
+    {
+      "name": "live gSharpen=0",
+      "pass": true,
+      "detail": {
+        "sameBattle": true,
+        "state": "play",
+        "hp": 150,
+        "pos": [
+          -17.500009536743164,
+          9.012859344482422,
+          -17.499584197998047
+        ],
+        "hull": [
+          "MeshStandardMaterial"
+        ],
+        "map": [
+          "MeshStandardMaterial"
+        ],
+        "lights": 12,
+        "lit": true,
+        "decals": true,
+        "tone": 0,
+        "fog": false,
+        "env": true,
+        "aniso": 8,
+        "pixelRatio": 1,
+        "ao": false,
+        "farCast": true,
+        "farSize": 1024,
+        "farExtent": 180,
+        "shadowSize": 2048,
+        "lightPower": 0,
+        "contact": false,
+        "contactPass": true,
+        "giPass": false
+      }
+    },
+    {
+      "name": "live gTone=agx",
+      "pass": true,
+      "detail": {
+        "sameBattle": true,
+        "state": "play",
+        "hp": 150,
+        "pos": [
+          -17.500009536743164,
+          9.012859344482422,
+          -17.499584197998047
+        ],
+        "hull": [
+          "MeshStandardMaterial"
+        ],
+        "map": [
+          "MeshStandardMaterial"
+        ],
+        "lights": 12,
+        "lit": true,
+        "decals": true,
+        "tone": 6,
+        "fog": false,
+        "env": true,
+        "aniso": 8,
+        "pixelRatio": 1,
+        "ao": false,
+        "farCast": true,
+        "farSize": 1024,
+        "farExtent": 180,
+        "shadowSize": 2048,
+        "lightPower": 0,
+        "contact": false,
+        "contactPass": true,
+        "giPass": false
+      }
+    },
+    {
+      "name": "live gTone=off",
+      "pass": true,
+      "detail": {
+        "sameBattle": true,
+        "state": "play",
+        "hp": 150,
+        "pos": [
+          -17.500009536743164,
+          9.012859344482422,
+          -17.499584197998047
+        ],
+        "hull": [
+          "MeshStandardMaterial"
+        ],
+        "map": [
+          "MeshStandardMaterial"
+        ],
+        "lights": 12,
+        "lit": true,
+        "decals": true,
+        "tone": 0,
+        "fog": false,
+        "env": true,
+        "aniso": 8,
+        "pixelRatio": 1,
+        "ao": false,
+        "farCast": true,
+        "farSize": 1024,
+        "farExtent": 180,
+        "shadowSize": 2048,
+        "lightPower": 0,
+        "contact": false,
+        "contactPass": true,
+        "giPass": false
+      }
+    },
+    {
+      "name": "far shadow cascade is active beyond the near extent",
+      "pass": true,
+      "detail": {
+        "main": true,
+        "far": true,
+        "farSize": 1024,
+        "farExtent": 180,
+        "mainSize": 2048,
+        "mainExtent": 30
+      }
+    },
+    {
+      "name": "presets preserve an explicit tone mapping choice",
+      "pass": true,
+      "detail": {
+        "explicit": "agx",
+        "afterPreset": "agx",
+        "afterClassic": "agx",
+        "touched": true
+      }
+    },
+    {
+      "name": "both live marker modes retain the circle and distance feature is removed",
+      "pass": true,
+      "detail": {
+        "states": [
+          {
+            "mode": "stable",
+            "visible": true,
+            "cls": "gunmark wot stable ready"
+          },
+          {
+            "mode": "geometry",
+            "visible": true,
+            "cls": "gunmark wot geometry ready"
+          }
+        ],
+        "noDistanceNode": true,
+        "retiredOptionAbsent": true,
+        "sameBattle": true,
+        "samePosition": true
+      }
+    },
+    {
+      "name": "actual pickup rises and shrinks while opaque, grants once and leaves no mesh at one third of a second",
+      "pass": true,
+      "detail": {
+        "mid": {
+          "rise": 1.1430000364780426,
+          "opacity": 1,
+          "size": 0.5,
+          "attached": true,
+          "depthWrite": true,
+          "shared": true,
+          "award": 1,
+          "extra": 0
+        },
+        "removed": true,
+        "headlights": [
+          34,
+          0
+        ],
+        "decals": {
+          "n0": 0,
+          "tank": 0,
+          "surface": 1,
+          "air": 1,
+          "grounded": 2,
+          "normalDot": 0.9999999999999998
+        }
+      }
+    },
+    {
+      "name": "headlights toggle and decals never land on a tank or in the air",
+      "pass": true,
+      "detail": {
+        "mid": {
+          "rise": 1.1430000364780426,
+          "opacity": 1,
+          "size": 0.5,
+          "attached": true,
+          "depthWrite": true,
+          "shared": true,
+          "award": 1,
+          "extra": 0
+        },
+        "removed": true,
+        "headlights": [
+          34,
+          0
+        ],
+        "decals": {
+          "n0": 0,
+          "tank": 0,
+          "surface": 1,
+          "air": 1,
+          "grounded": 2,
+          "normalDot": 0.9999999999999998
+        }
+      }
+    },
+    {
+      "name": "real box pickup removes its group and starts the visual animation",
+      "pass": true,
+      "detail": {
+        "beforeBoxes": 1,
+        "afterBoxes": 0,
+        "extra": 1,
+        "taken": true,
+        "removed": true
+      }
+    },
+    {
+      "name": "tank dropped from 20 m lands on every tested spawn without falling through",
+      "pass": true,
+      "detail": {
+        "tested": 24,
+        "bad": []
+      }
+    },
+    {
+      "name": "night headlights are on and the nitro cue is active separately",
+      "pass": true,
+      "detail": {
+        "night": {
+          "headlight": 34,
+          "speedFx": 0,
+          "nitroFx": 0,
+          "exposure": 1.5
+        },
+        "nitro": {
+          "speedFx": 0.19633687222225316,
+          "nitroFx": 0.3435895263889431
+        }
+      }
+    },
+    {
+      "name": "stable circle ignores real cover depth while geometry mode retains its intersection",
+      "pass": true,
+      "detail": {
+        "stableNear": "translate(480px, 216px)",
+        "stableFar": "translate(480px, 216px)",
+        "geometryNear": "translate(480px, 225.3px)",
+        "geometryFar": "translate(480px, 216.3px)"
+      }
+    },
+    {
+      "name": "real cover release converges exactly at 30/60/144 Hz without a duplicate depth step",
+      "pass": true,
+      "detail": [
+        {
+          "hz": 30,
+          "noDoubleStep": true,
+          "nearPitch": 0.0419106499887463,
+          "firstPitch": 0.02560203821192258,
+          "targetPitch": -0.007513890322779343,
+          "finalPitch": -0.007513890322784494,
+          "physicalMiss": 4.555303226805487e-13,
+          "exactFinal": true,
+          "firstJump": 0.01630861177682372,
+          "oldJump": 0.04942454031152564,
+          "shotFollowsBarrel": true,
+          "shotMatchesPrediction": true
+        },
+        {
+          "hz": 60,
+          "noDoubleStep": true,
+          "nearPitch": 0.0419106499887463,
+          "firstPitch": 0.03742546242545854,
+          "targetPitch": -0.007513890322779343,
+          "finalPitch": -0.007513890322784494,
+          "physicalMiss": 4.555303226805487e-13,
+          "exactFinal": true,
+          "firstJump": 0.004485187563287758,
+          "oldJump": 0.04942454031152564,
+          "shotFollowsBarrel": true,
+          "shotMatchesPrediction": true
+        },
+        {
+          "hz": 144,
+          "noDoubleStep": true,
+          "nearPitch": 0.0419106499887463,
+          "firstPitch": 0.04301580391297526,
+          "targetPitch": -0.007513890322779343,
+          "finalPitch": -0.007513890322784494,
+          "physicalMiss": 4.555303226805487e-13,
+          "exactFinal": true,
+          "firstJump": 0.0011051539242289618,
+          "oldJump": 0.04942454031152564,
+          "shotFollowsBarrel": true,
+          "shotMatchesPrediction": true
+        }
+      ]
+    },
+    {
+      "name": "real shots follow the barrel and the unsmoothed collision prediction during cover release",
+      "pass": true,
+      "detail": [
+        {
+          "hz": 30,
+          "noDoubleStep": true,
+          "nearPitch": 0.0419106499887463,
+          "firstPitch": 0.02560203821192258,
+          "targetPitch": -0.007513890322779343,
+          "finalPitch": -0.007513890322784494,
+          "physicalMiss": 4.555303226805487e-13,
+          "exactFinal": true,
+          "firstJump": 0.01630861177682372,
+          "oldJump": 0.04942454031152564,
+          "shotFollowsBarrel": true,
+          "shotMatchesPrediction": true
+        },
+        {
+          "hz": 60,
+          "noDoubleStep": true,
+          "nearPitch": 0.0419106499887463,
+          "firstPitch": 0.03742546242545854,
+          "targetPitch": -0.007513890322779343,
+          "finalPitch": -0.007513890322784494,
+          "physicalMiss": 4.555303226805487e-13,
+          "exactFinal": true,
+          "firstJump": 0.004485187563287758,
+          "oldJump": 0.04942454031152564,
+          "shotFollowsBarrel": true,
+          "shotMatchesPrediction": true
+        },
+        {
+          "hz": 144,
+          "noDoubleStep": true,
+          "nearPitch": 0.0419106499887463,
+          "firstPitch": 0.04301580391297526,
+          "targetPitch": -0.007513890322779343,
+          "finalPitch": -0.007513890322784494,
+          "physicalMiss": 4.555303226805487e-13,
+          "exactFinal": true,
+          "firstJump": 0.0011051539242289618,
+          "oldJump": 0.04942454031152564,
+          "shotFollowsBarrel": true,
+          "shotMatchesPrediction": true
+        }
+      ]
+    },
+    {
+      "name": "no console errors or failed assets",
+      "pass": true,
+      "detail": {
+        "errors": [],
+        "missing": [],
+        "requestFailures": []
+      }
+    }
+  ],
+  "shots": [
+    "live-gfx.png",
+    "tank-closeup.png",
+    "night-headlights.png",
+    "night-nitro.png",
+    "night-off.png"
+  ],
+  "safety": {
+    "headless": true,
+    "personalProfile": false,
+    "nativeInput": false,
+    "sound": false,
+    "browserClosed": true,
+    "serverClosed": true
+  },
+  "codeSHA256": {
+    "tools/qa/live-gfx-probe.mjs": "e0c326b5d612d1afb58881736c468c26c6b0bd035ef6f303be80267a1eec4572",
+    "tools/qa/browserHarness.mjs": "15f89671f62b31b8c9a2389ef6d968d0a4eaf84f02ecd052cb33ff0d346dbfe2",
+    "game/js/main.js": "0a8a926881979122f8d48e88aca56e046a949f18ab1ede17cf4a21a05c17f059",
+    "game/js/core/assets.js": "0cd6d5ab617d33f9f6d60dd2a944025971801d974c6a2a211c53054093e3958f",
+    "game/js/core/settings.js": "41ba3267844d0078acae7870ec1081c1863e09595faa3d2764114b50a97aafa9",
+    "game/js/core/frameLimiter.js": "04bef5d6382d4e4a97cb5d044646f2548cbd7557adf57b8d790b163334c64c0b",
+    "game/js/core/input.js": "cc7e676669a67009072757b2dd8eafe1a77acfed66a23e0595c916150909be58",
+    "game/js/core/audio.js": "03a5aa9d93992f610e20f213be91a1cf9aa78d645c138a7905482ee8f31bef2a",
+    "game/js/gfx/texquality.js": "5bf631dd788ae089e829fc1cc4cb4c321631272e5c7020cc12e8233408e0204c",
+    "game/js/gfx/tankskin.js": "977619376dceb843ccf3b9ba43948395ef64748e4573b97908a99681bb64126e",
+    "game/js/core/profile.js": "dc7ca31af1c77f1f4cb3c5eb2e056e0ca9ae4f6c3534cb2bbbc1e90aaa24d1f1",
+    "game/js/game/battle.js": "c0e1ee642548ed2d0f3fae9a4a132d5223459ba6375c9981fae1f18a785b6f26",
+    "game/js/core/util.js": "a81d000b5ea71a5e726b34f7803e29d4a2f7c9a8689dc03e9d0178da33a1bbe5",
+    "game/js/gfx/renderer.js": "549fdf3128851d856c141641f6bb755a6c9ef6e5838b961fe8a490506569ad17",
+    "game/js/ui/shell.js": "0c14b0d17d44b576fce1cbee634cce30f75e3499eed8b51ad596ec35b2e3eecc",
+    "game/js/ui/play.js": "eafa889e59623a809f04f12621b3370afa4d8afba8befa7e3653b586a58a50ec",
+    "game/js/ui/hangar.js": "8a158be618b6cb2ae71df69b041e22e6eb750d51ae855dd442e14ac43c4cb9af",
+    "game/js/ui/settings.js": "c1245f6563ca47a13a6ecf08477839a2089726f57b4d391d2103802c1395395b",
+    "game/js/ui/netgarage.js": "f9ff592e6f79fc39be116935a1b7b3f7fbc35e6ad472c34a8401c1339b806acf",
+    "game/js/ui/windows.js": "0b86301ef8461404daf6312de3f0cd3f84a87fcc535d7be0216a911bf7d80457",
+    "game/js/ui/hud.js": "d420585ac7152d56db5fc9d8599e3139877448c58002178249809b88cae54d78",
+    "game/js/ui/netlobby.js": "a841b44b167ae8c5c96aa15692f0df17891f238d4a2e46b41821bd0cb4e106dd",
+    "game/js/net/session.js": "6708ce3b875b29f607a759db2142c204660359516154cf76484da950e111d4a5",
+    "game/js/net/controller.js": "4b4f392a825aa4dae1e017185b1ff9b4d37a5aa0d834f696b76ca4b431d66a82",
+    "game/js/core/storageVersion.js": "32d63d7303cbd59f579c9a32ae5953d01062fa12832d4ab67ef895fc9062df1b",
+    "game/js/data/stats.js": "3a467a47bdc40f94f45b6e8bae67632c997e26949aab855cfa4ea46d4dc2eecd",
+    "game/js/gfx/mapbuild.js": "942cffd814478b982a4adbf7eb35112022aadc5205ea691bb3f4c4ca8f5e93be",
+    "game/js/gfx/sky.js": "c7b1d1c246f7195749666ea0d9412a7e40a3923b4eb717194de49a0ff4d9183f",
+    "game/js/gfx/tod.js": "127d53b3d1171463c787b0198f6d6bfc4ed162c303f5fa3f94c206070dc036bd",
+    "game/js/gfx/effects.js": "15e0ab693608644db242262ad78a7a602d67cb29de5aac6dbb9a69d58846c43e",
+    "game/js/game/physics.js": "16d5843f40018f4978afebb4dc5eed6102cf85e6b46db349fd4fb1cb08f9a7c9",
+    "game/js/game/bonuses.js": "ea8e540ba7e7abf35197d99c1a6a94ab86da7cb7dddc1d3d0ba5c71b6883db3c",
+    "game/js/game/tank.js": "fb413c2c2edc33f766a202d518b86f16175f0a4fa7277a4e540691e4d45a047f",
+    "game/js/game/weapons.js": "839900bd4c4d426c24e6a5592133318f65222618282f4f5c6ee76a1f386c1e73",
+    "game/js/game/ctf.js": "d42149a2c471cd6a5999b4b24226c0ca82b5cacc0efd493ad12950bf9650335a",
+    "game/js/game/nav.js": "8248cf9c53671f98bb9cc4a6310d834addf499e1c7b8baa6ab05650931665251",
+    "game/js/game/ai.js": "c0eea00d15a529e461eba490e346862dd8c0652c28242aae67471cd449c6e4ab",
+    "game/js/game/steering.js": "7babb80b59fdae5dac5eb46a1b7fc6923f15422f0ecbcd9223c7089a89704f6b",
+    "game/js/game/camera.js": "666d4dce254d009c421fb86522a9a23630750ea38119195b05300598910db91d",
+    "game/js/game/aiming.js": "83e9fcf47e5652bae23d57513b82ee7bc21d25a1f0b2c18ac26a4f1d3199e93f",
+    "game/js/core/content.js": "49280a56d56ca8a0a246244f89fa86fd3c9d16f93fa35978f4e20046d30414ff",
+    "game/js/game/cameraMotion.js": "4b00c3aad413f28cc6cf92f8c6efde79197942b8030b966931f1d648894507bc",
+    "game/js/game/screenMotion.js": "f01f05e4df830432f1969cf9fd0f557eaa3aa93ae447ee5e4ce799277f9d83fc",
+    "game/js/gfx/ssao.js": "511234ca66b171ed7441b5afca5f122f13973d217c6e7ea9e9aa07e72a55683a",
+    "game/js/gfx/outline.js": "adecbea69eb10eee721b5d6a2231b646225f89431dea7535a0fa477ef622736a",
+    "game/js/net/protocol.js": "ed0272b72111e8e5b3ed81eefaacdae8ef7e6a57f65ee6755fdb3e7f23406241",
+    "game/js/ui/icons.js": "fa12161819142494cb9faaa4bf75501172a1dff1f1c2669a3f5f52a58c995e40",
+    "game/js/gfx/shadowCoverage.js": "522ebf5de2e0521196cd1c5eb578055fa555a64587f3c1b7a0b52963937e3263",
+    "game/js/gfx/screenLighting.js": "ff7b240935d61d1e8cbf8f83adbed5f3896ecbfc70217b642eeb30e02b934e1d",
+    "game/js/gfx/railLight.js": "4abb7edc27c0cc87f979e0787d2a12ca1ef06095da2ba8cf4785e06d8dbc2d25",
+    "game/js/gfx/hangar.js": "e0562d45e0948e2a486864f66794ff456bc7543fc8c2d1cc6cdd4f7753fc4b97",
+    "game/js/gfx/thumbs.js": "dc609f6695451bf47ef84e9a012036c935bba34770931ac2876948f91394d4ac",
+    "game/js/ui/sceneReport.js": "8cabd62218f4ddea01d665a233bd03e4c3ef0e8431efbfe2aa0fe1b4760cd481",
+    "game/js/net/snapshot.js": "fb429d79b1a7f87c4cce28b09287c879c0843ebcb09b299a2089add8ba3af600",
+    "game/js/net/resume.js": "b473a00a9a95d805c713cbf396c008dad4f3961d634b3be5b99143d7059c0198",
+    "game/js/net/transport.js": "6e08cab0a4a151b52909212a825bd7ab9fad2cec1dbd057364d9dc63b9e16958",
+    "game/js/net/roomRules.js": "2f26f1fc730b1340381f3da2dbc5d2dd555ec42411472e1427784b8e95a08e2e",
+    "game/js/net/battleNet.js": "af711590f65792c8839f0d203c12a6e668b7e8b509261d64cac38353edb6e67c",
+    "game/js/data/stats2012.js": "e06cd82ac38736e57d4027c0cc6c699858600b1cae0969e45a539fb20b6cc54e",
+    "game/js/gfx/models.js": "6e6a3e40ec43f5cfcd146ad5bf582b2660fb058685bcfb39d1b1a55db2845cc8",
+    "game/js/gfx/openShadow.js": "ff31ce7aa7be348936242284568cbafc6f19d0591c4af07d731b9884c98f5504",
+    "game/js/gfx/railFX.js": "3e56f9d8ce62598da384f24148ed727031215939e4bf48086286b26f3d5db69e",
+    "game/js/gfx/parser3ds.js": "113df8b3ded467427bf578160ac44a4d6c31dda76e09482044ad29fb6032f1b7",
+    "game/js/gfx/fxProfiles.js": "78223aac9c65c034deb065b2e3820c3a351cf45f6d99dd81d5586c8b3e66f9e2",
+    "game/assets/tuning/physics.json": "9819d53f1c4e826e69452b255235fc8c746f9963f761eee442c6afd1ece88eeb",
+    "game/assets/tuning/camera.json": "718a260658bd3ecce31ea32545e92d2483da585285f46868c5c9e179619d074d"
+  },
+  "browserVersion": "158.0.8127.108",
+  "environment": {
+    "renderer": "ANGLE (NVIDIA, NVIDIA GeForce GTX 760 (0x00001187) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "audioMuted": true,
+    "pointerLockMock": true,
+    "fullscreenBlocked": true
+  },
+  "aim": {
+    "stableNear": "translate(480px, 216px)",
+    "stableFar": "translate(480px, 216px)",
+    "geometryNear": "translate(480px, 225.3px)",
+    "geometryFar": "translate(480px, 216.3px)",
+    "rows": [
+      {
+        "hz": 30,
+        "noDoubleStep": true,
+        "nearPitch": 0.0419106499887463,
+        "firstPitch": 0.02560203821192258,
+        "targetPitch": -0.007513890322779343,
+        "finalPitch": -0.007513890322784494,
+        "physicalMiss": 4.555303226805487e-13,
+        "exactFinal": true,
+        "firstJump": 0.01630861177682372,
+        "oldJump": 0.04942454031152564,
+        "shotFollowsBarrel": true,
+        "shotMatchesPrediction": true,
+        "trace": [
+          {
+            "time": 0.03333333333333333,
+            "requestedPitch": 0.008697183464030344,
+            "steering": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -8.591371826167816
+            ],
+            "hit": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "marker": [
+              -0.0004206660469425731,
+              101.64233495646229,
+              -89.8000011334903
+            ]
+          },
+          {
+            "time": 0.06666666666666667,
+            "requestedPitch": 0.0004123066787766515,
+            "steering": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -14.33611725496375
+            ],
+            "hit": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "marker": [
+              -0.0004206660469425731,
+              101.64233495646229,
+              -89.8000011334903
+            ]
+          },
+          {
+            "time": 0.1,
+            "requestedPitch": -0.003592606414832812,
+            "steering": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -23.682837761720343
+            ],
+            "hit": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "marker": [
+              -0.0004206660469425731,
+              101.64233495646229,
+              -89.8000011334903
+            ]
+          },
+          {
+            "time": 0.13333333333333333,
+            "requestedPitch": -0.005569889577029732,
+            "steering": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -36.87757288838072
+            ],
+            "hit": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "marker": [
+              -0.0004206660469425731,
+              101.64233495646229,
+              -89.8000011334903
+            ]
+          },
+          {
+            "time": 0.16666666666666666,
+            "requestedPitch": -0.006554865912079043,
+            "steering": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -52.17247869934251
+            ],
+            "hit": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "marker": [
+              -0.0004206660469425731,
+              101.64233495646229,
+              -89.8000011334903
+            ]
+          },
+          {
+            "time": 0.2,
+            "requestedPitch": -0.0070446525019202625,
+            "steering": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -66.21463845215006
+            ],
+            "hit": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "marker": [
+              -0.0004206660469425731,
+              101.64233495646229,
+              -89.8000011334903
+            ]
+          },
+          {
+            "time": 0.23333333333333334,
+            "requestedPitch": -0.0072864001509945235,
+            "steering": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -76.5238147756012
+            ],
+            "hit": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "marker": [
+              -0.0004206660469425731,
+              101.64233495646229,
+              -89.8000011334903
+            ]
+          },
+          {
+            "time": 0.26666666666666666,
+            "requestedPitch": -0.007404585515848059,
+            "steering": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -82.87577542773285
+            ],
+            "hit": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "marker": [
+              -0.0004206660469425731,
+              101.64233495646229,
+              -89.8000011334903
+            ]
+          },
+          {
+            "time": 0.3,
+            "requestedPitch": -0.007461800675770638,
+            "steering": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -86.35779004925256
+            ],
+            "hit": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "marker": [
+              -0.0004206660469425731,
+              101.64233495646229,
+              -89.8000011334903
+            ]
+          },
+          {
+            "time": 0.3333333333333333,
+            "requestedPitch": -0.007489247179773298,
+            "steering": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -88.13708667474245
+            ],
+            "hit": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "marker": [
+              -0.0004206660469425731,
+              101.64233495646229,
+              -89.8000011334903
+            ]
+          },
+          {
+            "time": 0.36666666666666664,
+            "requestedPitch": -0.007502306219157452,
+            "steering": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.01036341941543
+            ],
+            "hit": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "marker": [
+              -0.0004206660469425731,
+              101.64233495646229,
+              -89.8000011334903
+            ]
+          },
+          {
+            "time": 0.4,
+            "requestedPitch": -0.007508475295346545,
+            "steering": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.4291016009586
+            ],
+            "hit": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "marker": [
+              -0.0004206660469425731,
+              101.64233495646229,
+              -89.8000011334903
+            ]
+          },
+          {
+            "time": 0.43333333333333335,
+            "requestedPitch": -0.007511371406504419,
+            "steering": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.62707758522727
+            ],
+            "hit": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "marker": [
+              -0.0004206660469425731,
+              101.64233495646229,
+              -89.8000011334903
+            ]
+          },
+          {
+            "time": 0.4666666666666667,
+            "requestedPitch": -0.007513890322784494,
+            "steering": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "hit": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "marker": [
+              -0.0004206660469425731,
+              101.64233495646229,
+              -89.8000011334903
+            ]
+          },
+          {
+            "time": 0.5,
+            "requestedPitch": -0.007513890322784494,
+            "steering": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "hit": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "marker": [
+              -0.0004206660469425731,
+              101.64233495646229,
+              -89.8000011334903
+            ]
+          },
+          {
+            "time": 0.5333333333333333,
+            "requestedPitch": -0.007513890322784494,
+            "steering": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "hit": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "marker": [
+              -0.0004206660469425731,
+              101.64233495646229,
+              -89.8000011334903
+            ]
+          },
+          {
+            "time": 0.5666666666666667,
+            "requestedPitch": -0.007513890322784494,
+            "steering": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "hit": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "marker": [
+              -0.0004206660469425731,
+              101.64233495646229,
+              -89.8000011334903
+            ]
+          },
+          {
+            "time": 0.6,
+            "requestedPitch": -0.007513890322784494,
+            "steering": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "hit": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "marker": [
+              -0.0004206660469425731,
+              101.64233495646229,
+              -89.8000011334903
+            ]
+          },
+          {
+            "time": 0.6333333333333333,
+            "requestedPitch": -0.007513890322784494,
+            "steering": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "hit": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "marker": [
+              -0.0004206660469425731,
+              101.64233495646229,
+              -89.8000011334903
+            ]
+          },
+          {
+            "time": 0.6666666666666666,
+            "requestedPitch": -0.007513890322784494,
+            "steering": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "hit": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "marker": [
+              -0.0004206660469425731,
+              101.64233495646229,
+              -89.8000011334903
+            ]
+          },
+          {
+            "time": 0.7,
+            "requestedPitch": -0.007513890322784494,
+            "steering": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "hit": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "marker": [
+              -0.0004206660469425731,
+              101.64233495646229,
+              -89.8000011334903
+            ]
+          },
+          {
+            "time": 0.7333333333333333,
+            "requestedPitch": -0.007513890322784494,
+            "steering": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "hit": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "marker": [
+              -0.0004206660469425731,
+              101.64233495646229,
+              -89.8000011334903
+            ]
+          },
+          {
+            "time": 0.7666666666666667,
+            "requestedPitch": -0.007513890322784494,
+            "steering": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "hit": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "marker": [
+              -0.0004206660469425731,
+              101.64233495646229,
+              -89.8000011334903
+            ]
+          },
+          {
+            "time": 0.8,
+            "requestedPitch": -0.007513890322784494,
+            "steering": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "hit": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "marker": [
+              -0.0004206660469425731,
+              101.64233495646229,
+              -89.8000011334903
+            ]
+          }
+        ]
+      },
+      {
+        "hz": 60,
+        "noDoubleStep": true,
+        "nearPitch": 0.0419106499887463,
+        "firstPitch": 0.03742546242545854,
+        "targetPitch": -0.007513890322779343,
+        "finalPitch": -0.007513890322784494,
+        "physicalMiss": 4.555303226805487e-13,
+        "exactFinal": true,
+        "firstJump": 0.004485187563287758,
+        "oldJump": 0.04942454031152564,
+        "shotFollowsBarrel": true,
+        "shotMatchesPrediction": true,
+        "trace": [
+          {
+            "time": 0.016666666666666666,
+            "requestedPitch": 0.025602038211922595,
+            "steering": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -5.455180958441829
+            ],
+            "hit": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "marker": [
+              -0.0004206660469425731,
+              101.64233495646229,
+              -89.8000011334903
+            ]
+          },
+          {
+            "time": 0.03333333333333333,
+            "requestedPitch": 0.015760329222731007,
+            "steering": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -6.7557678690129634
+            ],
+            "hit": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "marker": [
+              -0.0004206660469425731,
+              101.64233495646229,
+              -89.8000011334903
+            ]
+          },
+          {
+            "time": 0.05,
+            "requestedPitch": 0.008697183464030344,
+            "steering": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -8.591371826167816
+            ],
+            "hit": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "marker": [
+              -0.0004206660469425731,
+              101.64233495646229,
+              -89.8000011334903
+            ]
+          },
+          {
+            "time": 0.06666666666666667,
+            "requestedPitch": 0.003799666349166501,
+            "steering": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -11.07345537142779
+            ],
+            "hit": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "marker": [
+              -0.0004206660469425731,
+              101.64233495646229,
+              -89.8000011334903
+            ]
+          },
+          {
+            "time": 0.08333333333333333,
+            "requestedPitch": 0.00041230667877665633,
+            "steering": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -14.336117254963742
+            ],
+            "hit": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "marker": [
+              -0.0004206660469425731,
+              101.64233495646229,
+              -89.8000011334903
+            ]
+          },
+          {
+            "time": 0.1,
+            "requestedPitch": -0.0019436843027396766,
+            "steering": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -18.509753679757626
+            ],
+            "hit": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "marker": [
+              -0.0004206660469425731,
+              101.64233495646229,
+              -89.8000011334903
+            ]
+          },
+          {
+            "time": 0.11666666666666667,
+            "requestedPitch": -0.0035926064148328134,
+            "steering": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -23.682837761720336
+            ],
+            "hit": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "marker": [
+              -0.0004206660469425731,
+              101.64233495646229,
+              -89.8000011334903
+            ]
+          },
+          {
+            "time": 0.13333333333333333,
+            "requestedPitch": -0.004752149682940529,
+            "steering": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -29.85253478890572
+            ],
+            "hit": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "marker": [
+              -0.0004206660469425731,
+              101.64233495646229,
+              -89.8000011334903
+            ]
+          },
+          {
+            "time": 0.15,
+            "requestedPitch": -0.005569889577029731,
+            "steering": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -36.877572888380705
+            ],
+            "hit": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "marker": [
+              -0.0004206660469425731,
+              101.64233495646229,
+              -89.8000011334903
+            ]
+          },
+          {
+            "time": 0.16666666666666666,
+            "requestedPitch": -0.006147262105289122,
+            "steering": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -44.45886595467664
+            ],
+            "hit": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "marker": [
+              -0.0004206660469425731,
+              101.64233495646229,
+              -89.8000011334903
+            ]
+          },
+          {
+            "time": 0.18333333333333332,
+            "requestedPitch": -0.006554865912079043,
+            "steering": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -52.172478699342506
+            ],
+            "hit": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "marker": [
+              -0.0004206660469425731,
+              101.64233495646229,
+              -89.8000011334903
+            ]
+          },
+          {
+            "time": 0.2,
+            "requestedPitch": -0.006842305232533753,
+            "steering": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -59.55597735926152
+            ],
+            "hit": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "marker": [
+              -0.0004206660469425731,
+              101.64233495646229,
+              -89.8000011334903
+            ]
+          },
+          {
+            "time": 0.21666666666666667,
+            "requestedPitch": -0.0070446525019202625,
+            "steering": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -66.21463845215006
+            ],
+            "hit": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "marker": [
+              -0.0004206660469425731,
+              101.64233495646229,
+              -89.8000011334903
+            ]
+          },
+          {
+            "time": 0.23333333333333334,
+            "requestedPitch": -0.007186791682831574,
+            "steering": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -71.89881831908944
+            ],
+            "hit": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "marker": [
+              -0.0004206660469425731,
+              101.64233495646229,
+              -89.8000011334903
+            ]
+          },
+          {
+            "time": 0.25,
+            "requestedPitch": -0.0072864001509945235,
+            "steering": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -76.52381477560118
+            ],
+            "hit": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "marker": [
+              -0.0004206660469425731,
+              101.64233495646229,
+              -89.8000011334903
+            ]
+          },
+          {
+            "time": 0.26666666666666666,
+            "requestedPitch": -0.007356031088127276,
+            "steering": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -80.13921791742396
+            ],
+            "hit": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "marker": [
+              -0.0004206660469425731,
+              101.64233495646229,
+              -89.8000011334903
+            ]
+          },
+          {
+            "time": 0.2833333333333333,
+            "requestedPitch": -0.007404585515848059,
+            "steering": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -82.87577542773285
+            ],
+            "hit": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "marker": [
+              -0.0004206660469425731,
+              101.64233495646229,
+              -89.8000011334903
+            ]
+          },
+          {
+            "time": 0.3,
+            "requestedPitch": -0.007438360841988523,
+            "steering": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -84.89556303039386
+            ],
+            "hit": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "marker": [
+              -0.0004206660469425731,
+              101.64233495646229,
+              -89.8000011334903
+            ]
+          },
+          {
+            "time": 0.31666666666666665,
+            "requestedPitch": -0.007461800675770638,
+            "steering": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -86.35779004925256
+            ],
+            "hit": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "marker": [
+              -0.0004206660469425731,
+              101.64233495646229,
+              -89.8000011334903
+            ]
+          },
+          {
+            "time": 0.3333333333333333,
+            "requestedPitch": -0.00747803161220054,
+            "steering": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -87.40099188590796
+            ],
+            "hit": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "marker": [
+              -0.0004206660469425731,
+              101.64233495646229,
+              -89.8000011334903
+            ]
+          },
+          {
+            "time": 0.35,
+            "requestedPitch": -0.007489247179773298,
+            "steering": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -88.13708667474245
+            ],
+            "hit": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "marker": [
+              -0.0004206660469425731,
+              101.64233495646229,
+              -89.8000011334903
+            ]
+          },
+          {
+            "time": 0.36666666666666664,
+            "requestedPitch": -0.007496981880951741,
+            "steering": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -88.65218284086399
+            ],
+            "hit": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "marker": [
+              -0.0004206660469425731,
+              101.64233495646229,
+              -89.8000011334903
+            ]
+          },
+          {
+            "time": 0.38333333333333336,
+            "requestedPitch": -0.007502306219157452,
+            "steering": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.01036341941543
+            ],
+            "hit": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "marker": [
+              -0.0004206660469425731,
+              101.64233495646229,
+              -89.8000011334903
+            ]
+          },
+          {
+            "time": 0.4,
+            "requestedPitch": -0.0075059650355802695,
+            "steering": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.2582262092992
+            ],
+            "hit": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "marker": [
+              -0.0004206660469425731,
+              101.64233495646229,
+              -89.8000011334903
+            ]
+          },
+          {
+            "time": 0.4166666666666667,
+            "requestedPitch": -0.007508475295346545,
+            "steering": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.4291016009586
+            ],
+            "hit": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "marker": [
+              -0.0004206660469425731,
+              101.64233495646229,
+              -89.8000011334903
+            ]
+          },
+          {
+            "time": 0.43333333333333335,
+            "requestedPitch": -0.0075101949713836935,
+            "steering": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.54654906739607
+            ],
+            "hit": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "marker": [
+              -0.0004206660469425731,
+              101.64233495646229,
+              -89.8000011334903
+            ]
+          },
+          {
+            "time": 0.45,
+            "requestedPitch": -0.007511371406504419,
+            "steering": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.62707758522725
+            ],
+            "hit": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "marker": [
+              -0.0004206660469425731,
+              101.64233495646229,
+              -89.8000011334903
+            ]
+          },
+          {
+            "time": 0.4666666666666667,
+            "requestedPitch": -0.0075121751597477205,
+            "steering": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.682180987632
+            ],
+            "hit": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "marker": [
+              -0.0004206660469425731,
+              101.64233495646229,
+              -89.8000011334903
+            ]
+          },
+          {
+            "time": 0.48333333333333334,
+            "requestedPitch": -0.007513890322784494,
+            "steering": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "hit": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "marker": [
+              -0.0004206660469425731,
+              101.64233495646229,
+              -89.8000011334903
+            ]
+          },
+          {
+            "time": 0.5,
+            "requestedPitch": -0.007513890322784494,
+            "steering": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "hit": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "marker": [
+              -0.0004206660469425731,
+              101.64233495646229,
+              -89.8000011334903
+            ]
+          },
+          {
+            "time": 0.5166666666666667,
+            "requestedPitch": -0.007513890322784494,
+            "steering": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "hit": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "marker": [
+              -0.0004206660469425731,
+              101.64233495646229,
+              -89.8000011334903
+            ]
+          },
+          {
+            "time": 0.5333333333333333,
+            "requestedPitch": -0.007513890322784494,
+            "steering": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "hit": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "marker": [
+              -0.0004206660469425731,
+              101.64233495646229,
+              -89.8000011334903
+            ]
+          },
+          {
+            "time": 0.55,
+            "requestedPitch": -0.007513890322784494,
+            "steering": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "hit": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "marker": [
+              -0.0004206660469425731,
+              101.64233495646229,
+              -89.8000011334903
+            ]
+          },
+          {
+            "time": 0.5666666666666667,
+            "requestedPitch": -0.007513890322784494,
+            "steering": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "hit": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "marker": [
+              -0.0004206660469425731,
+              101.64233495646229,
+              -89.8000011334903
+            ]
+          },
+          {
+            "time": 0.5833333333333334,
+            "requestedPitch": -0.007513890322784494,
+            "steering": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "hit": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "marker": [
+              -0.0004206660469425731,
+              101.64233495646229,
+              -89.8000011334903
+            ]
+          },
+          {
+            "time": 0.6,
+            "requestedPitch": -0.007513890322784494,
+            "steering": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "hit": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "marker": [
+              -0.0004206660469425731,
+              101.64233495646229,
+              -89.8000011334903
+            ]
+          },
+          {
+            "time": 0.6166666666666667,
+            "requestedPitch": -0.007513890322784494,
+            "steering": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "hit": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "marker": [
+              -0.0004206660469425731,
+              101.64233495646229,
+              -89.8000011334903
+            ]
+          },
+          {
+            "time": 0.6333333333333333,
+            "requestedPitch": -0.007513890322784494,
+            "steering": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "hit": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "marker": [
+              -0.0004206660469425731,
+              101.64233495646229,
+              -89.8000011334903
+            ]
+          },
+          {
+            "time": 0.65,
+            "requestedPitch": -0.007513890322784494,
+            "steering": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "hit": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "marker": [
+              -0.0004206660469425731,
+              101.64233495646229,
+              -89.8000011334903
+            ]
+          },
+          {
+            "time": 0.6666666666666666,
+            "requestedPitch": -0.007513890322784494,
+            "steering": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "hit": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "marker": [
+              -0.0004206660469425731,
+              101.64233495646229,
+              -89.8000011334903
+            ]
+          },
+          {
+            "time": 0.6833333333333333,
+            "requestedPitch": -0.007513890322784494,
+            "steering": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "hit": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "marker": [
+              -0.0004206660469425731,
+              101.64233495646229,
+              -89.8000011334903
+            ]
+          },
+          {
+            "time": 0.7,
+            "requestedPitch": -0.007513890322784494,
+            "steering": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "hit": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "marker": [
+              -0.0004206660469425731,
+              101.64233495646229,
+              -89.8000011334903
+            ]
+          },
+          {
+            "time": 0.7166666666666667,
+            "requestedPitch": -0.007513890322784494,
+            "steering": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "hit": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "marker": [
+              -0.0004206660469425731,
+              101.64233495646229,
+              -89.8000011334903
+            ]
+          },
+          {
+            "time": 0.7333333333333333,
+            "requestedPitch": -0.007513890322784494,
+            "steering": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "hit": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "marker": [
+              -0.0004206660469425731,
+              101.64233495646229,
+              -89.8000011334903
+            ]
+          },
+          {
+            "time": 0.75,
+            "requestedPitch": -0.007513890322784494,
+            "steering": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "hit": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "marker": [
+              -0.0004206660469425731,
+              101.64233495646229,
+              -89.8000011334903
+            ]
+          },
+          {
+            "time": 0.7666666666666667,
+            "requestedPitch": -0.007513890322784494,
+            "steering": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "hit": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "marker": [
+              -0.0004206660469425731,
+              101.64233495646229,
+              -89.8000011334903
+            ]
+          },
+          {
+            "time": 0.7833333333333333,
+            "requestedPitch": -0.007513890322784494,
+            "steering": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "hit": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "marker": [
+              -0.0004206660469425731,
+              101.64233495646229,
+              -89.8000011334903
+            ]
+          },
+          {
+            "time": 0.8,
+            "requestedPitch": -0.007513890322784494,
+            "steering": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "hit": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "marker": [
+              -0.0004206660469425731,
+              101.64233495646229,
+              -89.8000011334903
+            ]
+          }
+        ]
+      },
+      {
+        "hz": 144,
+        "noDoubleStep": true,
+        "nearPitch": 0.0419106499887463,
+        "firstPitch": 0.04301580391297526,
+        "targetPitch": -0.007513890322779343,
+        "finalPitch": -0.007513890322784494,
+        "physicalMiss": 4.555303226805487e-13,
+        "exactFinal": true,
+        "firstJump": 0.0011051539242289618,
+        "oldJump": 0.04942454031152564,
+        "shotFollowsBarrel": true,
+        "shotMatchesPrediction": true,
+        "trace": [
+          {
+            "time": 0.006944444444444444,
+            "requestedPitch": 0.0392685607498682,
+            "steering": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -4.532383485799141
+            ],
+            "hit": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "marker": [
+              -0.0004206660469425731,
+              101.64233495646229,
+              -89.8000011334903
+            ]
+          },
+          {
+            "time": 0.013888888888888888,
+            "requestedPitch": 0.03448414064648001,
+            "steering": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -4.789163799012222
+            ],
+            "hit": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "marker": [
+              -0.0004206660469425731,
+              101.64233495646229,
+              -89.8000011334903
+            ]
+          },
+          {
+            "time": 0.020833333333333332,
+            "requestedPitch": 0.029467136288285404,
+            "steering": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -5.1273689656587536
+            ],
+            "hit": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "marker": [
+              -0.0004206660469425731,
+              101.64233495646229,
+              -89.8000011334903
+            ]
+          },
+          {
+            "time": 0.027777777777777776,
+            "requestedPitch": 0.024674233796218185,
+            "steering": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -5.545137549662286
+            ],
+            "hit": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "marker": [
+              -0.0004206660469425731,
+              101.64233495646229,
+              -89.8000011334903
+            ]
+          },
+          {
+            "time": 0.034722222222222224,
+            "requestedPitch": 0.020318526518438462,
+            "steering": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -6.04408374926075
+            ],
+            "hit": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "marker": [
+              -0.0004206660469425731,
+              101.64233495646229,
+              -89.8000011334903
+            ]
+          },
+          {
+            "time": 0.041666666666666664,
+            "requestedPitch": 0.016469175744105648,
+            "steering": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -6.628229732871329
+            ],
+            "hit": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "marker": [
+              -0.0004206660469425731,
+              101.64233495646229,
+              -89.8000011334903
+            ]
+          },
+          {
+            "time": 0.04861111111111111,
+            "requestedPitch": 0.01312020585104642,
+            "steering": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -7.3033890114709
+            ],
+            "hit": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "marker": [
+              -0.0004206660469425731,
+              101.64233495646229,
+              -89.8000011334903
+            ]
+          },
+          {
+            "time": 0.05555555555555555,
+            "requestedPitch": 0.010231348838086513,
+            "steering": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -8.076772368914277
+            ],
+            "hit": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "marker": [
+              -0.0004206660469425731,
+              101.64233495646229,
+              -89.8000011334903
+            ]
+          },
+          {
+            "time": 0.0625,
+            "requestedPitch": 0.00775012310802322,
+            "steering": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -8.956697869138996
+            ],
+            "hit": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "marker": [
+              -0.0004206660469425731,
+              101.64233495646229,
+              -89.8000011334903
+            ]
+          },
+          {
+            "time": 0.06944444444444445,
+            "requestedPitch": 0.005622856737067225,
+            "steering": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -9.952337180223005
+            ],
+            "hit": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "marker": [
+              -0.0004206660469425731,
+              101.64233495646229,
+              -89.8000011334903
+            ]
+          },
+          {
+            "time": 0.0763888888888889,
+            "requestedPitch": 0.003799666349166501,
+            "steering": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -11.07345537142779
+            ],
+            "hit": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "marker": [
+              -0.0004206660469425731,
+              101.64233495646229,
+              -89.8000011334903
+            ]
+          },
+          {
+            "time": 0.08333333333333333,
+            "requestedPitch": 0.0022363077394951573,
+            "steering": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -12.330114657216608
+            ],
+            "hit": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "marker": [
+              -0.0004206660469425731,
+              101.64233495646229,
+              -89.8000011334903
+            ]
+          },
+          {
+            "time": 0.09027777777777778,
+            "requestedPitch": 0.0008944959879823534,
+            "steering": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -13.73232091513863
+            ],
+            "hit": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "marker": [
+              -0.0004206660469425731,
+              101.64233495646229,
+              -89.8000011334903
+            ]
+          },
+          {
+            "time": 0.09722222222222222,
+            "requestedPitch": -0.00025846416432401704,
+            "steering": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -15.289598642133125
+            ],
+            "hit": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "marker": [
+              -0.0004206660469425731,
+              101.64233495646229,
+              -89.8000011334903
+            ]
+          },
+          {
+            "time": 0.10416666666666667,
+            "requestedPitch": -0.0012503108538036063,
+            "steering": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -17.01048733315175
+            ],
+            "hit": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "marker": [
+              -0.0004206660469425731,
+              101.64233495646229,
+              -89.8000011334903
+            ]
+          },
+          {
+            "time": 0.1111111111111111,
+            "requestedPitch": -0.002104513299045217,
+            "steering": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -18.901961273226473
+            ],
+            "hit": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "marker": [
+              -0.0004206660469425731,
+              101.64233495646229,
+              -89.8000011334903
+            ]
+          },
+          {
+            "time": 0.11805555555555555,
+            "requestedPitch": -0.0028409220940312134,
+            "steering": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -20.968786027157574
+            ],
+            "hit": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "marker": [
+              -0.0004206660469425731,
+              101.64233495646229,
+              -89.8000011334903
+            ]
+          },
+          {
+            "time": 0.125,
+            "requestedPitch": -0.0034763453095195632,
+            "steering": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -23.212838428578593
+            ],
+            "hit": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "marker": [
+              -0.0004206660469425731,
+              101.64233495646229,
+              -89.8000011334903
+            ]
+          },
+          {
+            "time": 0.13194444444444445,
+            "requestedPitch": -0.004025041912368208,
+            "steering": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -25.6324317449821
+            ],
+            "hit": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "marker": [
+              -0.0004206660469425731,
+              101.64233495646229,
+              -89.8000011334903
+            ]
+          },
+          {
+            "time": 0.1388888888888889,
+            "requestedPitch": -0.004499136611076334,
+            "steering": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -28.22170213038396
+            ],
+            "hit": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "marker": [
+              -0.0004206660469425731,
+              101.64233495646229,
+              -89.8000011334903
+            ]
+          },
+          {
+            "time": 0.14583333333333334,
+            "requestedPitch": -0.00490896518384853,
+            "steering": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -30.97012377396163
+            ],
+            "hit": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "marker": [
+              -0.0004206660469425731,
+              101.64233495646229,
+              -89.8000011334903
+            ]
+          },
+          {
+            "time": 0.1527777777777778,
+            "requestedPitch": -0.005263360574660946,
+            "steering": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -33.86222501542456
+            ],
+            "hit": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "marker": [
+              -0.0004206660469425731,
+              101.64233495646229,
+              -89.8000011334903
+            ]
+          },
+          {
+            "time": 0.1597222222222222,
+            "requestedPitch": -0.005569889577029732,
+            "steering": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -36.87757288838072
+            ],
+            "hit": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "marker": [
+              -0.0004206660469425731,
+              101.64233495646229,
+              -89.8000011334903
+            ]
+          },
+          {
+            "time": 0.16666666666666666,
+            "requestedPitch": -0.005835048786025028,
+            "steering": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -39.991076853479925
+            ],
+            "hit": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "marker": [
+              -0.0004206660469425731,
+              101.64233495646229,
+              -89.8000011334903
+            ]
+          },
+          {
+            "time": 0.1736111111111111,
+            "requestedPitch": -0.0060644271851588005,
+            "steering": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -43.17363374817027
+            ],
+            "hit": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "marker": [
+              -0.0004206660469425731,
+              101.64233495646229,
+              -89.8000011334903
+            ]
+          },
+          {
+            "time": 0.18055555555555555,
+            "requestedPitch": -0.006262841474809886,
+            "steering": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -46.393097907347055
+            ],
+            "hit": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "marker": [
+              -0.0004206660469425731,
+              101.64233495646229,
+              -89.8000011334903
+            ]
+          },
+          {
+            "time": 0.1875,
+            "requestedPitch": -0.006434449134768936,
+            "steering": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -49.61551860800337
+            ],
+            "hit": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "marker": [
+              -0.0004206660469425731,
+              101.64233495646229,
+              -89.8000011334903
+            ]
+          },
+          {
+            "time": 0.19444444444444445,
+            "requestedPitch": -0.006582843270119637,
+            "steering": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -52.80654907765747
+            ],
+            "hit": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "marker": [
+              -0.0004206660469425731,
+              101.64233495646229,
+              -89.8000011334903
+            ]
+          },
+          {
+            "time": 0.2013888888888889,
+            "requestedPitch": -0.006711132510845325,
+            "steering": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -55.932905112015604
+            ],
+            "hit": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "marker": [
+              -0.0004206660469425731,
+              101.64233495646229,
+              -89.8000011334903
+            ]
+          },
+          {
+            "time": 0.20833333333333334,
+            "requestedPitch": -0.006822008602462761,
+            "steering": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -58.96374273937417
+            ],
+            "hit": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "marker": [
+              -0.0004206660469425731,
+              101.64233495646229,
+              -89.8000011334903
+            ]
+          },
+          {
+            "time": 0.2152777777777778,
+            "requestedPitch": -0.006917803815281395,
+            "steering": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -61.87183546014269
+            ],
+            "hit": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "marker": [
+              -0.0004206660469425731,
+              101.64233495646229,
+              -89.8000011334903
+            ]
+          },
+          {
+            "time": 0.2222222222222222,
+            "requestedPitch": -0.007000539891880588,
+            "steering": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -64.63446004216257
+            ],
+            "hit": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "marker": [
+              -0.0004206660469425731,
+              101.64233495646229,
+              -89.8000011334903
+            ]
+          },
+          {
+            "time": 0.22916666666666666,
+            "requestedPitch": -0.007071969926816397,
+            "steering": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -67.23393957464594
+            ],
+            "hit": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "marker": [
+              -0.0004206660469425731,
+              101.64233495646229,
+              -89.8000011334903
+            ]
+          },
+          {
+            "time": 0.2361111111111111,
+            "requestedPitch": -0.007133614313067936,
+            "steering": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -69.65783544192541
+            ],
+            "hit": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "marker": [
+              -0.0004206660469425731,
+              101.64233495646229,
+              -89.8000011334903
+            ]
+          },
+          {
+            "time": 0.24305555555555555,
+            "requestedPitch": -0.007186791682831576,
+            "steering": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -71.89881831908949
+            ],
+            "hit": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "marker": [
+              -0.0004206660469425731,
+              101.64233495646229,
+              -89.8000011334903
+            ]
+          },
+          {
+            "time": 0.25,
+            "requestedPitch": -0.00723264560504606,
+            "steering": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -73.95427658056973
+            ],
+            "hit": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "marker": [
+              -0.0004206660469425731,
+              101.64233495646229,
+              -89.8000011334903
+            ]
+          },
+          {
+            "time": 0.2569444444444444,
+            "requestedPitch": -0.007272167669737781,
+            "steering": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -75.82573606141649
+            ],
+            "hit": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "marker": [
+              -0.0004206660469425731,
+              101.64233495646229,
+              -89.8000011334903
+            ]
+          },
+          {
+            "time": 0.2638888888888889,
+            "requestedPitch": -0.007306217482967122,
+            "steering": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -77.51816829269553
+            ],
+            "hit": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "marker": [
+              -0.0004206660469425731,
+              101.64233495646229,
+              -89.8000011334903
+            ]
+          },
+          {
+            "time": 0.2708333333333333,
+            "requestedPitch": -0.007335540010349121,
+            "steering": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -79.03925766079564
+            ],
+            "hit": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "marker": [
+              -0.0004206660469425731,
+              101.64233495646229,
+              -89.8000011334903
+            ]
+          },
+          {
+            "time": 0.2777777777777778,
+            "requestedPitch": -0.007360780637501384,
+            "steering": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -80.39868495244133
+            ],
+            "hit": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "marker": [
+              -0.0004206660469425731,
+              101.64233495646229,
+              -89.8000011334903
+            ]
+          },
+          {
+            "time": 0.2847222222222222,
+            "requestedPitch": -0.007382498258956523,
+            "steering": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -81.60746898928517
+            ],
+            "hit": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "marker": [
+              -0.0004206660469425731,
+              101.64233495646229,
+              -89.8000011334903
+            ]
+          },
+          {
+            "time": 0.2916666666666667,
+            "requestedPitch": -0.007401176660418053,
+            "steering": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -82.67739240482678
+            ],
+            "hit": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "marker": [
+              -0.0004206660469425731,
+              101.64233495646229,
+              -89.8000011334903
+            ]
+          },
+          {
+            "time": 0.2986111111111111,
+            "requestedPitch": -0.007417234420667191,
+            "steering": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -83.62052398436597
+            ],
+            "hit": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "marker": [
+              -0.0004206660469425731,
+              101.64233495646229,
+              -89.8000011334903
+            ]
+          },
+          {
+            "time": 0.3055555555555556,
+            "requestedPitch": -0.007431033527325498,
+            "steering": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -84.44883933713567
+            ],
+            "hit": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "marker": [
+              -0.0004206660469425731,
+              101.64233495646229,
+              -89.8000011334903
+            ]
+          },
+          {
+            "time": 0.3125,
+            "requestedPitch": -0.0074428868737783154,
+            "steering": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -85.17393420438127
+            ],
+            "hit": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "marker": [
+              -0.0004206660469425731,
+              101.64233495646229,
+              -89.8000011334903
+            ]
+          },
+          {
+            "time": 0.3194444444444444,
+            "requestedPitch": -0.007453064781875631,
+            "steering": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -85.8068201365602
+            ],
+            "hit": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "marker": [
+              -0.0004206660469425731,
+              101.64233495646229,
+              -89.8000011334903
+            ]
+          },
+          {
+            "time": 0.3263888888888889,
+            "requestedPitch": -0.0074618006757706384,
+            "steering": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -86.35779004925257
+            ],
+            "hit": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "marker": [
+              -0.0004206660469425731,
+              101.64233495646229,
+              -89.8000011334903
+            ]
+          },
+          {
+            "time": 0.3333333333333333,
+            "requestedPitch": -0.007469296015819027,
+            "steering": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -86.83634066936553
+            ],
+            "hit": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "marker": [
+              -0.0004206660469425731,
+              101.64233495646229,
+              -89.8000011334903
+            ]
+          },
+          {
+            "time": 0.3402777777777778,
+            "requestedPitch": -0.007475724587357278,
+            "steering": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -87.25113953168041
+            ],
+            "hit": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "marker": [
+              -0.0004206660469425731,
+              101.64233495646229,
+              -89.8000011334903
+            ]
+          },
+          {
+            "time": 0.3472222222222222,
+            "requestedPitch": -0.007481236227019804,
+            "steering": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -87.61002550267074
+            ],
+            "hit": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "marker": [
+              -0.0004206660469425731,
+              101.64233495646229,
+              -89.8000011334903
+            ]
+          },
+          {
+            "time": 0.3541666666666667,
+            "requestedPitch": -0.007485960058731913,
+            "steering": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -87.92003343451739
+            ],
+            "hit": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "marker": [
+              -0.0004206660469425731,
+              101.64233495646229,
+              -89.8000011334903
+            ]
+          },
+          {
+            "time": 0.3611111111111111,
+            "requestedPitch": -0.0074900073023784,
+            "steering": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -88.18743523981456
+            ],
+            "hit": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "marker": [
+              -0.0004206660469425731,
+              101.64233495646229,
+              -89.8000011334903
+            ]
+          },
+          {
+            "time": 0.3680555555555556,
+            "requestedPitch": -0.00749347371019185,
+            "steering": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -88.4177912717752
+            ],
+            "hit": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "marker": [
+              -0.0004206660469425731,
+              101.64233495646229,
+              -89.8000011334903
+            ]
+          },
+          {
+            "time": 0.375,
+            "requestedPitch": -0.007496441678962432,
+            "steering": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -88.61600731124479
+            ],
+            "hit": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "marker": [
+              -0.0004206660469425731,
+              101.64233495646229,
+              -89.8000011334903
+            ]
+          },
+          {
+            "time": 0.3819444444444444,
+            "requestedPitch": -0.0074989820801039005,
+            "steering": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -88.78639366517494
+            ],
+            "hit": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "marker": [
+              -0.0004206660469425731,
+              101.64233495646229,
+              -89.8000011334903
+            ]
+          },
+          {
+            "time": 0.3888888888888889,
+            "requestedPitch": -0.007501155844300903,
+            "steering": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -88.93272386789683
+            ],
+            "hit": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "marker": [
+              -0.0004206660469425731,
+              101.64233495646229,
+              -89.8000011334903
+            ]
+          },
+          {
+            "time": 0.3958333333333333,
+            "requestedPitch": -0.007503015332813527,
+            "steering": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.05829126174132
+            ],
+            "hit": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "marker": [
+              -0.0004206660469425731,
+              101.64233495646229,
+              -89.8000011334903
+            ]
+          },
+          {
+            "time": 0.4027777777777778,
+            "requestedPitch": -0.0075046055234414,
+            "steering": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.16596234185316
+            ],
+            "hit": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "marker": [
+              -0.0004206660469425731,
+              101.64233495646229,
+              -89.8000011334903
+            ]
+          },
+          {
+            "time": 0.4097222222222222,
+            "requestedPitch": -0.0075059650355802695,
+            "steering": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.25822620929917
+            ],
+            "hit": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "marker": [
+              -0.0004206660469425731,
+              101.64233495646229,
+              -89.8000011334903
+            ]
+          },
+          {
+            "time": 0.4166666666666667,
+            "requestedPitch": -0.007507127015676583,
+            "steering": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.3372398142089
+            ],
+            "hit": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "marker": [
+              -0.0004206660469425731,
+              101.64233495646229,
+              -89.8000011334903
+            ]
+          },
+          {
+            "time": 0.4236111111111111,
+            "requestedPitch": -0.007508119901646098,
+            "steering": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.40486891168239
+            ],
+            "hit": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "marker": [
+              -0.0004206660469425731,
+              101.64233495646229,
+              -89.8000011334903
+            ]
+          },
+          {
+            "time": 0.4305555555555556,
+            "requestedPitch": -0.007508968082423939,
+            "steering": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.46272481914941
+            ],
+            "hit": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "marker": [
+              -0.0004206660469425731,
+              101.64233495646229,
+              -89.8000011334903
+            ]
+          },
+          {
+            "time": 0.4375,
+            "requestedPitch": -0.007509692466714649,
+            "steering": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.51219717277219
+            ],
+            "hit": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "marker": [
+              -0.0004206660469425731,
+              101.64233495646229,
+              -89.8000011334903
+            ]
+          },
+          {
+            "time": 0.4444444444444444,
+            "requestedPitch": -0.00751031097317519,
+            "steering": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.5544829469324
+            ],
+            "hit": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "marker": [
+              -0.0004206660469425731,
+              101.64233495646229,
+              -89.8000011334903
+            ]
+          },
+          {
+            "time": 0.4513888888888889,
+            "requestedPitch": -0.0075108389526598535,
+            "steering": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.59061203638252
+            ],
+            "hit": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "marker": [
+              -0.0004206660469425731,
+              101.64233495646229,
+              -89.8000011334903
+            ]
+          },
+          {
+            "time": 0.4583333333333333,
+            "requestedPitch": -0.00751128955175536,
+            "steering": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.62146971423
+            ],
+            "hit": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "marker": [
+              -0.0004206660469425731,
+              101.64233495646229,
+              -89.8000011334903
+            ]
+          },
+          {
+            "time": 0.4652777777777778,
+            "requestedPitch": -0.007511674025612401,
+            "steering": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.64781627739194
+            ],
+            "hit": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "marker": [
+              -0.0004206660469425731,
+              101.64233495646229,
+              -89.8000011334903
+            ]
+          },
+          {
+            "time": 0.4722222222222222,
+            "requestedPitch": -0.007512002007014607,
+            "steering": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.670304179625
+            ],
+            "hit": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "marker": [
+              -0.0004206660469425731,
+              101.64233495646229,
+              -89.8000011334903
+            ]
+          },
+          {
+            "time": 0.4791666666666667,
+            "requestedPitch": -0.007512281737697822,
+            "steering": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.68949293446659
+            ],
+            "hit": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "marker": [
+              -0.0004206660469425731,
+              101.64233495646229,
+              -89.8000011334903
+            ]
+          },
+          {
+            "time": 0.4861111111111111,
+            "requestedPitch": -0.007512520267125167,
+            "steering": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.7058620491441
+            ],
+            "hit": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "marker": [
+              -0.0004206660469425731,
+              101.64233495646229,
+              -89.8000011334903
+            ]
+          },
+          {
+            "time": 0.4930555555555556,
+            "requestedPitch": -0.007513890322784494,
+            "steering": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "hit": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "marker": [
+              -0.0004206660469425731,
+              101.64233495646229,
+              -89.8000011334903
+            ]
+          },
+          {
+            "time": 0.5,
+            "requestedPitch": -0.007513890322784494,
+            "steering": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "hit": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "marker": [
+              -0.0004206660469425731,
+              101.64233495646229,
+              -89.8000011334903
+            ]
+          },
+          {
+            "time": 0.5069444444444444,
+            "requestedPitch": -0.007513890322784494,
+            "steering": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "hit": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "marker": [
+              -0.0004206660469425731,
+              101.64233495646229,
+              -89.8000011334903
+            ]
+          },
+          {
+            "time": 0.5138888888888888,
+            "requestedPitch": -0.007513890322784494,
+            "steering": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "hit": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "marker": [
+              -0.0004206660469425731,
+              101.64233495646229,
+              -89.8000011334903
+            ]
+          },
+          {
+            "time": 0.5208333333333334,
+            "requestedPitch": -0.007513890322784494,
+            "steering": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "hit": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "marker": [
+              -0.0004206660469425731,
+              101.64233495646229,
+              -89.8000011334903
+            ]
+          },
+          {
+            "time": 0.5277777777777778,
+            "requestedPitch": -0.007513890322784494,
+            "steering": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "hit": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "marker": [
+              -0.0004206660469425731,
+              101.64233495646229,
+              -89.8000011334903
+            ]
+          },
+          {
+            "time": 0.5347222222222222,
+            "requestedPitch": -0.007513890322784494,
+            "steering": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "hit": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "marker": [
+              -0.0004206660469425731,
+              101.64233495646229,
+              -89.8000011334903
+            ]
+          },
+          {
+            "time": 0.5416666666666666,
+            "requestedPitch": -0.007513890322784494,
+            "steering": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "hit": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "marker": [
+              -0.0004206660469425731,
+              101.64233495646229,
+              -89.8000011334903
+            ]
+          },
+          {
+            "time": 0.5486111111111112,
+            "requestedPitch": -0.007513890322784494,
+            "steering": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "hit": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "marker": [
+              -0.0004206660469425731,
+              101.64233495646229,
+              -89.8000011334903
+            ]
+          },
+          {
+            "time": 0.5555555555555556,
+            "requestedPitch": -0.007513890322784494,
+            "steering": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "hit": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "marker": [
+              -0.0004206660469425731,
+              101.64233495646229,
+              -89.8000011334903
+            ]
+          },
+          {
+            "time": 0.5625,
+            "requestedPitch": -0.007513890322784494,
+            "steering": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "hit": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "marker": [
+              -0.0004206660469425731,
+              101.64233495646229,
+              -89.8000011334903
+            ]
+          },
+          {
+            "time": 0.5694444444444444,
+            "requestedPitch": -0.007513890322784494,
+            "steering": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "hit": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "marker": [
+              -0.0004206660469425731,
+              101.64233495646229,
+              -89.8000011334903
+            ]
+          },
+          {
+            "time": 0.5763888888888888,
+            "requestedPitch": -0.007513890322784494,
+            "steering": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "hit": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "marker": [
+              -0.0004206660469425731,
+              101.64233495646229,
+              -89.8000011334903
+            ]
+          },
+          {
+            "time": 0.5833333333333334,
+            "requestedPitch": -0.007513890322784494,
+            "steering": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "hit": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "marker": [
+              -0.0004206660469425731,
+              101.64233495646229,
+              -89.8000011334903
+            ]
+          },
+          {
+            "time": 0.5902777777777778,
+            "requestedPitch": -0.007513890322784494,
+            "steering": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "hit": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "marker": [
+              -0.0004206660469425731,
+              101.64233495646229,
+              -89.8000011334903
+            ]
+          },
+          {
+            "time": 0.5972222222222222,
+            "requestedPitch": -0.007513890322784494,
+            "steering": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "hit": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "marker": [
+              -0.0004206660469425731,
+              101.64233495646229,
+              -89.8000011334903
+            ]
+          },
+          {
+            "time": 0.6041666666666666,
+            "requestedPitch": -0.007513890322784494,
+            "steering": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "hit": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "marker": [
+              -0.0004206660469425731,
+              101.64233495646229,
+              -89.8000011334903
+            ]
+          },
+          {
+            "time": 0.6111111111111112,
+            "requestedPitch": -0.007513890322784494,
+            "steering": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "hit": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "marker": [
+              -0.0004206660469425731,
+              101.64233495646229,
+              -89.8000011334903
+            ]
+          },
+          {
+            "time": 0.6180555555555556,
+            "requestedPitch": -0.007513890322784494,
+            "steering": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "hit": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "marker": [
+              -0.0004206660469425731,
+              101.64233495646229,
+              -89.8000011334903
+            ]
+          },
+          {
+            "time": 0.625,
+            "requestedPitch": -0.007513890322784494,
+            "steering": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "hit": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "marker": [
+              -0.0004206660469425731,
+              101.64233495646229,
+              -89.8000011334903
+            ]
+          },
+          {
+            "time": 0.6319444444444444,
+            "requestedPitch": -0.007513890322784494,
+            "steering": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "hit": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "marker": [
+              -0.0004206660469425731,
+              101.64233495646229,
+              -89.8000011334903
+            ]
+          },
+          {
+            "time": 0.6388888888888888,
+            "requestedPitch": -0.007513890322784494,
+            "steering": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "hit": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "marker": [
+              -0.0004206660469425731,
+              101.64233495646229,
+              -89.8000011334903
+            ]
+          },
+          {
+            "time": 0.6458333333333334,
+            "requestedPitch": -0.007513890322784494,
+            "steering": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "hit": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "marker": [
+              -0.0004206660469425731,
+              101.64233495646229,
+              -89.8000011334903
+            ]
+          },
+          {
+            "time": 0.6527777777777778,
+            "requestedPitch": -0.007513890322784494,
+            "steering": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "hit": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "marker": [
+              -0.0004206660469425731,
+              101.64233495646229,
+              -89.8000011334903
+            ]
+          },
+          {
+            "time": 0.6597222222222222,
+            "requestedPitch": -0.007513890322784494,
+            "steering": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "hit": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "marker": [
+              -0.0004206660469425731,
+              101.64233495646229,
+              -89.8000011334903
+            ]
+          },
+          {
+            "time": 0.6666666666666666,
+            "requestedPitch": -0.007513890322784494,
+            "steering": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "hit": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "marker": [
+              -0.0004206660469425731,
+              101.64233495646229,
+              -89.8000011334903
+            ]
+          },
+          {
+            "time": 0.6736111111111112,
+            "requestedPitch": -0.007513890322784494,
+            "steering": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "hit": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "marker": [
+              -0.0004206660469425731,
+              101.64233495646229,
+              -89.8000011334903
+            ]
+          },
+          {
+            "time": 0.6805555555555556,
+            "requestedPitch": -0.007513890322784494,
+            "steering": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "hit": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "marker": [
+              -0.0004206660469425731,
+              101.64233495646229,
+              -89.8000011334903
+            ]
+          },
+          {
+            "time": 0.6875,
+            "requestedPitch": -0.007513890322784494,
+            "steering": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "hit": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "marker": [
+              -0.0004206660469425731,
+              101.64233495646229,
+              -89.8000011334903
+            ]
+          },
+          {
+            "time": 0.6944444444444444,
+            "requestedPitch": -0.007513890322784494,
+            "steering": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "hit": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "marker": [
+              -0.0004206660469425731,
+              101.64233495646229,
+              -89.8000011334903
+            ]
+          },
+          {
+            "time": 0.7013888888888888,
+            "requestedPitch": -0.007513890322784494,
+            "steering": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "hit": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "marker": [
+              -0.0004206660469425731,
+              101.64233495646229,
+              -89.8000011334903
+            ]
+          },
+          {
+            "time": 0.7083333333333334,
+            "requestedPitch": -0.007513890322784494,
+            "steering": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "hit": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "marker": [
+              -0.0004206660469425731,
+              101.64233495646229,
+              -89.8000011334903
+            ]
+          },
+          {
+            "time": 0.7152777777777778,
+            "requestedPitch": -0.007513890322784494,
+            "steering": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "hit": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "marker": [
+              -0.0004206660469425731,
+              101.64233495646229,
+              -89.8000011334903
+            ]
+          },
+          {
+            "time": 0.7222222222222222,
+            "requestedPitch": -0.007513890322784494,
+            "steering": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "hit": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "marker": [
+              -0.0004206660469425731,
+              101.64233495646229,
+              -89.8000011334903
+            ]
+          },
+          {
+            "time": 0.7291666666666666,
+            "requestedPitch": -0.007513890322784494,
+            "steering": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "hit": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "marker": [
+              -0.0004206660469425731,
+              101.64233495646229,
+              -89.8000011334903
+            ]
+          },
+          {
+            "time": 0.7361111111111112,
+            "requestedPitch": -0.007513890322784494,
+            "steering": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "hit": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "marker": [
+              -0.0004206660469425731,
+              101.64233495646229,
+              -89.8000011334903
+            ]
+          },
+          {
+            "time": 0.7430555555555556,
+            "requestedPitch": -0.007513890322784494,
+            "steering": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "hit": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "marker": [
+              -0.0004206660469425731,
+              101.64233495646229,
+              -89.8000011334903
+            ]
+          },
+          {
+            "time": 0.75,
+            "requestedPitch": -0.007513890322784494,
+            "steering": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "hit": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "marker": [
+              -0.0004206660469425731,
+              101.64233495646229,
+              -89.8000011334903
+            ]
+          },
+          {
+            "time": 0.7569444444444444,
+            "requestedPitch": -0.007513890322784494,
+            "steering": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "hit": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "marker": [
+              -0.0004206660469425731,
+              101.64233495646229,
+              -89.8000011334903
+            ]
+          },
+          {
+            "time": 0.7638888888888888,
+            "requestedPitch": -0.007513890322784494,
+            "steering": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "hit": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "marker": [
+              -0.0004206660469425731,
+              101.64233495646229,
+              -89.8000011334903
+            ]
+          },
+          {
+            "time": 0.7708333333333334,
+            "requestedPitch": -0.007513890322784494,
+            "steering": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "hit": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "marker": [
+              -0.0004206660469425731,
+              101.64233495646229,
+              -89.8000011334903
+            ]
+          },
+          {
+            "time": 0.7777777777777778,
+            "requestedPitch": -0.007513890322784494,
+            "steering": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "hit": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "marker": [
+              -0.0004206660469425731,
+              101.64233495646229,
+              -89.8000011334903
+            ]
+          },
+          {
+            "time": 0.7847222222222222,
+            "requestedPitch": -0.007513890322784494,
+            "steering": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "hit": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "marker": [
+              -0.0004206660469425731,
+              101.64233495646229,
+              -89.8000011334903
+            ]
+          },
+          {
+            "time": 0.7916666666666666,
+            "requestedPitch": -0.007513890322784494,
+            "steering": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "hit": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "marker": [
+              -0.0004206660469425731,
+              101.64233495646229,
+              -89.8000011334903
+            ]
+          },
+          {
+            "time": 0.7986111111111112,
+            "requestedPitch": -0.007513890322784494,
+            "steering": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "hit": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "marker": [
+              -0.0004206660469425731,
+              101.64233495646229,
+              -89.8000011334903
+            ]
+          },
+          {
+            "time": 0.8055555555555556,
+            "requestedPitch": -0.007513890322784494,
+            "steering": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "hit": [
+              0.000015217735884750197,
+              101.76268648296931,
+              -89.80000108190514
+            ],
+            "marker": [
+              -0.0004206660469425731,
+              101.64233495646229,
+              -89.8000011334903
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "ok": true
+}

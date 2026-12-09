@@ -1,0 +1,806 @@
+{
+  "sourceHashes": {
+    "tools/qa/audit-page.mjs": "08bc72f6e7b23697e522d942a3b59b4b299f2ad9d8a22a019544d19e42ef28c5",
+    "tools/qa/audit-baseline.mjs": "1b20deb165a18b96db4462eb8543754502454512c0a6fdb275e7e261ec9b7b0d",
+    "tools/qa/browserHarness.mjs": "15f89671f62b31b8c9a2389ef6d968d0a4eaf84f02ecd052cb33ff0d346dbfe2",
+    "tools/qa/light-study.mjs": "ef55f1974cd4c2ae3c46b49560c1a605fddc8b2a174cd7e763ed7b5f82715c86",
+    "tools/qa/t063-aim.mjs": "1a8d821f734ec14af4a114c7f9c3853dc2d29ed77628da191cc871143bbcc22b",
+    "tools/qa/frame-recorder.js": "4f74a23547620c4182f82515ee680bb2ed5db16caa4a8ca9be92bf57241355b4",
+    "game/js/gfx/openShadow.js": "ff31ce7aa7be348936242284568cbafc6f19d0591c4af07d731b9884c98f5504",
+    "game/js/gfx/shadowCoverage.js": "522ebf5de2e0521196cd1c5eb578055fa555a64587f3c1b7a0b52963937e3263",
+    "game/assets/tuning/camera.json": "718a260658bd3ecce31ea32545e92d2483da585285f46868c5c9e179619d074d",
+    "game/assets/tuning/physics.json": "9819d53f1c4e826e69452b255235fc8c746f9963f761eee442c6afd1ece88eeb",
+    "game/js/core/assets.js": "0cd6d5ab617d33f9f6d60dd2a944025971801d974c6a2a211c53054093e3958f",
+    "game/js/core/audio.js": "03a5aa9d93992f610e20f213be91a1cf9aa78d645c138a7905482ee8f31bef2a",
+    "game/js/core/content.js": "49280a56d56ca8a0a246244f89fa86fd3c9d16f93fa35978f4e20046d30414ff",
+    "game/js/core/frameLimiter.js": "04bef5d6382d4e4a97cb5d044646f2548cbd7557adf57b8d790b163334c64c0b",
+    "game/js/core/input.js": "cc7e676669a67009072757b2dd8eafe1a77acfed66a23e0595c916150909be58",
+    "game/js/core/profile.js": "dc7ca31af1c77f1f4cb3c5eb2e056e0ca9ae4f6c3534cb2bbbc1e90aaa24d1f1",
+    "game/js/core/settings.js": "41ba3267844d0078acae7870ec1081c1863e09595faa3d2764114b50a97aafa9",
+    "game/js/core/storageVersion.js": "32d63d7303cbd59f579c9a32ae5953d01062fa12832d4ab67ef895fc9062df1b",
+    "game/js/core/util.js": "a81d000b5ea71a5e726b34f7803e29d4a2f7c9a8689dc03e9d0178da33a1bbe5",
+    "game/js/data/stats.js": "3a467a47bdc40f94f45b6e8bae67632c997e26949aab855cfa4ea46d4dc2eecd",
+    "game/js/data/stats2012.js": "e06cd82ac38736e57d4027c0cc6c699858600b1cae0969e45a539fb20b6cc54e",
+    "game/js/game/ai.js": "c0eea00d15a529e461eba490e346862dd8c0652c28242aae67471cd449c6e4ab",
+    "game/js/game/aiming.js": "83e9fcf47e5652bae23d57513b82ee7bc21d25a1f0b2c18ac26a4f1d3199e93f",
+    "game/js/game/battle.js": "d9d6ec5407f23868056c069efdd4c22d70d529a31f9f1c3502fdddabe310f249",
+    "game/js/game/bonuses.js": "ea8e540ba7e7abf35197d99c1a6a94ab86da7cb7dddc1d3d0ba5c71b6883db3c",
+    "game/js/game/camera.js": "666d4dce254d009c421fb86522a9a23630750ea38119195b05300598910db91d",
+    "game/js/game/cameraMotion.js": "4b00c3aad413f28cc6cf92f8c6efde79197942b8030b966931f1d648894507bc",
+    "game/js/game/ctf.js": "d42149a2c471cd6a5999b4b24226c0ca82b5cacc0efd493ad12950bf9650335a",
+    "game/js/game/nav.js": "8248cf9c53671f98bb9cc4a6310d834addf499e1c7b8baa6ab05650931665251",
+    "game/js/game/physics.js": "16d5843f40018f4978afebb4dc5eed6102cf85e6b46db349fd4fb1cb08f9a7c9",
+    "game/js/game/screenMotion.js": "f01f05e4df830432f1969cf9fd0f557eaa3aa93ae447ee5e4ce799277f9d83fc",
+    "game/js/game/steering.js": "7babb80b59fdae5dac5eb46a1b7fc6923f15422f0ecbcd9223c7089a89704f6b",
+    "game/js/game/tank.js": "46d874d8d035c28c1513873a8b07aa7c21b9e55eacf89ad02116f921cf216186",
+    "game/js/game/weapons.js": "839900bd4c4d426c24e6a5592133318f65222618282f4f5c6ee76a1f386c1e73",
+    "game/js/gfx/effects.js": "15e0ab693608644db242262ad78a7a602d67cb29de5aac6dbb9a69d58846c43e",
+    "game/js/gfx/fxProfiles.js": "78223aac9c65c034deb065b2e3820c3a351cf45f6d99dd81d5586c8b3e66f9e2",
+    "game/js/gfx/hangar.js": "e0562d45e0948e2a486864f66794ff456bc7543fc8c2d1cc6cdd4f7753fc4b97",
+    "game/js/gfx/mapbuild.js": "942cffd814478b982a4adbf7eb35112022aadc5205ea691bb3f4c4ca8f5e93be",
+    "game/js/gfx/models.js": "6e6a3e40ec43f5cfcd146ad5bf582b2660fb058685bcfb39d1b1a55db2845cc8",
+    "game/js/gfx/outline.js": "adecbea69eb10eee721b5d6a2231b646225f89431dea7535a0fa477ef622736a",
+    "game/js/gfx/parser3ds.js": "113df8b3ded467427bf578160ac44a4d6c31dda76e09482044ad29fb6032f1b7",
+    "game/js/gfx/railFX.js": "3e56f9d8ce62598da384f24148ed727031215939e4bf48086286b26f3d5db69e",
+    "game/js/gfx/railLight.js": "4abb7edc27c0cc87f979e0787d2a12ca1ef06095da2ba8cf4785e06d8dbc2d25",
+    "game/js/gfx/renderer.js": "549fdf3128851d856c141641f6bb755a6c9ef6e5838b961fe8a490506569ad17",
+    "game/js/gfx/screenLighting.js": "ff7b240935d61d1e8cbf8f83adbed5f3896ecbfc70217b642eeb30e02b934e1d",
+    "game/js/gfx/sky.js": "c7b1d1c246f7195749666ea0d9412a7e40a3923b4eb717194de49a0ff4d9183f",
+    "game/js/gfx/ssao.js": "00f2a9d3eb0125015ebe251ee2b3e0d4fb421208a2220027e0e3754add8b8c5e",
+    "game/js/gfx/tankskin.js": "977619376dceb843ccf3b9ba43948395ef64748e4573b97908a99681bb64126e",
+    "game/js/gfx/texquality.js": "5bf631dd788ae089e829fc1cc4cb4c321631272e5c7020cc12e8233408e0204c",
+    "game/js/gfx/thumbs.js": "dc609f6695451bf47ef84e9a012036c935bba34770931ac2876948f91394d4ac",
+    "game/js/gfx/tod.js": "127d53b3d1171463c787b0198f6d6bfc4ed162c303f5fa3f94c206070dc036bd",
+    "game/js/main.js": "0a8a926881979122f8d48e88aca56e046a949f18ab1ede17cf4a21a05c17f059",
+    "game/js/net/battleNet.js": "af711590f65792c8839f0d203c12a6e668b7e8b509261d64cac38353edb6e67c",
+    "game/js/net/controller.js": "4b4f392a825aa4dae1e017185b1ff9b4d37a5aa0d834f696b76ca4b431d66a82",
+    "game/js/net/protocol.js": "ed0272b72111e8e5b3ed81eefaacdae8ef7e6a57f65ee6755fdb3e7f23406241",
+    "game/js/net/resume.js": "b473a00a9a95d805c713cbf396c008dad4f3961d634b3be5b99143d7059c0198",
+    "game/js/net/roomRules.js": "2f26f1fc730b1340381f3da2dbc5d2dd555ec42411472e1427784b8e95a08e2e",
+    "game/js/net/session.js": "6708ce3b875b29f607a759db2142c204660359516154cf76484da950e111d4a5",
+    "game/js/net/snapshot.js": "fb429d79b1a7f87c4cce28b09287c879c0843ebcb09b299a2089add8ba3af600",
+    "game/js/net/transport.js": "6e08cab0a4a151b52909212a825bd7ab9fad2cec1dbd057364d9dc63b9e16958",
+    "game/js/ui/hangar.js": "8a158be618b6cb2ae71df69b041e22e6eb750d51ae855dd442e14ac43c4cb9af",
+    "game/js/ui/hud.js": "d420585ac7152d56db5fc9d8599e3139877448c58002178249809b88cae54d78",
+    "game/js/ui/icons.js": "fa12161819142494cb9faaa4bf75501172a1dff1f1c2669a3f5f52a58c995e40",
+    "game/js/ui/netgarage.js": "f9ff592e6f79fc39be116935a1b7b3f7fbc35e6ad472c34a8401c1339b806acf",
+    "game/js/ui/netlobby.js": "a841b44b167ae8c5c96aa15692f0df17891f238d4a2e46b41821bd0cb4e106dd",
+    "game/js/ui/play.js": "eafa889e59623a809f04f12621b3370afa4d8afba8befa7e3653b586a58a50ec",
+    "game/js/ui/settings.js": "e719362f68ef1fa4493e6dd9b9523b708d8477ca8908f985d1f44ccbe5a8fc3c",
+    "game/js/ui/shell.js": "0c14b0d17d44b576fce1cbee634cce30f75e3499eed8b51ad596ec35b2e3eecc",
+    "game/js/ui/windows.js": "0b86301ef8461404daf6312de3f0cd3f84a87fcc535d7be0216a911bf7d80457"
+  },
+  "environment": {
+    "renderer": "ANGLE (NVIDIA, NVIDIA GeForce GTX 760 (0x00001187) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "vendor": "Google Inc. (NVIDIA)",
+    "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "maxSamples": 8,
+    "timerQuery": true,
+    "harnessLocked": true,
+    "fullscreenBlocked": true,
+    "manual": true,
+    "audioVolume": 0,
+    "memory": {
+      "geometries": 0,
+      "textures": 0,
+      "programs": 0,
+      "jsHeapUsed": 12990693
+    }
+  },
+  "gameRevision": null,
+  "runtimeClean": true,
+  "captureComplete": true,
+  "safety": {
+    "headless": true,
+    "personalProfile": false,
+    "nativeInput": false,
+    "sound": false,
+    "maxPages": 1,
+    "browserClosed": true,
+    "serverClosed": true
+  },
+  "errors": [],
+  "warnings": [],
+  "missing": [],
+  "requestFailures": [],
+  "scope": "Additional production callsite control using unmodified Thunder M3 muzzle; timings not measured",
+  "cases": [
+    {
+      "scene": "stock-near",
+      "hz": 30,
+      "mode": "baseline",
+      "config": {
+        "length": 3.1606985473632814,
+        "depth": 5.205447602657269,
+        "edge": 0.03,
+        "muzzle": [
+          0.0016210937500000001,
+          0.5337381362915039,
+          -3.1606985473632814
+        ],
+        "source": "turret_6.3ds"
+      },
+      "summary": {
+        "requestYaw": {
+          "n": 60,
+          "span": 4.631762083023329,
+          "reversals": 58,
+          "maxStep": 4.631762083023329,
+          "maxAbs": 27.23228212488623
+        },
+        "requestPitch": {
+          "n": 60,
+          "span": 0.001208352225158471,
+          "reversals": 58,
+          "maxStep": 0.0012083522251522538,
+          "maxAbs": 6.236764321457944
+        },
+        "actualYaw": {
+          "n": 60,
+          "span": 3.0000000000000178,
+          "reversals": 58,
+          "maxStep": 3.0000000000000178,
+          "maxAbs": 26.58366236104657
+        },
+        "pitch": {
+          "n": 60,
+          "span": 0.001208352225158471,
+          "reversals": 58,
+          "maxStep": 0.0012083522251522538,
+          "maxAbs": 6.236764321457944
+        },
+        "actualYawError": {
+          "n": 60,
+          "span": 3.00000000418368,
+          "reversals": 58,
+          "maxStep": 3.0000000013874386,
+          "maxAbs": 1.5658191673611388
+        },
+        "pitchError": {
+          "n": 60,
+          "span": 0.001204230579979506,
+          "reversals": 58,
+          "maxStep": 0.0012042218940635776,
+          "maxAbs": 0.008949751837255854
+        },
+        "poseMixDegrees": {
+          "n": 60,
+          "span": 0,
+          "reversals": 0,
+          "maxStep": 0,
+          "maxAbs": 0
+        },
+        "lineMiss": {
+          "n": 60,
+          "span": 0.011954372009164216,
+          "reversals": 58,
+          "maxStep": 0.011954350833924682,
+          "maxAbs": 0.1422406877051544
+        },
+        "stableX": {
+          "n": 60,
+          "span": 26.778978546099097,
+          "reversals": 58,
+          "maxStep": 26.778978546099097
+        },
+        "stableY": {
+          "n": 60,
+          "span": 0.015107438111101601,
+          "reversals": 58,
+          "maxStep": 0.015107438111101601
+        },
+        "geometryX": {
+          "n": 60,
+          "span": 17.41926605829019,
+          "reversals": 58,
+          "maxStep": 17.41926605829019
+        },
+        "geometryY": {
+          "n": 60,
+          "span": 53.401141238359514,
+          "reversals": 58,
+          "maxStep": 53.40113663606758
+        },
+        "crossX": {
+          "n": 60,
+          "span": 1.1368683772161603e-13,
+          "reversals": 0,
+          "maxStep": 1.1368683772161603e-13
+        },
+        "crossY": {
+          "n": 60,
+          "span": 0,
+          "reversals": 0,
+          "maxStep": 0
+        },
+        "hitChanges": 14,
+        "ownerChanges": 0,
+        "predictOwnerChanges": 59,
+        "blockedFrames": 0,
+        "targetFrames": 0,
+        "heldYawFrames": 0
+      }
+    },
+    {
+      "scene": "stock-near",
+      "hz": 30,
+      "mode": "production",
+      "config": {
+        "length": 3.1606985473632814,
+        "depth": 5.205447602657269,
+        "edge": 0.03,
+        "muzzle": [
+          0.0016210937500000001,
+          0.5337381362915039,
+          -3.1606985473632814
+        ],
+        "source": "turret_6.3ds"
+      },
+      "summary": {
+        "requestYaw": {
+          "n": 60,
+          "span": 4.694062027965629e-09,
+          "reversals": 0,
+          "maxStep": 4.694062027965629e-09,
+          "maxAbs": 25.017843197869094
+        },
+        "requestPitch": {
+          "n": 60,
+          "span": 4.149041434864387e-06,
+          "reversals": 6,
+          "maxStep": 4.1490414321998514e-06,
+          "maxAbs": 6.24450985464634
+        },
+        "actualYaw": {
+          "n": 60,
+          "span": 4.6940655806793075e-09,
+          "reversals": 0,
+          "maxStep": 4.6940655806793075e-09,
+          "maxAbs": 25.01784319786909
+        },
+        "pitch": {
+          "n": 60,
+          "span": 4.149041434864387e-06,
+          "reversals": 6,
+          "maxStep": 4.1490414321998514e-06,
+          "maxAbs": 6.24450985464634
+        },
+        "actualYawError": {
+          "n": 60,
+          "span": 4.4527765540489235e-14,
+          "reversals": 0,
+          "maxStep": 2.8624992133171654e-14,
+          "maxAbs": 2.5444437451708134e-14
+        },
+        "pitchError": {
+          "n": 60,
+          "span": 2.146874409987874e-14,
+          "reversals": 0,
+          "maxStep": 1.3517357396219947e-14,
+          "maxAbs": 1.3517357396219947e-14
+        },
+        "poseMixDegrees": {
+          "n": 60,
+          "span": 0,
+          "reversals": 0,
+          "maxStep": 0,
+          "maxAbs": 0
+        },
+        "lineMiss": {
+          "n": 60,
+          "span": 2.316571596394981e-15,
+          "reversals": 0,
+          "maxStep": 2.141295125698904e-15,
+          "maxAbs": 2.3476032733105723e-15
+        },
+        "stableX": {
+          "n": 60,
+          "span": 4.0281065594172105e-08,
+          "reversals": 0,
+          "maxStep": 4.0281065594172105e-08
+        },
+        "stableY": {
+          "n": 60,
+          "span": 3.7264536501879775e-05,
+          "reversals": 0,
+          "maxStep": 3.7264536445036356e-05
+        },
+        "geometryX": {
+          "n": 60,
+          "span": 1.5401155906147324e-08,
+          "reversals": 0,
+          "maxStep": 1.5401155906147324e-08
+        },
+        "geometryY": {
+          "n": 60,
+          "span": 5.4641295719193295e-06,
+          "reversals": 0,
+          "maxStep": 5.464128093990439e-06
+        },
+        "crossX": {
+          "n": 60,
+          "span": 1.1368683772161603e-13,
+          "reversals": 0,
+          "maxStep": 1.1368683772161603e-13
+        },
+        "crossY": {
+          "n": 60,
+          "span": 0,
+          "reversals": 0,
+          "maxStep": 0
+        },
+        "hitChanges": 14,
+        "ownerChanges": 0,
+        "predictOwnerChanges": 0,
+        "blockedFrames": 0,
+        "targetFrames": 0,
+        "heldYawFrames": 0
+      }
+    },
+    {
+      "scene": "stock-near",
+      "hz": 60,
+      "mode": "baseline",
+      "config": {
+        "length": 3.1606985473632814,
+        "depth": 5.205447602657269,
+        "edge": 0.03,
+        "muzzle": [
+          0.0016210937500000001,
+          0.5337381362915039,
+          -3.1606985473632814
+        ],
+        "source": "turret_6.3ds"
+      },
+      "summary": {
+        "requestYaw": {
+          "n": 120,
+          "span": 2.317888689737835,
+          "reversals": 118,
+          "maxStep": 2.317888689737835,
+          "maxAbs": 25.948846918743676
+        },
+        "requestPitch": {
+          "n": 120,
+          "span": 0.001517704478830595,
+          "reversals": 118,
+          "maxStep": 0.001515552880545279,
+          "maxAbs": 6.243111184882786
+        },
+        "actualYaw": {
+          "n": 120,
+          "span": 1.500000000000007,
+          "reversals": 118,
+          "maxStep": 1.500000000000007,
+          "maxAbs": 25.915427300559745
+        },
+        "pitch": {
+          "n": 120,
+          "span": 0.001517704478830595,
+          "reversals": 118,
+          "maxStep": 0.001515552880545279,
+          "maxAbs": 6.243111184882786
+        },
+        "actualYawError": {
+          "n": 120,
+          "span": 1.5000000046940718,
+          "reversals": 118,
+          "maxStep": 1.5000000046940685,
+          "maxAbs": 0.8975841073847208
+        },
+        "pitchError": {
+          "n": 120,
+          "span": 0.0015137994459395077,
+          "reversals": 118,
+          "maxStep": 0.0015137994459339418,
+          "maxAbs": 0.0029124667895529255
+        },
+        "poseMixDegrees": {
+          "n": 120,
+          "span": 0,
+          "reversals": 0,
+          "maxStep": 0,
+          "maxAbs": 0
+        },
+        "lineMiss": {
+          "n": 120,
+          "span": 0.02681401360321821,
+          "reversals": 118,
+          "maxStep": 0.026814013603217876,
+          "maxAbs": 0.08154406558851932
+        },
+        "stableX": {
+          "n": 120,
+          "span": 13.387121510313477,
+          "reversals": 118,
+          "maxStep": 13.387121510313477
+        },
+        "stableY": {
+          "n": 120,
+          "span": 0.0178375098333845,
+          "reversals": 118,
+          "maxStep": 0.017818184261273018
+        },
+        "geometryX": {
+          "n": 120,
+          "span": 8.024694181421523,
+          "reversals": 118,
+          "maxStep": 8.024694181421523
+        },
+        "geometryY": {
+          "n": 120,
+          "span": 53.43680809051233,
+          "reversals": 118,
+          "maxStep": 53.43680781329351
+        },
+        "crossX": {
+          "n": 120,
+          "span": 1.1368683772161603e-13,
+          "reversals": 0,
+          "maxStep": 1.1368683772161603e-13
+        },
+        "crossY": {
+          "n": 120,
+          "span": 0,
+          "reversals": 0,
+          "maxStep": 0
+        },
+        "hitChanges": 21,
+        "ownerChanges": 0,
+        "predictOwnerChanges": 119,
+        "blockedFrames": 0,
+        "targetFrames": 0,
+        "heldYawFrames": 0
+      }
+    },
+    {
+      "scene": "stock-near",
+      "hz": 60,
+      "mode": "production",
+      "config": {
+        "length": 3.1606985473632814,
+        "depth": 5.205447602657269,
+        "edge": 0.03,
+        "muzzle": [
+          0.0016210937500000001,
+          0.5337381362915039,
+          -3.1606985473632814
+        ],
+        "source": "turret_6.3ds"
+      },
+      "summary": {
+        "requestYaw": {
+          "n": 120,
+          "span": 4.694062027965629e-09,
+          "reversals": 0,
+          "maxStep": 4.694054922538271e-09,
+          "maxAbs": 25.017843197869094
+        },
+        "requestPitch": {
+          "n": 120,
+          "span": 4.149041434864387e-06,
+          "reversals": 10,
+          "maxStep": 4.1490414321998514e-06,
+          "maxAbs": 6.24450985464634
+        },
+        "actualYaw": {
+          "n": 120,
+          "span": 4.6940655806793075e-09,
+          "reversals": 0,
+          "maxStep": 4.6940655806793075e-09,
+          "maxAbs": 25.01784319786909
+        },
+        "pitch": {
+          "n": 120,
+          "span": 4.149041434864387e-06,
+          "reversals": 10,
+          "maxStep": 4.1490414321998514e-06,
+          "maxAbs": 6.24450985464634
+        },
+        "actualYawError": {
+          "n": 120,
+          "span": 5.088887490341627e-14,
+          "reversals": 0,
+          "maxStep": 3.180554681463517e-14,
+          "maxAbs": 2.8624992133171654e-14
+        },
+        "pitchError": {
+          "n": 120,
+          "span": 2.146874409987874e-14,
+          "reversals": 0,
+          "maxStep": 2.067360542951286e-14,
+          "maxAbs": 1.1131941385122309e-14
+        },
+        "poseMixDegrees": {
+          "n": 120,
+          "span": 0,
+          "reversals": 0,
+          "maxStep": 0,
+          "maxAbs": 0
+        },
+        "lineMiss": {
+          "n": 120,
+          "span": 2.7530813684235675e-15,
+          "reversals": 0,
+          "maxStep": 2.2303261079848138e-15,
+          "maxAbs": 2.7923336798906618e-15
+        },
+        "stableX": {
+          "n": 120,
+          "span": 4.0281065594172105e-08,
+          "reversals": 0,
+          "maxStep": 4.0281065594172105e-08
+        },
+        "stableY": {
+          "n": 120,
+          "span": 3.7264536501879775e-05,
+          "reversals": 0,
+          "maxStep": 3.7264536445036356e-05
+        },
+        "geometryX": {
+          "n": 120,
+          "span": 1.5401155906147324e-08,
+          "reversals": 0,
+          "maxStep": 1.5401155906147324e-08
+        },
+        "geometryY": {
+          "n": 120,
+          "span": 5.464129685606167e-06,
+          "reversals": 0,
+          "maxStep": 5.464128093990439e-06
+        },
+        "crossX": {
+          "n": 120,
+          "span": 1.1368683772161603e-13,
+          "reversals": 0,
+          "maxStep": 1.1368683772161603e-13
+        },
+        "crossY": {
+          "n": 120,
+          "span": 0,
+          "reversals": 0,
+          "maxStep": 0
+        },
+        "hitChanges": 21,
+        "ownerChanges": 0,
+        "predictOwnerChanges": 0,
+        "blockedFrames": 0,
+        "targetFrames": 0,
+        "heldYawFrames": 0
+      }
+    },
+    {
+      "scene": "stock-near",
+      "hz": 144,
+      "mode": "baseline",
+      "config": {
+        "length": 3.1606985473632814,
+        "depth": 5.205447602657269,
+        "edge": 0.03,
+        "muzzle": [
+          0.0016210937500000001,
+          0.5337381362915039,
+          -3.1606985473632814
+        ],
+        "source": "turret_6.3ds"
+      },
+      "summary": {
+        "requestYaw": {
+          "n": 288,
+          "span": 2.3178886902044127,
+          "reversals": 118,
+          "maxStep": 2.317888690204402,
+          "maxAbs": 25.94884763991913
+        },
+        "requestPitch": {
+          "n": 288,
+          "span": 0.0015185001786566232,
+          "reversals": 121,
+          "maxStep": 0.0015185001786521823,
+          "maxAbs": 6.243111182755795
+        },
+        "actualYaw": {
+          "n": 288,
+          "span": 1.500000000000007,
+          "reversals": 119,
+          "maxStep": 1.500000000000007,
+          "maxAbs": 25.91542683373121
+        },
+        "pitch": {
+          "n": 288,
+          "span": 0.0015181401497290636,
+          "reversals": 119,
+          "maxStep": 0.0015181401497246227,
+          "maxAbs": 6.243111182755795
+        },
+        "actualYawError": {
+          "n": 288,
+          "span": 1.5000000053333216,
+          "reversals": 119,
+          "maxStep": 1.5000000029672464,
+          "maxAbs": 0.8975836411954302
+        },
+        "pitchError": {
+          "n": 288,
+          "span": 0.001520424519367339,
+          "reversals": 120,
+          "maxStep": 0.0015185006163072744,
+          "maxAbs": 0.0029143823394498724
+        },
+        "poseMixDegrees": {
+          "n": 288,
+          "span": 0,
+          "reversals": 0,
+          "maxStep": 0,
+          "maxAbs": 0
+        },
+        "lineMiss": {
+          "n": 288,
+          "span": 0.026813931512118354,
+          "reversals": 119,
+          "maxStep": 0.026813920737828394,
+          "maxAbs": 0.08154402590732965
+        },
+        "stableX": {
+          "n": 288,
+          "span": 13.387121512126669,
+          "reversals": 119,
+          "maxStep": 13.387121510060751
+        },
+        "stableY": {
+          "n": 288,
+          "span": 0.017841411144161157,
+          "reversals": 119,
+          "maxStep": 0.017841411144104313
+        },
+        "geometryX": {
+          "n": 288,
+          "span": 8.024696656248466,
+          "reversals": 119,
+          "maxStep": 8.024696647990481
+        },
+        "geometryY": {
+          "n": 288,
+          "span": 53.43680890493249,
+          "reversals": 119,
+          "maxStep": 53.436806704988385
+        },
+        "crossX": {
+          "n": 288,
+          "span": 1.1368683772161603e-13,
+          "reversals": 0,
+          "maxStep": 1.1368683772161603e-13
+        },
+        "crossY": {
+          "n": 288,
+          "span": 0,
+          "reversals": 0,
+          "maxStep": 0
+        },
+        "hitChanges": 34,
+        "ownerChanges": 0,
+        "predictOwnerChanges": 120,
+        "blockedFrames": 0,
+        "targetFrames": 0,
+        "heldYawFrames": 167
+      }
+    },
+    {
+      "scene": "stock-near",
+      "hz": 144,
+      "mode": "production",
+      "config": {
+        "length": 3.1606985473632814,
+        "depth": 5.205447602657269,
+        "edge": 0.03,
+        "muzzle": [
+          0.0016210937500000001,
+          0.5337381362915039,
+          -3.1606985473632814
+        ],
+        "source": "turret_6.3ds"
+      },
+      "summary": {
+        "requestYaw": {
+          "n": 288,
+          "span": 5.333323116474276e-09,
+          "reversals": 0,
+          "maxStep": 5.333323116474276e-09,
+          "maxAbs": 25.017843197869094
+        },
+        "requestPitch": {
+          "n": 288,
+          "span": 4.714070467315423e-06,
+          "reversals": 12,
+          "maxStep": 4.714070464650888e-06,
+          "maxAbs": 6.24450985464634
+        },
+        "actualYaw": {
+          "n": 288,
+          "span": 4.925507113284766e-09,
+          "reversals": 0,
+          "maxStep": 4.925507113284766e-09,
+          "maxAbs": 25.01784319786909
+        },
+        "pitch": {
+          "n": 288,
+          "span": 4.3536038845104486e-06,
+          "reversals": 10,
+          "maxStep": 4.353603881845913e-06,
+          "maxAbs": 6.24450985464634
+        },
+        "actualYawError": {
+          "n": 288,
+          "span": 7.506598853674845e-09,
+          "reversals": 0,
+          "maxStep": 5.333319478721461e-09,
+          "maxAbs": 5.333309937057417e-09
+        },
+        "pitchError": {
+          "n": 288,
+          "span": 6.635019954222808e-06,
+          "reversals": 27,
+          "maxStep": 4.714070464579423e-06,
+          "maxAbs": 4.714070464579423e-06
+        },
+        "poseMixDegrees": {
+          "n": 288,
+          "span": 0,
+          "reversals": 0,
+          "maxStep": 0,
+          "maxAbs": 0
+        },
+        "lineMiss": {
+          "n": 288,
+          "span": 1.6923878958023319e-07,
+          "reversals": 3,
+          "maxStep": 1.692387892501756e-07,
+          "maxAbs": 1.6923878961126487e-07
+        },
+        "stableX": {
+          "n": 288,
+          "span": 4.226717464916874e-08,
+          "reversals": 0,
+          "maxStep": 4.226717464916874e-08
+        },
+        "stableY": {
+          "n": 288,
+          "span": 3.9101810273223236e-05,
+          "reversals": 0,
+          "maxStep": 3.910181021637982e-05
+        },
+        "geometryX": {
+          "n": 288,
+          "span": 1.616069766896544e-08,
+          "reversals": 0,
+          "maxStep": 1.616058398212772e-08
+        },
+        "geometryY": {
+          "n": 288,
+          "span": 5.733531565965677e-06,
+          "reversals": 0,
+          "maxStep": 5.733529860663111e-06
+        },
+        "crossX": {
+          "n": 288,
+          "span": 1.1368683772161603e-13,
+          "reversals": 0,
+          "maxStep": 1.1368683772161603e-13
+        },
+        "crossY": {
+          "n": 288,
+          "span": 0,
+          "reversals": 0,
+          "maxStep": 0
+        },
+        "hitChanges": 34,
+        "ownerChanges": 0,
+        "predictOwnerChanges": 0,
+        "blockedFrames": 0,
+        "targetFrames": 0,
+        "heldYawFrames": 167
+      }
+    }
+  ],
+  "rawSHA256": "bdf7e6b7b68ee0a121774d1f84822c5a43340340510efa3ba2de6fd487b3c1ee"
+}

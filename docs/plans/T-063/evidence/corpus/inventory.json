@@ -1,0 +1,13 @@
+{
+  "label": "t063-corpus01",
+  "files": {
+    "report.json": "3c016bc66f6b3ac09aaa769f2a120152f9f142d7bef2b648d90ece8b612cf4d4",
+    "qa-source.zip": "670a5e9aa47350f9e55fe0ca92af442772f30854fb42b95f2b52c1cbb0a9e1f2",
+    "game-source.zip": "2556d1b9c86632180aa6e3bdc59d5ee082f1102a520278bbc66d376c36a08c2e",
+    "summer.png": "73a9b58bd0406ed882d5abf84a0498bad7f7b86bc22ae4b8b8a6c41c90ff4c82",
+    "moon.png": "412dc4080befb06e63552a0b1ce2487cf969d720b5b17065cc69141542f1507f",
+    "moon-zero.png": "bf66cfb03d1a1d2cef358942cf2742a93f03c1a19ebaeb6e28f4858a74cf23f4",
+    "dusk.png": "fa9672eb47ec248f4dc10c773a52cf987cb8f036ad7e3013ccf3265cdfc5bbda",
+    ".gitattributes": "14b9452dd9d122cc5405e59f7a3bf37399b2d12824ae19996db23327a4dc2cd0"
+  }
+}

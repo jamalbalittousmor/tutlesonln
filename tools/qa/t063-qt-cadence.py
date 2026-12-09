@@ -9,6 +9,7 @@ import subprocess
 
 parser = argparse.ArgumentParser()
 parser.add_argument('--uncapped', action='store_true')
+parser.add_argument('--swiftshader', action='store_true',help='Alternate private 2D control backend; never a performance benchmark')
 parser.add_argument('--out', type=Path, required=True)
 args = parser.parse_args()
 if args.out.exists(): raise SystemExit('Use a new output name')
@@ -27,8 +28,10 @@ os.environ['QT_QPA_PLATFORM'] = 'offscreen'
 os.environ['QT_QUICK_BACKEND'] = 'software'
 # QPA offscreen + this GTX/D3D shared image path loses its swap surface. A
 # software 2D clock control is legitimate for callbacks, NOT for game FPS.
-os.environ['QTWEBENGINE_CHROMIUM_FLAGS'] = '--disable-gpu --mute-audio --disable-background-networking --disable-component-update --disable-sync'
+backend='--use-angle=swiftshader --enable-unsafe-swiftshader' if args.swiftshader else '--disable-gpu'
+os.environ['QTWEBENGINE_CHROMIUM_FLAGS'] = backend+' --mute-audio --disable-background-networking --disable-component-update --disable-sync'
 sys.path.insert(0,str(Path(__file__).resolve().parents[2]))
+from PySide6 import QtWebEngineCore, QtWebEngineWidgets  # fail without a GUI import-error dialog
 import launcher
 from PySide6.QtCore import QTimer, QUrl
 from PySide6.QtGui import QSurfaceFormat

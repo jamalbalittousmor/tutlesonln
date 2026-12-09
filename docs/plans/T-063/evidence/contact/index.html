@@ -1,0 +1,29 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><title>T-063 CONTACT A/B</title>
+<style>body{font:16px system-ui;margin:24px;background:#202329;color:#e4e7ec;max-width:1700px}button,select{font:inherit;margin:6px;padding:6px}a{color:#9bccff}section{display:flex;flex-wrap:wrap;gap:16px}figure{margin:0;max-width:800px;flex:1 1 500px}img{width:100%;height:auto;image-rendering:auto}figcaption{margin:8px 0}table{border-collapse:collapse}td,th{padding:7px;border:1px solid #68717e}#note{max-width:1100px}</style>
+<h1>T-063 CONTACT: отрицательная проверка</h1>
+<p id="note">Production не изменён. Локальный contact подтверждён; многометровый temporal trail в этих сценах не воспроизведён.
+High, summer_2042, Viking/Thunder, 800×450, GTX 760/D3D11. Фара включена в каждой факторной паре.
+WebP lossless: decoded RGB совпадает с исходными PNG, SHA в <a href="inventory.json">inventory</a>.
+<a href="summary.json">Числа</a> · <a href="current/report.json">Текущий отчёт</a> · <a href="before/report.json">База b348917</a>.</p>
+<label>Сцена <select id="fixture"><option>bridge-cam1</option><option>bridge-cam2</option><option>wall-cam1</option><option>wall-cam2</option></select></label>
+<label>Пара <select id="factor"><option value="contact-off">High ↔ contact off</option><option value="gtao-off">High ↔ GTAO off (contact сохранён)</option><option value="tank-out-of-gbuffer">High ↔ танк исключён из G-buffer</option><option value="filter-candidate">High ↔ отклонённый фильтр-кандидат</option><option value="signals">raw / filtered / GTAO</option><option value="candidate-signals">signals ↔ фильтр-кандидат</option><option value="gbuffer-normal">G-buffer normals</option><option value="world-floor-mask">World floor distance mask</option><option value="motion">Подход слева ↔ справа (разные позы ±1 м)</option><option value="blob">High ↔ принудительный fallback blob</option><option value="before">База ↔ текущий мир (контекст, несколько факторов)</option></select></label>
+<section><figure><figcaption id="leftText"></figcaption><img id="left"></figure><figure><figcaption id="rightText"></figcaption><img id="right"></figure></section>
+<p>Signals panels слева направо: contact raw / contact filtered / GTAO. Маска пола: красный 0–.35 м, жёлтый .35–.8, зелёный .8–1.35, голубой 1.35–2.2, фиолетовый 2.2–6 м от world AABB корпуса. Серый — исключённая поверхность.</p>
+<p>Подходы — точные кinematic render poses, без физического движения Rapier. На общей конечной позиции обеих историй framebuffer/contact/GTAO max=0, по четырём видам и двум snapshot. Отдельные approach картинки показывают разные промежуточные положения, а не остаточный след.</p>
+<p>Среднее падение Y′/255 в зоне 0–.35 м:</p><table><tr><th>Вид</th><th>Contact, база</th><th>Contact, текущий</th><th>GTAO отдельно</th><th>Оба</th></tr><tr><td>bridge-cam1</td><td>6.104</td><td>5.978</td><td>6.934</td><td>12.912</td></tr>
+<tr><td>bridge-cam2</td><td>4.784</td><td>4.693</td><td>4.551</td><td>9.244</td></tr>
+<tr><td>wall-cam1</td><td>4.697</td><td>4.593</td><td>4.531</td><td>9.124</td></tr>
+<tr><td>wall-cam2</td><td>4.468</td><td>4.356</td><td>4.444</td><td>8.799</td></tr></table>
+<p>За 1.35 м дополнительное contact изменение от танка: mean по зонам |ΔY′|≤.0012, max RGB≤2. Редкий выброс filtered mask 16.47→9.03 после кандидата не дал подтверждённого улучшения итогового кадра. Кандидат отклонён. High fallback скрыт на земле и при подъёме 2 м.</p>
+<p>Границы: одна карта/модель, две камеры в каждом из двух мест. Маска 400×225 из G-buffer 480×270; ray audit 1324/1325 совпал с полом и world point в пределах .10 м. Один край был классифицирован неверно. Нет вывода о динамической физической траектории, всех материалах, всех наклонах или визуальной приёмке владельцем.</p>
+<script>
+const $=id=>document.getElementById(id);
+function draw(){const id=$('fixture').value,f=$('factor').value,location=id.split('-')[0];let l='current/'+id+'-high.webp',r='current/'+id+'-'+f+'.webp',lt='Текущий High',rt=f;
+if(f==='before'){l='before/'+id+'-high.webp';r='current/'+id+'-high.webp';lt='b348917';rt='Текущий snapshot: другие T-063 изменения включены';}
+if(f==='signals'){l=r='current/'+id+'-signals.webp';lt=rt='Contact raw / filtered / GTAO';}
+if(f==='candidate-signals'){l='current/'+id+'-signals.webp';rt='Отклонённый фильтр-кандидат';}
+if(f==='motion'){l='current/'+location+'-approach-left.webp';r='current/'+location+'-approach-right.webp';lt='Слева, x−1 м';rt='Справа, x+1 м';}
+if(f==='blob'){r='current/'+location+'-forced-blob.webp';l='current/'+location+'-cam1-high.webp';rt='Принудительный blob: только диагностический слой, камера 1';}
+$('left').src=l;$('right').src=r;$('leftText').textContent=lt;$('rightText').textContent=rt;}
+$('fixture').onchange=$('factor').onchange=draw;draw();
+</script></html>

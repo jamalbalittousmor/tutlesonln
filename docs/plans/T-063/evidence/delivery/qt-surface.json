@@ -1,0 +1,62 @@
+{
+  "default": {
+    "requested": false,
+    "qt": "6.8.2.1",
+    "platform": "offscreen",
+    "offTheRecord": true,
+    "audioMuted": true,
+    "requestedSwapInterval": 1,
+    "flags": [
+      "--use-angle=swiftshader",
+      "--enable-unsafe-swiftshader",
+      "--mute-audio",
+      "--disable-background-networking",
+      "--disable-component-update",
+      "--disable-sync"
+    ],
+    "scope": "Qt offscreen 2D callbacks, not game draws or physical presentation",
+    "elapsedMs": 1500,
+    "intervals": 90,
+    "hz": 60,
+    "visibility": "visible",
+    "nativeErrors": [
+      "[12444:5424:1209/161048.883:ERROR:gpu_channel_manager.cc(959)] Failed to create GLES3 context, fallback to GLES2.",
+      "[12444:5424:1209/161048.883:ERROR:gpu_channel_manager.cc(970)] ContextResult::kFatalFailure: Failed to create shared context for virtualization."
+    ],
+    "accepted": false,
+    "rawSHA256": "42366ec610d93e61da47ef77653c1ee565a8ebb6ff6e38096722b27196fc1131"
+  },
+  "uncapped": {
+    "requested": true,
+    "qt": "6.8.2.1",
+    "platform": "offscreen",
+    "offTheRecord": true,
+    "audioMuted": true,
+    "requestedSwapInterval": 0,
+    "flags": [
+      "--use-angle=swiftshader",
+      "--enable-unsafe-swiftshader",
+      "--mute-audio",
+      "--disable-background-networking",
+      "--disable-component-update",
+      "--disable-sync",
+      "--disable-frame-rate-limit",
+      "--disable-gpu-vsync"
+    ],
+    "scope": "Qt offscreen 2D callbacks, not game draws or physical presentation",
+    "elapsedMs": 1500.1,
+    "intervals": 2748,
+    "hz": 1831.8778748083462,
+    "visibility": "visible",
+    "nativeErrors": [
+      "[5204:3552:1209/161051.783:ERROR:gpu_channel_manager.cc(959)] Failed to create GLES3 context, fallback to GLES2.",
+      "[5204:3552:1209/161051.783:ERROR:gpu_channel_manager.cc(970)] ContextResult::kFatalFailure: Failed to create shared context for virtualization."
+    ],
+    "accepted": false,
+    "rawSHA256": "60f7959e59871a21f6b39860fe9a95e9ab00032b4a484fd37ade7d485d5f2bf2"
+  },
+  "source": {
+    "launcher.py": "54a32901ce7535f08f6008aafbb5832063cbe824fcee88be29524b6d2e214718",
+    "tools/qa/t063-qt-cadence.py": "6af8f6221bca427cbb15550c44af6d95db33636156c1b12fd5d641e0c85843fa"
+  }
+}

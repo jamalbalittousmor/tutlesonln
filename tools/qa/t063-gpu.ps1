@@ -9,7 +9,12 @@ try {
     try { $owned = $mutex.WaitOne([TimeSpan]::FromMinutes(15)) }
     catch [Threading.AbandonedMutexException] { $owned = $true }
     if (-not $owned) { throw 'GPU lane busy; no browser was launched.' }
-    & node (Join-Path $PSScriptRoot 'audit-baseline.mjs') @args
+    if ($args.Length -ge 2 -and $args[0] -eq '--live-gfx') {
+        $liveArgs = $args[1..($args.Length-1)]
+        & node (Join-Path $PSScriptRoot 'live-gfx-probe.mjs') @liveArgs
+    } else {
+        & node (Join-Path $PSScriptRoot 'audit-baseline.mjs') @args
+    }
     $code = $LASTEXITCODE
 } finally {
     if ($owned) { $mutex.ReleaseMutex() }

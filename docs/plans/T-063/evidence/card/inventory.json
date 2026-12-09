@@ -1,0 +1,9 @@
+{
+  "label": "t063-card-final01",
+  "files": {
+    "report.json": "2c54878af9c423f29808179eca238f5d6138861ba5cb12a0cf3437ab355a8c4e",
+    "qa-source.zip": "3fe3bdd57ac037ba74ecf297a53254449f8e980652b6b459567c40a45a8c4160",
+    "game-source.zip": "2556d1b9c86632180aa6e3bdc59d5ee082f1102a520278bbc66d376c36a08c2e",
+    ".gitattributes": "14b9452dd9d122cc5405e59f7a3bf37399b2d12824ae19996db23327a4dc2cd0"
+  }
+}

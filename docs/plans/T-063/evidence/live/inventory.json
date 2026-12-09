@@ -1,0 +1,13 @@
+{
+  "label": "t063-live-final02",
+  "files": {
+    "live-gfx.json": "c29a874e46b71b4c263f28ea2a1c384ae0a9cb6edf0705a0ff458f52377352ad",
+    ".gitattributes": "60d2d65db952072d0d743369600add02a6716d09854053b3b3bea3ccbb1381fb",
+    "inputs.zip": "80176c020fe2bc016cdccfaebbf9ba527585d9aac7faad1406e097cc155afe07",
+    "live-gfx.png": "fbd7ecf071f5ff70e31b6933fa4aadea5727d6f921512d2c259860f4f1f61c25",
+    "tank-closeup.png": "62dd0621926e8d9c9f97fb3ead90e068e4b99dd45033e297d0c31f50162299fd",
+    "night-headlights.png": "611193dca3d7442b76c6fe0eff6f7468f6afc0727fb1b0d53a9a785ae8aba9b8",
+    "night-nitro.png": "ba4eaa5bfb7bdbc367b0b8bff09ab9d8c630624ba0e5a01938353a96ac878f9f",
+    "night-off.png": "6eb5754fe53c23ef30381e4ee78e14681ca7df304c4a292fc765b2fa61e90ee7"
+  }
+}

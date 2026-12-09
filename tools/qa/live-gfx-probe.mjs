@@ -5,6 +5,7 @@ import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
+import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { installBrowserHarness, sendKey } from './browserHarness.mjs';
 
@@ -20,6 +21,8 @@ const launchArgs = ['--mute-audio', '--disable-background-networking', '--disabl
 if (!process.argv.includes('--hardware')) launchArgs.push('--use-angle=swiftshader', '--enable-unsafe-swiftshader');
 const report = { label, launchArgs, errors: [], warnings: [], requestFailures: [], missing: [], checks: [], shots: [],
   safety: { headless: true, personalProfile: false, nativeInput: false, sound: false } };
+const digest=bytes=>createHash('sha256').update(bytes).digest('hex');
+report.codeSHA256=Object.fromEntries(['tools/qa/live-gfx-probe.mjs','tools/qa/browserHarness.mjs'].map(n=>[n,digest(fs.readFileSync(path.join(root,n)))]));
 const check = (name, pass, detail) => { report.checks.push({ name, pass: !!pass, detail }); console.log(pass ? 'PASS' : 'FAIL', name, detail ?? ''); };
 const mime = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml' };
 const server = http.createServer((req, res) => {
@@ -28,6 +31,11 @@ const server = http.createServer((req, res) => {
   const rel = 'game/' + tail, file = path.resolve(root, rel);
   if (!file.startsWith(path.join(root, 'game') + path.sep) || !fs.existsSync(file)) { res.writeHead(404); res.end(); return; }
   res.writeHead(200, { 'Content-Type': mime[path.extname(file)] || 'application/octet-stream', 'Cache-Control': 'no-store' });
+  if(rel.startsWith('game/js/')||rel.startsWith('game/assets/tuning/')){
+    const bytes=fs.readFileSync(file),h=digest(bytes);
+    if(report.codeSHA256[rel]&&report.codeSHA256[rel]!==h)report.errors.push('Input changed during live-gfx: '+rel);
+    report.codeSHA256[rel]=h;res.end(bytes);return;
+  }
   fs.createReadStream(file).pipe(res);
 });
 await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
@@ -176,12 +184,14 @@ try {
     const b = __app.battle, p = b.player, V = p.curPos.constructor;
     b.fx.clear();
     const fake = { type: 'armorup', pos: new V(-17.5, 9, -10), taken: false };
-    const before = b.fx.extra.length;
+    const before = b.fx.extra.length,boxesBefore=p.boxes||0;
     b.bonuses.pickup(p, fake);
     const mesh = b.scene.children.at(-1), y0 = mesh.position.y;
-    b.fx.update(1.1);
-    const mid = { rise: mesh.position.y - y0, opacity: mesh.material.opacity, rotation: mesh.rotation.y };
-    b.fx.update(1.2);
+    b.bonuses.pickup(p, fake); // A taken box cannot issue a second award/cue.
+    b.fx.update(1/6);
+    const mid = { rise: mesh.position.y - y0, opacity: mesh.material.opacity, size:mesh.scale.x, attached:mesh.parent===b.scene,
+      depthWrite:mesh.material.depthWrite,shared:mesh.material===b.bonuses.mats.get('armorup'),award:(p.boxes||0)-boxesBefore };
+    b.fx.update(1/6);
     mid.extra = b.fx.extra.length - before;
     p.setHeadlights(true); const on = p.headlight.intensity;
     p.setHeadlights(false); const off = p.headlight.intensity;
@@ -202,8 +212,9 @@ try {
     return { mid, removed: !mesh.parent, headlights: [on, off],
       decals: { n0, tank, surface, air, grounded, normalDot } };
   });
-  check('actual pickup rises, rotates, fades and leaves no mesh',
-    integration.mid.rise > 3 && integration.mid.rise < 6 && integration.mid.opacity > 0 && integration.mid.opacity < 1 && integration.mid.rotation > 0 && integration.mid.extra === 0 && integration.removed, integration);
+  check('actual pickup rises and shrinks while opaque, grants once and leaves no mesh at one third of a second',
+    integration.mid.rise>0 && Math.abs(integration.mid.size-.5)<1e-6 && integration.mid.opacity===1 && integration.mid.attached &&
+    integration.mid.depthWrite && integration.mid.shared && integration.mid.award===1 && integration.mid.extra===0 && integration.removed, integration);
   check('headlights toggle and decals never land on a tank or in the air',
     integration.headlights[0] > 0 && integration.headlights[1] === 0 &&
     integration.decals.tank === integration.decals.n0 && integration.decals.surface === integration.decals.n0 + 1 &&
@@ -291,7 +302,7 @@ try {
   // Rapier colliders and real input/weapon paths, not mocked raycast results.
   report.aim = await page.evaluate(async () => {
     const { RAPIER, groups, G_STATIC } = await import('./js/game/physics.js');
-    const { steeringPoint, barrelAngles } = await import('./js/game/aiming.js');
+    const { steeringPoint } = await import('./js/game/aiming.js');
     const T = await import('three'), a = __app, b = a.battle, p = b.player, ph = b.physics;
     const input = __input, rows = [], colliders = [];
     const collider = (x,y,z,hx,hy,hz) => {
@@ -332,7 +343,17 @@ try {
         }
         const pivot=p.turretPivot.getWorldPosition(new T.Vector3()),muzzle=p.worldMuzzle(0);
         const raw=steeringPoint(b.cam.position,new T.Vector3(0,0,-1),b.aimPoint,pivot,pivot.distanceTo(muzzle));
-        const target=barrelAngles(raw,muzzle,p.curQuat).pitch;
+        // Independent physical oracle: rotate the ACTUAL local muzzle to the
+        // requested yaw and check that its elevated ray intersects raw. Using
+        // the old current-muzzle helper here would test the removed feedback loop.
+        const up=new T.Vector3(0,1,0),fwd=new T.Vector3(0,0,-1).applyQuaternion(p.curQuat);
+        const yaw=p.input.turretTo-Math.atan2(-fwd.x,-fwd.z);
+        const pivotWorld=p.hullPart.mount.clone().applyQuaternion(p.curQuat).add(p.curPos);
+        const src=p.turretPart.muzzles[0].clone().applyAxisAngle(up,yaw).applyQuaternion(p.curQuat).add(pivotWorld);
+        const local=raw.clone().sub(src).applyQuaternion(p.curQuat.clone().invert());
+        const target=Math.atan2(local.y,Math.hypot(local.x,local.z));
+        const projected=new T.Vector3(0,Math.sin(p.input.gunPitch),-Math.cos(p.input.gunPitch)).applyAxisAngle(up,yaw);
+        const physicalMiss=local.clone().cross(projected).length();
         // Capture a real hitscan shot in a transition pose. Its endpoint must
         // equal the unfiltered weapon prediction; its direction is the barrel.
         p.gunPitch=Math.min(.1,Math.max(-.1,first));p.update(0,1);
@@ -341,7 +362,7 @@ try {
         p.weapon.networkShot=(origin,direction,end)=>{shot={direction:direction.clone(),end:end?.clone()};};
         try{p.weapon.shoot();}finally{p.weapon.networkShot=original;}
         rows.push({hz,noDoubleStep,nearPitch:before,firstPitch:first,targetPitch:target,finalPitch:p.input.gunPitch,
-          exactFinal:Math.abs(p.input.gunPitch-target)<1e-9,
+          physicalMiss,exactFinal:Math.abs(p.input.gunPitch-target)<1e-9 && physicalMiss<1e-5 && local.dot(projected)>0,
           firstJump:Math.abs(first-before),oldJump:Math.abs(target-before),
           shotFollowsBarrel:!!shot&&shot.direction.dot(axis)>.999999,
           shotMatchesPrediction:!!shot?.end&&shot.end.distanceTo(expected.point)<1e-4,trace});

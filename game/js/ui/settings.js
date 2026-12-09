@@ -6,6 +6,7 @@ import { openWindow, confirmBox, openHelp } from './windows.js';
 import { rankIcon } from './icons.js';
 import * as S from '../data/stats.js';
 import { audio } from '../core/audio.js';
+import { sceneCard } from './sceneReport.js';
 
 const pct = (x) => Math.round(x * 100) + '%';
 
@@ -157,6 +158,12 @@ export function openSettings(app, tab = 'gfx') {
     toggle('dOneShot', 'Уничтожение с одного попадания'),
     toggle('dNoReload', 'Без перезарядки', 'перезарядка не дольше 0,12 с, бесконечные заряды и огонь'),
     toggle('dShowDebug', 'Отладочная информация в бою', 'то же, что F3'),
+    app.battle && !app.battle.cfg.net ? row('Карточка сцены',el('button',{class:'btn ghost',onclick:()=>{
+      const card=sceneCard(app);if(!card)return;
+      const text=el('textarea',{readonly:true,rows:12,style:{width:'100%',boxSizing:'border-box'},'aria-label':'Параметры сцены'});
+      text.value=JSON.stringify(card,null,2);
+      openWindow({title:'Карточка сцены',width:'min(680px, 94vw)',body:[el('p',{},'Скопируйте текст, если хотите передать этот ракурс для проверки. Ничего не отправлено.'),text],buttons:[{label:'Закрыть'}]});text.focus();text.select();
+    }},'Показать параметры'),'камера, свет и свой танк в одиночном бою; без профиля и чата') : null,
     el('div', { class: 'srow' }, el('div', { class: 'sl' }, el('div', { class: 'st' }, 'Статистика'), el('div', { class: 'sh' }, 'боёв ' + st.battles + ', побед ' + st.wins + ', уничтожено ' + fmtNum(st.kills) + ', потеряно ' + fmtNum(st.deaths))),
       el('div', { class: 'sc' }, el('button', { class: 'btn ghost', onclick: () => confirmBox('Сбросить статистику', 'Обнулить счётчики боёв?', 'Сбросить', () => { app.profile.d.stats = { battles: 0, wins: 0, kills: 0, deaths: 0, playTime: 0, best: 0 }; app.profile.save(); }) }, 'Сбросить'))),
     window.__launcher ? el('div', { class: 'srow' }, el('div', { class: 'sl' }, el('div', { class: 'st' }, 'Ресурсы игры'), el('div', { class: 'sh' }, 'заново импортировать модели, карты и текстуры из архива')),
@@ -170,7 +177,7 @@ export function openSettings(app, tab = 'gfx') {
   const show = (id) => {
     for (const b of nav.children) b.classList.toggle('on', b._id === id);
     const t = TABS.find(x => x[0] === id) || TABS[0];
-    pane.replaceChildren(...t[2]); pane.scrollTop = 0;
+    pane.replaceChildren(...t[2].filter(Boolean)); pane.scrollTop = 0;
   };
   for (const [id, label] of TABS) { const b = el('button', { onclick: () => show(id) }, label); b._id = id; nav.append(b); }
   refresh(); show(tab);

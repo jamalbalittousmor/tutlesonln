@@ -1,0 +1,25 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>T-063 · сравнение кадров High</title>
+<style>body{background:#181a1c;color:#eee;font:16px/1.45 system-ui;margin:2rem auto;max-width:1000px;padding:0 1rem}a{color:#a7daff}select,button{font:inherit;padding:.4rem;margin:.2rem}figure{margin:1rem 0}img{width:min(100%,960px);height:auto;display:block}figcaption{margin:.5rem 0}small{color:#bdc4ca}</style>
+<h1>T-063 · что видно в кадре</h1><p>Выберите опыт и переключайте кадры: камера внутри каждой пары неподвижна. Это локальные кадры стенда, не запуск игры и не скриншоты компьютера владельца.</p>
+<label>Сцена <select id="which"></select></label> <button id="swap">Переключить A / B</button>
+<figure><img id="pic" alt="Кадр сравнения"><figcaption id="caption" aria-live="polite"></figcaption></figure>
+<p id="meaning"></p><p><a href="../shadows.md">Солнце и фара</a> · <a href="../seams.md">Стыки</a> · <a href="../materials.md">Материалы</a> · <a href="../events.md">Фризы</a> · <a href="../aim.md">Прицел</a> · <a href="../shape.md">Силуэт танка</a></p>
+<script>
+const cases=[
+ ['Крона при выключенном прямом солнце','materials/before/map-tree-direct-off.png','materials/after/map-tree-direct-off.png','T-062','T-063','Убрана только энергия прямого солнца. В A листья остаются яркими; в B получают рассеянный свет, как часть сцены.'],
+ ['Полутень на кроне','materials/before/tree-half-shadow.png','materials/after/tree-half-shadow.png','T-062','T-063','Крыша перекрывает лишь часть лучей. Новая граница идёт по листьям, а не по прямоугольнику карточки.'],
+ ['Прямая солнечная тень вблизи','shadows/before/fixture-production.png','shadows/after/fixture-production.png','T-062','T-063','Ближний контур в B определяется ближней картой. Центр кадра — изолированный заслон, не художественная сцена.'],
+ ['Свет фары под настоящим мостом','shadows/after/map-shade-lamp-off.png','shadows/after/map-shade-lamp-on.png','Фара выключена','Фара включена','Обе площадки пола уже находятся в солнечной тени. Смотрите на освещённую часть конуса, а не на общий чёрный уровень.'],
+ ['Локальная тень под мостом','shadows/after/map-shade-lamp-block-0.png','shadows/after/map-shade-lamp-block-1.png','Заслон слева','Заслон справа','Движется только заслон для фары. Смежная площадка остаётся освещённой.'],
+ ['Ящик через 0.1 с','events/published/pickup-6.png','events/after/pickup-6.png','T-062','T-063','Сигнал B использует тот же непрозрачный материал, выдача припаса происходит сразу. Не сравнивать скорость боя по скриншотам.'],
+ ['Стена и танк на 2042','materials/before/tank-and-wall.png','materials/after/tank-and-wall.png','T-062','После чтения силы блика пропа','Слева в кадре — косой участок стены. Не вся её исходная светлая текстура является бликом.'],
+ ['Две сомкнутые секции открытой стены','seams/before/outer-wall-touch.png','seams/after/outer-wall-touch.png','T-062','T-063','Смотрим на пол. Цвет самой преграды исключён из кадра; в A свет проходит, в B его останавливает настоящая поверхность.'],
+ ['Есть настоящий просвет','seams/after/outer-wall-touch.png','seams/after/outer-wall-gap.png','Секции сомкнуты','Промежуток 0.8 м','Свету не мешает невидимая заглушка; меняется реальное расстояние между поверхностями.'],
+ ['Проверка высветления танка (не принято)','shape/final/bridge-green-high.png','shape/final/bridge-green-baked05.png','Штатный High','Пробное высветление','Краска выше по яркости не обязательно лучше отделяется от фона. Этот вариант НЕ включён в игру.'],
+ ['Зимняя 2042, луна','corpus/moon.png','corpus/moon-zero.png','Луна 1','Луна 0','Две холодные загрузки одной и той же зимней карты. В тех же 8439 точках елей яркость снижается с 70.20 до 16.87. Рассеянный свет не выключался.']
+];
+const sel=document.querySelector('#which'),im=document.querySelector('#pic');let b=false;
+for(const c of cases){const o=document.createElement('option');o.textContent=c[0];sel.append(o)}
+function show(){const c=cases[sel.selectedIndex];im.src=c[b?2:1];im.alt=c[0]+': '+c[b?4:3];document.querySelector('#caption').textContent=(b?'B — ':'A — ')+c[b?4:3];document.querySelector('#meaning').textContent=c[5]}
+document.querySelector('#swap').onclick=()=>{b=!b;show()};sel.onchange=()=>{b=false;show()};show();
+</script></html>

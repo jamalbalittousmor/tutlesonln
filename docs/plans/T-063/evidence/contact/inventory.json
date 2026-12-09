@@ -1,0 +1,591 @@
+{
+  "labels": {
+    "before": "t063-contact-paired-before",
+    "current": "t063-contact-paired-current"
+  },
+  "files": {
+    "before/report.json": {
+      "sha256": "8faade344e57fc4e321dea9df43c83089c3a79a6d0b3806405f7190574c4e2d6",
+      "bytes": 254852
+    },
+    "before/inputs.zip": {
+      "sha256": "a095da0d1da3d0897766fde9b47636c13e4c7ce8279d7fa3460bf0abdfc0b8e1",
+      "bytes": 338525
+    },
+    "before/bridge-cam1-high.webp": {
+      "sha256": "1e1f7947eb98f9d4e38e58cf2b79f159287d8d376997502f3c30fe5d105207f2",
+      "bytes": 313292,
+      "originalPNG": "bridge-cam1-high.png",
+      "originalPNGSHA256": "3939fa3029739d69392831f5a414b81acca663ea116127606a73a923ef8e6697",
+      "decodedRGBSHA256": "e09b69f4e6f489520fa37f9752dc6d82f829d5ec624466a9bb78b8b8c06533b0",
+      "size": [
+        800,
+        450
+      ]
+    },
+    "before/bridge-cam1-signals.webp": {
+      "sha256": "af02357519a0dd07f2207c17e6bb459392c2e6d116b4698f793aeab0d8ef04d2",
+      "bytes": 61160,
+      "originalPNG": "bridge-cam1-signals.png",
+      "originalPNGSHA256": "16517ff9f8f3a884440139e94c6526feadc1f3b1196f120bab93c0278149e803",
+      "decodedRGBSHA256": "cd70843e29b968b2748f54e87866f37b39f90e1d809790cadafc4755376b998d",
+      "size": [
+        1200,
+        225
+      ]
+    },
+    "before/bridge-cam2-high.webp": {
+      "sha256": "7c1ed48b3f1ba90850fc079a56d3703c69ceb17d189146515130e1894d0a2228",
+      "bytes": 330746,
+      "originalPNG": "bridge-cam2-high.png",
+      "originalPNGSHA256": "7d8712d33ac46000682cb743d71b027005205d8099b5ade6c5a7c62deb318ad7",
+      "decodedRGBSHA256": "ce3469252243e9d2e85158f89d167f0d124637790a990a4ad070386403944631",
+      "size": [
+        800,
+        450
+      ]
+    },
+    "before/bridge-cam2-signals.webp": {
+      "sha256": "7d46abac346a2d12b0170ef5688fde2ade251dd8afbd72a2ef088e14aa7bff03",
+      "bytes": 59614,
+      "originalPNG": "bridge-cam2-signals.png",
+      "originalPNGSHA256": "965c3dc3b6bdb94c409ae4086b48b137293dd7fc46251122ec80227e9c129b87",
+      "decodedRGBSHA256": "c6ed3b266dc6c73ef864bc6f7b3e3f9b022b3091a0b144a33c00a8e988c84746",
+      "size": [
+        1200,
+        225
+      ]
+    },
+    "before/wall-cam1-high.webp": {
+      "sha256": "31b6a0aaa9189e08216bc87e0983f756f94d1691a3ee9d37da605281f24fae85",
+      "bytes": 328936,
+      "originalPNG": "wall-cam1-high.png",
+      "originalPNGSHA256": "adef0f68419fe9748b24054dbb007932117c2da01167358f205835a4ba935fa6",
+      "decodedRGBSHA256": "97e68b0914ed218c8d2ab27a95f38efce7658277b3c5d0c6442a5bbf0d7de027",
+      "size": [
+        800,
+        450
+      ]
+    },
+    "before/wall-cam1-signals.webp": {
+      "sha256": "86e725ec3a40513e41a261e3c620f2872be189ff4ba721bbbb0d97e4d7f58a90",
+      "bytes": 61706,
+      "originalPNG": "wall-cam1-signals.png",
+      "originalPNGSHA256": "5c0af91f593bf9d1389c711ae7b11e0dc322884d762c435c40b90fc5f5375317",
+      "decodedRGBSHA256": "7088e4627c19fdba2a4a128db27bd039611be274b368e4c7f45b003bd32331a1",
+      "size": [
+        1200,
+        225
+      ]
+    },
+    "before/wall-cam2-high.webp": {
+      "sha256": "36929cf952631fe0c434e748f702c9896cae13dc057a3d67659992f85f4a7281",
+      "bytes": 316614,
+      "originalPNG": "wall-cam2-high.png",
+      "originalPNGSHA256": "f53bb94d92d8d69c80464feceefe4231b8d4449c7ae720bd0b38e06ef9a5c427",
+      "decodedRGBSHA256": "ceae23ed920896b08dad784a511957f1b20b39b6d22b33baa1e407254c32e2fb",
+      "size": [
+        800,
+        450
+      ]
+    },
+    "before/wall-cam2-signals.webp": {
+      "sha256": "f3a05eca8d2dfddb969db8155c3982b6d362d0c527ce198a69c4f568d721da57",
+      "bytes": 65826,
+      "originalPNG": "wall-cam2-signals.png",
+      "originalPNGSHA256": "0128117d8281bffcaa366684707f5ca5bbe61e69b04883bd766f416f19142cac",
+      "decodedRGBSHA256": "e3d139b9ef2f6f05b2c92fc2f4436bdcaf73f18dcac7a30919d3115d25100a58",
+      "size": [
+        1200,
+        225
+      ]
+    },
+    "current/report.json": {
+      "sha256": "a2a335ae76cdcb375d1eebfa1741dcf02f17339adbe5864e15c0f47349469a64",
+      "bytes": 255190
+    },
+    "current/inputs.zip": {
+      "sha256": "beac4c17cb87f539a6ebf9730ad9168b32bf51ec23ca22ae15d5a445750ee18e",
+      "bytes": 344101
+    },
+    "current/bridge-cam1-high.webp": {
+      "sha256": "84d8b3509415ba9946f409a27a3c977049ad32ef2c452bf899b3b4d0e8afdbdc",
+      "bytes": 315692,
+      "originalPNG": "bridge-cam1-high.png",
+      "originalPNGSHA256": "edcca399a14dbad35b1535c9d778a1536e4fa7eb96c8bbaa7ec7a2f7db560136",
+      "decodedRGBSHA256": "007064bc4e7bd35c70a4a7c3a47c17725d07295488d63b92f0ea3e7db4e764d8",
+      "size": [
+        800,
+        450
+      ]
+    },
+    "current/bridge-cam1-signals.webp": {
+      "sha256": "1a483a13a153d951585fa56683b0159f795745d293df9cb3f0616a03989c0551",
+      "bytes": 61314,
+      "originalPNG": "bridge-cam1-signals.png",
+      "originalPNGSHA256": "f92f290222a2a7653e16ad595b3fc8c96ecdae596b9cb84723d4cb4a8fc25172",
+      "decodedRGBSHA256": "771ee1b0ecd5ba78de7885fa3fafa57beca8c5029a37d287b33fff6d05e73593",
+      "size": [
+        1200,
+        225
+      ]
+    },
+    "current/bridge-cam1-world-floor-mask.webp": {
+      "sha256": "973eb2eca177f35b2e19f6ca045418ce0bc0d347d1c7134b6eb6d3a72c66a02e",
+      "bytes": 886,
+      "originalPNG": "bridge-cam1-world-floor-mask.png",
+      "originalPNGSHA256": "2baffa2f0a6c10911f22b8f81a54a32cd5ec3939235be19996e743ea82baf5f0",
+      "decodedRGBSHA256": "3bc5813215cef1a8094f6a6f0d70bce5a6990079880c561c3d8f9db6bcccf5e9",
+      "size": [
+        400,
+        225
+      ]
+    },
+    "current/bridge-cam1-gbuffer-normal.webp": {
+      "sha256": "342a37ee4a531a953d66a12c4aa611441fce3bdcd3b3e88a35ef6cf0a6182537",
+      "bytes": 4162,
+      "originalPNG": "bridge-cam1-gbuffer-normal.png",
+      "originalPNGSHA256": "0b5a267be12e257f5b863b6c5adb22acc92ba0643172df8e9be11c1eb6307884",
+      "decodedRGBSHA256": "2edc1f36ad01125ecbd909cafda4da90d41377d3328d3a574cd76f78c495e3f4",
+      "size": [
+        400,
+        225
+      ]
+    },
+    "current/bridge-cam1-contact-off.webp": {
+      "sha256": "a5a76143d57bce77fc2d4df9a366070a22f46f5a984c6b8ac396965a9b8a383c",
+      "bytes": 318578,
+      "originalPNG": "bridge-cam1-contact-off.png",
+      "originalPNGSHA256": "6969b1bb9727c3c841966164d08e0a34047bd133c399551384eff2b1a6997570",
+      "decodedRGBSHA256": "f4d11e7974011499a7fd5b93f660cde81050b40d1f36afd6329310e0d25810a1",
+      "size": [
+        800,
+        450
+      ]
+    },
+    "current/bridge-cam1-gtao-off.webp": {
+      "sha256": "5cf0e0bca8e0cf08fea885d19b6666a2304968f99c5ae7b0a66134871bfed595",
+      "bytes": 318040,
+      "originalPNG": "bridge-cam1-gtao-off.png",
+      "originalPNGSHA256": "28b38456c0e44a8a5b1dd08e8a48e639fe6b27fba564b65419666f504bb2c41d",
+      "decodedRGBSHA256": "f517579958235376923c6237f98fa14cf389c27b7aab68bff9a5ac0eeb640ac0",
+      "size": [
+        800,
+        450
+      ]
+    },
+    "current/bridge-cam1-tank-out-of-gbuffer.webp": {
+      "sha256": "7020ef6f7ca2de761213712b2c6710dbdc40f62c669c7ecc01da9e992a3052d5",
+      "bytes": 319416,
+      "originalPNG": "bridge-cam1-tank-out-of-gbuffer.png",
+      "originalPNGSHA256": "e3fabe465a805feeee9719098a16d8c9b279234cf82d5cde4c7fbe81db05092a",
+      "decodedRGBSHA256": "5053ee1008cdd9086993c0cbec0bca0595e60ff9dabef186686fb7c920baef7f",
+      "size": [
+        800,
+        450
+      ]
+    },
+    "current/bridge-cam1-filter-candidate.webp": {
+      "sha256": "d78938fa60101bf1389fbc39f9ff2968e382b19a86bbb5fc01a7cc26fc3524f8",
+      "bytes": 315716,
+      "originalPNG": "bridge-cam1-filter-candidate.png",
+      "originalPNGSHA256": "5e7086ebb304c3b1aee28cac8d25c4264b7154d116e30f789a52afe93e6c4070",
+      "decodedRGBSHA256": "cd92497b9138938878abc562cde98eb0e9eaba80e3e5f576b8e5c83d6e6b924e",
+      "size": [
+        800,
+        450
+      ]
+    },
+    "current/bridge-cam1-candidate-signals.webp": {
+      "sha256": "97ee2ae1e469f2e29c93b64f109b1f08f4d2bc53cbdd836fae0a494069b0cec6",
+      "bytes": 61406,
+      "originalPNG": "bridge-cam1-candidate-signals.png",
+      "originalPNGSHA256": "4ae6d552fb4133088121274decb00adf5b614fee2d73ef9fd0f6817e7622771a",
+      "decodedRGBSHA256": "a210c31f1f3f1dd3917627c44afc8f50ef4a75b18c4b66dbcfd3f4d6497b560c",
+      "size": [
+        1200,
+        225
+      ]
+    },
+    "current/bridge-approach-left.webp": {
+      "sha256": "bf8e349f460d99130565fba1a24f0d2530874fd89ba4bfa5c483b530646a2866",
+      "bytes": 315708,
+      "originalPNG": "bridge-approach-left.png",
+      "originalPNGSHA256": "13f053db170350407227c27904584bf42db4cc6d74731e9ad1eab9c330421564",
+      "decodedRGBSHA256": "01f1675fabcea3cfd1c1147fef7a405ba44ff7c41795b2eda042fa351b4b8d7e",
+      "size": [
+        800,
+        450
+      ]
+    },
+    "current/bridge-approach-right.webp": {
+      "sha256": "125b4f9ad625e57cc88a086f634b724e8ec7c5c321ac70c100521fcb01e1d39b",
+      "bytes": 316702,
+      "originalPNG": "bridge-approach-right.png",
+      "originalPNGSHA256": "f6cb1310a4d1552d552080cf700e18c42013e43e583b8c8dbe655d5180ba9322",
+      "decodedRGBSHA256": "fc32957c57e601a40a94eb9cce07e512a943a887a7905b3916ad3dd3f5890be5",
+      "size": [
+        800,
+        450
+      ]
+    },
+    "current/bridge-forced-blob.webp": {
+      "sha256": "c95d0c518597c9638194e2c99af8e7d985f5ffac4fd5169a2ef7118d36fc513a",
+      "bytes": 315490,
+      "originalPNG": "bridge-forced-blob.png",
+      "originalPNGSHA256": "809cd7c703f6d813d729d53b5f35f5fbc84886f883cb945dd01dfa43881d11c9",
+      "decodedRGBSHA256": "6c059b88ac9e6fcdcfc2cddebc637efc468688ce8ddb1ec9432abb0f1a18a235",
+      "size": [
+        800,
+        450
+      ]
+    },
+    "current/bridge-cam2-high.webp": {
+      "sha256": "7458ba695dec660cba88b228aac4dfd67493d83590ead3722eedce0f8ac2ca45",
+      "bytes": 332806,
+      "originalPNG": "bridge-cam2-high.png",
+      "originalPNGSHA256": "c9d26b8ef233c8fe999edb4697a8882d6c934cc609113089efb00df941395844",
+      "decodedRGBSHA256": "a6aacffe07a6688f5cdaf454415e4b8b9d4e96a5100bb85aabe2a5fba0ee2562",
+      "size": [
+        800,
+        450
+      ]
+    },
+    "current/bridge-cam2-signals.webp": {
+      "sha256": "043c418468c9d74b2114dd36d64d16210341c75e8ce5e18340da9eac4b0db87e",
+      "bytes": 59610,
+      "originalPNG": "bridge-cam2-signals.png",
+      "originalPNGSHA256": "a716b36b79efdbc1839fa84b535f569d6d6d63f228089146bea869f505ff1130",
+      "decodedRGBSHA256": "4ec4d9b80b33573a24201c64128a213e3f4e52233bc4b691f3e50cb3e16fd67b",
+      "size": [
+        1200,
+        225
+      ]
+    },
+    "current/bridge-cam2-world-floor-mask.webp": {
+      "sha256": "65472d788fe417c7d0b62297bc307953a16252abf583c5cfd96b9765578234c1",
+      "bytes": 1036,
+      "originalPNG": "bridge-cam2-world-floor-mask.png",
+      "originalPNGSHA256": "f67af3f18fb04aff32e19df47fc1a3773646f73ef189a9c05ca0617a25d2b895",
+      "decodedRGBSHA256": "414df8b02b8e377c4a3742ca25173bffcd20004eac1930f4322e66d88b376016",
+      "size": [
+        400,
+        225
+      ]
+    },
+    "current/bridge-cam2-gbuffer-normal.webp": {
+      "sha256": "2d201685b8c98f982d173fdcba39343bf726ce1d8427e000ac9e225f14298c84",
+      "bytes": 7224,
+      "originalPNG": "bridge-cam2-gbuffer-normal.png",
+      "originalPNGSHA256": "dfd6b954f5cb434ba5b04776c45ea5e739621606465e6047a5039a6c6992f1a7",
+      "decodedRGBSHA256": "ac213b1e69114912dd53c5f8023c547ca4049087ee284776487c6f74436f033f",
+      "size": [
+        400,
+        225
+      ]
+    },
+    "current/bridge-cam2-contact-off.webp": {
+      "sha256": "1ad06d591cc5253cfbf1cc8506fe01bbb1f76d03a46e754f4476377e1176c09f",
+      "bytes": 336450,
+      "originalPNG": "bridge-cam2-contact-off.png",
+      "originalPNGSHA256": "027f6ea8af4a1e47cf5256b7c28996f57fb953ca5f1ae1c99d152ed49a37b57f",
+      "decodedRGBSHA256": "879c87e9e4c35ce4982b3ad3f373d1e59dd78369e63ed7c20bb6960412e6b01f",
+      "size": [
+        800,
+        450
+      ]
+    },
+    "current/bridge-cam2-gtao-off.webp": {
+      "sha256": "e81643c8ddc51804538db15e80e8a099337073b9ddc2fae43b39d5560194d5ac",
+      "bytes": 334440,
+      "originalPNG": "bridge-cam2-gtao-off.png",
+      "originalPNGSHA256": "dd14807c3bfa0cb2d75162aa6657b337be4a99fe33de109752ccfd279fa60e04",
+      "decodedRGBSHA256": "7142a1bb3248270d88da19764544c6433758941d5137b5c99ce7b75282bcfdd7",
+      "size": [
+        800,
+        450
+      ]
+    },
+    "current/bridge-cam2-tank-out-of-gbuffer.webp": {
+      "sha256": "3dad94304c78d85f4f70d4dc9f0a2ecfb8e1b50d7221894fe20b0510e83bb54b",
+      "bytes": 334548,
+      "originalPNG": "bridge-cam2-tank-out-of-gbuffer.png",
+      "originalPNGSHA256": "8b5fd594fa9168adf9bc3d501bae0b7f167efb4584c089f921bc59d659b108ff",
+      "decodedRGBSHA256": "9a739b0f44265c5ea91ad62771baa288cef8696f5090c161ef50f405c45f29bc",
+      "size": [
+        800,
+        450
+      ]
+    },
+    "current/bridge-cam2-filter-candidate.webp": {
+      "sha256": "1cbb782d73d07975338093c7835098eb2e52f97ccc6de0c7164a5778cc436cf2",
+      "bytes": 332650,
+      "originalPNG": "bridge-cam2-filter-candidate.png",
+      "originalPNGSHA256": "e48f2928a79cc9c4b685d47a5725ed0dd9ee8a7bf253f362fc5dbb5dd09b7f7d",
+      "decodedRGBSHA256": "ef85513fd359cfe20c5acbe7159d1f094ba7d31dd17ce2ec2187e4fb302e8c07",
+      "size": [
+        800,
+        450
+      ]
+    },
+    "current/bridge-cam2-candidate-signals.webp": {
+      "sha256": "2326db44250f518418d91f44fbeeb422a78a245f5e64b091a5122d99ab348a88",
+      "bytes": 59614,
+      "originalPNG": "bridge-cam2-candidate-signals.png",
+      "originalPNGSHA256": "6f87e616fbf879b235079b091015f153f3fc4343eed35149a0d6376c754bc59e",
+      "decodedRGBSHA256": "42d74fd98a63d1e5e56e7b52c066387cc89eb83e693e2fc72fba3a36a70eadef",
+      "size": [
+        1200,
+        225
+      ]
+    },
+    "current/wall-cam1-high.webp": {
+      "sha256": "03ce23b950c29e11286e88e7eded71578f3d01a63367f622ea0d3f1740fc571d",
+      "bytes": 331878,
+      "originalPNG": "wall-cam1-high.png",
+      "originalPNGSHA256": "2181f4d8b7b4ce2a6c0976a8034258c695fa0d5c20028a804720bee495858501",
+      "decodedRGBSHA256": "e7a320c782613c60bbba3c58b3a7d24ba3765030c8002cd879fe132fa45c72f6",
+      "size": [
+        800,
+        450
+      ]
+    },
+    "current/wall-cam1-signals.webp": {
+      "sha256": "d92547f6b4bf4707df7d6f3a0080f3fb292814f3b9264fa2cda454e47ba0d6b1",
+      "bytes": 61750,
+      "originalPNG": "wall-cam1-signals.png",
+      "originalPNGSHA256": "285d59efa9d504d311fe43adbb8c5bce784091ace5ac72d80ae7ba9e5cf6cdae",
+      "decodedRGBSHA256": "18e4c350655027fa0b86baa93a4bc65e62b505a6198625f3ca967dc6ab091e2d",
+      "size": [
+        1200,
+        225
+      ]
+    },
+    "current/wall-cam1-world-floor-mask.webp": {
+      "sha256": "d34093f9ed90c2c6c3d54ce13b78e96b3b32cef23c60b67261e1b476358f6e80",
+      "bytes": 1044,
+      "originalPNG": "wall-cam1-world-floor-mask.png",
+      "originalPNGSHA256": "e6ca0bd45c0a831e6252c03150ba3f89cc91b0579abcfaec4eca735e6ea726fa",
+      "decodedRGBSHA256": "4a4c4a4013f6868b9c4a19e73438a0f6120f00899915c0b2521e6896c94c170a",
+      "size": [
+        400,
+        225
+      ]
+    },
+    "current/wall-cam1-gbuffer-normal.webp": {
+      "sha256": "7f829bfac07523d6266b0c5c8b2695462fbbef57c44040c73639b150093c638a",
+      "bytes": 7462,
+      "originalPNG": "wall-cam1-gbuffer-normal.png",
+      "originalPNGSHA256": "0e0797278a84834b042361bca2205c607054da11c2c78599607e6b02c9702e74",
+      "decodedRGBSHA256": "be5bef461a58acf1dbfc0a09ef4b765016cd1ba3f312d7e55a8712b2ea658891",
+      "size": [
+        400,
+        225
+      ]
+    },
+    "current/wall-cam1-contact-off.webp": {
+      "sha256": "2f1dee6a88d5eaf8bc9b92ff5fecd9a41e92f98b35f91eb9ba9690ede04d2ec8",
+      "bytes": 335596,
+      "originalPNG": "wall-cam1-contact-off.png",
+      "originalPNGSHA256": "f6449acac26ae224633f1d4ae5fdb1cc8dd44fbdfb3495e9fdd953f117fcf235",
+      "decodedRGBSHA256": "7c51411b71b0fc0e42e8733a0cec8bce4f42a0c2528391e320b4068d56f4b2d0",
+      "size": [
+        800,
+        450
+      ]
+    },
+    "current/wall-cam1-gtao-off.webp": {
+      "sha256": "e221be4af1cffb72052c76c8f1f50424a16095ebdecc9abb10841c5012b014e5",
+      "bytes": 333690,
+      "originalPNG": "wall-cam1-gtao-off.png",
+      "originalPNGSHA256": "276fcb6a7aca7d1696be3d83cd4cb30fda13651b1e059494eacbd0b11e335e79",
+      "decodedRGBSHA256": "6a042041d744ba604f3e232ad9ace54d5949cfd692b25104a8cc0d2a04f98eb3",
+      "size": [
+        800,
+        450
+      ]
+    },
+    "current/wall-cam1-tank-out-of-gbuffer.webp": {
+      "sha256": "d9fa17f12ed16fcc554bb505cf45f4df5fac3ad2850b9a3130991672323adda9",
+      "bytes": 333906,
+      "originalPNG": "wall-cam1-tank-out-of-gbuffer.png",
+      "originalPNGSHA256": "42f212fc3da05aaf81a2e5a2f361ff68624e0a6c768c7dc8b0c288e8d370a303",
+      "decodedRGBSHA256": "f91b64bfb0b7092a5926780e0ede45282ab845d37ca1658cdcc5b0e3f76ffba2",
+      "size": [
+        800,
+        450
+      ]
+    },
+    "current/wall-cam1-filter-candidate.webp": {
+      "sha256": "66d8cc2a75a64d8db19703e73bf9fc772d0bf1f65f8a46275791be5ed3c5947a",
+      "bytes": 331586,
+      "originalPNG": "wall-cam1-filter-candidate.png",
+      "originalPNGSHA256": "a9f04de01ed76915bd2160b104f6b4ced5dc4b5721662806f882b1ade91fd161",
+      "decodedRGBSHA256": "262ad24e7a2978caaa28e737a93ea4c100ef9a65481bcef5a4ae1102fe2df27b",
+      "size": [
+        800,
+        450
+      ]
+    },
+    "current/wall-cam1-candidate-signals.webp": {
+      "sha256": "b6349ddb9ea750718b01ecfcc41023dcec075e035f30e56fa2cdb443e5163fd4",
+      "bytes": 61870,
+      "originalPNG": "wall-cam1-candidate-signals.png",
+      "originalPNGSHA256": "52c73dc4b89b80cb20f01567c130387fece656370f8f3e7fb8d269d3aaa8ce04",
+      "decodedRGBSHA256": "9a4a5dba769fc9813a494a4d28bc45cfdb4aa56aa004606b88e48411c15ab05e",
+      "size": [
+        1200,
+        225
+      ]
+    },
+    "current/wall-approach-left.webp": {
+      "sha256": "ddfaa3df7a30a6dfe470f3b9b78d5c31ebd84d4fd2183c6e17305df164950304",
+      "bytes": 327268,
+      "originalPNG": "wall-approach-left.png",
+      "originalPNGSHA256": "b6d5dfd59a1fbe4a9d58cfb14f5175e17ec21ac721eef9c46dd078e01d601a7b",
+      "decodedRGBSHA256": "0b29995f6ea07f6384bdec78b0df24011d8971d15106654183b954c8406f97e0",
+      "size": [
+        800,
+        450
+      ]
+    },
+    "current/wall-approach-right.webp": {
+      "sha256": "a2a0dbb72f00e406b654294fce2a9776f0b410ba44df5fc01377baae7c2ce5f8",
+      "bytes": 333586,
+      "originalPNG": "wall-approach-right.png",
+      "originalPNGSHA256": "ea6594cd14e1f964b345eb744b1a3153fa1689c07f584aee44ebf8296516e728",
+      "decodedRGBSHA256": "9b2baa388b17b329e25ca61211b5d43ae4ad726adadb293bb12b1d2178896bdc",
+      "size": [
+        800,
+        450
+      ]
+    },
+    "current/wall-forced-blob.webp": {
+      "sha256": "9910ec694cfdb48ff69bf56bdac6f096658d9d91c766f9f86a0c1652b2f96090",
+      "bytes": 331302,
+      "originalPNG": "wall-forced-blob.png",
+      "originalPNGSHA256": "48de9c4b081d3e21c6c20069757254ea9924d1e7a3049ffc1c5aaa93bec85eb8",
+      "decodedRGBSHA256": "825ac8213bd805b74b9a7ba25def11dbd075ca2c47356b3f8b12235dc157df06",
+      "size": [
+        800,
+        450
+      ]
+    },
+    "current/wall-cam2-high.webp": {
+      "sha256": "a5878235c091ee3ec4ddf8d38a22f31b69e2cd4fc96655708067093ef6cea12a",
+      "bytes": 324682,
+      "originalPNG": "wall-cam2-high.png",
+      "originalPNGSHA256": "12db01cb96964fec36e94e7283f7596864bd9bcce287ca7c3b8a4c8aa1f4dbd3",
+      "decodedRGBSHA256": "680aa08e28157812510705253ad1e5d7dd9f518ce7ea675e58efa5148940d5fc",
+      "size": [
+        800,
+        450
+      ]
+    },
+    "current/wall-cam2-signals.webp": {
+      "sha256": "b04f091cf707edc6acfd67720344818163d81303b22be7082d4b580f6cd34944",
+      "bytes": 65852,
+      "originalPNG": "wall-cam2-signals.png",
+      "originalPNGSHA256": "ba1ececa42663e85b9a13fe58072f40aaf446758697ea4d3ed2659cf08b4320e",
+      "decodedRGBSHA256": "5e6a6856b34b75e986c9ed6cd0064eaa5e2644ac054438a02f02141c9972566d",
+      "size": [
+        1200,
+        225
+      ]
+    },
+    "current/wall-cam2-world-floor-mask.webp": {
+      "sha256": "30aeb9f9b1285127cbfa39785e17f5c937f66e6710237045cdf17400d8e085e3",
+      "bytes": 1000,
+      "originalPNG": "wall-cam2-world-floor-mask.png",
+      "originalPNGSHA256": "9afee44edeaea10d131847b9cbb79d970580ccbd72e83d12d8ed9aaaf316c800",
+      "decodedRGBSHA256": "4d8919a4e788798fd67823d8fe51687107a1fada7bf58da338de9edd0c97b516",
+      "size": [
+        400,
+        225
+      ]
+    },
+    "current/wall-cam2-gbuffer-normal.webp": {
+      "sha256": "0f2e73e15046b62d0ca82b919c0893f8ef5e1cdbb00c540c78e3fa127846e5a7",
+      "bytes": 11428,
+      "originalPNG": "wall-cam2-gbuffer-normal.png",
+      "originalPNGSHA256": "83b624808ec844f652e622200231aa05ee39ba002994ab1c3f178a98c89be3d3",
+      "decodedRGBSHA256": "7d851bc28eb2c3894edfd831f8d8ccf0496fe1833d62153545f51bb0f9d22789",
+      "size": [
+        400,
+        225
+      ]
+    },
+    "current/wall-cam2-contact-off.webp": {
+      "sha256": "96afb96b0a3bfa3c1a8d0735ed0b41e00c84391c479866d9597a198aff1d51e7",
+      "bytes": 329030,
+      "originalPNG": "wall-cam2-contact-off.png",
+      "originalPNGSHA256": "a2bdc87a5cb947d2deb359857db3af37870c5bb34ae4073a8fb00c32832e0742",
+      "decodedRGBSHA256": "906eb4efb2d94f1389bd82620cbd601256eaea9480bdc52415ebdbe1b09a7ca0",
+      "size": [
+        800,
+        450
+      ]
+    },
+    "current/wall-cam2-gtao-off.webp": {
+      "sha256": "6617465f5e2d46bd55b94434ca84a288d934cbb49932caf9820dcb813b35f901",
+      "bytes": 327426,
+      "originalPNG": "wall-cam2-gtao-off.png",
+      "originalPNGSHA256": "70d22c91ec90362d1afd3a38b84f70e7449923a89e87e8943514b88a16b7f253",
+      "decodedRGBSHA256": "71b89609b66e1c30c321106341b3e6b987b29d42011240c418e4535bf6df462e",
+      "size": [
+        800,
+        450
+      ]
+    },
+    "current/wall-cam2-tank-out-of-gbuffer.webp": {
+      "sha256": "189ed9c82a98f4f2d1725f76bfc5264ba4422556651916e5222a265a723cd407",
+      "bytes": 328028,
+      "originalPNG": "wall-cam2-tank-out-of-gbuffer.png",
+      "originalPNGSHA256": "ddc77beaeca03eb1b2df5961bcde0e23843cb1e381ea3731a25eadf3825da2a2",
+      "decodedRGBSHA256": "e2a685a3b72a7dbb5f11f9a4c62702d247b2225804d95b1267a675ca78e7ae0f",
+      "size": [
+        800,
+        450
+      ]
+    },
+    "current/wall-cam2-filter-candidate.webp": {
+      "sha256": "53086211d2ec0e12f2dfdd0b3ea9149687128f5101f5ef0082badac3c2147597",
+      "bytes": 324778,
+      "originalPNG": "wall-cam2-filter-candidate.png",
+      "originalPNGSHA256": "920df7fc1fcbe116269e83ae1985823e555adec74b9ea73f883ad4df57051611",
+      "decodedRGBSHA256": "6461bbbd2c6c4e65eb84a52d380579ee375acaee5287501ad9e49dbf346de088",
+      "size": [
+        800,
+        450
+      ]
+    },
+    "current/wall-cam2-candidate-signals.webp": {
+      "sha256": "cbacff930b9e975484226d27da0e43005acfac4ed1960e909968820ddda0eb8b",
+      "bytes": 65936,
+      "originalPNG": "wall-cam2-candidate-signals.png",
+      "originalPNGSHA256": "cf26a22b73b4216fcabadacc6281a3ddadb953c8faead60e3fde9afe1ebb517b",
+      "decodedRGBSHA256": "451976f7ef8d53f4d6e88bee671978ef8be2fb3e4e17aa0c0322df779116b5a5",
+      "size": [
+        1200,
+        225
+      ]
+    },
+    "summary.json": {
+      "sha256": "890c1df6f73eb7915b4e4a2e67d5c06aa8f3c3ce3f0b96f8c853b3e64dee10bf",
+      "bytes": 35796
+    },
+    "node.tap": {
+      "sha256": "87ac88d199b2612074d18653721a0bdeee4e2008add7b305533de4c55c6d8a38",
+      "bytes": 1064
+    },
+    "index.html": {
+      "sha256": "cdc3c87a495823d780f20ee28edb862eec4f97290f258dae3997caba20588443",
+      "bytes": 5922
+    },
+    ".gitattributes": {
+      "sha256": "ec0a08a95b228485289d2f8a7153115d1cd8d322f1042c1583e1e985078c2596",
+      "bytes": 52
+    }
+  },
+  "totalBytesWithoutInventory": 11803982
+}

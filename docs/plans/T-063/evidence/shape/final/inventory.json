@@ -1,0 +1,21 @@
+{
+  "label": "t063-shape-final",
+  "files": {
+    "report.json": "c0d911e799bbe10d9ff4f03ae255123dc4d5975ca9c42ece59c061aa1f3120b4",
+    "qa-source.zip": "980e411f180d300e22d876177750f13566d17f9ed918d5a2d21f30c9788f56da",
+    "game-source.zip": "ebd1debb53512141ea6e3a892809018d238410e7fd9c4031b9b55548f3e7b740",
+    "bridge-geometry-mask.png": "6be6e0a3cfa52c7264dd0a32088bb2d3c2e9097d0a6cfa27686eb9106996c7b5",
+    "bridge-sampling.png": "a4332194b6833b59b426da3143fe8e749ea541c7fe2967578b1277d698e054a2",
+    "bridge-green-high.png": "0c6a6350519458c10a83f2f7de09fb84669614aa7fc3a4a8bc0637486b5e0e1c",
+    "bridge-green-baked05.png": "0d68850e84bdd64c2da1d0664723f6f590f8d4256c1354359eecbb93331808cf",
+    "bridge-paint-pairs.png": "fdd7cc87746b73b8e6791bdb4c59ef066162294089198ea1b016fec983c075c4",
+    "bridge-contact-zero.png": "b8509c7f83a188ecd5c72001f61161b5ee9a0a617ec65550f021db5ed6956b00",
+    "open-geometry-mask.png": "17a6167d42819cb280c9c620094c32280992769a0c079d1ada473e06c56aeeaa",
+    "open-sampling.png": "c838a04183a6ac91f12fceab00630519b698e2faa380ae2e9edc3b595d993d29",
+    "open-green-high.png": "802f8b5dab97bfefc5884e818c2729191de0976ed23b405ae744ac16540cecc2",
+    "open-green-baked05.png": "28b357b206543316282cd068c7d930c0a8e4bc84c21ddf6f5a781574033c947e",
+    "open-paint-pairs.png": "9d607e3a07c0dbb3979173fa3015b622cc2da84a96e2ab5f68fd9fc5daf5aeae",
+    "open-contact-zero.png": "00fcdad42c42473fafc72bc6787837446df52f5e07423cf21946f1b04f46a4f1",
+    ".gitattributes": "14b9452dd9d122cc5405e59f7a3bf37399b2d12824ae19996db23327a4dc2cd0"
+  }
+}

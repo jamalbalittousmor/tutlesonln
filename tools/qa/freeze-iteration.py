@@ -38,7 +38,8 @@ def freeze(label, destination):
     with ZipFile(buffers['qa-source.zip'], 'w') as qa, ZipFile(buffers['game-source.zip'], 'w') as game:
         for relative, digest in sorted(report['sourceHashes'].items()):
             is_qa = relative.startswith('tools/qa/')
-            source = raw / 'source' / Path(relative).name if is_qa else ROOT / relative
+            captured = raw / 'source' / relative
+            source = raw / 'source' / Path(relative).name if is_qa else captured if captured.exists() else ROOT / relative
             data = source.read_bytes()
             assert sha256(data).hexdigest() == digest, 'Changed input: ' + relative
             archive = qa if is_qa else game

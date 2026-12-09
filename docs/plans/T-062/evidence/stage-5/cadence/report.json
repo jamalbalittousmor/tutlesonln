@@ -1,0 +1,7462 @@
+{
+  "label": "t062-stage5-cadence-01",
+  "focus": "cadence",
+  "revision": "e96c45723910f35ea0e418cd03da023c816c45b8",
+  "started": "2026-12-09T00:45:29.376Z",
+  "node": "v22.14.0",
+  "gameRevision": null,
+  "sourceSnapshot": true,
+  "os": {
+    "platform": "win32",
+    "release": "10.0.19041",
+    "cpu": "Intel(R) Core(TM) i5-3330 CPU @ 3.00GHz",
+    "cores": 4
+  },
+  "viewport": [
+    800,
+    450
+  ],
+  "dpr": 1,
+  "seed": 6201,
+  "sourceHashes": {
+    "game/js/core/frameLimiter.js": "04bef5d6382d4e4a97cb5d044646f2548cbd7557adf57b8d790b163334c64c0b",
+    "game/js/game/steering.js": "0de03d0bc361f0c8f2c3427cdf38450837d12485d68c6adc5485bb0f3df36dfa",
+    "game/assets/tuning/camera.json": "718a260658bd3ecce31ea32545e92d2483da585285f46868c5c9e179619d074d",
+    "game/assets/tuning/physics.json": "9819d53f1c4e826e69452b255235fc8c746f9963f761eee442c6afd1ece88eeb",
+    "game/js/core/assets.js": "0cd6d5ab617d33f9f6d60dd2a944025971801d974c6a2a211c53054093e3958f",
+    "game/js/core/audio.js": "03a5aa9d93992f610e20f213be91a1cf9aa78d645c138a7905482ee8f31bef2a",
+    "game/js/core/content.js": "49280a56d56ca8a0a246244f89fa86fd3c9d16f93fa35978f4e20046d30414ff",
+    "game/js/core/input.js": "cc7e676669a67009072757b2dd8eafe1a77acfed66a23e0595c916150909be58",
+    "game/js/core/profile.js": "dc7ca31af1c77f1f4cb3c5eb2e056e0ca9ae4f6c3534cb2bbbc1e90aaa24d1f1",
+    "game/js/core/settings.js": "41ba3267844d0078acae7870ec1081c1863e09595faa3d2764114b50a97aafa9",
+    "game/js/core/storageVersion.js": "32d63d7303cbd59f579c9a32ae5953d01062fa12832d4ab67ef895fc9062df1b",
+    "game/js/core/util.js": "a81d000b5ea71a5e726b34f7803e29d4a2f7c9a8689dc03e9d0178da33a1bbe5",
+    "game/js/data/stats.js": "3a467a47bdc40f94f45b6e8bae67632c997e26949aab855cfa4ea46d4dc2eecd",
+    "game/js/data/stats2012.js": "e06cd82ac38736e57d4027c0cc6c699858600b1cae0969e45a539fb20b6cc54e",
+    "game/js/game/ai.js": "c0eea00d15a529e461eba490e346862dd8c0652c28242aae67471cd449c6e4ab",
+    "game/js/game/aiming.js": "2aaa8d80c8a4b3b31d2b910514ef46b18be70a8c51eef47a21f1fbbdd1f2eda5",
+    "game/js/game/battle.js": "6c3e1e61ecaad1f45d74054eede7572d2414d9f26aa4d9f7ee3ae77c8d63eca6",
+    "game/js/game/bonuses.js": "e2e858bbfe4abf7e2909c1eddbc8679a8bfaaabc9889d5eb1cdf496b2f4a6c7a",
+    "game/js/game/camera.js": "a8bc7f9f31906cfb6db5bf311f699df90ec12d1b06205bfb67e429c301c521f1",
+    "game/js/game/cameraMotion.js": "98abf26169c68d97aa688bd39bf2d68f59159cadb6a75d1022beac2739dae4a7",
+    "game/js/game/ctf.js": "d42149a2c471cd6a5999b4b24226c0ca82b5cacc0efd493ad12950bf9650335a",
+    "game/js/game/nav.js": "8248cf9c53671f98bb9cc4a6310d834addf499e1c7b8baa6ab05650931665251",
+    "game/js/game/physics.js": "16d5843f40018f4978afebb4dc5eed6102cf85e6b46db349fd4fb1cb08f9a7c9",
+    "game/js/game/screenMotion.js": "f01f05e4df830432f1969cf9fd0f557eaa3aa93ae447ee5e4ce799277f9d83fc",
+    "game/js/game/tank.js": "e6f6670e044429342bae90430cb4268ff40154d88d3c15ba7f20b3f1f00fe43b",
+    "game/js/game/weapons.js": "839900bd4c4d426c24e6a5592133318f65222618282f4f5c6ee76a1f386c1e73",
+    "game/js/gfx/effects.js": "15e0ab693608644db242262ad78a7a602d67cb29de5aac6dbb9a69d58846c43e",
+    "game/js/gfx/fxProfiles.js": "78223aac9c65c034deb065b2e3820c3a351cf45f6d99dd81d5586c8b3e66f9e2",
+    "game/js/gfx/hangar.js": "433617e51bf3c9693f50bc5e708c12e8ab1e9c9d39b9bbe6ad176cc9378277fa",
+    "game/js/gfx/mapbuild.js": "2f9d136f158bdda74839ba38a1961d88b0698bc97ab3093366f67734041c1122",
+    "game/js/gfx/models.js": "a761eb8ba6c5c3a133669ad0f3d4e85627b287f18985190143dbc5c93e1b08ff",
+    "game/js/gfx/outline.js": "adecbea69eb10eee721b5d6a2231b646225f89431dea7535a0fa477ef622736a",
+    "game/js/gfx/parser3ds.js": "a109851528b0e57739cc5e6cec961dff4c29862025e2ec5dacacfa858be96632",
+    "game/js/gfx/railFX.js": "3e56f9d8ce62598da384f24148ed727031215939e4bf48086286b26f3d5db69e",
+    "game/js/gfx/railLight.js": "4abb7edc27c0cc87f979e0787d2a12ca1ef06095da2ba8cf4785e06d8dbc2d25",
+    "game/js/gfx/renderer.js": "1f8c8a0ff8e8272518f610bdde282613a5bfade354f39cc3645050a649c8fefc",
+    "game/js/gfx/screenLighting.js": "ff7b240935d61d1e8cbf8f83adbed5f3896ecbfc70217b642eeb30e02b934e1d",
+    "game/js/gfx/sky.js": "c7b1d1c246f7195749666ea0d9412a7e40a3923b4eb717194de49a0ff4d9183f",
+    "game/js/gfx/ssao.js": "08d6b7ca868371a74fa9cd4cdfdf78f2586f3b1d4376e4d848c8e1ed9e71df52",
+    "game/js/gfx/tankskin.js": "977619376dceb843ccf3b9ba43948395ef64748e4573b97908a99681bb64126e",
+    "game/js/gfx/texquality.js": "5bf631dd788ae089e829fc1cc4cb4c321631272e5c7020cc12e8233408e0204c",
+    "game/js/gfx/thumbs.js": "dc609f6695451bf47ef84e9a012036c935bba34770931ac2876948f91394d4ac",
+    "game/js/gfx/tod.js": "c86f1f9e1bdc2b2ed9fadaa4a263770904cc1d6b7c83f24fb83f6a45f47143d2",
+    "game/js/main.js": "0a8a926881979122f8d48e88aca56e046a949f18ab1ede17cf4a21a05c17f059",
+    "game/js/net/battleNet.js": "4099402467cd2334f4f61217947a44cdb0cb09de2a889e8893400b2034766473",
+    "game/js/net/controller.js": "4b4f392a825aa4dae1e017185b1ff9b4d37a5aa0d834f696b76ca4b431d66a82",
+    "game/js/net/protocol.js": "ed0272b72111e8e5b3ed81eefaacdae8ef7e6a57f65ee6755fdb3e7f23406241",
+    "game/js/net/resume.js": "b473a00a9a95d805c713cbf396c008dad4f3961d634b3be5b99143d7059c0198",
+    "game/js/net/roomRules.js": "2f26f1fc730b1340381f3da2dbc5d2dd555ec42411472e1427784b8e95a08e2e",
+    "game/js/net/session.js": "6708ce3b875b29f607a759db2142c204660359516154cf76484da950e111d4a5",
+    "game/js/net/snapshot.js": "fb429d79b1a7f87c4cce28b09287c879c0843ebcb09b299a2089add8ba3af600",
+    "game/js/net/transport.js": "6e08cab0a4a151b52909212a825bd7ab9fad2cec1dbd057364d9dc63b9e16958",
+    "game/js/ui/hangar.js": "8a158be618b6cb2ae71df69b041e22e6eb750d51ae855dd442e14ac43c4cb9af",
+    "game/js/ui/hud.js": "d420585ac7152d56db5fc9d8599e3139877448c58002178249809b88cae54d78",
+    "game/js/ui/icons.js": "fa12161819142494cb9faaa4bf75501172a1dff1f1c2669a3f5f52a58c995e40",
+    "game/js/ui/netgarage.js": "f9ff592e6f79fc39be116935a1b7b3f7fbc35e6ad472c34a8401c1339b806acf",
+    "game/js/ui/netlobby.js": "a841b44b167ae8c5c96aa15692f0df17891f238d4a2e46b41821bd0cb4e106dd",
+    "game/js/ui/play.js": "eafa889e59623a809f04f12621b3370afa4d8afba8befa7e3653b586a58a50ec",
+    "game/js/ui/settings.js": "e2f644ab17bc9094e194fb092d765ce53c0f0bb05cf01576daaaa1fa3557692f",
+    "game/js/ui/shell.js": "0c14b0d17d44b576fce1cbee634cce30f75e3499eed8b51ad596ec35b2e3eecc",
+    "game/js/ui/windows.js": "0b86301ef8461404daf6312de3f0cd3f84a87fcc535d7be0216a911bf7d80457",
+    "tools/qa/audit-page.mjs": "858686f61e20d610112183a2a770147785f9b3aa2dc1e12bf19ceaa79b3cfd3e",
+    "tools/qa/audit-baseline.mjs": "a0657d8520c309ce2af13ac2e378bdc558f5639cb16b311079523b0a7fa0a00d",
+    "tools/qa/browserHarness.mjs": "15f89671f62b31b8c9a2389ef6d968d0a4eaf84f02ecd052cb33ff0d346dbfe2",
+    "tools/qa/light-study.mjs": "09c20ff5f5a48a341f603424ddfbecc1d982d00703fd6de95a88767431ec71f4",
+    "tools/qa/frame-recorder.js": "4f74a23547620c4182f82515ee680bb2ed5db16caa4a8ca9be92bf57241355b4"
+  },
+  "safety": {
+    "headless": true,
+    "personalProfile": false,
+    "nativeInput": false,
+    "sound": false,
+    "maxPages": 1,
+    "browserClosed": true,
+    "serverClosed": true
+  },
+  "errors": [],
+  "warnings": [],
+  "errorStages": [],
+  "missing": [],
+  "requestFailures": [],
+  "harnessErrors": [],
+  "observations": [
+    {
+      "name": "environment",
+      "data": {
+        "renderer": "ANGLE (NVIDIA, NVIDIA GeForce GTX 760 (0x00001187) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "vendor": "Google Inc. (NVIDIA)",
+        "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "maxSamples": 8,
+        "timerQuery": true,
+        "harnessLocked": true,
+        "fullscreenBlocked": true,
+        "manual": true,
+        "audioVolume": 0,
+        "memory": {
+          "geometries": 0,
+          "textures": 0,
+          "programs": 0,
+          "jsHeapUsed": 12971401
+        }
+      }
+    }
+  ],
+  "shots": [],
+  "loads": [],
+  "renders": [],
+  "launchArgs": [
+    "--mute-audio",
+    "--disable-background-networking",
+    "--disable-component-update",
+    "--disable-sync",
+    "--num-raster-threads=1"
+  ],
+  "browserVersion": "158.0.8127.108",
+  "environment": {
+    "renderer": "ANGLE (NVIDIA, NVIDIA GeForce GTX 760 (0x00001187) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "vendor": "Google Inc. (NVIDIA)",
+    "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "maxSamples": 8,
+    "timerQuery": true,
+    "harnessLocked": true,
+    "fullscreenBlocked": true,
+    "manual": true,
+    "audioVolume": 0,
+    "memory": {
+      "geometries": 0,
+      "textures": 0,
+      "programs": 0,
+      "jsHeapUsed": 12971401
+    }
+  },
+  "software": false,
+  "start": {
+    "map": "summer_2042",
+    "roster": [
+      {
+        "hull": "viking",
+        "hullMod": 3,
+        "turret": "thunder",
+        "turretMod": 3,
+        "paint": "colormap",
+        "skin": null
+      },
+      {
+        "hull": "mammoth",
+        "hullMod": 2,
+        "turret": "thunder",
+        "turretMod": 1,
+        "paint": "colormap_11",
+        "skin": null
+      },
+      {
+        "hull": "dictator",
+        "hullMod": 1,
+        "turret": "firebird",
+        "turretMod": 1,
+        "paint": "colormap_29",
+        "skin": null
+      },
+      {
+        "hull": "hunter",
+        "hullMod": 1,
+        "turret": "firebird",
+        "turretMod": 0,
+        "paint": "colormap_1",
+        "skin": null
+      }
+    ],
+    "gfx": {
+      "gScale": 1,
+      "gMSAA": 4,
+      "gPostAA": "off",
+      "gAniso": 16,
+      "gMipBias": 0,
+      "gTexUp": 2,
+      "gShadows": 2048,
+      "gShadowDist": 60,
+      "gShadowSoft": "soft",
+      "gShadowFar": true,
+      "gAO": "gtao",
+      "gAOStrength": 0.5,
+      "gContactShadows": true,
+      "gContactStrength": 0.65,
+      "gGI": "off",
+      "gGIStrength": 0.35,
+      "gBloom": false,
+      "gBloomStrength": 0.2,
+      "gSharpen": 0.15,
+      "gEnv": true,
+      "gFog": "light",
+      "gDynLights": true,
+      "gTankStyle": "modern",
+      "gFx": "high",
+      "gDecals": true,
+      "gSky": true,
+      "gLit": true,
+      "gDetail": 0.35,
+      "gPBR": "full",
+      "gTone": "off",
+      "gExposure": 1,
+      "gSaturation": 1,
+      "gContrast": 1,
+      "gVignette": 0
+    },
+    "seed": 6201,
+    "mapsReady": 138,
+    "missing": 0,
+    "differences": [],
+    "shadowResolution": 2048,
+    "exposure": 1.2,
+    "sceneEnvironment": 0.32,
+    "tankMaterialEnvironment": 0.12,
+    "explicitTankEnv": false
+  },
+  "liveCadence": {
+    "variants": [
+      {
+        "schema": "to2011.frame-log.v1",
+        "map": "summer_2042",
+        "limit": 30,
+        "graphics": {
+          "gScale": 1,
+          "gMSAA": 4,
+          "gPostAA": "off",
+          "gAniso": 16,
+          "gMipBias": 0,
+          "gTexUp": 2,
+          "gShadows": 2048,
+          "gShadowDist": 60,
+          "gShadowSoft": "soft",
+          "gShadowFar": true,
+          "gAO": "gtao",
+          "gAOStrength": 0.5,
+          "gContactShadows": true,
+          "gContactStrength": 0.65,
+          "gGI": "off",
+          "gGIStrength": 0.35,
+          "gBloom": false,
+          "gBloomStrength": 0.2,
+          "gSharpen": 0.15,
+          "gEnv": true,
+          "gFog": "light",
+          "gDynLights": true,
+          "gTankStyle": "modern",
+          "gFx": "high",
+          "gDecals": true,
+          "gSky": true,
+          "gLit": true,
+          "gDetail": 0.35,
+          "gPBR": "full",
+          "gTone": "off",
+          "gExposure": 1,
+          "gSaturation": 1,
+          "gContrast": 1,
+          "gVignette": 0
+        },
+        "canvas": [
+          800,
+          450
+        ],
+        "renderer": "ANGLE (NVIDIA, NVIDIA GeForce GTX 760 (0x00001187) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "columns": [
+          "tMs",
+          "renders",
+          "simSteps",
+          "updateMs",
+          "submitMs",
+          "hudMs",
+          "loopMs"
+        ],
+        "rows": [
+          [
+            0,
+            1,
+            2,
+            3.2,
+            5.4,
+            0.9,
+            9.6
+          ],
+          [
+            16.6,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            33.3,
+            1,
+            1,
+            2.3,
+            5.3,
+            1.7,
+            9.3
+          ],
+          [
+            50,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.1
+          ],
+          [
+            66.6,
+            1,
+            2,
+            3.1,
+            5.1,
+            0.6,
+            8.8
+          ],
+          [
+            83.3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            100,
+            1,
+            3,
+            4.6,
+            5.8,
+            0.8,
+            11.2
+          ],
+          [
+            116.6,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            133.3,
+            1,
+            1,
+            2.7,
+            5.6,
+            0.7,
+            9
+          ],
+          [
+            150,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            166.7,
+            1,
+            3,
+            5.3,
+            4.9,
+            0.6,
+            10.8
+          ],
+          [
+            183.3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.1
+          ],
+          [
+            200,
+            1,
+            2,
+            3,
+            5,
+            1,
+            9
+          ],
+          [
+            216.7,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            233.4,
+            1,
+            2,
+            2.6,
+            5.1,
+            0.5,
+            8.2
+          ],
+          [
+            250,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            266.7,
+            1,
+            2,
+            3.4,
+            5,
+            0.5,
+            9
+          ],
+          [
+            283.3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            300,
+            1,
+            2,
+            2.8,
+            5,
+            0.6,
+            8.4
+          ],
+          [
+            316.7,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.1
+          ],
+          [
+            333.3,
+            1,
+            1,
+            1.5,
+            4.7,
+            0.6,
+            6.8
+          ],
+          [
+            350,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.1
+          ],
+          [
+            366.6,
+            1,
+            2,
+            2.4,
+            4.6,
+            0.6,
+            7.7
+          ],
+          [
+            383.4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.1
+          ],
+          [
+            400,
+            1,
+            3,
+            3.3,
+            4.7,
+            0.5,
+            8.6
+          ],
+          [
+            416.7,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            433.4,
+            1,
+            2,
+            2.6,
+            4.6,
+            0.6,
+            7.8
+          ],
+          [
+            450,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            466.7,
+            1,
+            2,
+            2.2,
+            5.1,
+            0.6,
+            7.9
+          ],
+          [
+            483.3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            500,
+            1,
+            2,
+            2.3,
+            4.7,
+            0.5,
+            7.6
+          ],
+          [
+            516.7,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            533.3,
+            1,
+            1,
+            1.5,
+            4.9,
+            0.5,
+            6.9
+          ],
+          [
+            550,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            566.6,
+            1,
+            2,
+            2.5,
+            4.8,
+            0.6,
+            7.9
+          ],
+          [
+            583.3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.1
+          ],
+          [
+            600,
+            1,
+            3,
+            3,
+            4.7,
+            0.5,
+            8.3
+          ],
+          [
+            616.7,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.1
+          ],
+          [
+            633.3,
+            1,
+            1,
+            1.5,
+            4.9,
+            0.5,
+            6.9
+          ],
+          [
+            650,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.1
+          ],
+          [
+            666.6,
+            1,
+            2,
+            2.7,
+            5.1,
+            0.7,
+            8.5
+          ],
+          [
+            683.3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            700.1,
+            1,
+            3,
+            5,
+            8.1,
+            0.8,
+            13.9
+          ],
+          [
+            716.7,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            733.4,
+            1,
+            2,
+            3.2,
+            4.7,
+            0.7,
+            8.6
+          ],
+          [
+            750,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            766.7,
+            1,
+            2,
+            2.3,
+            4.6,
+            0.6,
+            7.6
+          ],
+          [
+            783.3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            800,
+            1,
+            2,
+            2.2,
+            4.6,
+            0.6,
+            7.4
+          ],
+          [
+            816.6,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            833.3,
+            1,
+            1,
+            1.5,
+            4.4,
+            0.4,
+            6.4
+          ],
+          [
+            850,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            866.6,
+            1,
+            2,
+            2.2,
+            4.5,
+            0.5,
+            7.3
+          ],
+          [
+            883.3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.1
+          ],
+          [
+            900.1,
+            1,
+            3,
+            3,
+            4.5,
+            0.5,
+            8
+          ],
+          [
+            916.7,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.1
+          ],
+          [
+            933.4,
+            1,
+            2,
+            2.4,
+            4.8,
+            0.6,
+            7.8
+          ],
+          [
+            950.1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.1
+          ],
+          [
+            966.7,
+            1,
+            2,
+            2.2,
+            4.8,
+            0.5,
+            7.6
+          ],
+          [
+            983.3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1000,
+            1,
+            2,
+            3.4,
+            4.6,
+            0.6,
+            8.6
+          ],
+          [
+            1016.7,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1033.3,
+            1,
+            1,
+            1.3,
+            4.5,
+            0.5,
+            6.3
+          ],
+          [
+            1050,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.1
+          ],
+          [
+            1066.6,
+            1,
+            2,
+            2.3,
+            4.5,
+            0.5,
+            7.3
+          ],
+          [
+            1083.3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1100,
+            1,
+            3,
+            3.1,
+            5.1,
+            0.6,
+            8.8
+          ],
+          [
+            1116.7,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1133.4,
+            1,
+            2,
+            2.7,
+            4.2,
+            0.5,
+            7.4
+          ],
+          [
+            1150,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.1
+          ],
+          [
+            1166.7,
+            1,
+            2,
+            2.1,
+            4.3,
+            0.4,
+            7
+          ],
+          [
+            1183.3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.1
+          ],
+          [
+            1200,
+            1,
+            2,
+            2,
+            4.3,
+            0.6,
+            6.9
+          ],
+          [
+            1216.7,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1233.3,
+            1,
+            1,
+            1.3,
+            4.5,
+            0.5,
+            6.4
+          ],
+          [
+            1250,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1266.7,
+            1,
+            3,
+            2.8,
+            4.2,
+            0.5,
+            7.6
+          ],
+          [
+            1283.3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1300,
+            1,
+            2,
+            2.3,
+            4.6,
+            0.6,
+            7.5
+          ],
+          [
+            1316.7,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.1
+          ],
+          [
+            1333.3,
+            1,
+            1,
+            1.8,
+            4.3,
+            0.6,
+            6.8
+          ],
+          [
+            1350,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.1
+          ],
+          [
+            1366.7,
+            1,
+            3,
+            2.9,
+            4,
+            0.6,
+            7.5
+          ],
+          [
+            1383.3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.1
+          ],
+          [
+            1400,
+            1,
+            2,
+            2.2,
+            4.1,
+            0.6,
+            7
+          ],
+          [
+            1416.7,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.1
+          ],
+          [
+            1433.4,
+            1,
+            2,
+            2.3,
+            3.9,
+            0.5,
+            6.8
+          ],
+          [
+            1450.1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1466.7,
+            1,
+            2,
+            2.1,
+            4.1,
+            0.8,
+            7
+          ],
+          [
+            1483.3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1500.1,
+            1,
+            2,
+            2.1,
+            4.1,
+            0.5,
+            6.8
+          ],
+          [
+            1516.7,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.1
+          ],
+          [
+            1533.3,
+            1,
+            1,
+            1.4,
+            4.1,
+            0.5,
+            6
+          ],
+          [
+            1549.9,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1566.7,
+            1,
+            3,
+            2.8,
+            4.2,
+            0.5,
+            7.5
+          ],
+          [
+            1583.4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1600,
+            1,
+            2,
+            2.2,
+            4.3,
+            0.5,
+            7
+          ],
+          [
+            1616.7,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1633.4,
+            1,
+            2,
+            2,
+            4.2,
+            0.5,
+            6.7
+          ],
+          [
+            1650.1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1666.7,
+            1,
+            2,
+            2.3,
+            4.1,
+            0.5,
+            7
+          ],
+          [
+            1683.3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1700.1,
+            1,
+            2,
+            2.2,
+            4.2,
+            0.6,
+            7
+          ],
+          [
+            1716.7,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1733.4,
+            1,
+            2,
+            2.1,
+            4.1,
+            0.8,
+            7.1
+          ],
+          [
+            1750,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.1
+          ],
+          [
+            1766.6,
+            1,
+            1,
+            1.4,
+            4.1,
+            0.6,
+            6.1
+          ],
+          [
+            1783.4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1800.1,
+            1,
+            3,
+            3.6,
+            3.9,
+            0.5,
+            8
+          ],
+          [
+            1816.7,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1833.3,
+            1,
+            1,
+            1.4,
+            4,
+            0.5,
+            6
+          ],
+          [
+            1850,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1866.7,
+            1,
+            3,
+            3.1,
+            4.4,
+            0.6,
+            8.2
+          ],
+          [
+            1883.3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1900,
+            1,
+            2,
+            2.2,
+            3.9,
+            0.5,
+            6.6
+          ],
+          [
+            1916.8,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1933.3,
+            1,
+            1,
+            1.5,
+            4.2,
+            0.6,
+            6.3
+          ],
+          [
+            1950,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1966.7,
+            1,
+            3,
+            3.2,
+            4.2,
+            0.6,
+            8
+          ],
+          [
+            1983.4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            2000,
+            1,
+            2,
+            2.3,
+            4.1,
+            0.5,
+            7
+          ]
+        ],
+        "summary": {
+          "elapsedMs": 2000,
+          "callbacks": 121,
+          "drawn": 61,
+          "callbacksWithoutDraw": 60,
+          "rafHz": 60,
+          "drawHz": 30,
+          "simHz": 60,
+          "hudFPS": 30,
+          "rafIntervalMs": {
+            "n": 120,
+            "p50": 16.7,
+            "p95": 16.8,
+            "p99": 16.8,
+            "max": 16.8
+          },
+          "drawIntervalMs": {
+            "n": 60,
+            "p50": 33.3,
+            "p95": 33.4,
+            "p99": 33.5,
+            "max": 33.5
+          },
+          "above25ms": 60,
+          "above33_34ms": 20,
+          "cpuOnDrawMs": {
+            "n": 61,
+            "p50": 7.5,
+            "p95": 9.6,
+            "p99": 13.9,
+            "max": 13.9
+          },
+          "updateMs": {
+            "n": 61,
+            "p50": 2.3,
+            "p95": 3.6,
+            "p99": 5.3,
+            "max": 5.3
+          },
+          "submitMs": {
+            "n": 61,
+            "p50": 4.5,
+            "p95": 5.4,
+            "p99": 8.1,
+            "max": 8.1
+          },
+          "hudMs": {
+            "n": 61,
+            "p50": 0.6,
+            "p95": 0.8,
+            "p99": 1.7,
+            "max": 1.7
+          }
+        }
+      },
+      {
+        "schema": "to2011.frame-log.v1",
+        "map": "summer_2042",
+        "limit": 0,
+        "graphics": {
+          "gScale": 1,
+          "gMSAA": 4,
+          "gPostAA": "off",
+          "gAniso": 16,
+          "gMipBias": 0,
+          "gTexUp": 2,
+          "gShadows": 2048,
+          "gShadowDist": 60,
+          "gShadowSoft": "soft",
+          "gShadowFar": true,
+          "gAO": "gtao",
+          "gAOStrength": 0.5,
+          "gContactShadows": true,
+          "gContactStrength": 0.65,
+          "gGI": "off",
+          "gGIStrength": 0.35,
+          "gBloom": false,
+          "gBloomStrength": 0.2,
+          "gSharpen": 0.15,
+          "gEnv": true,
+          "gFog": "light",
+          "gDynLights": true,
+          "gTankStyle": "modern",
+          "gFx": "high",
+          "gDecals": true,
+          "gSky": true,
+          "gLit": true,
+          "gDetail": 0.35,
+          "gPBR": "full",
+          "gTone": "off",
+          "gExposure": 1,
+          "gSaturation": 1,
+          "gContrast": 1,
+          "gVignette": 0
+        },
+        "canvas": [
+          800,
+          450
+        ],
+        "renderer": "ANGLE (NVIDIA, NVIDIA GeForce GTX 760 (0x00001187) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "columns": [
+          "tMs",
+          "renders",
+          "simSteps",
+          "updateMs",
+          "submitMs",
+          "hudMs",
+          "loopMs"
+        ],
+        "rows": [
+          [
+            0,
+            1,
+            1,
+            1.9,
+            4.5,
+            0.5,
+            7
+          ],
+          [
+            16.6,
+            1,
+            1,
+            2.4,
+            3.8,
+            0.5,
+            6.8
+          ],
+          [
+            33.3,
+            1,
+            1,
+            3.7,
+            3.9,
+            0.5,
+            8.2
+          ],
+          [
+            49.9,
+            1,
+            0,
+            0.5,
+            3.8,
+            0.5,
+            4.9
+          ],
+          [
+            66.6,
+            1,
+            2,
+            2.7,
+            3.9,
+            0.7,
+            7.3
+          ],
+          [
+            83.3,
+            1,
+            1,
+            1.7,
+            3.9,
+            0.5,
+            6.2
+          ],
+          [
+            100,
+            1,
+            1,
+            1.7,
+            3.9,
+            0.6,
+            6.2
+          ],
+          [
+            116.7,
+            1,
+            1,
+            1.6,
+            3.8,
+            0.6,
+            6
+          ],
+          [
+            133.3,
+            1,
+            1,
+            1.7,
+            4,
+            0.5,
+            6.2
+          ],
+          [
+            149.9,
+            1,
+            0,
+            0.4,
+            4,
+            0.5,
+            4.9
+          ],
+          [
+            166.6,
+            1,
+            2,
+            2.6,
+            3.6,
+            0.7,
+            6.9
+          ],
+          [
+            183.3,
+            1,
+            1,
+            1.7,
+            4.1,
+            0.5,
+            6.4
+          ],
+          [
+            200,
+            1,
+            1,
+            1.5,
+            4.1,
+            0.5,
+            6.2
+          ],
+          [
+            216.6,
+            1,
+            1,
+            1.8,
+            4,
+            0.4,
+            6.2
+          ],
+          [
+            233.3,
+            1,
+            1,
+            1.6,
+            4.3,
+            0.6,
+            6.6
+          ],
+          [
+            250,
+            1,
+            1,
+            1.6,
+            3.7,
+            0.6,
+            5.9
+          ],
+          [
+            266.7,
+            1,
+            1,
+            1.7,
+            4.2,
+            0.5,
+            6.6
+          ],
+          [
+            283.3,
+            1,
+            1,
+            1.8,
+            3.9,
+            0.6,
+            6.3
+          ],
+          [
+            300,
+            1,
+            1,
+            1.6,
+            4.1,
+            0.5,
+            6.2
+          ],
+          [
+            316.7,
+            1,
+            1,
+            1.7,
+            4,
+            0.5,
+            6.4
+          ],
+          [
+            333.3,
+            1,
+            1,
+            1.7,
+            3.9,
+            0.7,
+            6.4
+          ],
+          [
+            350,
+            1,
+            1,
+            1.6,
+            3.7,
+            0.6,
+            6
+          ],
+          [
+            366.6,
+            1,
+            1,
+            1.7,
+            3.7,
+            0.5,
+            5.9
+          ],
+          [
+            383.3,
+            1,
+            1,
+            1.5,
+            3.6,
+            0.5,
+            5.8
+          ],
+          [
+            400,
+            1,
+            1,
+            1.5,
+            3.6,
+            0.5,
+            5.8
+          ],
+          [
+            416.6,
+            1,
+            1,
+            1.6,
+            3.7,
+            0.5,
+            5.9
+          ],
+          [
+            433.3,
+            1,
+            1,
+            1.7,
+            3.8,
+            0.5,
+            6
+          ],
+          [
+            450,
+            1,
+            1,
+            1.7,
+            3.8,
+            0.5,
+            6
+          ],
+          [
+            466.7,
+            1,
+            1,
+            1.7,
+            3.8,
+            0.4,
+            6
+          ],
+          [
+            483.3,
+            1,
+            1,
+            1.6,
+            3.5,
+            0.7,
+            5.8
+          ],
+          [
+            500,
+            1,
+            1,
+            1.6,
+            3.7,
+            0.6,
+            5.9
+          ],
+          [
+            516.6,
+            1,
+            1,
+            1.6,
+            3.6,
+            0.6,
+            5.9
+          ],
+          [
+            533.3,
+            1,
+            1,
+            1.9,
+            3.6,
+            0.5,
+            6
+          ],
+          [
+            550,
+            1,
+            1,
+            1.6,
+            3.5,
+            0.5,
+            5.9
+          ],
+          [
+            566.6,
+            1,
+            1,
+            1.8,
+            3.9,
+            0.6,
+            6.3
+          ],
+          [
+            583.3,
+            1,
+            1,
+            1.5,
+            3.7,
+            0.6,
+            5.9
+          ],
+          [
+            600,
+            1,
+            1,
+            8.1,
+            3.7,
+            0.5,
+            12.3
+          ],
+          [
+            616.7,
+            1,
+            1,
+            1.6,
+            3.5,
+            0.5,
+            5.6
+          ],
+          [
+            633.3,
+            1,
+            1,
+            7.4,
+            3.7,
+            0.5,
+            11.7
+          ],
+          [
+            650,
+            1,
+            1,
+            1.5,
+            3.5,
+            0.6,
+            5.6
+          ],
+          [
+            666.7,
+            1,
+            1,
+            1.6,
+            3.6,
+            0.7,
+            6
+          ],
+          [
+            683.3,
+            1,
+            1,
+            1.4,
+            3.7,
+            0.5,
+            5.7
+          ],
+          [
+            699.9,
+            1,
+            0,
+            0.4,
+            3.8,
+            0.5,
+            4.7
+          ],
+          [
+            716.6,
+            1,
+            2,
+            2.4,
+            3.8,
+            0.4,
+            6.7
+          ],
+          [
+            733.3,
+            1,
+            1,
+            1.5,
+            3.6,
+            0.6,
+            5.7
+          ],
+          [
+            750,
+            1,
+            1,
+            1.5,
+            3.7,
+            0.4,
+            5.6
+          ],
+          [
+            766.6,
+            1,
+            1,
+            1.4,
+            3.6,
+            0.6,
+            5.7
+          ],
+          [
+            783.3,
+            1,
+            1,
+            1.3,
+            3.9,
+            0.7,
+            6
+          ],
+          [
+            800,
+            1,
+            1,
+            1.5,
+            3.9,
+            0.5,
+            5.9
+          ],
+          [
+            816.7,
+            1,
+            1,
+            1.3,
+            3.7,
+            0.4,
+            5.5
+          ],
+          [
+            833.4,
+            1,
+            1,
+            1.4,
+            3.7,
+            0.5,
+            5.7
+          ],
+          [
+            850,
+            1,
+            1,
+            1.5,
+            3.9,
+            0.5,
+            5.9
+          ],
+          [
+            866.6,
+            1,
+            1,
+            1.5,
+            3.7,
+            0.5,
+            5.7
+          ],
+          [
+            883.3,
+            1,
+            1,
+            1.3,
+            3.5,
+            0.5,
+            5.4
+          ],
+          [
+            900,
+            1,
+            1,
+            1.2,
+            3.6,
+            0.6,
+            5.4
+          ],
+          [
+            916.7,
+            1,
+            1,
+            1.2,
+            3.6,
+            0.4,
+            5.4
+          ],
+          [
+            933.3,
+            1,
+            1,
+            1.3,
+            3.7,
+            0.5,
+            5.7
+          ],
+          [
+            950,
+            1,
+            1,
+            1.3,
+            3.6,
+            0.5,
+            5.4
+          ],
+          [
+            966.7,
+            1,
+            1,
+            1.3,
+            3.6,
+            0.5,
+            5.4
+          ],
+          [
+            983.3,
+            1,
+            1,
+            1.4,
+            3.5,
+            0.5,
+            5.4
+          ],
+          [
+            999.9,
+            1,
+            0,
+            0.4,
+            3.6,
+            0.6,
+            4.6
+          ],
+          [
+            1016.7,
+            1,
+            2,
+            2,
+            3.7,
+            0.6,
+            6.3
+          ],
+          [
+            1033.3,
+            1,
+            1,
+            1.3,
+            3.8,
+            0.5,
+            5.6
+          ],
+          [
+            1050,
+            1,
+            1,
+            1.3,
+            3.9,
+            0.5,
+            5.7
+          ],
+          [
+            1066.7,
+            1,
+            1,
+            1.5,
+            3.6,
+            0.5,
+            5.7
+          ],
+          [
+            1083.3,
+            1,
+            1,
+            1.3,
+            3.6,
+            0.6,
+            5.6
+          ],
+          [
+            1100,
+            1,
+            1,
+            1.3,
+            3.6,
+            0.5,
+            5.4
+          ],
+          [
+            1116.7,
+            1,
+            1,
+            3.8,
+            3.6,
+            0.5,
+            8
+          ],
+          [
+            1133.3,
+            1,
+            1,
+            1.4,
+            4.5,
+            0.5,
+            6.4
+          ],
+          [
+            1150,
+            1,
+            1,
+            1.3,
+            3.5,
+            0.6,
+            5.4
+          ],
+          [
+            1166.7,
+            1,
+            1,
+            1.3,
+            3.7,
+            0.7,
+            5.7
+          ],
+          [
+            1183.4,
+            1,
+            1,
+            1.3,
+            3.6,
+            0.5,
+            5.4
+          ],
+          [
+            1200,
+            1,
+            1,
+            1.6,
+            3.4,
+            0.6,
+            5.6
+          ],
+          [
+            1216.7,
+            1,
+            1,
+            1.4,
+            3.6,
+            0.7,
+            5.8
+          ],
+          [
+            1233.3,
+            1,
+            1,
+            1.4,
+            3.5,
+            0.6,
+            5.6
+          ],
+          [
+            1250,
+            1,
+            1,
+            1.4,
+            3.6,
+            0.6,
+            5.7
+          ],
+          [
+            1266.7,
+            1,
+            1,
+            1.5,
+            3.6,
+            0.6,
+            5.7
+          ],
+          [
+            1283.3,
+            1,
+            1,
+            1.4,
+            3.5,
+            0.6,
+            5.6
+          ],
+          [
+            1300,
+            1,
+            1,
+            1.5,
+            3.5,
+            0.6,
+            5.6
+          ],
+          [
+            1316.7,
+            1,
+            1,
+            1.5,
+            3.8,
+            0.5,
+            5.8
+          ],
+          [
+            1333.4,
+            1,
+            1,
+            1.5,
+            3.9,
+            0.6,
+            6.1
+          ],
+          [
+            1350,
+            1,
+            1,
+            1.3,
+            3.7,
+            0.5,
+            5.5
+          ],
+          [
+            1366.7,
+            1,
+            1,
+            1.3,
+            3.7,
+            0.8,
+            5.9
+          ],
+          [
+            1383.4,
+            1,
+            1,
+            1.4,
+            3.4,
+            0.6,
+            5.4
+          ],
+          [
+            1400,
+            1,
+            1,
+            1.2,
+            3.9,
+            0.6,
+            5.8
+          ],
+          [
+            1416.7,
+            1,
+            1,
+            1.2,
+            3.6,
+            0.5,
+            5.5
+          ],
+          [
+            1433.4,
+            1,
+            1,
+            1.3,
+            3.7,
+            0.5,
+            5.5
+          ],
+          [
+            1450,
+            1,
+            1,
+            1.3,
+            3.6,
+            0.5,
+            5.4
+          ],
+          [
+            1466.7,
+            1,
+            1,
+            1.4,
+            3.6,
+            0.5,
+            5.6
+          ],
+          [
+            1483.4,
+            1,
+            1,
+            1.4,
+            3.7,
+            0.5,
+            5.6
+          ],
+          [
+            1500,
+            1,
+            1,
+            1.4,
+            3.6,
+            0.6,
+            5.6
+          ],
+          [
+            1516.6,
+            1,
+            1,
+            1.4,
+            3.6,
+            0.6,
+            5.6
+          ],
+          [
+            1533.4,
+            1,
+            1,
+            1.3,
+            3.7,
+            0.5,
+            5.6
+          ],
+          [
+            1550,
+            1,
+            1,
+            1.3,
+            3.7,
+            0.6,
+            5.7
+          ],
+          [
+            1566.7,
+            1,
+            1,
+            1.3,
+            3.7,
+            0.6,
+            5.7
+          ],
+          [
+            1583.3,
+            1,
+            1,
+            1.4,
+            3.6,
+            0.5,
+            5.7
+          ],
+          [
+            1600,
+            1,
+            1,
+            1.4,
+            3.8,
+            0.5,
+            5.8
+          ],
+          [
+            1616.6,
+            1,
+            0,
+            0.2,
+            3.7,
+            0.6,
+            4.5
+          ],
+          [
+            1633.3,
+            1,
+            2,
+            2.2,
+            3.8,
+            0.4,
+            6.5
+          ],
+          [
+            1650,
+            1,
+            1,
+            1.3,
+            3.8,
+            0.4,
+            5.6
+          ],
+          [
+            1666.7,
+            1,
+            1,
+            1.2,
+            3.6,
+            0.6,
+            5.4
+          ],
+          [
+            1683.3,
+            1,
+            1,
+            1.3,
+            3.6,
+            0.6,
+            5.5
+          ],
+          [
+            1699.9,
+            1,
+            0,
+            0.3,
+            3.7,
+            0.5,
+            4.5
+          ],
+          [
+            1716.6,
+            1,
+            1,
+            1.3,
+            3.6,
+            0.5,
+            5.5
+          ],
+          [
+            1733.3,
+            1,
+            2,
+            2.1,
+            3.6,
+            0.5,
+            6.2
+          ],
+          [
+            1750,
+            1,
+            1,
+            1.3,
+            3.8,
+            0.5,
+            5.6
+          ],
+          [
+            1766.7,
+            1,
+            1,
+            1.4,
+            3.6,
+            0.7,
+            5.7
+          ],
+          [
+            1783.3,
+            1,
+            1,
+            1.3,
+            3.6,
+            0.6,
+            5.5
+          ],
+          [
+            1800,
+            1,
+            1,
+            1.2,
+            3.6,
+            0.6,
+            5.5
+          ],
+          [
+            1816.7,
+            1,
+            1,
+            1.3,
+            3.8,
+            0.5,
+            5.6
+          ],
+          [
+            1833.3,
+            1,
+            1,
+            1.3,
+            3.7,
+            0.7,
+            5.8
+          ],
+          [
+            1850.1,
+            1,
+            1,
+            1.2,
+            3.7,
+            0.5,
+            5.6
+          ],
+          [
+            1866.7,
+            1,
+            1,
+            1.7,
+            3.7,
+            0.5,
+            6
+          ],
+          [
+            1883.4,
+            1,
+            1,
+            1.3,
+            3.8,
+            0.4,
+            5.6
+          ],
+          [
+            1900,
+            1,
+            1,
+            1.4,
+            3.6,
+            0.5,
+            5.5
+          ],
+          [
+            1916.6,
+            1,
+            0,
+            0.3,
+            3.6,
+            0.5,
+            4.5
+          ],
+          [
+            1933.4,
+            1,
+            2,
+            2.2,
+            3.6,
+            0.6,
+            6.4
+          ],
+          [
+            1950,
+            1,
+            1,
+            1.4,
+            3.6,
+            0.5,
+            5.6
+          ],
+          [
+            1966.7,
+            1,
+            1,
+            1.3,
+            3.6,
+            0.6,
+            5.6
+          ],
+          [
+            1983.3,
+            1,
+            1,
+            1.4,
+            3.6,
+            0.6,
+            5.6
+          ],
+          [
+            2000,
+            1,
+            1,
+            1.4,
+            3.5,
+            0.6,
+            5.5
+          ]
+        ],
+        "summary": {
+          "elapsedMs": 2000,
+          "callbacks": 121,
+          "drawn": 121,
+          "callbacksWithoutDraw": 0,
+          "rafHz": 60,
+          "drawHz": 60,
+          "simHz": 60,
+          "hudFPS": 60,
+          "rafIntervalMs": {
+            "n": 120,
+            "p50": 16.7,
+            "p95": 16.7,
+            "p99": 16.8,
+            "max": 16.8
+          },
+          "drawIntervalMs": {
+            "n": 120,
+            "p50": 16.7,
+            "p95": 16.7,
+            "p99": 16.8,
+            "max": 16.8
+          },
+          "above25ms": 0,
+          "above33_34ms": 0,
+          "cpuOnDrawMs": {
+            "n": 121,
+            "p50": 5.7,
+            "p95": 6.9,
+            "p99": 11.7,
+            "max": 12.3
+          },
+          "updateMs": {
+            "n": 121,
+            "p50": 1.4,
+            "p95": 2.4,
+            "p99": 7.4,
+            "max": 8.1
+          },
+          "submitMs": {
+            "n": 121,
+            "p50": 3.7,
+            "p95": 4.1,
+            "p99": 4.5,
+            "max": 4.5
+          },
+          "hudMs": {
+            "n": 121,
+            "p50": 0.5,
+            "p95": 0.7,
+            "p99": 0.7,
+            "max": 0.8
+          }
+        }
+      },
+      {
+        "schema": "to2011.frame-log.v1",
+        "map": "summer_2042",
+        "limit": 60,
+        "graphics": {
+          "gScale": 1,
+          "gMSAA": 4,
+          "gPostAA": "off",
+          "gAniso": 16,
+          "gMipBias": 0,
+          "gTexUp": 2,
+          "gShadows": 2048,
+          "gShadowDist": 60,
+          "gShadowSoft": "soft",
+          "gShadowFar": true,
+          "gAO": "gtao",
+          "gAOStrength": 0.5,
+          "gContactShadows": true,
+          "gContactStrength": 0.65,
+          "gGI": "off",
+          "gGIStrength": 0.35,
+          "gBloom": false,
+          "gBloomStrength": 0.2,
+          "gSharpen": 0.15,
+          "gEnv": true,
+          "gFog": "light",
+          "gDynLights": true,
+          "gTankStyle": "modern",
+          "gFx": "high",
+          "gDecals": true,
+          "gSky": true,
+          "gLit": true,
+          "gDetail": 0.35,
+          "gPBR": "full",
+          "gTone": "off",
+          "gExposure": 1,
+          "gSaturation": 1,
+          "gContrast": 1,
+          "gVignette": 0
+        },
+        "canvas": [
+          800,
+          450
+        ],
+        "renderer": "ANGLE (NVIDIA, NVIDIA GeForce GTX 760 (0x00001187) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "columns": [
+          "tMs",
+          "renders",
+          "simSteps",
+          "updateMs",
+          "submitMs",
+          "hudMs",
+          "loopMs"
+        ],
+        "rows": [
+          [
+            0,
+            1,
+            1,
+            1.3,
+            3.5,
+            0.7,
+            5.5
+          ],
+          [
+            16.7,
+            1,
+            1,
+            1.5,
+            3.6,
+            0.5,
+            5.6
+          ],
+          [
+            33.3,
+            1,
+            1,
+            1.3,
+            3.6,
+            0.7,
+            5.7
+          ],
+          [
+            50,
+            1,
+            1,
+            1.4,
+            3.7,
+            0.6,
+            5.7
+          ],
+          [
+            66.6,
+            1,
+            1,
+            1.3,
+            3.7,
+            0.4,
+            5.5
+          ],
+          [
+            83.2,
+            1,
+            0,
+            0.3,
+            3.7,
+            0.5,
+            4.6
+          ],
+          [
+            99.9,
+            1,
+            2,
+            2.1,
+            3.9,
+            0.6,
+            6.6
+          ],
+          [
+            116.6,
+            1,
+            1,
+            1.4,
+            3.6,
+            0.4,
+            5.7
+          ],
+          [
+            133.3,
+            1,
+            1,
+            1.4,
+            3.5,
+            0.7,
+            5.6
+          ],
+          [
+            149.9,
+            1,
+            1,
+            1.4,
+            3.6,
+            0.5,
+            5.5
+          ],
+          [
+            166.6,
+            1,
+            1,
+            1.3,
+            3.6,
+            0.4,
+            5.4
+          ],
+          [
+            183.3,
+            1,
+            1,
+            1.4,
+            3.7,
+            0.6,
+            5.7
+          ],
+          [
+            200,
+            1,
+            1,
+            1.3,
+            3.7,
+            0.7,
+            5.7
+          ],
+          [
+            216.6,
+            1,
+            1,
+            1.3,
+            3.7,
+            0.5,
+            5.5
+          ],
+          [
+            233.3,
+            1,
+            1,
+            1.3,
+            3.5,
+            0.7,
+            5.5
+          ],
+          [
+            249.9,
+            1,
+            1,
+            1.4,
+            3.6,
+            0.7,
+            5.7
+          ],
+          [
+            266.7,
+            1,
+            1,
+            1.4,
+            3.8,
+            0.6,
+            5.8
+          ],
+          [
+            283.3,
+            1,
+            1,
+            1.2,
+            3.9,
+            0.5,
+            5.6
+          ],
+          [
+            299.9,
+            1,
+            1,
+            1.3,
+            3.7,
+            0.6,
+            5.7
+          ],
+          [
+            316.7,
+            1,
+            1,
+            1.3,
+            3.7,
+            0.5,
+            5.6
+          ],
+          [
+            333.3,
+            1,
+            1,
+            1.3,
+            3.6,
+            0.6,
+            5.5
+          ],
+          [
+            349.9,
+            1,
+            1,
+            1.3,
+            3.5,
+            0.6,
+            5.4
+          ],
+          [
+            366.6,
+            1,
+            1,
+            1.2,
+            3.6,
+            0.5,
+            5.5
+          ],
+          [
+            383.3,
+            1,
+            1,
+            1.3,
+            3.7,
+            0.5,
+            5.6
+          ],
+          [
+            400,
+            1,
+            1,
+            1.7,
+            3.9,
+            0.6,
+            6.3
+          ],
+          [
+            416.6,
+            1,
+            1,
+            1.4,
+            3.5,
+            0.5,
+            5.4
+          ],
+          [
+            433.2,
+            1,
+            0,
+            0.3,
+            3.5,
+            0.7,
+            4.6
+          ],
+          [
+            450,
+            1,
+            2,
+            2.4,
+            4.1,
+            0.4,
+            6.9
+          ],
+          [
+            466.7,
+            1,
+            1,
+            1.4,
+            3.5,
+            0.5,
+            5.4
+          ],
+          [
+            483.3,
+            1,
+            1,
+            1.3,
+            3.7,
+            0.6,
+            5.6
+          ],
+          [
+            499.9,
+            1,
+            1,
+            1.2,
+            3.8,
+            0.4,
+            5.5
+          ],
+          [
+            516.6,
+            1,
+            1,
+            1.3,
+            3.9,
+            0.5,
+            5.7
+          ],
+          [
+            533.3,
+            1,
+            1,
+            1.3,
+            3.8,
+            0.5,
+            5.7
+          ],
+          [
+            549.9,
+            1,
+            1,
+            1.3,
+            3.8,
+            0.4,
+            5.6
+          ],
+          [
+            566.7,
+            1,
+            1,
+            1.5,
+            3.7,
+            0.5,
+            5.8
+          ],
+          [
+            583.3,
+            1,
+            1,
+            1.3,
+            3.6,
+            0.6,
+            5.5
+          ],
+          [
+            599.9,
+            1,
+            1,
+            1.3,
+            3.7,
+            0.5,
+            5.5
+          ],
+          [
+            616.6,
+            1,
+            1,
+            1.4,
+            3.4,
+            0.6,
+            5.4
+          ],
+          [
+            633.3,
+            1,
+            1,
+            1.4,
+            3.5,
+            0.7,
+            5.6
+          ],
+          [
+            649.9,
+            1,
+            1,
+            1.4,
+            4.6,
+            0.5,
+            6.5
+          ],
+          [
+            666.6,
+            1,
+            1,
+            1.3,
+            3.5,
+            0.5,
+            5.3
+          ],
+          [
+            683.3,
+            1,
+            1,
+            1.3,
+            3.4,
+            0.6,
+            5.3
+          ],
+          [
+            699.9,
+            1,
+            1,
+            1.2,
+            3.5,
+            0.6,
+            5.3
+          ],
+          [
+            716.7,
+            1,
+            1,
+            1.4,
+            3.9,
+            0.6,
+            6
+          ],
+          [
+            733.2,
+            1,
+            0,
+            0.3,
+            3.6,
+            0.5,
+            4.4
+          ],
+          [
+            750,
+            1,
+            2,
+            2.1,
+            3.8,
+            0.5,
+            6.5
+          ],
+          [
+            766.6,
+            1,
+            1,
+            1.3,
+            3.5,
+            0.7,
+            5.5
+          ],
+          [
+            783.3,
+            1,
+            1,
+            1.3,
+            3.6,
+            0.5,
+            5.5
+          ],
+          [
+            799.9,
+            1,
+            1,
+            1.2,
+            3.6,
+            0.6,
+            5.4
+          ],
+          [
+            816.6,
+            1,
+            1,
+            1.3,
+            4,
+            0.6,
+            5.9
+          ],
+          [
+            833.3,
+            1,
+            1,
+            1.2,
+            3.7,
+            0.6,
+            5.6
+          ],
+          [
+            850,
+            1,
+            1,
+            1.2,
+            4,
+            0.5,
+            5.8
+          ],
+          [
+            866.7,
+            1,
+            1,
+            1.4,
+            3.5,
+            0.5,
+            5.4
+          ],
+          [
+            883.3,
+            1,
+            1,
+            1.2,
+            3.6,
+            0.6,
+            5.5
+          ],
+          [
+            900,
+            1,
+            1,
+            1.2,
+            3.6,
+            0.5,
+            5.3
+          ],
+          [
+            916.6,
+            1,
+            1,
+            1.2,
+            3.6,
+            0.4,
+            5.4
+          ],
+          [
+            933.3,
+            1,
+            1,
+            1.2,
+            3.7,
+            0.6,
+            5.6
+          ],
+          [
+            949.9,
+            1,
+            1,
+            1.2,
+            3.7,
+            0.5,
+            5.5
+          ],
+          [
+            966.6,
+            1,
+            1,
+            1.3,
+            3.5,
+            0.5,
+            5.5
+          ],
+          [
+            983.3,
+            1,
+            1,
+            1.3,
+            3.6,
+            0.4,
+            5.4
+          ],
+          [
+            1000,
+            1,
+            1,
+            1.3,
+            3.7,
+            0.6,
+            5.7
+          ],
+          [
+            1016.6,
+            1,
+            1,
+            1.4,
+            3.6,
+            0.5,
+            5.5
+          ],
+          [
+            1033.3,
+            1,
+            1,
+            1.3,
+            3.8,
+            0.6,
+            5.7
+          ],
+          [
+            1050,
+            1,
+            1,
+            1.4,
+            3.7,
+            0.5,
+            5.6
+          ],
+          [
+            1066.7,
+            1,
+            1,
+            1.3,
+            3.9,
+            0.6,
+            5.8
+          ],
+          [
+            1083.4,
+            1,
+            1,
+            1.2,
+            3.7,
+            0.6,
+            5.5
+          ],
+          [
+            1100,
+            1,
+            1,
+            1.5,
+            3.7,
+            0.6,
+            5.8
+          ],
+          [
+            1116.6,
+            1,
+            1,
+            1.4,
+            3.6,
+            0.6,
+            5.6
+          ],
+          [
+            1133.4,
+            1,
+            1,
+            1.3,
+            3.7,
+            0.6,
+            5.6
+          ],
+          [
+            1150,
+            1,
+            1,
+            1.3,
+            3.6,
+            0.5,
+            5.4
+          ],
+          [
+            1166.6,
+            1,
+            1,
+            1.3,
+            3.6,
+            0.5,
+            5.4
+          ],
+          [
+            1183.3,
+            1,
+            1,
+            1.3,
+            3.7,
+            0.5,
+            5.6
+          ],
+          [
+            1199.9,
+            1,
+            1,
+            1.2,
+            3.7,
+            0.5,
+            5.5
+          ],
+          [
+            1216.6,
+            1,
+            1,
+            1.3,
+            3.5,
+            0.6,
+            5.4
+          ],
+          [
+            1233.3,
+            1,
+            1,
+            1.3,
+            3.6,
+            0.6,
+            5.5
+          ],
+          [
+            1249.9,
+            1,
+            1,
+            1.4,
+            3.8,
+            0.6,
+            5.9
+          ],
+          [
+            1266.6,
+            1,
+            1,
+            1.3,
+            3.8,
+            0.5,
+            5.6
+          ],
+          [
+            1283.3,
+            1,
+            1,
+            1.3,
+            3.7,
+            0.5,
+            5.5
+          ],
+          [
+            1300,
+            1,
+            1,
+            1.3,
+            3.7,
+            0.6,
+            5.6
+          ],
+          [
+            1316.6,
+            1,
+            1,
+            1.2,
+            3.6,
+            0.5,
+            5.5
+          ],
+          [
+            1333.3,
+            1,
+            1,
+            6.5,
+            3.6,
+            0.5,
+            10.7
+          ],
+          [
+            1349.9,
+            1,
+            1,
+            1.2,
+            3.9,
+            0.4,
+            5.5
+          ],
+          [
+            1366.6,
+            1,
+            1,
+            1.4,
+            3.6,
+            0.5,
+            5.6
+          ],
+          [
+            1383.3,
+            1,
+            1,
+            4.9,
+            3.6,
+            0.6,
+            9.1
+          ],
+          [
+            1400,
+            1,
+            1,
+            1.4,
+            3.6,
+            0.6,
+            5.6
+          ],
+          [
+            1416.7,
+            1,
+            1,
+            1.3,
+            3.6,
+            0.4,
+            5.4
+          ],
+          [
+            1433.3,
+            1,
+            1,
+            1.3,
+            3.9,
+            0.7,
+            5.9
+          ],
+          [
+            1449.9,
+            1,
+            1,
+            1.4,
+            3.9,
+            0.5,
+            5.8
+          ],
+          [
+            1466.7,
+            1,
+            1,
+            1.3,
+            3.5,
+            0.6,
+            5.4
+          ],
+          [
+            1483.3,
+            1,
+            1,
+            1.4,
+            3.6,
+            0.6,
+            5.6
+          ],
+          [
+            1500,
+            1,
+            1,
+            1.2,
+            3.7,
+            0.5,
+            5.5
+          ],
+          [
+            1516.6,
+            1,
+            1,
+            3.3,
+            3.8,
+            0.5,
+            7.6
+          ],
+          [
+            1533.3,
+            1,
+            1,
+            1.3,
+            3.7,
+            0.6,
+            5.6
+          ],
+          [
+            1550,
+            1,
+            1,
+            1.3,
+            3.7,
+            0.5,
+            5.5
+          ],
+          [
+            1566.6,
+            1,
+            1,
+            1.3,
+            3.7,
+            0.5,
+            5.6
+          ],
+          [
+            1583.2,
+            1,
+            0,
+            0.4,
+            3.5,
+            0.5,
+            4.4
+          ],
+          [
+            1599.9,
+            1,
+            2,
+            2.3,
+            3.7,
+            0.6,
+            6.6
+          ],
+          [
+            1616.6,
+            1,
+            1,
+            1.4,
+            3.5,
+            0.6,
+            5.7
+          ],
+          [
+            1633.3,
+            1,
+            1,
+            1.3,
+            3.6,
+            0.7,
+            5.6
+          ],
+          [
+            1650,
+            1,
+            1,
+            1.3,
+            3.7,
+            0.5,
+            5.5
+          ],
+          [
+            1666.6,
+            1,
+            1,
+            1.3,
+            3.6,
+            0.6,
+            5.5
+          ],
+          [
+            1683.3,
+            1,
+            1,
+            1.3,
+            3.7,
+            0.6,
+            5.6
+          ],
+          [
+            1700,
+            1,
+            1,
+            1.3,
+            3.7,
+            0.5,
+            5.5
+          ],
+          [
+            1716.6,
+            1,
+            1,
+            1.3,
+            3.6,
+            0.6,
+            5.5
+          ],
+          [
+            1733.3,
+            1,
+            1,
+            1.3,
+            3.6,
+            0.5,
+            5.5
+          ],
+          [
+            1750,
+            1,
+            1,
+            1.3,
+            3.6,
+            0.6,
+            5.5
+          ],
+          [
+            1766.6,
+            1,
+            1,
+            1.3,
+            3.8,
+            0.6,
+            5.7
+          ],
+          [
+            1783.3,
+            1,
+            1,
+            1.4,
+            3.8,
+            0.5,
+            5.7
+          ],
+          [
+            1800,
+            1,
+            1,
+            1.3,
+            3.7,
+            0.5,
+            5.5
+          ],
+          [
+            1816.7,
+            1,
+            1,
+            1.3,
+            3.7,
+            0.5,
+            5.6
+          ],
+          [
+            1833.3,
+            1,
+            1,
+            1.4,
+            3.9,
+            0.5,
+            5.8
+          ],
+          [
+            1850,
+            1,
+            1,
+            1.3,
+            3.6,
+            0.5,
+            5.5
+          ],
+          [
+            1866.6,
+            1,
+            1,
+            1.3,
+            3.7,
+            0.6,
+            5.7
+          ],
+          [
+            1883.3,
+            1,
+            1,
+            1.3,
+            3.8,
+            0.5,
+            5.6
+          ],
+          [
+            1900,
+            1,
+            1,
+            1.4,
+            3.5,
+            0.5,
+            5.5
+          ],
+          [
+            1916.6,
+            1,
+            1,
+            1.4,
+            3.7,
+            1.7,
+            6.8
+          ],
+          [
+            1933.3,
+            1,
+            1,
+            1.7,
+            4,
+            0.7,
+            6.4
+          ],
+          [
+            1966.7,
+            1,
+            2,
+            3.2,
+            4.1,
+            0.7,
+            8
+          ],
+          [
+            1983.3,
+            1,
+            1,
+            1.4,
+            3.6,
+            0.6,
+            5.8
+          ],
+          [
+            1999.9,
+            1,
+            1,
+            1.4,
+            3.6,
+            0.6,
+            5.6
+          ],
+          [
+            2016.6,
+            1,
+            1,
+            1.3,
+            3.5,
+            0.6,
+            5.4
+          ]
+        ],
+        "summary": {
+          "elapsedMs": 2016.6,
+          "callbacks": 121,
+          "drawn": 121,
+          "callbacksWithoutDraw": 0,
+          "rafHz": 59.506,
+          "drawHz": 59.506,
+          "simHz": 60.002,
+          "hudFPS": 60,
+          "rafIntervalMs": {
+            "n": 120,
+            "p50": 16.7,
+            "p95": 16.8,
+            "p99": 16.8,
+            "max": 33.4
+          },
+          "drawIntervalMs": {
+            "n": 120,
+            "p50": 16.7,
+            "p95": 16.8,
+            "p99": 16.8,
+            "max": 33.4
+          },
+          "above25ms": 1,
+          "above33_34ms": 1,
+          "cpuOnDrawMs": {
+            "n": 121,
+            "p50": 5.6,
+            "p95": 6.6,
+            "p99": 9.1,
+            "max": 10.7
+          },
+          "updateMs": {
+            "n": 121,
+            "p50": 1.3,
+            "p95": 2.1,
+            "p99": 4.9,
+            "max": 6.5
+          },
+          "submitMs": {
+            "n": 121,
+            "p50": 3.7,
+            "p95": 3.9,
+            "p99": 4.1,
+            "max": 4.6
+          },
+          "hudMs": {
+            "n": 121,
+            "p50": 0.5,
+            "p95": 0.7,
+            "p99": 0.7,
+            "max": 1.7
+          }
+        }
+      },
+      {
+        "schema": "to2011.frame-log.v1",
+        "map": "summer_2042",
+        "limit": 120,
+        "graphics": {
+          "gScale": 1,
+          "gMSAA": 4,
+          "gPostAA": "off",
+          "gAniso": 16,
+          "gMipBias": 0,
+          "gTexUp": 2,
+          "gShadows": 2048,
+          "gShadowDist": 60,
+          "gShadowSoft": "soft",
+          "gShadowFar": true,
+          "gAO": "gtao",
+          "gAOStrength": 0.5,
+          "gContactShadows": true,
+          "gContactStrength": 0.65,
+          "gGI": "off",
+          "gGIStrength": 0.35,
+          "gBloom": false,
+          "gBloomStrength": 0.2,
+          "gSharpen": 0.15,
+          "gEnv": true,
+          "gFog": "light",
+          "gDynLights": true,
+          "gTankStyle": "modern",
+          "gFx": "high",
+          "gDecals": true,
+          "gSky": true,
+          "gLit": true,
+          "gDetail": 0.35,
+          "gPBR": "full",
+          "gTone": "off",
+          "gExposure": 1,
+          "gSaturation": 1,
+          "gContrast": 1,
+          "gVignette": 0
+        },
+        "canvas": [
+          800,
+          450
+        ],
+        "renderer": "ANGLE (NVIDIA, NVIDIA GeForce GTX 760 (0x00001187) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "columns": [
+          "tMs",
+          "renders",
+          "simSteps",
+          "updateMs",
+          "submitMs",
+          "hudMs",
+          "loopMs"
+        ],
+        "rows": [
+          [
+            0,
+            1,
+            1,
+            1.4,
+            3.7,
+            0.6,
+            5.8
+          ],
+          [
+            16.6,
+            1,
+            1,
+            1.5,
+            3.8,
+            0.6,
+            5.9
+          ],
+          [
+            33.2,
+            1,
+            1,
+            1.4,
+            3.7,
+            0.7,
+            5.8
+          ],
+          [
+            49.9,
+            1,
+            1,
+            1.6,
+            4,
+            0.6,
+            6.3
+          ],
+          [
+            66.5,
+            1,
+            1,
+            1.4,
+            4.1,
+            0.6,
+            6.1
+          ],
+          [
+            83.2,
+            1,
+            1,
+            1.4,
+            3.7,
+            0.5,
+            5.6
+          ],
+          [
+            99.9,
+            1,
+            1,
+            1.4,
+            3.9,
+            0.6,
+            5.9
+          ],
+          [
+            116.6,
+            1,
+            1,
+            1.6,
+            3.7,
+            0.6,
+            5.9
+          ],
+          [
+            133.3,
+            1,
+            1,
+            1.4,
+            3.8,
+            0.5,
+            5.8
+          ],
+          [
+            149.9,
+            1,
+            1,
+            1.6,
+            4,
+            0.6,
+            6.2
+          ],
+          [
+            166.6,
+            1,
+            1,
+            1.4,
+            3.8,
+            0.5,
+            5.7
+          ],
+          [
+            183.2,
+            1,
+            1,
+            1.5,
+            4,
+            0.6,
+            6.1
+          ],
+          [
+            200,
+            1,
+            1,
+            1.4,
+            3.8,
+            0.7,
+            5.9
+          ],
+          [
+            216.6,
+            1,
+            1,
+            1.6,
+            4.3,
+            0.6,
+            6.6
+          ],
+          [
+            233.2,
+            1,
+            1,
+            1.7,
+            4,
+            0.5,
+            6.2
+          ],
+          [
+            249.9,
+            1,
+            1,
+            1.6,
+            4,
+            0.5,
+            6.1
+          ],
+          [
+            266.5,
+            1,
+            1,
+            1.4,
+            3.8,
+            0.5,
+            5.8
+          ],
+          [
+            283.3,
+            1,
+            1,
+            1.5,
+            4,
+            0.5,
+            6
+          ],
+          [
+            299.9,
+            1,
+            1,
+            1.3,
+            3.9,
+            0.8,
+            6.1
+          ],
+          [
+            316.5,
+            1,
+            1,
+            1.5,
+            3.6,
+            0.6,
+            5.8
+          ],
+          [
+            333.2,
+            1,
+            1,
+            1.4,
+            3.7,
+            0.6,
+            5.7
+          ],
+          [
+            350,
+            1,
+            1,
+            1.6,
+            3.9,
+            0.6,
+            6.1
+          ],
+          [
+            366.5,
+            1,
+            1,
+            1.6,
+            3.8,
+            0.7,
+            6.1
+          ],
+          [
+            383.3,
+            1,
+            1,
+            1.5,
+            3.9,
+            0.6,
+            6.1
+          ],
+          [
+            399.9,
+            1,
+            1,
+            1.3,
+            3.8,
+            0.6,
+            5.7
+          ],
+          [
+            416.5,
+            1,
+            1,
+            1.3,
+            4.4,
+            0.6,
+            6.3
+          ],
+          [
+            433.3,
+            1,
+            1,
+            1.3,
+            4,
+            0.7,
+            6
+          ],
+          [
+            449.9,
+            1,
+            1,
+            1.8,
+            4,
+            0.6,
+            6.5
+          ],
+          [
+            466.6,
+            1,
+            1,
+            1.5,
+            3.5,
+            0.7,
+            5.7
+          ],
+          [
+            483.2,
+            1,
+            1,
+            1.4,
+            3.9,
+            0.6,
+            5.9
+          ],
+          [
+            500,
+            1,
+            1,
+            1.3,
+            4.7,
+            0.7,
+            6.8
+          ],
+          [
+            516.6,
+            1,
+            1,
+            1.4,
+            3.7,
+            0.8,
+            6
+          ],
+          [
+            533.3,
+            1,
+            1,
+            1.4,
+            4.1,
+            1.2,
+            6.7
+          ],
+          [
+            549.9,
+            1,
+            1,
+            1.4,
+            4,
+            0.6,
+            6
+          ],
+          [
+            566.6,
+            1,
+            1,
+            1.4,
+            4,
+            0.6,
+            6.1
+          ],
+          [
+            583.3,
+            1,
+            1,
+            1.4,
+            3.8,
+            0.6,
+            5.8
+          ],
+          [
+            599.9,
+            1,
+            1,
+            1.4,
+            3.6,
+            0.6,
+            5.6
+          ],
+          [
+            616.6,
+            1,
+            1,
+            1.5,
+            3.6,
+            0.7,
+            5.8
+          ],
+          [
+            633.2,
+            1,
+            1,
+            1.4,
+            4,
+            0.5,
+            5.9
+          ],
+          [
+            649.9,
+            1,
+            1,
+            1.4,
+            3.7,
+            0.5,
+            5.6
+          ],
+          [
+            666.6,
+            1,
+            1,
+            1.3,
+            4,
+            0.6,
+            5.9
+          ],
+          [
+            683.2,
+            1,
+            1,
+            1.4,
+            3.7,
+            0.6,
+            5.7
+          ],
+          [
+            699.9,
+            1,
+            1,
+            1.7,
+            4.2,
+            0.7,
+            6.6
+          ],
+          [
+            716.6,
+            1,
+            1,
+            1.8,
+            4.1,
+            0.7,
+            6.6
+          ],
+          [
+            733.2,
+            1,
+            1,
+            1.3,
+            3.8,
+            0.7,
+            5.8
+          ],
+          [
+            749.9,
+            1,
+            1,
+            1.4,
+            3.9,
+            0.6,
+            6
+          ],
+          [
+            766.5,
+            1,
+            1,
+            1.4,
+            3.8,
+            0.7,
+            5.9
+          ],
+          [
+            783.2,
+            1,
+            1,
+            1.3,
+            4,
+            0.7,
+            6.1
+          ],
+          [
+            799.9,
+            1,
+            1,
+            1.4,
+            4.1,
+            0.7,
+            6.2
+          ],
+          [
+            816.6,
+            1,
+            1,
+            1.4,
+            3.8,
+            0.6,
+            5.9
+          ],
+          [
+            833.3,
+            1,
+            1,
+            1.4,
+            4.1,
+            0.6,
+            6.2
+          ],
+          [
+            850,
+            1,
+            1,
+            1.4,
+            3.8,
+            0.6,
+            5.8
+          ],
+          [
+            866.6,
+            1,
+            1,
+            1.5,
+            3.5,
+            0.7,
+            5.7
+          ],
+          [
+            883.3,
+            1,
+            1,
+            1.4,
+            3.7,
+            0.6,
+            5.8
+          ],
+          [
+            899.9,
+            1,
+            1,
+            1.5,
+            3.6,
+            0.7,
+            5.8
+          ],
+          [
+            916.6,
+            1,
+            1,
+            1.4,
+            3.6,
+            0.6,
+            5.6
+          ],
+          [
+            933.3,
+            1,
+            1,
+            1.3,
+            3.8,
+            0.6,
+            5.7
+          ],
+          [
+            949.9,
+            1,
+            1,
+            1.5,
+            3.7,
+            0.6,
+            5.8
+          ],
+          [
+            966.6,
+            1,
+            1,
+            1.4,
+            3.8,
+            0.6,
+            5.9
+          ],
+          [
+            983.3,
+            1,
+            1,
+            1.3,
+            3.8,
+            0.6,
+            5.8
+          ],
+          [
+            999.9,
+            1,
+            1,
+            1.4,
+            3.8,
+            0.5,
+            5.7
+          ],
+          [
+            1016.6,
+            1,
+            1,
+            1.4,
+            3.7,
+            0.5,
+            5.8
+          ],
+          [
+            1033.3,
+            1,
+            1,
+            1.4,
+            3.7,
+            0.7,
+            5.8
+          ],
+          [
+            1049.9,
+            1,
+            1,
+            1.4,
+            3.8,
+            0.6,
+            5.9
+          ],
+          [
+            1066.5,
+            1,
+            1,
+            1.5,
+            3.8,
+            0.6,
+            5.9
+          ],
+          [
+            1083.3,
+            1,
+            1,
+            1.4,
+            3.7,
+            0.6,
+            5.7
+          ],
+          [
+            1100,
+            1,
+            1,
+            1.4,
+            4,
+            0.6,
+            6.1
+          ],
+          [
+            1116.7,
+            1,
+            1,
+            1.5,
+            3.7,
+            0.6,
+            5.9
+          ],
+          [
+            1133.3,
+            1,
+            1,
+            1.4,
+            3.8,
+            0.6,
+            5.8
+          ],
+          [
+            1149.9,
+            1,
+            1,
+            1.7,
+            3.9,
+            0.6,
+            6.2
+          ],
+          [
+            1166.6,
+            1,
+            1,
+            1.5,
+            3.9,
+            0.6,
+            6
+          ],
+          [
+            1183.2,
+            1,
+            1,
+            1.9,
+            3.9,
+            0.6,
+            6.5
+          ],
+          [
+            1199.9,
+            1,
+            1,
+            1.6,
+            4.1,
+            0.7,
+            6.4
+          ],
+          [
+            1216.6,
+            1,
+            1,
+            1.4,
+            3.6,
+            0.6,
+            5.7
+          ],
+          [
+            1233.2,
+            1,
+            1,
+            2.1,
+            3.8,
+            0.6,
+            6.6
+          ],
+          [
+            1249.9,
+            1,
+            1,
+            1.8,
+            4,
+            0.6,
+            6.4
+          ],
+          [
+            1266.6,
+            1,
+            1,
+            2.9,
+            4,
+            0.6,
+            7.5
+          ],
+          [
+            1283.2,
+            1,
+            1,
+            1.6,
+            3.8,
+            0.6,
+            6.2
+          ],
+          [
+            1299.9,
+            1,
+            1,
+            1.7,
+            3.8,
+            0.5,
+            6.1
+          ],
+          [
+            1316.6,
+            1,
+            1,
+            1.4,
+            3.7,
+            0.6,
+            5.8
+          ],
+          [
+            1333.3,
+            1,
+            1,
+            1.4,
+            3.9,
+            0.5,
+            5.8
+          ],
+          [
+            1349.9,
+            1,
+            1,
+            1.5,
+            3.7,
+            0.6,
+            5.8
+          ],
+          [
+            1366.6,
+            1,
+            1,
+            1.5,
+            3.7,
+            0.6,
+            6
+          ],
+          [
+            1383.2,
+            1,
+            1,
+            2.2,
+            3.6,
+            0.7,
+            6.5
+          ],
+          [
+            1399.9,
+            1,
+            1,
+            1.8,
+            3.5,
+            0.6,
+            5.9
+          ],
+          [
+            1416.6,
+            1,
+            1,
+            1.7,
+            3.6,
+            0.6,
+            6
+          ],
+          [
+            1433.3,
+            1,
+            1,
+            1.6,
+            3.6,
+            0.6,
+            5.9
+          ],
+          [
+            1449.9,
+            1,
+            1,
+            1.7,
+            3.7,
+            0.6,
+            6
+          ],
+          [
+            1466.6,
+            1,
+            1,
+            1.5,
+            3.6,
+            0.5,
+            5.6
+          ],
+          [
+            1483.3,
+            1,
+            1,
+            1.5,
+            3.6,
+            0.5,
+            5.8
+          ],
+          [
+            1499.9,
+            1,
+            1,
+            1.5,
+            3.6,
+            0.6,
+            5.7
+          ],
+          [
+            1516.6,
+            1,
+            1,
+            1.5,
+            3.6,
+            0.7,
+            5.9
+          ],
+          [
+            1533.3,
+            1,
+            1,
+            1.7,
+            4,
+            0.7,
+            6.4
+          ],
+          [
+            1550,
+            1,
+            1,
+            1.7,
+            3.6,
+            0.5,
+            5.8
+          ],
+          [
+            1566.6,
+            1,
+            1,
+            1.6,
+            3.8,
+            0.6,
+            6
+          ],
+          [
+            1583.2,
+            1,
+            1,
+            1.6,
+            4,
+            0.7,
+            6.3
+          ],
+          [
+            1600,
+            1,
+            1,
+            1.5,
+            3.9,
+            0.6,
+            6.1
+          ],
+          [
+            1616.6,
+            1,
+            1,
+            1.6,
+            3.9,
+            0.7,
+            6.2
+          ],
+          [
+            1633.3,
+            1,
+            1,
+            1.6,
+            4,
+            0.7,
+            6.4
+          ],
+          [
+            1649.9,
+            1,
+            1,
+            1.7,
+            3.8,
+            0.6,
+            6.1
+          ],
+          [
+            1666.6,
+            1,
+            1,
+            1.8,
+            4.2,
+            0.8,
+            6.8
+          ],
+          [
+            1683.3,
+            1,
+            1,
+            1.7,
+            3.6,
+            0.6,
+            5.9
+          ],
+          [
+            1699.9,
+            1,
+            1,
+            1.8,
+            3.5,
+            0.7,
+            6.1
+          ],
+          [
+            1716.6,
+            1,
+            1,
+            1.9,
+            3.6,
+            0.5,
+            6.1
+          ],
+          [
+            1733.2,
+            1,
+            1,
+            1.5,
+            3.6,
+            0.6,
+            5.7
+          ],
+          [
+            1750,
+            1,
+            1,
+            1.6,
+            3.8,
+            0.6,
+            6
+          ],
+          [
+            1766.6,
+            1,
+            1,
+            1.5,
+            3.8,
+            0.6,
+            6
+          ],
+          [
+            1783.2,
+            1,
+            1,
+            1.6,
+            3.7,
+            0.7,
+            6
+          ],
+          [
+            1799.9,
+            1,
+            1,
+            1.5,
+            3.8,
+            0.6,
+            6.1
+          ],
+          [
+            1816.5,
+            1,
+            1,
+            1.5,
+            3.6,
+            0.5,
+            5.7
+          ],
+          [
+            1833.3,
+            1,
+            1,
+            1.5,
+            3.6,
+            0.6,
+            5.8
+          ],
+          [
+            1850,
+            1,
+            1,
+            1.7,
+            3.5,
+            0.6,
+            5.8
+          ],
+          [
+            1866.6,
+            1,
+            1,
+            1.6,
+            3.4,
+            0.7,
+            5.8
+          ],
+          [
+            1883.3,
+            1,
+            1,
+            1.5,
+            3.7,
+            0.6,
+            5.8
+          ],
+          [
+            1899.9,
+            1,
+            1,
+            1.6,
+            3.7,
+            0.6,
+            6
+          ],
+          [
+            1916.6,
+            1,
+            1,
+            1.6,
+            3.5,
+            0.6,
+            5.8
+          ],
+          [
+            1933.3,
+            1,
+            1,
+            1.6,
+            3.8,
+            0.5,
+            6
+          ],
+          [
+            1949.9,
+            1,
+            1,
+            1.5,
+            3.7,
+            0.6,
+            5.8
+          ],
+          [
+            1966.6,
+            1,
+            1,
+            1.6,
+            3.7,
+            0.7,
+            6
+          ],
+          [
+            1983.3,
+            1,
+            1,
+            1.6,
+            3.5,
+            0.6,
+            5.7
+          ],
+          [
+            2000,
+            1,
+            1,
+            1.5,
+            3.6,
+            0.7,
+            5.8
+          ]
+        ],
+        "summary": {
+          "elapsedMs": 2000,
+          "callbacks": 121,
+          "drawn": 121,
+          "callbacksWithoutDraw": 0,
+          "rafHz": 60,
+          "drawHz": 60,
+          "simHz": 60,
+          "hudFPS": 60,
+          "rafIntervalMs": {
+            "n": 120,
+            "p50": 16.7,
+            "p95": 16.8,
+            "p99": 16.8,
+            "max": 16.8
+          },
+          "drawIntervalMs": {
+            "n": 120,
+            "p50": 16.7,
+            "p95": 16.8,
+            "p99": 16.8,
+            "max": 16.8
+          },
+          "above25ms": 0,
+          "above33_34ms": 0,
+          "cpuOnDrawMs": {
+            "n": 121,
+            "p50": 5.9,
+            "p95": 6.6,
+            "p99": 6.8,
+            "max": 7.5
+          },
+          "updateMs": {
+            "n": 121,
+            "p50": 1.5,
+            "p95": 1.8,
+            "p99": 2.2,
+            "max": 2.9
+          },
+          "submitMs": {
+            "n": 121,
+            "p50": 3.8,
+            "p95": 4.1,
+            "p99": 4.4,
+            "max": 4.7
+          },
+          "hudMs": {
+            "n": 121,
+            "p50": 0.6,
+            "p95": 0.7,
+            "p99": 0.8,
+            "max": 1.2
+          }
+        }
+      },
+      {
+        "schema": "to2011.frame-log.v1",
+        "map": "summer_2042",
+        "limit": 144,
+        "graphics": {
+          "gScale": 1,
+          "gMSAA": 4,
+          "gPostAA": "off",
+          "gAniso": 16,
+          "gMipBias": 0,
+          "gTexUp": 2,
+          "gShadows": 2048,
+          "gShadowDist": 60,
+          "gShadowSoft": "soft",
+          "gShadowFar": true,
+          "gAO": "gtao",
+          "gAOStrength": 0.5,
+          "gContactShadows": true,
+          "gContactStrength": 0.65,
+          "gGI": "off",
+          "gGIStrength": 0.35,
+          "gBloom": false,
+          "gBloomStrength": 0.2,
+          "gSharpen": 0.15,
+          "gEnv": true,
+          "gFog": "light",
+          "gDynLights": true,
+          "gTankStyle": "modern",
+          "gFx": "high",
+          "gDecals": true,
+          "gSky": true,
+          "gLit": true,
+          "gDetail": 0.35,
+          "gPBR": "full",
+          "gTone": "off",
+          "gExposure": 1,
+          "gSaturation": 1,
+          "gContrast": 1,
+          "gVignette": 0
+        },
+        "canvas": [
+          800,
+          450
+        ],
+        "renderer": "ANGLE (NVIDIA, NVIDIA GeForce GTX 760 (0x00001187) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "columns": [
+          "tMs",
+          "renders",
+          "simSteps",
+          "updateMs",
+          "submitMs",
+          "hudMs",
+          "loopMs"
+        ],
+        "rows": [
+          [
+            0,
+            1,
+            1,
+            1.5,
+            3.6,
+            0.5,
+            5.7
+          ],
+          [
+            16.6,
+            1,
+            1,
+            1.6,
+            3.5,
+            0.6,
+            5.7
+          ],
+          [
+            33.3,
+            1,
+            1,
+            1.5,
+            3.7,
+            0.7,
+            6
+          ],
+          [
+            50,
+            1,
+            1,
+            1.6,
+            3.8,
+            0.6,
+            6
+          ],
+          [
+            66.6,
+            1,
+            1,
+            1.5,
+            3.7,
+            0.7,
+            5.9
+          ],
+          [
+            83.3,
+            1,
+            1,
+            1.6,
+            3.6,
+            0.6,
+            5.8
+          ],
+          [
+            100,
+            1,
+            1,
+            1.6,
+            3.7,
+            0.6,
+            5.9
+          ],
+          [
+            116.7,
+            1,
+            1,
+            1.7,
+            3.7,
+            0.6,
+            6
+          ],
+          [
+            133.4,
+            1,
+            1,
+            1.6,
+            3.5,
+            0.6,
+            5.9
+          ],
+          [
+            150,
+            1,
+            1,
+            1.7,
+            3.4,
+            0.6,
+            5.8
+          ],
+          [
+            166.6,
+            1,
+            1,
+            1.6,
+            3.8,
+            0.6,
+            6
+          ],
+          [
+            183.4,
+            1,
+            1,
+            1.7,
+            3.7,
+            0.6,
+            6
+          ],
+          [
+            200,
+            1,
+            1,
+            3,
+            3.8,
+            0.7,
+            7.5
+          ],
+          [
+            216.7,
+            1,
+            1,
+            1.6,
+            3.9,
+            0.6,
+            6.1
+          ],
+          [
+            233.3,
+            1,
+            1,
+            1.6,
+            3.8,
+            0.6,
+            6
+          ],
+          [
+            250,
+            1,
+            1,
+            1.6,
+            3.8,
+            0.6,
+            6.1
+          ],
+          [
+            266.7,
+            1,
+            1,
+            1.5,
+            3.9,
+            0.5,
+            6
+          ],
+          [
+            283.4,
+            1,
+            1,
+            1.7,
+            3.7,
+            0.5,
+            5.9
+          ],
+          [
+            300,
+            1,
+            1,
+            1.6,
+            3.7,
+            0.7,
+            6
+          ],
+          [
+            316.7,
+            1,
+            1,
+            1.8,
+            3.6,
+            0.6,
+            6
+          ],
+          [
+            333.3,
+            1,
+            1,
+            1.6,
+            3.6,
+            0.7,
+            5.9
+          ],
+          [
+            350.1,
+            1,
+            1,
+            1.5,
+            3.9,
+            0.5,
+            6
+          ],
+          [
+            366.7,
+            1,
+            1,
+            1.6,
+            3.7,
+            0.6,
+            5.9
+          ],
+          [
+            383.3,
+            1,
+            1,
+            1.5,
+            3.8,
+            0.5,
+            5.8
+          ],
+          [
+            400,
+            1,
+            1,
+            1.6,
+            3.7,
+            0.6,
+            5.9
+          ],
+          [
+            416.6,
+            1,
+            1,
+            1.4,
+            3.6,
+            0.5,
+            5.7
+          ],
+          [
+            433.3,
+            1,
+            1,
+            1.5,
+            3.8,
+            0.6,
+            6
+          ],
+          [
+            450,
+            1,
+            1,
+            1.6,
+            3.8,
+            0.6,
+            6
+          ],
+          [
+            466.7,
+            1,
+            1,
+            1.5,
+            3.7,
+            0.5,
+            5.9
+          ],
+          [
+            483.3,
+            1,
+            1,
+            1.6,
+            3.6,
+            0.6,
+            5.8
+          ],
+          [
+            500,
+            1,
+            1,
+            1.5,
+            3.8,
+            0.6,
+            5.9
+          ],
+          [
+            516.7,
+            1,
+            1,
+            1.5,
+            3.6,
+            0.7,
+            5.9
+          ],
+          [
+            533.4,
+            1,
+            1,
+            1.5,
+            3.5,
+            0.6,
+            5.7
+          ],
+          [
+            550,
+            1,
+            1,
+            1.4,
+            3.8,
+            0.7,
+            6
+          ],
+          [
+            566.6,
+            1,
+            1,
+            1.6,
+            3.7,
+            0.7,
+            6
+          ],
+          [
+            583.3,
+            1,
+            1,
+            1.5,
+            3.8,
+            0.5,
+            5.8
+          ],
+          [
+            600,
+            1,
+            1,
+            1.4,
+            3.9,
+            0.5,
+            5.9
+          ],
+          [
+            616.6,
+            1,
+            1,
+            1.5,
+            3.7,
+            0.6,
+            5.8
+          ],
+          [
+            633.4,
+            1,
+            1,
+            1.5,
+            3.7,
+            0.6,
+            5.9
+          ],
+          [
+            650,
+            1,
+            1,
+            1.4,
+            3.8,
+            0.6,
+            6
+          ],
+          [
+            666.7,
+            1,
+            1,
+            1.5,
+            3.9,
+            0.5,
+            5.9
+          ],
+          [
+            683.4,
+            1,
+            1,
+            1.5,
+            3.7,
+            0.6,
+            5.8
+          ],
+          [
+            700.1,
+            1,
+            1,
+            1.6,
+            4.1,
+            0.5,
+            6.3
+          ],
+          [
+            716.7,
+            1,
+            1,
+            1.5,
+            3.7,
+            0.5,
+            5.8
+          ],
+          [
+            733.3,
+            1,
+            1,
+            1.4,
+            4,
+            0.6,
+            6
+          ],
+          [
+            750.1,
+            1,
+            1,
+            1.5,
+            3.6,
+            0.6,
+            5.7
+          ],
+          [
+            766.7,
+            1,
+            1,
+            1.5,
+            3.6,
+            0.7,
+            5.8
+          ],
+          [
+            783.3,
+            1,
+            1,
+            1.5,
+            3.7,
+            0.7,
+            5.9
+          ],
+          [
+            800,
+            1,
+            1,
+            1.5,
+            3.8,
+            0.5,
+            5.8
+          ],
+          [
+            816.6,
+            1,
+            1,
+            1.5,
+            3.8,
+            0.6,
+            6
+          ],
+          [
+            833.4,
+            1,
+            1,
+            1.5,
+            3.8,
+            0.6,
+            6
+          ],
+          [
+            850,
+            1,
+            1,
+            1.5,
+            4.1,
+            0.6,
+            6.3
+          ],
+          [
+            866.8,
+            1,
+            1,
+            1.6,
+            4.4,
+            0.6,
+            6.6
+          ],
+          [
+            883.4,
+            1,
+            1,
+            1.4,
+            3.7,
+            0.6,
+            5.8
+          ],
+          [
+            900,
+            1,
+            1,
+            1.6,
+            3.6,
+            0.6,
+            5.9
+          ],
+          [
+            916.7,
+            1,
+            1,
+            1.4,
+            3.7,
+            0.6,
+            5.8
+          ],
+          [
+            933.3,
+            1,
+            1,
+            1.5,
+            3.6,
+            0.5,
+            5.6
+          ],
+          [
+            950,
+            1,
+            1,
+            1.8,
+            4.7,
+            0.7,
+            7.2
+          ],
+          [
+            966.7,
+            1,
+            1,
+            1.7,
+            3.8,
+            0.6,
+            6.2
+          ],
+          [
+            983.3,
+            1,
+            1,
+            1.7,
+            3.6,
+            0.5,
+            5.8
+          ],
+          [
+            1000,
+            1,
+            1,
+            1.4,
+            3.7,
+            0.5,
+            5.8
+          ],
+          [
+            1016.6,
+            1,
+            1,
+            1.6,
+            3.7,
+            0.6,
+            6
+          ],
+          [
+            1033.3,
+            1,
+            1,
+            1.5,
+            3.5,
+            0.6,
+            5.6
+          ],
+          [
+            1050,
+            1,
+            1,
+            1.5,
+            3.7,
+            0.7,
+            5.9
+          ],
+          [
+            1066.6,
+            1,
+            1,
+            1.4,
+            3.6,
+            0.6,
+            5.7
+          ],
+          [
+            1083.4,
+            1,
+            1,
+            1.6,
+            3.6,
+            0.5,
+            5.7
+          ],
+          [
+            1100.1,
+            1,
+            1,
+            1.5,
+            3.6,
+            0.6,
+            5.7
+          ],
+          [
+            1116.7,
+            1,
+            1,
+            1.5,
+            3.6,
+            0.5,
+            5.6
+          ],
+          [
+            1133.4,
+            1,
+            1,
+            1.6,
+            3.7,
+            0.6,
+            5.9
+          ],
+          [
+            1150,
+            1,
+            1,
+            1.5,
+            3.7,
+            0.6,
+            5.8
+          ],
+          [
+            1166.7,
+            1,
+            1,
+            1.5,
+            3.7,
+            0.6,
+            5.8
+          ],
+          [
+            1183.4,
+            1,
+            1,
+            1.4,
+            3.7,
+            0.6,
+            5.7
+          ],
+          [
+            1200.1,
+            1,
+            1,
+            1.5,
+            3.7,
+            0.6,
+            5.8
+          ],
+          [
+            1216.7,
+            1,
+            1,
+            1.5,
+            3.6,
+            0.7,
+            5.8
+          ],
+          [
+            1233.3,
+            1,
+            1,
+            1.5,
+            3.6,
+            0.6,
+            5.7
+          ],
+          [
+            1250,
+            1,
+            1,
+            1.6,
+            3.7,
+            0.5,
+            5.8
+          ],
+          [
+            1266.7,
+            1,
+            1,
+            1.5,
+            3.6,
+            0.7,
+            5.8
+          ],
+          [
+            1283.3,
+            1,
+            1,
+            1.4,
+            3.9,
+            0.5,
+            5.8
+          ],
+          [
+            1300,
+            1,
+            1,
+            1.5,
+            3.8,
+            0.6,
+            5.9
+          ],
+          [
+            1316.7,
+            1,
+            1,
+            1.5,
+            3.7,
+            0.6,
+            5.8
+          ],
+          [
+            1333.4,
+            1,
+            1,
+            1.5,
+            3.6,
+            0.6,
+            5.7
+          ],
+          [
+            1350.1,
+            1,
+            1,
+            1.5,
+            3.6,
+            0.7,
+            5.8
+          ],
+          [
+            1366.7,
+            1,
+            1,
+            1.5,
+            3.7,
+            0.7,
+            5.9
+          ],
+          [
+            1383.3,
+            1,
+            1,
+            1.5,
+            3.7,
+            0.6,
+            5.8
+          ],
+          [
+            1400,
+            1,
+            1,
+            1.4,
+            3.7,
+            0.6,
+            5.7
+          ],
+          [
+            1416.7,
+            1,
+            1,
+            1.5,
+            3.8,
+            0.5,
+            5.8
+          ],
+          [
+            1433.4,
+            1,
+            1,
+            1.4,
+            3.6,
+            0.6,
+            5.7
+          ],
+          [
+            1450.1,
+            1,
+            1,
+            1.5,
+            3.9,
+            0.6,
+            6.1
+          ],
+          [
+            1466.7,
+            1,
+            1,
+            1.6,
+            3.8,
+            0.5,
+            5.9
+          ],
+          [
+            1483.3,
+            1,
+            1,
+            1.7,
+            3.6,
+            0.5,
+            5.9
+          ],
+          [
+            1500,
+            1,
+            1,
+            1.5,
+            3.9,
+            0.6,
+            6
+          ],
+          [
+            1516.7,
+            1,
+            1,
+            1.4,
+            3.7,
+            0.6,
+            5.7
+          ],
+          [
+            1533.4,
+            1,
+            1,
+            1.5,
+            3.7,
+            0.5,
+            5.8
+          ],
+          [
+            1550,
+            1,
+            1,
+            1.4,
+            4.1,
+            0.5,
+            6.1
+          ],
+          [
+            1566.7,
+            1,
+            1,
+            1.4,
+            3.7,
+            0.6,
+            5.8
+          ],
+          [
+            1583.3,
+            1,
+            1,
+            1.4,
+            4,
+            0.6,
+            6
+          ],
+          [
+            1600,
+            1,
+            1,
+            1.5,
+            4.1,
+            0.5,
+            6.2
+          ],
+          [
+            1616.7,
+            1,
+            1,
+            1.5,
+            3.8,
+            0.7,
+            6
+          ],
+          [
+            1633.3,
+            1,
+            1,
+            1.4,
+            3.8,
+            0.7,
+            6
+          ],
+          [
+            1650,
+            1,
+            1,
+            1.5,
+            3.7,
+            0.6,
+            5.9
+          ],
+          [
+            1666.8,
+            1,
+            1,
+            1.5,
+            3.6,
+            0.5,
+            5.8
+          ],
+          [
+            1683.3,
+            1,
+            1,
+            1.5,
+            3.6,
+            0.6,
+            5.7
+          ],
+          [
+            1700.1,
+            1,
+            1,
+            1.4,
+            3.9,
+            0.5,
+            5.8
+          ],
+          [
+            1716.7,
+            1,
+            1,
+            1.5,
+            3.6,
+            0.6,
+            5.7
+          ],
+          [
+            1733.4,
+            1,
+            1,
+            1.4,
+            3.8,
+            0.5,
+            5.7
+          ],
+          [
+            1750,
+            1,
+            1,
+            1.4,
+            3.9,
+            0.5,
+            5.9
+          ],
+          [
+            1766.7,
+            1,
+            1,
+            1.4,
+            3.7,
+            0.7,
+            5.8
+          ],
+          [
+            1783.3,
+            1,
+            1,
+            1.5,
+            3.9,
+            0.5,
+            5.9
+          ],
+          [
+            1800.1,
+            1,
+            1,
+            1.4,
+            3.8,
+            0.6,
+            5.9
+          ],
+          [
+            1816.7,
+            1,
+            1,
+            1.5,
+            3.7,
+            0.6,
+            5.9
+          ],
+          [
+            1833.4,
+            1,
+            1,
+            1.5,
+            3.8,
+            0.6,
+            5.9
+          ],
+          [
+            1850.1,
+            1,
+            1,
+            1.4,
+            3.8,
+            0.6,
+            5.8
+          ],
+          [
+            1866.7,
+            1,
+            1,
+            1.3,
+            3.8,
+            0.6,
+            5.9
+          ],
+          [
+            1883.4,
+            1,
+            1,
+            3.7,
+            3.9,
+            0.6,
+            8.2
+          ],
+          [
+            1900.1,
+            1,
+            1,
+            1.5,
+            3.7,
+            0.5,
+            5.8
+          ],
+          [
+            1916.7,
+            1,
+            1,
+            1.5,
+            3.7,
+            0.5,
+            5.8
+          ],
+          [
+            1933.3,
+            1,
+            1,
+            1.8,
+            3.7,
+            0.6,
+            6.1
+          ],
+          [
+            1950.1,
+            1,
+            1,
+            1.7,
+            3.7,
+            0.6,
+            6
+          ],
+          [
+            1966.7,
+            1,
+            1,
+            1.7,
+            4.3,
+            0.6,
+            6.7
+          ],
+          [
+            1983.4,
+            1,
+            1,
+            1.6,
+            3.7,
+            0.6,
+            5.9
+          ],
+          [
+            2000.1,
+            1,
+            1,
+            1.5,
+            3.6,
+            0.5,
+            5.7
+          ]
+        ],
+        "summary": {
+          "elapsedMs": 2000.1,
+          "callbacks": 121,
+          "drawn": 121,
+          "callbacksWithoutDraw": 0,
+          "rafHz": 59.997,
+          "drawHz": 59.997,
+          "simHz": 59.997,
+          "hudFPS": 60,
+          "rafIntervalMs": {
+            "n": 120,
+            "p50": 16.7,
+            "p95": 16.8,
+            "p99": 16.8,
+            "max": 16.8
+          },
+          "drawIntervalMs": {
+            "n": 120,
+            "p50": 16.7,
+            "p95": 16.8,
+            "p99": 16.8,
+            "max": 16.8
+          },
+          "above25ms": 0,
+          "above33_34ms": 0,
+          "cpuOnDrawMs": {
+            "n": 121,
+            "p50": 5.9,
+            "p95": 6.3,
+            "p99": 7.5,
+            "max": 8.2
+          },
+          "updateMs": {
+            "n": 121,
+            "p50": 1.5,
+            "p95": 1.7,
+            "p99": 3,
+            "max": 3.7
+          },
+          "submitMs": {
+            "n": 121,
+            "p50": 3.7,
+            "p95": 4.1,
+            "p99": 4.4,
+            "max": 4.7
+          },
+          "hudMs": {
+            "n": 121,
+            "p50": 0.6,
+            "p95": 0.7,
+            "p99": 0.7,
+            "max": 0.7
+          }
+        }
+      },
+      {
+        "schema": "to2011.frame-log.v1",
+        "map": "summer_2042",
+        "limit": 240,
+        "graphics": {
+          "gScale": 1,
+          "gMSAA": 4,
+          "gPostAA": "off",
+          "gAniso": 16,
+          "gMipBias": 0,
+          "gTexUp": 2,
+          "gShadows": 2048,
+          "gShadowDist": 60,
+          "gShadowSoft": "soft",
+          "gShadowFar": true,
+          "gAO": "gtao",
+          "gAOStrength": 0.5,
+          "gContactShadows": true,
+          "gContactStrength": 0.65,
+          "gGI": "off",
+          "gGIStrength": 0.35,
+          "gBloom": false,
+          "gBloomStrength": 0.2,
+          "gSharpen": 0.15,
+          "gEnv": true,
+          "gFog": "light",
+          "gDynLights": true,
+          "gTankStyle": "modern",
+          "gFx": "high",
+          "gDecals": true,
+          "gSky": true,
+          "gLit": true,
+          "gDetail": 0.35,
+          "gPBR": "full",
+          "gTone": "off",
+          "gExposure": 1,
+          "gSaturation": 1,
+          "gContrast": 1,
+          "gVignette": 0
+        },
+        "canvas": [
+          800,
+          450
+        ],
+        "renderer": "ANGLE (NVIDIA, NVIDIA GeForce GTX 760 (0x00001187) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "columns": [
+          "tMs",
+          "renders",
+          "simSteps",
+          "updateMs",
+          "submitMs",
+          "hudMs",
+          "loopMs"
+        ],
+        "rows": [
+          [
+            0,
+            1,
+            1,
+            1.6,
+            3.6,
+            0.5,
+            5.7
+          ],
+          [
+            16.6,
+            1,
+            1,
+            5,
+            3.7,
+            0.5,
+            9.3
+          ],
+          [
+            33.3,
+            1,
+            1,
+            1.5,
+            3.5,
+            0.7,
+            5.7
+          ],
+          [
+            49.9,
+            1,
+            1,
+            1.5,
+            3.8,
+            0.6,
+            5.9
+          ],
+          [
+            66.6,
+            1,
+            1,
+            1.6,
+            3.7,
+            0.7,
+            6
+          ],
+          [
+            83.3,
+            1,
+            1,
+            1.5,
+            3.6,
+            0.6,
+            5.7
+          ],
+          [
+            100,
+            1,
+            1,
+            1.5,
+            3.7,
+            0.5,
+            5.7
+          ],
+          [
+            116.6,
+            1,
+            1,
+            1.6,
+            3.6,
+            0.6,
+            5.8
+          ],
+          [
+            133.3,
+            1,
+            1,
+            1.5,
+            3.8,
+            0.5,
+            5.8
+          ],
+          [
+            150,
+            1,
+            1,
+            1.5,
+            3.7,
+            0.6,
+            5.9
+          ],
+          [
+            166.6,
+            1,
+            1,
+            1.6,
+            4.2,
+            0.7,
+            6.5
+          ],
+          [
+            183.3,
+            1,
+            1,
+            1.6,
+            3.6,
+            0.6,
+            5.8
+          ],
+          [
+            200,
+            1,
+            1,
+            1.5,
+            3.6,
+            0.6,
+            5.8
+          ],
+          [
+            216.7,
+            1,
+            1,
+            2.3,
+            4.1,
+            0.6,
+            7
+          ],
+          [
+            233.3,
+            1,
+            1,
+            1.4,
+            3.9,
+            0.6,
+            5.9
+          ],
+          [
+            250,
+            1,
+            1,
+            1.4,
+            3.8,
+            0.5,
+            5.7
+          ],
+          [
+            266.7,
+            1,
+            1,
+            1.4,
+            3.6,
+            0.6,
+            5.7
+          ],
+          [
+            283.3,
+            1,
+            1,
+            1.6,
+            3.6,
+            0.6,
+            5.8
+          ],
+          [
+            300,
+            1,
+            1,
+            1.5,
+            3.8,
+            0.6,
+            5.9
+          ],
+          [
+            316.6,
+            1,
+            1,
+            1.5,
+            3.8,
+            0.6,
+            5.9
+          ],
+          [
+            333.3,
+            1,
+            1,
+            1.5,
+            3.8,
+            0.6,
+            5.9
+          ],
+          [
+            350,
+            1,
+            1,
+            1.5,
+            3.6,
+            0.6,
+            5.8
+          ],
+          [
+            366.6,
+            1,
+            1,
+            1.5,
+            3.9,
+            0.6,
+            6
+          ],
+          [
+            383.3,
+            1,
+            1,
+            1.6,
+            3.7,
+            0.5,
+            5.8
+          ],
+          [
+            399.9,
+            1,
+            1,
+            1.5,
+            3.8,
+            0.7,
+            6
+          ],
+          [
+            416.6,
+            1,
+            1,
+            1.8,
+            3.7,
+            0.6,
+            6.1
+          ],
+          [
+            433.3,
+            1,
+            1,
+            1.6,
+            3.5,
+            0.7,
+            5.9
+          ],
+          [
+            450,
+            1,
+            1,
+            1.5,
+            3.5,
+            0.6,
+            5.6
+          ],
+          [
+            466.6,
+            1,
+            1,
+            1.4,
+            3.7,
+            0.6,
+            5.7
+          ],
+          [
+            483.3,
+            1,
+            1,
+            1.4,
+            4,
+            0.5,
+            5.9
+          ],
+          [
+            500,
+            1,
+            1,
+            1.6,
+            3.6,
+            0.5,
+            5.7
+          ],
+          [
+            516.6,
+            1,
+            1,
+            1.4,
+            3.8,
+            0.7,
+            6
+          ],
+          [
+            533.3,
+            1,
+            1,
+            1.5,
+            3.5,
+            0.7,
+            5.7
+          ],
+          [
+            550,
+            1,
+            1,
+            1.4,
+            3.7,
+            0.6,
+            5.7
+          ],
+          [
+            566.6,
+            1,
+            1,
+            1.4,
+            3.7,
+            0.7,
+            5.8
+          ],
+          [
+            583.3,
+            1,
+            1,
+            1.4,
+            3.8,
+            0.5,
+            5.8
+          ],
+          [
+            600,
+            1,
+            1,
+            1.4,
+            3.7,
+            0.6,
+            5.7
+          ],
+          [
+            616.7,
+            1,
+            1,
+            1.5,
+            3.9,
+            0.6,
+            6
+          ],
+          [
+            633.4,
+            1,
+            1,
+            1.6,
+            3.6,
+            0.6,
+            5.8
+          ],
+          [
+            650,
+            1,
+            1,
+            1.6,
+            3.5,
+            0.6,
+            5.7
+          ],
+          [
+            666.7,
+            1,
+            1,
+            1.3,
+            3.8,
+            0.5,
+            5.6
+          ],
+          [
+            683.3,
+            1,
+            1,
+            1.4,
+            3.5,
+            0.7,
+            5.7
+          ],
+          [
+            700,
+            1,
+            1,
+            1.5,
+            3.6,
+            0.6,
+            5.8
+          ],
+          [
+            716.7,
+            1,
+            1,
+            1.4,
+            3.7,
+            0.6,
+            5.7
+          ],
+          [
+            733.4,
+            1,
+            1,
+            1.5,
+            3.7,
+            0.6,
+            5.8
+          ],
+          [
+            749.9,
+            1,
+            1,
+            1.6,
+            3.8,
+            0.5,
+            6
+          ],
+          [
+            766.6,
+            1,
+            1,
+            1.4,
+            3.5,
+            0.6,
+            5.6
+          ],
+          [
+            783.3,
+            1,
+            1,
+            1.5,
+            3.8,
+            0.6,
+            5.9
+          ],
+          [
+            800.1,
+            1,
+            1,
+            1.5,
+            3.5,
+            0.7,
+            5.7
+          ],
+          [
+            816.7,
+            1,
+            1,
+            1.4,
+            3.7,
+            0.5,
+            5.6
+          ],
+          [
+            833.3,
+            1,
+            1,
+            1.8,
+            3.8,
+            0.7,
+            6.3
+          ],
+          [
+            850,
+            1,
+            1,
+            1.5,
+            3.6,
+            0.6,
+            5.7
+          ],
+          [
+            866.7,
+            1,
+            1,
+            1.5,
+            3.7,
+            0.6,
+            5.8
+          ],
+          [
+            883.3,
+            1,
+            1,
+            1.5,
+            3.8,
+            0.6,
+            5.9
+          ],
+          [
+            900.1,
+            1,
+            1,
+            1.5,
+            3.6,
+            0.5,
+            5.8
+          ],
+          [
+            916.6,
+            1,
+            1,
+            1.5,
+            3.9,
+            0.6,
+            6
+          ],
+          [
+            933.4,
+            1,
+            1,
+            1.4,
+            3.9,
+            0.6,
+            5.9
+          ],
+          [
+            950,
+            1,
+            1,
+            1.5,
+            3.6,
+            0.5,
+            5.6
+          ],
+          [
+            966.7,
+            1,
+            1,
+            1.5,
+            3.8,
+            0.6,
+            6
+          ],
+          [
+            983.3,
+            1,
+            1,
+            1.5,
+            3.6,
+            0.6,
+            5.9
+          ],
+          [
+            1000,
+            1,
+            1,
+            1.5,
+            3.7,
+            0.5,
+            5.7
+          ],
+          [
+            1016.6,
+            1,
+            1,
+            1.5,
+            3.6,
+            0.7,
+            5.8
+          ],
+          [
+            1033.4,
+            1,
+            1,
+            1.6,
+            3.8,
+            0.6,
+            6
+          ],
+          [
+            1050.1,
+            1,
+            1,
+            1.6,
+            3.6,
+            0.6,
+            5.8
+          ],
+          [
+            1066.7,
+            1,
+            1,
+            1.5,
+            3.6,
+            0.6,
+            5.7
+          ],
+          [
+            1083.3,
+            1,
+            1,
+            1.5,
+            3.7,
+            0.6,
+            5.8
+          ],
+          [
+            1100,
+            1,
+            1,
+            1.6,
+            3.6,
+            0.6,
+            5.8
+          ],
+          [
+            1116.7,
+            1,
+            1,
+            1.4,
+            4,
+            0.6,
+            6
+          ],
+          [
+            1133.4,
+            1,
+            1,
+            1.4,
+            3.7,
+            0.5,
+            5.7
+          ],
+          [
+            1150,
+            1,
+            1,
+            1.5,
+            3.7,
+            0.5,
+            5.8
+          ],
+          [
+            1166.7,
+            1,
+            1,
+            1.5,
+            4,
+            0.6,
+            6.1
+          ],
+          [
+            1183.4,
+            1,
+            1,
+            1.6,
+            3.6,
+            0.5,
+            5.8
+          ],
+          [
+            1200,
+            1,
+            1,
+            1.6,
+            3.9,
+            0.5,
+            6
+          ],
+          [
+            1216.7,
+            1,
+            1,
+            1.5,
+            3.7,
+            0.6,
+            5.8
+          ],
+          [
+            1233.4,
+            1,
+            1,
+            1.6,
+            3.9,
+            0.6,
+            6.1
+          ],
+          [
+            1250.1,
+            1,
+            1,
+            1.4,
+            3.8,
+            0.5,
+            5.7
+          ],
+          [
+            1266.7,
+            1,
+            1,
+            1.6,
+            3.6,
+            0.6,
+            5.8
+          ],
+          [
+            1283.3,
+            1,
+            1,
+            1.6,
+            3.6,
+            0.7,
+            5.9
+          ],
+          [
+            1300,
+            1,
+            1,
+            1.6,
+            3.7,
+            0.8,
+            6.1
+          ],
+          [
+            1316.7,
+            1,
+            1,
+            1.6,
+            3.5,
+            0.7,
+            5.8
+          ],
+          [
+            1333.3,
+            1,
+            1,
+            1.6,
+            3.7,
+            0.6,
+            5.9
+          ],
+          [
+            1350,
+            1,
+            1,
+            1.5,
+            3.7,
+            0.6,
+            5.8
+          ],
+          [
+            1366.7,
+            1,
+            1,
+            1.5,
+            3.9,
+            0.6,
+            6.1
+          ],
+          [
+            1383.3,
+            1,
+            1,
+            1.5,
+            3.7,
+            0.6,
+            5.9
+          ],
+          [
+            1400.1,
+            1,
+            1,
+            1.5,
+            3.8,
+            0.7,
+            6
+          ],
+          [
+            1416.7,
+            1,
+            1,
+            1.6,
+            3.9,
+            0.5,
+            6.1
+          ],
+          [
+            1433.5,
+            1,
+            1,
+            1.7,
+            4.2,
+            0.7,
+            6.6
+          ],
+          [
+            1450,
+            1,
+            1,
+            1.6,
+            3.5,
+            0.6,
+            5.7
+          ],
+          [
+            1466.7,
+            1,
+            1,
+            1.5,
+            3.7,
+            0.6,
+            5.8
+          ],
+          [
+            1483.3,
+            1,
+            1,
+            1.6,
+            3.6,
+            0.6,
+            5.9
+          ],
+          [
+            1500.1,
+            1,
+            1,
+            1.5,
+            3.7,
+            0.6,
+            5.8
+          ],
+          [
+            1516.7,
+            1,
+            1,
+            1.5,
+            3.8,
+            0.6,
+            6
+          ],
+          [
+            1533.4,
+            1,
+            1,
+            1.6,
+            3.5,
+            0.6,
+            5.7
+          ],
+          [
+            1550,
+            1,
+            1,
+            1.6,
+            3.5,
+            0.7,
+            5.8
+          ],
+          [
+            1566.6,
+            1,
+            1,
+            1.6,
+            3.8,
+            0.6,
+            6
+          ],
+          [
+            1583.3,
+            1,
+            1,
+            1.5,
+            3.6,
+            0.6,
+            5.8
+          ],
+          [
+            1600,
+            1,
+            1,
+            1.5,
+            3.8,
+            0.5,
+            5.8
+          ],
+          [
+            1616.7,
+            1,
+            1,
+            1.7,
+            3.7,
+            0.6,
+            6
+          ],
+          [
+            1633.3,
+            1,
+            1,
+            1.7,
+            3.9,
+            0.6,
+            6.2
+          ],
+          [
+            1650.1,
+            1,
+            1,
+            1.6,
+            3.7,
+            0.6,
+            5.9
+          ],
+          [
+            1666.7,
+            1,
+            1,
+            1.6,
+            3.8,
+            0.6,
+            6
+          ],
+          [
+            1683.3,
+            1,
+            1,
+            1.5,
+            3.8,
+            0.6,
+            5.9
+          ],
+          [
+            1700.1,
+            1,
+            1,
+            1.5,
+            3.5,
+            0.6,
+            5.6
+          ],
+          [
+            1716.7,
+            1,
+            1,
+            1.8,
+            3.7,
+            0.6,
+            6.1
+          ],
+          [
+            1733.4,
+            1,
+            1,
+            1.5,
+            3.7,
+            0.7,
+            5.9
+          ],
+          [
+            1750,
+            1,
+            1,
+            1.6,
+            3.7,
+            0.5,
+            5.8
+          ],
+          [
+            1766.7,
+            1,
+            1,
+            1.6,
+            3.9,
+            0.5,
+            6.1
+          ],
+          [
+            1783.3,
+            1,
+            1,
+            1.6,
+            3.7,
+            0.6,
+            5.9
+          ],
+          [
+            1800,
+            1,
+            1,
+            1.6,
+            3.8,
+            0.6,
+            6
+          ],
+          [
+            1816.7,
+            1,
+            1,
+            1.5,
+            3.9,
+            0.5,
+            6
+          ],
+          [
+            1833.3,
+            1,
+            1,
+            1.5,
+            4.2,
+            0.6,
+            6.3
+          ],
+          [
+            1850.1,
+            1,
+            1,
+            1.7,
+            3.9,
+            0.6,
+            6.2
+          ],
+          [
+            1866.7,
+            1,
+            1,
+            1.6,
+            3.6,
+            0.6,
+            5.8
+          ],
+          [
+            1883.3,
+            1,
+            1,
+            1.5,
+            3.8,
+            0.6,
+            5.9
+          ],
+          [
+            1900,
+            1,
+            1,
+            1.5,
+            3.8,
+            0.6,
+            6
+          ],
+          [
+            1916.6,
+            1,
+            1,
+            1.5,
+            3.8,
+            0.7,
+            6
+          ],
+          [
+            1933.3,
+            1,
+            1,
+            1.6,
+            3.7,
+            0.7,
+            6.1
+          ],
+          [
+            1950,
+            1,
+            1,
+            1.5,
+            3.5,
+            0.7,
+            5.7
+          ],
+          [
+            1966.7,
+            1,
+            1,
+            1.4,
+            3.5,
+            0.5,
+            5.4
+          ],
+          [
+            1983.3,
+            1,
+            1,
+            1.5,
+            3.6,
+            0.5,
+            5.7
+          ],
+          [
+            2000.1,
+            1,
+            1,
+            1.5,
+            3.7,
+            0.5,
+            5.7
+          ]
+        ],
+        "summary": {
+          "elapsedMs": 2000.1,
+          "callbacks": 121,
+          "drawn": 121,
+          "callbacksWithoutDraw": 0,
+          "rafHz": 59.997,
+          "drawHz": 59.997,
+          "simHz": 59.997,
+          "hudFPS": 60,
+          "rafIntervalMs": {
+            "n": 120,
+            "p50": 16.7,
+            "p95": 16.8,
+            "p99": 16.8,
+            "max": 16.8
+          },
+          "drawIntervalMs": {
+            "n": 120,
+            "p50": 16.7,
+            "p95": 16.8,
+            "p99": 16.8,
+            "max": 16.8
+          },
+          "above25ms": 0,
+          "above33_34ms": 0,
+          "cpuOnDrawMs": {
+            "n": 121,
+            "p50": 5.8,
+            "p95": 6.2,
+            "p99": 7,
+            "max": 9.3
+          },
+          "updateMs": {
+            "n": 121,
+            "p50": 1.5,
+            "p95": 1.7,
+            "p99": 2.3,
+            "max": 5
+          },
+          "submitMs": {
+            "n": 121,
+            "p50": 3.7,
+            "p95": 4,
+            "p99": 4.2,
+            "max": 4.2
+          },
+          "hudMs": {
+            "n": 121,
+            "p50": 0.6,
+            "p95": 0.7,
+            "p99": 0.7,
+            "max": 0.8
+          }
+        }
+      }
+    ],
+    "controls": "Real settings row and production App.loop. Per-callback JS wall times. No GPU finish, second RAF driver or presentation timestamps."
+  },
+  "finalEnvironment": {
+    "renderer": "ANGLE (NVIDIA, NVIDIA GeForce GTX 760 (0x00001187) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "vendor": "Google Inc. (NVIDIA)",
+    "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "maxSamples": 8,
+    "timerQuery": true,
+    "harnessLocked": true,
+    "fullscreenBlocked": true,
+    "manual": true,
+    "audioVolume": 0,
+    "memory": {
+      "geometries": 144,
+      "textures": 180,
+      "programs": 46,
+      "jsHeapUsed": 64211772
+    }
+  },
+  "finished": "2026-12-09T00:45:58.355Z",
+  "captureComplete": true,
+  "runtimeClean": true
+}

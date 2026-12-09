@@ -14,6 +14,7 @@ const root = fileURLToPath(new URL('../../', import.meta.url));
 const args = process.argv.slice(2), value = key => args[args.indexOf(key) + 1];
 const label = args.includes('--label') ? value('--label') : 'baseline-01';
 const focus = args.includes('--focus') ? value('--focus') : 'full';
+const gameRevision = args.includes('--game-revision') ? value('--game-revision') : null;
 const studyBlocks = {
   materials: ['pacing', 'headlamp', 'materials', 'rail'], optics: ['headlamp', 'materials', 'rail'],
   bridge: ['underBridge', 'headlamp'], budget: ['drivingPacing', 'lampBudget'], surface: ['outputPaths', 'propFace'],
@@ -29,9 +30,13 @@ const studyBlocks = {
   stage4fx: ['railPhases','twinsFlight'],
   stage4: ['railLine','railPhases','twinsFlight'],
   stage4warm: ['railWarm'],
+  stage5pacing: ['framePacing'],
+  stage5camera: ['cameraChoices'],
+  stage5focus: ['realFocus'],
 };
 const study = Object.hasOwn(studyBlocks, focus);
 const stage4 = focus.startsWith('stage4');
+const stage5 = focus.startsWith('stage5');
 const stage1 = ['stage1','stage1net','stage3net'].includes(focus);
 if (!study && !stage1 && !['full', 'visual', 'lighting','stage4net'].includes(focus)) throw Error('Unknown focus');
 if (!/^[a-zA-Z0-9_-]+$/.test(label)) throw Error('Invalid label');
@@ -41,22 +46,33 @@ fs.mkdirSync(out, { recursive: true });
 fs.mkdirSync(path.join(out, 'source'), { recursive: true });
 for (const file of ['audit-page.mjs', 'audit-baseline.mjs', 'browserHarness.mjs']) fs.copyFileSync(path.join(root, 'tools/qa', file), path.join(out, 'source', file));
 if (study) fs.copyFileSync(path.join(root,'tools/qa/light-study.mjs'),path.join(out,'source/light-study.mjs'));
-if (stage4) for (const file of ['stage-four.mjs','effects.test.mjs','rail-light.test.mjs','gameModules.mjs']) {
+if (stage4 || stage5) for (const file of ['stage-four.mjs','stage-five.mjs','effects.test.mjs','rail-light.test.mjs','gameModules.mjs']) {
   if(fs.existsSync(path.join(root,'tools/qa',file))) fs.copyFileSync(path.join(root,'tools/qa',file),path.join(out,'source',file));
 }
-if (focus === 'cadence') fs.copyFileSync(path.join(root,'tools/qa/frame-recorder.js'),path.join(out,'source/frame-recorder.js'));
+if (focus === 'cadence' || stage5) fs.copyFileSync(path.join(root,'tools/qa/frame-recorder.js'),path.join(out,'source/frame-recorder.js'));
 const require = createRequire(path.join(process.env.TO2011_QA_DEPS || path.join(root, '../to2011-agent'), 'package.json'));
 const { chromium } = require('playwright-core');
 const revision = execFileSync('git', ['rev-parse', 'HEAD'], { cwd: root, encoding: 'utf8' }).trim();
-const sourceFiles = execFileSync('git', ['ls-files', '--cached', '--others', '--exclude-standard', '--', 'game/js', 'game/assets/tuning', 'tools/qa/audit-page.mjs'], { cwd: root, encoding: 'utf8' }).trim().split(/\r?\n/).filter(Boolean);
+const pinnedRevision=gameRevision?execFileSync('git',['rev-parse','--verify',gameRevision+'^{commit}'],{cwd:root,encoding:'utf8'}).trim():null;
+const sourceFiles = execFileSync('git', pinnedRevision?['ls-tree','-r','--name-only',pinnedRevision,'--','game/js','game/assets/tuning']:
+  ['ls-files', '--cached', '--others', '--exclude-standard', '--', 'game/js', 'game/assets/tuning', 'tools/qa/audit-page.mjs'], { cwd: root, encoding: 'utf8' }).trim().split(/\r?\n/).filter(Boolean);
 sourceFiles.push('tools/qa/audit-page.mjs', 'tools/qa/audit-baseline.mjs', 'tools/qa/browserHarness.mjs');
 if (study) sourceFiles.push('tools/qa/light-study.mjs');
-if (stage4) for(const file of ['stage-four.mjs','effects.test.mjs','rail-light.test.mjs','gameModules.mjs']) {
+if (stage4 || stage5) for(const file of ['stage-four.mjs','stage-five.mjs','effects.test.mjs','rail-light.test.mjs','gameModules.mjs']) {
   if(fs.existsSync(path.join(root,'tools/qa',file))) sourceFiles.push('tools/qa/'+file);
 }
-if (focus === 'cadence') sourceFiles.push('tools/qa/frame-recorder.js');
+if (focus === 'cadence' || stage5) sourceFiles.push('tools/qa/frame-recorder.js');
 const sourceHashes = Object.fromEntries([...new Set(sourceFiles)].map(f => [f, createHash('sha256').update(fs.readFileSync(path.join(root, f))).digest('hex')]));
+const gameInputs=new Map();
+// Serve a coherent in-memory snapshot for this run, even while another worker
+// edits the checkout. A pinned revision permits paired before/after experiments.
+for(const relative of Object.keys(sourceHashes).filter(f=>f.startsWith('game/'))){
+  const bytes=pinnedRevision?execFileSync('git',['show',pinnedRevision+':'+relative],{cwd:root,maxBuffer:10*1024*1024}):fs.readFileSync(path.join(root,relative));
+  gameInputs.set(relative,bytes);sourceHashes[relative]=createHash('sha256').update(bytes).digest('hex');
+  const saved=path.join(out,'source',relative);fs.mkdirSync(path.dirname(saved),{recursive:true});fs.writeFileSync(saved,bytes);
+}
 const report = { label, focus, revision, started: new Date().toISOString(), node: process.version,
+  gameRevision:pinnedRevision,sourceSnapshot:true,
   os: { platform: os.platform(), release: os.release(), cpu: os.cpus()[0]?.model, cores: os.cpus().length },
   viewport: [800, 450], dpr: 1, seed: 6201, sourceHashes,
   safety: { headless: true, personalProfile: false, nativeInput: false, sound: false, maxPages: 1,
@@ -79,11 +95,18 @@ const server = http.createServer((req, res) => {
     if (tail === '/__qa/audit-page.mjs') file = path.join(root, 'tools/qa/audit-page.mjs');
     else if (study && tail === '/__qa/light-study.mjs') file=path.join(root,'tools/qa/light-study.mjs');
     else if (stage4 && tail === '/__qa/stage-four.mjs') file=path.join(root,'tools/qa/stage-four.mjs');
+    else if (stage5 && tail === '/__qa/stage-five.mjs') file=path.join(root,'tools/qa/stage-five.mjs');
     else {
       if (tail.endsWith('/')) tail += 'index.html';
       file = path.resolve(root, 'game', '.' + tail);
       if (!file.startsWith(path.join(root, 'game') + path.sep)) { res.writeHead(403); res.end(); return; }
     }
+    const relative=path.relative(root,file).split(path.sep).join('/');
+    if(relative.startsWith('game/js/')||relative.startsWith('game/assets/tuning/')){
+      const bytes=gameInputs.get(relative);if(!bytes){res.writeHead(404);res.end();return;}
+      res.writeHead(200,{'Content-Type':mime[path.extname(file)]||'application/octet-stream','Cache-Control':'no-cache'});res.end(bytes);return;
+    }
+    if(relative.startsWith('tools/qa/'))file=path.join(out,'source',path.basename(file));
     if (!fs.existsSync(file) || !fs.statSync(file).isFile()) { res.writeHead(404); res.end(); return; }
     res.writeHead(200, { 'Content-Type': mime[path.extname(file)] || 'application/octet-stream', 'Cache-Control': 'no-cache' });
     fs.createReadStream(file).pipe(res);
@@ -360,8 +383,8 @@ try {
   } else if(study) {
     // Sequential; no visible browser, external navigation, native input or screenshots while timing.
     delete report.safety.renderSamplesPerVariant; delete report.safety.pauseBetweenSamplesMs;
-    if (focus === 'cadence') await page.addScriptTag({path:path.join(root, 'tools/qa/frame-recorder.js')});
-    await page.evaluate(async stage4=>{window.study=await import(stage4?'/__qa/stage-four.mjs':'/__qa/light-study.mjs');},stage4);
+    if (focus === 'cadence' || stage5) await page.addScriptTag({path:path.join(out, 'source/frame-recorder.js')});
+    await page.evaluate(async ({stage4,stage5})=>{window.study=await import(stage4?'/__qa/stage-four.mjs':stage5?'/__qa/stage-five.mjs':'/__qa/light-study.mjs');},{stage4,stage5});
     for(const name of ['start', ...studyBlocks[focus]]) {
       stage=name;const part=await page.evaluate(async k=>await window.study[k](),name);
       for(const [id,png] of Object.entries(part.images||{})){fs.writeFileSync(path.join(out,id+'.png'),Buffer.from(png,'base64'));report.shots.push({name:id,file:id+'.png'});}

@@ -1,0 +1,29 @@
+{
+  "label": "t062-stage5-camera-01",
+  "files": {
+    "report.json": "c5d8e7aa6a85a4e276197cdc2414972a9a8658385e0f1a59960c74b4579ebd69",
+    "qa-source.zip": "6e9242494590377fae979a2ff379d4a27e8572e8a0365b36dc63f17b951f8f2f",
+    "game-source.zip": "29c9bdc0e07dd0e906cb4978dde02ad64a4154f5a89a1b5ad7e5c669df2e5124",
+    "camera-A-cruise-view.png": "eb12d89ac4ac086e30bea4fa760023ce55987585e89baf77858a2c7cbaefb62c",
+    "camera-A-cruise-focus.png": "2c8b81e7d319bda2888a7dcbffed1d38bee599607b65d371a44f483f34d6f550",
+    "camera-A-nitro-view.png": "2ac875d1bfdc5e25041bf795c19741eb18ecabd858a4238ea1719c5d96896b9c",
+    "camera-A-nitro-focus.png": "2c8b81e7d319bda2888a7dcbffed1d38bee599607b65d371a44f483f34d6f550",
+    "camera-Bspeed-cruise-view.png": "0daa2cbb5d8c5760ced5ef17bc49dc3433050a11a04049ba37663c4c6cf9997d",
+    "camera-Bspeed-cruise-focus.png": "2c8b81e7d319bda2888a7dcbffed1d38bee599607b65d371a44f483f34d6f550",
+    "camera-Bspeed-nitro-view.png": "d83dfd4e5039d51237e8bbac14921a51f50551bb063ebbc9b6a1df1cddf267e6",
+    "camera-Bspeed-nitro-focus.png": "2c8b81e7d319bda2888a7dcbffed1d38bee599607b65d371a44f483f34d6f550",
+    "camera-Bnitro-cruise-view.png": "eb12d89ac4ac086e30bea4fa760023ce55987585e89baf77858a2c7cbaefb62c",
+    "camera-Bnitro-cruise-focus.png": "2c8b81e7d319bda2888a7dcbffed1d38bee599607b65d371a44f483f34d6f550",
+    "camera-Bnitro-nitro-view.png": "2602f216fb1f8a9327c04fbf5ab082149fd8c98240be5f7a0115360fe3b8b63e",
+    "camera-Bnitro-nitro-focus.png": "2c8b81e7d319bda2888a7dcbffed1d38bee599607b65d371a44f483f34d6f550",
+    "camera-C-cruise-view.png": "eb12d89ac4ac086e30bea4fa760023ce55987585e89baf77858a2c7cbaefb62c",
+    "camera-C-cruise-focus.png": "2c8b81e7d319bda2888a7dcbffed1d38bee599607b65d371a44f483f34d6f550",
+    "camera-C-nitro-view.png": "a87ede739290efebb79c3107ea9510705c58f5dd27a3c6df8e5b56881eb61d46",
+    "camera-C-nitro-focus.png": "2c8b81e7d319bda2888a7dcbffed1d38bee599607b65d371a44f483f34d6f550",
+    "camera-Z-cruise-view.png": "2c8b81e7d319bda2888a7dcbffed1d38bee599607b65d371a44f483f34d6f550",
+    "camera-Z-cruise-focus.png": "2c8b81e7d319bda2888a7dcbffed1d38bee599607b65d371a44f483f34d6f550",
+    "camera-Z-nitro-view.png": "2c8b81e7d319bda2888a7dcbffed1d38bee599607b65d371a44f483f34d6f550",
+    "camera-Z-nitro-focus.png": "2c8b81e7d319bda2888a7dcbffed1d38bee599607b65d371a44f483f34d6f550",
+    ".gitattributes": "14b9452dd9d122cc5405e59f7a3bf37399b2d12824ae19996db23327a4dc2cd0"
+  }
+}

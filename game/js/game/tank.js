@@ -6,6 +6,7 @@ import { tuneMaterial } from '../gfx/texquality.js';
 import { clamp, approach, wrapAngle, DEG, lerp } from '../core/util.js';
 import { RAPIER } from './physics.js';
 import { loadTuning } from '../core/content.js';
+import { resetLocalSteering } from './steering.js';
 
 const _v = new THREE.Vector3(), _v2 = new THREE.Vector3(), _v3 = new THREE.Vector3(), _q = new THREE.Quaternion();
 const _pv = new THREE.Vector3(), _pw = new THREE.Vector3(), _pd = new THREE.Vector3(), _pf = new THREE.Vector3(), _pr = new THREE.Vector3(), _pp = new THREE.Vector3();
@@ -267,6 +268,7 @@ export class Tank {
   get ts() { return this.battle.stats.turret(this.loadout.skin || this.loadout.turret, this.loadout.turretMod); }
 
   spawn(pos, yaw) {
+    if (this.battle.player === this) resetLocalSteering(this.battle);
     const ph = this.battle.physics;
     if (this.body) { ph.removeBody(this.body, this.colliders); this.body = null; }
     _q.setFromAxisAngle(UP, yaw);
@@ -563,7 +565,6 @@ export class Tank {
     this.root.quaternion.slerpQuaternions(this.prevQuat, this.curQuat, alpha);
     this.updateContactShadow(dt);
     this.turretPivot.rotation.y = this.turretYaw;
-    for (const k in this.effects) if (this.effects[k] > 0) this.effects[k] = Math.max(0, this.effects[k] - dt);
     if (this.kick > 0) { this.kick = Math.max(0, this.kick - dt * PHYS.kickRecover); this.turretMesh.position.z = this.kick * this.kick * 0.14; }
     if (this.ghost > 0 && this.alive) {
       // spawn protection: translucent and non-colliding until the player moves/fires or 3 s pass;
@@ -581,6 +582,14 @@ export class Tank {
       const fr = this.freeze, br = this.burn > 0 ? 0.25 + 0.15 * Math.sin(this.battle.time * 25) : 0, hf = (this.hitFlash || 0) * 0.4;
       this.hullMat.emissive.setRGB(br * 1.0 + fr * 0.15 + hf, br * 0.35 + fr * 0.45 + hf * 0.8, fr * 0.75 + hf * 0.6);
       this.turretMat.emissive.copy(this.hullMat.emissive);
+    }
+  }
+
+  ageSupplyEffects(dt) {
+    for (const key of ['dd', 'da', 'nitro']) if (this.effects[key] > 0) {
+      const remaining = this.effects[key] - dt;
+      // Repeated subtraction of 1/60 must not grant a bonus tick at e.g. 30s.
+      this.effects[key] = remaining > dt * 1e-9 ? remaining : 0;
     }
   }
 

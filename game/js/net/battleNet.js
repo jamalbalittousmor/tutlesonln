@@ -2,6 +2,7 @@
 import * as THREE from 'three';
 import { Tank } from '../game/tank.js';
 import { createWeapon } from '../game/weapons.js';
+import { advanceLocalSteering, resetLocalSteering } from '../game/steering.js';
 import { RAPIER } from '../game/physics.js';
 import { audio } from '../core/audio.js';
 import { input } from '../core/input.js';
@@ -89,6 +90,7 @@ export class BattleSync {
     if (t.isPlayer) { t.alive = false; Object.assign(t.input, emptyInput()); }
   }
   destroy(t) {
+    if (t === this.b.player) resetLocalSteering(this.b);
     const b = this.b; if (t.body) b.physics.removeBody(t.body, t.colliders); t.body = null; t.weapon?.dispose();
     t.setHeadlights(false);
     if (t.headlight) { t.headlight.shadow.dispose(); t.headlight.shadow.map = null; }
@@ -176,6 +178,7 @@ export class BattleSync {
         continue;
       }
       if (loadoutKey(t.loadout) !== loadoutKey(state.card.loadout)) {
+        if (t === this.b.player) resetLocalSteering(this.b);
         this.b.fx.rail.stopCharge(t.weapon); t.pendingLoadout = state.card.loadout; this.prepareRebuild(t); continue;
       }
       this.applyTank(t, state);
@@ -190,6 +193,7 @@ export class BattleSync {
     if (!t.isPlayer) { t.body.setNextKinematicTranslation(pos); t.body.setNextKinematicRotation(rotation(s.q)); }
     t.hp = s.hp; t.maxHp = s.maxHp; t.alive = s.alive; t.ghost = s.ghost; t.root.visible = s.visible;
     t.spawnTime = s.spawnTime; t.deadTime = s.deadTime; t.respawnAt = s.respawnAt; t.selfDestructAt = s.selfDestructAt;
+    if (t.isPlayer && (newSpawn || !s.alive || force)) resetLocalSteering(b);
     t.stats = { ...s.stats }; t.effects = { ...s.effects }; t.supplyCd = { ...s.supplyCd }; t.freeze = s.freeze; t.burn = s.burn;
     if (!t.isPlayer) Object.assign(t.input, s.input);
     t.turretYaw = s.ty; t.gunPitch = s.gp; assignVec(t.curPos, s.p); t.prevPos.copy(t.curPos); t.curQuat.fromArray(s.q); t.prevQuat.copy(t.curQuat);
@@ -254,15 +258,18 @@ export class BattleSync {
     for (const data of list) { let x = map.get(data.id); if (!x) { x = create(data); map.set(data.id, x); } update(x, data); }
   }
   clientFrame(dt) {
-    const b = this.b, t = b.player; this.commitReplacements();
+    const b = this.b; this.commitReplacements(); const t = b.player;
     this.acc += Math.min(dt, 0.1); let count = 0;
-    while (this.acc >= STEP && count++ < 6) {
+    while (this.acc + 1e-12 >= STEP && count++ < 6) {
+      const predicting = t.alive && b.state === 'play' && !b.paused && !b.uiPaused && this.latest;
+      if (predicting) advanceLocalSteering(b, STEP);
+      else resetLocalSteering(b);
       this.sendAcc += STEP;
       if (this.sendAcc >= 1 / INPUT_HZ) { this.sendAcc %= 1 / INPUT_HZ; this.session.sendInput(t.input); this.ownSeq = this.session.seq; }
-      if (t.alive && b.state === 'play' && !b.paused && this.latest) {
+      if (predicting) {
         this.history.add(this.ownSeq, t.input, STEP); t.physicsStep(STEP); b.physics.step(STEP); t.postStep();
       }
-      this.acc -= STEP;
+      this.acc = Math.max(0, this.acc - STEP);
     }
     this.correction.multiplyScalar(Math.exp(-dt * 14)); t.root.position.copy(t.curPos).add(this.correction); t.root.quaternion.copy(t.curQuat); t.turretPivot.rotation.y = t.turretYaw;
     const pair = this.buffer.pair(performance.now());
@@ -366,6 +373,7 @@ export class BattleSync {
   }
   dispose() {
     if (this.disposed) return; this.disposed = true; for (const off of this.off) off(); this.off = [];
+    resetLocalSteering(this.b);
     for (const sound of this.streamSounds.values()) sound.stop(); this.streamSounds.clear();
     for (const t of this.b.tanks) this.b.fx.rail.stopCharge(t.weapon, true);
     for (const p of this.projectiles.values()) { this.b.fx.releaseLight(p); if (p.sprite) p.sprite.life = p.sprite.t; } this.projectiles.clear();

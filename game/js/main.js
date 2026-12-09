@@ -1,6 +1,7 @@
 // Application: renderer, screens (play / hangar / battle), loading screen, main loop, global keys.  v3
 import { loadManifest, getJSON, ORIG } from './core/assets.js';
 import { settings, GFX_PRESETS } from './core/settings.js';
+import { FrameLimiter } from './core/frameLimiter.js';
 import { setTexRenderer, setTexQuality, DETAIL_U } from './gfx/texquality.js';
 import { setSkinStyle } from './gfx/tankskin.js';
 import { profile } from './core/profile.js';
@@ -57,7 +58,7 @@ class App {
     setUiRoot(this.uiRoot);
     this.profile = profile; this.settings = settings;
     this.battle = null; this.mode = 'boot'; this.loadingBattle = false;
-    this.last = performance.now();
+    this.last = null; this.frameLimiter = new FrameLimiter(); this._resetLoopTime = true;
     window.__app = this;
 window.__net = net;
 window.__input = input; // отладка: состояние ввода (тесты, разбор «не едет»)
@@ -288,6 +289,11 @@ window.__input = input; // отладка: состояние ввода (тес
   }
 
   // ---------------------------------------------------------------- main loop
+  get manual() { return this._manual === true; }
+  set manual(value) {
+    const next = !!value; if (next === this.manual) return;
+    this._manual = next; this.frameLimiter.reset(); this._resetLoopTime = true;
+  }
   // deterministic stepping for automated tests: __app.manual = true; __app.tick(frames)
   tick(n = 1, dt = 1 / 60) {
     const b = this.battle; if (!b) return;
@@ -296,9 +302,11 @@ window.__input = input; // отладка: состояние ввода (тес
   }
   loop(now) {
     const lim = settings.get('gFpsLimit') | 0;
-    if (lim > 0 && now - this.last < 1000 / lim - 1.5) { requestAnimationFrame((t) => this.loop(t)); return; }
-    const dt = Math.min(0.1, Math.max(0, (now - this.last) / 1000)); this.last = now;
-    if (this.manual) { requestAnimationFrame((t) => this.loop(t)); return; }
+    if (this.manual || !this.frameLimiter.accept(now, lim)) { requestAnimationFrame((t) => this.loop(t)); return; }
+    // The limiter controls admission only. Never replace elapsed game time with
+    // an ideal deadline, and never simulate time spent in the manual test driver.
+    const dt = this._resetLoopTime ? 0 : Math.min(0.1, Math.max(0, (now - this.last) / 1000));
+    this.last = now; this._resetLoopTime = false;
     try {
       const b = this.battle;
       if (b && (this.mode === 'battle' || b.cfg.net) && !(b.cfg.net && net.isHost && document.hidden)) {

@@ -9,12 +9,14 @@ export class CameraMotion {
   step(dt, { speed = 0, vertical = 0, maxSpeed = 10, grounded = 0, active = true, aim = 0, fovStrength = 1, rideStrength = 1, nitro = 0 } = {}) {
     if (!(dt > 0) || ![speed, vertical, maxSpeed].every(Number.isFinite)) return;
     if (dt > 0.25) { this.reset(); return; }
+    aim = clamp(aim, 0, 1);
+    if (!Number.isFinite(aim)) return;
     const t = this.tuning, acceleration = this.lastSpeed == null ? 0 : (speed - this.lastSpeed) / dt;
     const verticalAcceleration = this.lastVertical == null ? 0 : (vertical - this.lastVertical) / dt;
     this.lastSpeed = speed; this.lastVertical = vertical;
     const ratio = clamp(speed / Math.max(4, maxSpeed), 0, 1);
     const n = clamp(nitro, 0, 1);
-    const targetFov = active ? ((t.speedFov * ratio * ratio + t.accelFov * clamp(acceleration / 6, 0, 1)) * clamp(fovStrength, 0, 1) * (1 - aim) + t.nitroFov * n) : 0;
+    const targetFov = active ? ((t.speedFov * ratio * ratio + t.accelFov * clamp(acceleration / 6, 0, 1)) * clamp(fovStrength, 0, 1) + t.nitroFov * n) * (1 - aim) : 0;
     this.fov += (targetFov - this.fov) * (1 - Math.exp(-t.fovResponse * dt));
     const moving = speed > 0.5 || vertical < -1;
     const target = active && moving && grounded > 0 ? -clamp(verticalAcceleration * t.bumpScale, -t.bumpLimit, t.bumpLimit) *

@@ -2,7 +2,7 @@
 // respawn with ghost mode, delayed self-destruct, end of round with results and automatic restart (as on the 2011 servers).
 // v3 sandbox: no crystals / experience / battle fund; bot equipment comes from the battle setup (botTier).
 import * as THREE from 'three';
-import { Emitter, clamp, rand, pick, shuffle, DEG, lerp, wrapAngle, approach } from '../core/util.js';
+import { Emitter, clamp, rand, pick, shuffle, DEG, lerp, wrapAngle } from '../core/util.js';
 import { getManifest, releaseMapTextures } from '../core/assets.js';
 import { clearSkins } from '../gfx/tankskin.js';
 import { buildMap } from '../gfx/mapbuild.js';
@@ -18,6 +18,7 @@ import { NavGrid } from './nav.js';
 import { Bot, BOT_NAMES } from './ai.js';
 import { TankCamera, ZOOMS, viewDir } from './camera.js';
 import { steeringPoint, stableSteeringPoint, barrelAngles } from './aiming.js';
+import { setSteeringTarget, advanceLocalSteering, resetLocalSteering } from './steering.js';
 import { loadTuning } from '../core/content.js';
 import { CAMERA_DEFAULTS } from './cameraMotion.js';
 import { ScreenMotion } from './screenMotion.js';
@@ -612,6 +613,7 @@ export class Battle extends Emitter {
   kill(victim, killer, weaponId) {
     if (!victim.alive) return;
     victim.alive = false; victim.hp = 0;
+    if (victim === this.player) resetLocalSteering(this);
     victim.setHeadlights(false);
     victim.deadTime = this.time; victim.respawnAt = this.time + RESPAWN_TIME;
     victim.stats.deaths++;
@@ -720,6 +722,7 @@ export class Battle extends Emitter {
   endRound(reason) {
     if (this.state !== 'play') return;
     this.state = 'end';
+    resetLocalSteering(this);
     this.restartAt = this.time + RESTART_TIME;
     for (const t of this.tanks) { t.input.fire = false; t.input.throttle = 0; t.input.steer = 0; t.input.turret = 0; t.weapon && t.weapon.reset(); t.selfDestructAt = 0; }
     const res = this.results();
@@ -753,13 +756,13 @@ export class Battle extends Emitter {
     const dt = Math.min(rdt, 0.1);
     this.frameNo++;
     this.handleKeys(dt);
-    if (this.paused || this.uiPaused) { this.updateCamera(0); return; }
+    if (this.paused || this.uiPaused) { resetLocalSteering(this); this.updateCamera(0); return; }
     this.readPlayerInput(dt);
     // сеть: клиент не симулирует мир, он его рисует по снапшотам; хост считает и рассылает
     if (this.netClient) { this.netClientFrame(dt); return; }
     this.acc += dt;
     let n = 0;
-    while (this.acc >= STEP && n < 6) { this.step(STEP); this.acc -= STEP; n++; }
+    while (this.acc + 1e-12 >= STEP && n < 6) { this.step(STEP); this.acc = Math.max(0, this.acc - STEP); n++; }
     if (n >= 6) this.acc = 0;
     const alpha = this.acc / STEP;
     for (const t of this.tanks) {
@@ -817,6 +820,7 @@ export class Battle extends Emitter {
 
   step(h) {
     this.netSync?.beforeStep();
+    advanceLocalSteering(this, h);
     this.netTick = (this.netTick || 0) + 1;
     this.time += h;    const playing = this.state === 'play';
     if (playing) for (const b of this.bots) if (b.t.alive) b.step(h);
@@ -828,6 +832,9 @@ export class Battle extends Emitter {
     this.physics.step(h);
     for (const t of this.tanks) t.postStep();
     this.stepStatus(h);
+    // Entry state applies to the entire simulation tick, including damage/status updates.
+    // Replicated guest state and movement replay never run this authoritative clock.
+    for (const t of this.tanks) t.ageSupplyEffects(h);
   }
 
   stepStatus(h) {
@@ -900,6 +907,7 @@ export class Battle extends Emitter {
   setPaused(p) {
     if (this.cfg.net) return; // a local menu cannot pause the shared world
     this.paused = p;
+    if (p) resetLocalSteering(this);
     if (p) { for (const t of this.tanks) t.input.fire = false; }
     this.emit('pause', p);
   }
@@ -912,7 +920,7 @@ export class Battle extends Emitter {
     inp.manualAim = tc.mouseStyle; inp.autoAim = settings.get('pAutoAim') === 'off' ? 'off' : 'orig';
     if (!input.enabled || (this.netSession && !this.netSession.localJoined) || !t.alive || this.state !== 'play' || this.chatOpen || tc.mode === 'free') {
       inp.throttle = 0; inp.steer = 0; inp.turret = 0; inp.fire = false; inp.aimPitch = null; inp.turretTo = null; inp.gunPitch = null;
-      inp.center = false; this.steerS = 0; tc.focusAim = false; this.turretLocked = false;
+      inp.center = false; resetLocalSteering(this); tc.focusAim = false; this.turretLocked = false;
       this.aimDepthState = null;
       if (input.enabled && tc.mode === 'free') this.freeCamInput(dt);
       else if (input.enabled && !t.alive && tc.mouseStyle) this.orbitInput(dt);
@@ -952,12 +960,9 @@ export class Battle extends Emitter {
       }
     }
     if (this.turretLocked) { tur = 0; inp.center = false; inp.turretTo = null; inp.gunPitch = t.gunPitch; inp.aimPitch = 0; }
-    // hull steering ramps up/down a little (setting cSteerSmooth: 0 = instant, as the original keys)
-    const sm = settings.get('cSteerSmooth') ?? 0.5;
-    if (sm > 0 && st !== 0 && Math.sign(st) !== Math.sign(this.steerS || 0)) this.steerS = 0;
-    const tUp = 0.02 + 0.3 * sm, tDown = 0.02 + 0.16 * sm;
-    this.steerS = approach(this.steerS || 0, st, dt / (Math.abs(st) > Math.abs(this.steerS || 0) ? tUp : tDown));
-    inp.throttle = thr; inp.steer = sm > 0 ? this.steerS : st; inp.turret = tur; inp.fire = fire;
+    // Sample once per render; consume the target only immediately before local physics.
+    setSteeringTarget(this, st, settings.get('cSteerSmooth') ?? .5, `${mouseStyle}:${scoping}:${tc.mode}`);
+    inp.throttle = thr; inp.turret = tur; inp.fire = fire;
   }
   // mouse style: orbit + zoom (also while dead)
   orbitInput(dt) {
@@ -1140,6 +1145,7 @@ export class Battle extends Emitter {
 
   dispose() {
     if (this.disposed) return;
+    resetLocalSteering(this);
     this.netSync?.dispose();
     this.disposed = true;
     this.app?.R?.releaseScene?.(this.scene);

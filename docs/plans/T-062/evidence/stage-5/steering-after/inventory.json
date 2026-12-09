@@ -1,0 +1,10 @@
+{
+  "files": {
+    "report.zip": "a54349ee587cffe38bbe6a60d698d72bef91bd71651ffb9cc7381a3a33e7bb32",
+    "source.zip": "6b05bfc4ad81227f6121701354b7e66cde9dde68ec96a37c9a5f4c76f88623cf",
+    "summary.json": "2e0f791b5b26bcd114f984c08e97882cb4ed02cf2d92c9d53478d10ab158c02a",
+    ".gitattributes": "6c649cc6a0117b02e2b8bc21fc38fed090cfdcdd06f892684ebbf6c85bab0501"
+  },
+  "source": "qa/out/t062/steering-input-after-final-02.json",
+  "scope": "Code and numeric tuning archived; original assets and vendor dependencies verified by SHA-256 only."
+}

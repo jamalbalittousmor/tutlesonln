@@ -38,16 +38,16 @@ export class TankCamera {
     this.oYaw = 0; this.oPitch = -0.2; this.oDist = settings.get('cCamDist') || 9;
     this.sniper = false; this.zoomI = 0;
     this.focus = new THREE.Vector3(); this.view = new THREE.Vector3(0, 0, -1);
-    this.motion = new CameraMotion(tuning('camera') || undefined); this.focusAim = false; this.focusBlend = 0;
+    this.motion = new CameraMotion(tuning('camera') || undefined); this.focusAim = false; this.focusBlend = 0; this.sourceFocusBlend = 0;
   }
   get mouseStyle() { return settings.get('cMode') === 'mouse'; }
   snap(tank) {
-    this.motion.reset(); this.focusAim = false; this.focusBlend = 0;
+    this.resetPhysicsResponse(); this.focusAim = false; this.focusBlend = 0;
     this.yaw = tank.aimYaw(); this.oYaw = this.yaw; this.oPitch = -0.2; this.curDist = this.mouseStyle ? this.oDist : this.dist;
     this.sniper = false; this.update(0, tank, true);
   }
   startSwoop(tank) {
-    this.motion.reset(); this.focusAim = false; this.focusBlend = 0;
+    this.resetPhysicsResponse(); this.focusAim = false; this.focusBlend = 0;
     this.mode = 'swoop'; this.swoopT = 0; this.sniper = false;
     this.swoopFrom.copy(this.cam.position);
     this.swoopFromLook.copy(this.lookAt);
@@ -66,6 +66,28 @@ export class TankCamera {
     this.oDist = clamp(this.oDist * Math.pow(1.15, -dir), 3.5, 24);
   }
   toggleSniper() { this.sniper = !this.sniper; this.zoomI = 0; }
+
+  samplePhysics(tank, dt) {
+    const velocity = tank?.body?.linvel() || tank?.velocity;
+    if (!velocity) return;
+    if (this.sampleBody !== tank.body || this.sampleTank !== tank) {
+      this.resetPhysicsResponse(); this.sampleBody = tank.body; this.sampleTank = tank;
+    }
+    const focusing = this.focusAim && this.mode === 'follow' && !this.sniper && tank.alive;
+    this.sourceFocusBlend = damp(this.sourceFocusBlend, focusing ? 1 : 0, this.motion.tuning.focusResponse, dt);
+    this.motion.sample(dt, { speed: Math.hypot(velocity.x, velocity.z), vertical: velocity.y,
+      maxSpeed: tank.hs.speed, grounded: tank.grounded,
+      active: tank.alive && this.mode === 'follow' && !this.sniper,
+      aim: this.sourceFocusBlend, fovStrength: settings.get('cSpeedFov') ?? 1,
+      rideStrength: settings.get('cRideMotion') ?? 0.65,
+      nitro: tank.effects?.nitro > 0 ? (settings.get('cNitroFov') ?? 0) : 0 });
+  }
+  rebasePhysics(tank) {
+    const velocity = tank?.body?.linvel() || tank?.velocity;
+    this.sampleBody = tank?.body; this.sampleTank = tank;
+    this.motion.rebase(velocity ? Math.hypot(velocity.x, velocity.z) : NaN, velocity?.y);
+  }
+  resetPhysicsResponse() { this.motion.reset(); this.sourceFocusBlend = 0; this.sampleBody = null; this.sampleTank = null; }
 
   // keyboard style: desired follow pose behind the turret
   pose(tank, outPos, outLook, dt, instant) {
@@ -135,11 +157,7 @@ export class TankCamera {
     if (this.shake > 0) { this.motion.impulse(this.shake); this.shake = 0; }
     const focusing = this.focusAim && this.mode === 'follow' && !this.sniper && tank.alive;
     this.focusBlend = damp(this.focusBlend, focusing ? 1 : 0, this.motion.tuning.focusResponse, dt);
-    const velocity = tank.body?.linvel() || tank.velocity;
-    this.motion.step(dt, { speed: Math.hypot(velocity.x, velocity.z), vertical: velocity.y, maxSpeed: tank.hs.speed,
-      grounded: tank.grounded, active: tank.alive && this.mode === 'follow' && !this.sniper,
-      aim: this.focusBlend, fovStrength: settings.get('cSpeedFov') ?? 1, rideStrength: settings.get('cRideMotion') ?? 0.65,
-      nitro: tank.effects?.nitro > 0 ? (settings.get('cNitroFov') ?? 0) : 0 });
+    this.motion.render(dt, this.b.cameraAlpha ?? 1);
     if (this.mode === 'scope') {
       // Shaft: eye just above the muzzle, looking along the scope direction
       const w = tank.weapon;
@@ -180,7 +198,9 @@ export class TankCamera {
     cam.up.copy(UP);
     cam.lookAt(look);
     if (this.mouseStyle && this.sniper && this.mode === 'follow') fov = fov / ZOOMS[this.zoomI];
-    else {
+    // A dead guest takes no more physics samples. Don't keep projecting the
+    // last live response: let the existing projection filter return to base.
+    else if (this.mode === 'follow' && tank.alive) {
       const focusZoom = clamp(settings.get('cFocusZoom') || this.motion.tuning.focusZoom, 1.1, 2.5);
       const focusedFov = 2 * Math.atan(Math.tan(this.fovBase * DEG / 2) / focusZoom) / DEG;
       fov = lerp(this.fovBase, focusedFov, this.focusBlend) + this.motion.fov;

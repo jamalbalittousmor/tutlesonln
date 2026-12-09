@@ -13,8 +13,13 @@ const require = createRequire(path.join(process.env.TO2011_QA_DEPS || path.join(
 const { chromium } = require('playwright-core');
 const label=process.argv.includes('--label')?process.argv[process.argv.indexOf('--label')+1]:'live';
 if(!/^[a-zA-Z0-9_-]+$/.test(label))throw Error('Invalid label');
-const out = path.join(root, 'qa/out/t060',label); fs.mkdirSync(out, { recursive: true });
-const report = { errors: [], missing: [], checks: [], shots: [] };
+const out = path.join(root, 'qa/out/t060',label);
+if (fs.existsSync(path.join(out, 'live-gfx.json'))) throw Error('Choose a new label; existing evidence is immutable.');
+fs.mkdirSync(out, { recursive: true });
+const launchArgs = ['--mute-audio', '--disable-background-networking', '--disable-component-update', '--disable-sync'];
+if (!process.argv.includes('--hardware')) launchArgs.push('--use-angle=swiftshader', '--enable-unsafe-swiftshader');
+const report = { label, launchArgs, errors: [], warnings: [], requestFailures: [], missing: [], checks: [], shots: [],
+  safety: { headless: true, personalProfile: false, nativeInput: false, sound: false } };
 const check = (name, pass, detail) => { report.checks.push({ name, pass: !!pass, detail }); console.log(pass ? 'PASS' : 'FAIL', name, detail ?? ''); };
 const mime = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml' };
 const server = http.createServer((req, res) => {
@@ -27,12 +32,14 @@ const server = http.createServer((req, res) => {
 });
 await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
 const executablePath = process.env.CHROME_EXE || 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe';
-const browser = await chromium.launch({ headless: true, executablePath, args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--mute-audio'] });
+const browser = await chromium.launch({ headless: true, executablePath, args: launchArgs });
+report.browserVersion = browser.version();
 const context = await browser.newContext({ viewport: { width: 960, height: 540 }, deviceScaleFactor: 1 });
 const origin=`http://127.0.0.1:${server.address().port}/`;
 await context.route('**/*',route=>route.request().url().startsWith(origin)?route.continue():route.abort());
 await installBrowserHarness(context);
 await context.addInitScript(() => {
+  Object.defineProperty(Element.prototype, 'requestFullscreen', { value: () => Promise.reject(new DOMException('Disabled in QA', 'NotAllowedError')), writable: false, configurable: false });
   localStorage.setItem('tanki2011.dataVersion', 't058');
   localStorage.setItem('tanki2011.settings.v3', JSON.stringify({
     gPreset: 'high', gLit: true, gScale: 1, gMSAA: 2, gPostAA: 'off', gAniso: 8, gMipBias: 0, gTexUp: 0,
@@ -47,11 +54,16 @@ await context.addInitScript(() => {
 });
 const page = await context.newPage();
 page.on('pageerror', e => report.errors.push(e.stack));
-page.on('console', m => { if (m.type() === 'error') report.errors.push(m.text()); });
+page.on('console', m => { if (m.type() === 'error') report.errors.push(m.text()); else if (m.type() === 'warning') report.warnings.push(m.text()); });
 page.on('response', r => { if (r.status() >= 400) report.missing.push(r.url() + ': ' + r.status()); });
+page.on('requestfailed', r => report.requestFailures.push({ url: r.url(), error: r.failure()?.errorText }));
 try {
   await page.goto(`http://127.0.0.1:${server.address().port}/`);
   await page.waitForFunction(() => window.__app?.man && __app.play, null, { timeout: 45000 });
+  report.environment = await page.evaluate(() => ({ renderer: __app.gpuName, audioMuted: __app.settings.get('volume') === 0,
+    pointerLockMock: Object.getOwnPropertyDescriptor(Element.prototype, 'requestPointerLock')?.writable === false,
+    fullscreenBlocked: Object.getOwnPropertyDescriptor(Element.prototype, 'requestFullscreen')?.writable === false }));
+  if (!report.environment.audioMuted || !report.environment.pointerLockMock || !report.environment.fullscreenBlocked) throw Error('Safety invariant failed');
   await page.evaluate(async () => {
     __app.manual = true;
     await __app.startBattle({ mapId: 'summer_2042', mode: 'DM', bots: 0, timeLimit: 0,
@@ -348,13 +360,15 @@ try {
   check('real shots follow the barrel and the unsmoothed collision prediction during cover release',
     report.aim.rows.every(r=>r.shotFollowsBarrel&&r.shotMatchesPrediction),report.aim.rows.map(({trace,...r})=>r));
 
-  check('no console errors or failed assets', !report.errors.length && !report.missing.length, { errors: report.errors, missing: report.missing });
+  check('no console errors or failed assets', !report.errors.length && !report.missing.length && !report.requestFailures.length,
+    { errors: report.errors, missing: report.missing, requestFailures: report.requestFailures });
 } catch (error) {
   report.errors.push(error.stack); console.error(error);
 } finally {
-  report.ok = report.checks.every(c => c.pass) && !report.errors.length && !report.missing.length;
+  try { await browser.close(); report.safety.browserClosed = true; } catch (e) { report.errors.push(String(e)); }
+  server.closeAllConnections(); await new Promise(resolve => server.close(resolve)); report.safety.serverClosed = true;
+  report.ok = report.checks.every(c => c.pass) && !report.errors.length && !report.missing.length && !report.requestFailures.length;
   fs.writeFileSync(path.join(out, 'live-gfx.json'), JSON.stringify(report, null, 2));
-  await browser.close(); await new Promise(resolve => server.close(resolve));
 }
 console.log(JSON.stringify(report, null, 2));
 if (!report.ok) process.exitCode = 1;

@@ -756,7 +756,7 @@ export class Battle extends Emitter {
     const dt = Math.min(rdt, 0.1);
     this.frameNo++;
     this.handleKeys(dt);
-    if (this.paused || this.uiPaused) { resetLocalSteering(this); this.updateCamera(0); return; }
+    if (this.paused || this.uiPaused) { resetLocalSteering(this); this.updateCamera(0, this.cameraAlpha); return; }
     this.readPlayerInput(dt);
     // сеть: клиент не симулирует мир, он его рисует по снапшотам; хост считает и рассылает
     if (this.netClient) { this.netClientFrame(dt); return; }
@@ -777,7 +777,7 @@ export class Battle extends Emitter {
     if (this.flags) this.flags.update(dt);
     this.fx.update(dt);
     if (this.spaceSpin && this.skyBox) { this.skySpin = (this.skySpin || 0) + dt * 0.01; this.skyBox.spin(this.skySpin); }
-    this.updateCamera(dt);
+    this.updateCamera(dt, alpha);
     this.updateAim();
     this.updateScreenFx(dt);
     this.outlines.update(dt);
@@ -795,7 +795,7 @@ export class Battle extends Emitter {
     this.netSync?.clientFrame(dt);
     this.fx.update(dt);
     if (this.skyBox) this.skyBox.follow(this.cam);
-    this.updateCamera(dt);
+    this.updateCamera(dt, this.netSync?.acc / STEP);
     this.updateAim();
     this.updateScreenFx(dt);
     this.outlines.update(dt);
@@ -834,6 +834,9 @@ export class Battle extends Emitter {
     this.stepStatus(h);
     // Entry state applies to the entire simulation tick, including damage/status updates.
     // Replicated guest state and movement replay never run this authoritative clock.
+    // Camera response samples the completed physical tick before its remaining
+    // supply duration is aged, so nitro remains visible for the full entry tick.
+    if (this.player?.body) this.tcam?.samplePhysics?.(this.player, h);
     for (const t of this.tanks) t.ageSupplyEffects(h);
   }
 
@@ -1027,11 +1030,12 @@ export class Battle extends Emitter {
     if (input.is('turretLeft')) f.yaw += dt * 1.5; if (input.is('turretRight')) f.yaw -= dt * 1.5;
   }
 
-  updateCamera(dt) {
+  updateCamera(dt, alpha = 1) {
     const t = this.player, tc = this.tcam;
     if (t.alive && tc.mode === 'dead') tc.mode = 'follow';
     if (tc.mode === 'scope' && !(t.weapon && t.weapon.scoping)) tc.mode = 'follow';
     tc.fovBase = settings.get('fov');
+    this.cameraAlpha = Number.isFinite(alpha) ? alpha : 1;
     tc.update(dt, t, false);
     // Shadow frustums follow the camera focus; each is snapped to its own texel grid.
     if (this.sun) {

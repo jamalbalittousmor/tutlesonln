@@ -30,7 +30,9 @@ with ZipFile(buffer, 'w') as archive:
     for name, digest in sorted(report['sourceHashes'].items()):
         data = (ROOT / name).read_bytes()
         assert sha256(data).hexdigest() == digest, 'Changed input: ' + name
-        archive.writestr(ZipInfo(name), data, compress_type=ZIP_DEFLATED)
+        # Original models and bundled dependencies are identified by hash only.
+        if name.startswith(('game/js/', 'game/assets/tuning/', 'tools/qa/')):
+            archive.writestr(ZipInfo(name), data, compress_type=ZIP_DEFLATED)
 keep('source.zip', buffer.getvalue())
 summary = {key: value for key, value in report.items() if key not in ('rows', 'direct')}
 summary['rows'] = [{key: value for key, value in row.items() if key != 'trace'} for row in report['rows']]
@@ -38,5 +40,6 @@ if 'direct' in report:
     summary['direct'] = {key: value for key, value in report['direct'].items() if key != 'trace'}
 keep('summary.json', (json.dumps(summary, indent=2) + '\n').encode())
 keep('.gitattributes', b'*.json -text\n*.zip binary\n')
-keep('inventory.json', (json.dumps({'files': files, 'source': str(raw.relative_to(ROOT))}, indent=2) + '\n').encode())
+keep('inventory.json', (json.dumps({'files': files, 'source': raw.relative_to(ROOT).as_posix(),
+    'scope': 'Code and numeric tuning archived; original assets and vendor dependencies verified by SHA-256 only.'}, indent=2) + '\n').encode())
 print('PASS:', len(report['rows']), 'motion scenarios sealed:', destination)

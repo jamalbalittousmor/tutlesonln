@@ -1,0 +1,1623 @@
+{
+  "label": "t062-stage5-network-final-03",
+  "focus": "stage5net",
+  "revision": "56b1a9931d14a862974958f5d064ecdd88deb18d",
+  "started": "2026-12-09T05:09:22.578Z",
+  "node": "v22.14.0",
+  "gameRevision": null,
+  "sourceSnapshot": true,
+  "sourceInventory": {
+    "game": [
+      "game/assets/tuning/camera.json",
+      "game/assets/tuning/physics.json",
+      "game/js/core/assets.js",
+      "game/js/core/audio.js",
+      "game/js/core/content.js",
+      "game/js/core/frameLimiter.js",
+      "game/js/core/input.js",
+      "game/js/core/profile.js",
+      "game/js/core/settings.js",
+      "game/js/core/storageVersion.js",
+      "game/js/core/util.js",
+      "game/js/data/stats.js",
+      "game/js/data/stats2012.js",
+      "game/js/game/ai.js",
+      "game/js/game/aiming.js",
+      "game/js/game/battle.js",
+      "game/js/game/bonuses.js",
+      "game/js/game/camera.js",
+      "game/js/game/cameraMotion.js",
+      "game/js/game/ctf.js",
+      "game/js/game/nav.js",
+      "game/js/game/physics.js",
+      "game/js/game/screenMotion.js",
+      "game/js/game/steering.js",
+      "game/js/game/tank.js",
+      "game/js/game/weapons.js",
+      "game/js/gfx/effects.js",
+      "game/js/gfx/fxProfiles.js",
+      "game/js/gfx/hangar.js",
+      "game/js/gfx/mapbuild.js",
+      "game/js/gfx/models.js",
+      "game/js/gfx/outline.js",
+      "game/js/gfx/parser3ds.js",
+      "game/js/gfx/railFX.js",
+      "game/js/gfx/railLight.js",
+      "game/js/gfx/renderer.js",
+      "game/js/gfx/screenLighting.js",
+      "game/js/gfx/sky.js",
+      "game/js/gfx/ssao.js",
+      "game/js/gfx/tankskin.js",
+      "game/js/gfx/texquality.js",
+      "game/js/gfx/thumbs.js",
+      "game/js/gfx/tod.js",
+      "game/js/main.js",
+      "game/js/net/battleNet.js",
+      "game/js/net/controller.js",
+      "game/js/net/protocol.js",
+      "game/js/net/resume.js",
+      "game/js/net/roomRules.js",
+      "game/js/net/session.js",
+      "game/js/net/snapshot.js",
+      "game/js/net/transport.js",
+      "game/js/ui/hangar.js",
+      "game/js/ui/hud.js",
+      "game/js/ui/icons.js",
+      "game/js/ui/netgarage.js",
+      "game/js/ui/netlobby.js",
+      "game/js/ui/play.js",
+      "game/js/ui/settings.js",
+      "game/js/ui/shell.js",
+      "game/js/ui/windows.js"
+    ],
+    "qa": [
+      "tools/qa/audit-page.mjs",
+      "tools/qa/audit-baseline.mjs",
+      "tools/qa/browserHarness.mjs",
+      "tools/qa/stage-five.mjs",
+      "tools/qa/stage-five-network.test.mjs",
+      "tools/qa/camera-physics-samples.test.mjs",
+      "tools/qa/gameModules.mjs",
+      "tools/qa/game-loader.mjs"
+    ],
+    "scope": "Game JS/tuning and listed QA files; original assets and bundled libraries remain local checkout inputs."
+  },
+  "os": {
+    "platform": "win32",
+    "release": "10.0.19041",
+    "cpu": "Intel(R) Core(TM) i5-3330 CPU @ 3.00GHz",
+    "cores": 4
+  },
+  "viewport": [
+    800,
+    450
+  ],
+  "dpr": 1,
+  "seed": 6201,
+  "sourceHashes": {
+    "tools/qa/audit-page.mjs": "858686f61e20d610112183a2a770147785f9b3aa2dc1e12bf19ceaa79b3cfd3e",
+    "tools/qa/audit-baseline.mjs": "8fb24998a5b1cce4899e4dadf0fda7649c7902fc6a79162d150182fa5f3b3ce0",
+    "tools/qa/browserHarness.mjs": "15f89671f62b31b8c9a2389ef6d968d0a4eaf84f02ecd052cb33ff0d346dbfe2",
+    "tools/qa/stage-five.mjs": "97025bc4f3fb6123f6fe02b7982faab64f3abe805a6807db941a7c996144d6cb",
+    "tools/qa/stage-five-network.test.mjs": "292b788013ec07774bb69563ab8346b78b8833ecff6bfd4ce11dd8b2bbd26ffc",
+    "tools/qa/camera-physics-samples.test.mjs": "013868f8251afd0cbcf32aaf81f9dbe68236fce0a398efce058ae0a98a28b50a",
+    "tools/qa/gameModules.mjs": "a8590f5c5b494da47435cdb01f653051dbd07dc16dedca4b58d723c937825cc6",
+    "tools/qa/game-loader.mjs": "41ee3e7e83b5b835900d118328bbfbfd31578935c31ddb7e19575648e4049506",
+    "game/assets/tuning/camera.json": "718a260658bd3ecce31ea32545e92d2483da585285f46868c5c9e179619d074d",
+    "game/assets/tuning/physics.json": "9819d53f1c4e826e69452b255235fc8c746f9963f761eee442c6afd1ece88eeb",
+    "game/js/core/assets.js": "0cd6d5ab617d33f9f6d60dd2a944025971801d974c6a2a211c53054093e3958f",
+    "game/js/core/audio.js": "03a5aa9d93992f610e20f213be91a1cf9aa78d645c138a7905482ee8f31bef2a",
+    "game/js/core/content.js": "49280a56d56ca8a0a246244f89fa86fd3c9d16f93fa35978f4e20046d30414ff",
+    "game/js/core/frameLimiter.js": "04bef5d6382d4e4a97cb5d044646f2548cbd7557adf57b8d790b163334c64c0b",
+    "game/js/core/input.js": "cc7e676669a67009072757b2dd8eafe1a77acfed66a23e0595c916150909be58",
+    "game/js/core/profile.js": "dc7ca31af1c77f1f4cb3c5eb2e056e0ca9ae4f6c3534cb2bbbc1e90aaa24d1f1",
+    "game/js/core/settings.js": "41ba3267844d0078acae7870ec1081c1863e09595faa3d2764114b50a97aafa9",
+    "game/js/core/storageVersion.js": "32d63d7303cbd59f579c9a32ae5953d01062fa12832d4ab67ef895fc9062df1b",
+    "game/js/core/util.js": "a81d000b5ea71a5e726b34f7803e29d4a2f7c9a8689dc03e9d0178da33a1bbe5",
+    "game/js/data/stats.js": "3a467a47bdc40f94f45b6e8bae67632c997e26949aab855cfa4ea46d4dc2eecd",
+    "game/js/data/stats2012.js": "e06cd82ac38736e57d4027c0cc6c699858600b1cae0969e45a539fb20b6cc54e",
+    "game/js/game/ai.js": "c0eea00d15a529e461eba490e346862dd8c0652c28242aae67471cd449c6e4ab",
+    "game/js/game/aiming.js": "2aaa8d80c8a4b3b31d2b910514ef46b18be70a8c51eef47a21f1fbbdd1f2eda5",
+    "game/js/game/battle.js": "2c9d482765389840889b97e07a00a4d30ea4415465baf000b5d9dbea3b241fc9",
+    "game/js/game/bonuses.js": "e2e858bbfe4abf7e2909c1eddbc8679a8bfaaabc9889d5eb1cdf496b2f4a6c7a",
+    "game/js/game/camera.js": "666d4dce254d009c421fb86522a9a23630750ea38119195b05300598910db91d",
+    "game/js/game/cameraMotion.js": "4b00c3aad413f28cc6cf92f8c6efde79197942b8030b966931f1d648894507bc",
+    "game/js/game/ctf.js": "d42149a2c471cd6a5999b4b24226c0ca82b5cacc0efd493ad12950bf9650335a",
+    "game/js/game/nav.js": "8248cf9c53671f98bb9cc4a6310d834addf499e1c7b8baa6ab05650931665251",
+    "game/js/game/physics.js": "16d5843f40018f4978afebb4dc5eed6102cf85e6b46db349fd4fb1cb08f9a7c9",
+    "game/js/game/screenMotion.js": "f01f05e4df830432f1969cf9fd0f557eaa3aa93ae447ee5e4ce799277f9d83fc",
+    "game/js/game/steering.js": "7babb80b59fdae5dac5eb46a1b7fc6923f15422f0ecbcd9223c7089a89704f6b",
+    "game/js/game/tank.js": "603cd8f39efca1f49af8885d697f0e8fea87a3f291d21257aa330f2d90a72b2b",
+    "game/js/game/weapons.js": "839900bd4c4d426c24e6a5592133318f65222618282f4f5c6ee76a1f386c1e73",
+    "game/js/gfx/effects.js": "15e0ab693608644db242262ad78a7a602d67cb29de5aac6dbb9a69d58846c43e",
+    "game/js/gfx/fxProfiles.js": "78223aac9c65c034deb065b2e3820c3a351cf45f6d99dd81d5586c8b3e66f9e2",
+    "game/js/gfx/hangar.js": "433617e51bf3c9693f50bc5e708c12e8ab1e9c9d39b9bbe6ad176cc9378277fa",
+    "game/js/gfx/mapbuild.js": "2f9d136f158bdda74839ba38a1961d88b0698bc97ab3093366f67734041c1122",
+    "game/js/gfx/models.js": "a761eb8ba6c5c3a133669ad0f3d4e85627b287f18985190143dbc5c93e1b08ff",
+    "game/js/gfx/outline.js": "adecbea69eb10eee721b5d6a2231b646225f89431dea7535a0fa477ef622736a",
+    "game/js/gfx/parser3ds.js": "a109851528b0e57739cc5e6cec961dff4c29862025e2ec5dacacfa858be96632",
+    "game/js/gfx/railFX.js": "3e56f9d8ce62598da384f24148ed727031215939e4bf48086286b26f3d5db69e",
+    "game/js/gfx/railLight.js": "4abb7edc27c0cc87f979e0787d2a12ca1ef06095da2ba8cf4785e06d8dbc2d25",
+    "game/js/gfx/renderer.js": "1f8c8a0ff8e8272518f610bdde282613a5bfade354f39cc3645050a649c8fefc",
+    "game/js/gfx/screenLighting.js": "ff7b240935d61d1e8cbf8f83adbed5f3896ecbfc70217b642eeb30e02b934e1d",
+    "game/js/gfx/sky.js": "c7b1d1c246f7195749666ea0d9412a7e40a3923b4eb717194de49a0ff4d9183f",
+    "game/js/gfx/ssao.js": "08d6b7ca868371a74fa9cd4cdfdf78f2586f3b1d4376e4d848c8e1ed9e71df52",
+    "game/js/gfx/tankskin.js": "977619376dceb843ccf3b9ba43948395ef64748e4573b97908a99681bb64126e",
+    "game/js/gfx/texquality.js": "5bf631dd788ae089e829fc1cc4cb4c321631272e5c7020cc12e8233408e0204c",
+    "game/js/gfx/thumbs.js": "dc609f6695451bf47ef84e9a012036c935bba34770931ac2876948f91394d4ac",
+    "game/js/gfx/tod.js": "c86f1f9e1bdc2b2ed9fadaa4a263770904cc1d6b7c83f24fb83f6a45f47143d2",
+    "game/js/main.js": "0a8a926881979122f8d48e88aca56e046a949f18ab1ede17cf4a21a05c17f059",
+    "game/js/net/battleNet.js": "77197dce0187bc6a1882a1123d6d420f0f982c06c31a2ba38f201ad6e0b626aa",
+    "game/js/net/controller.js": "4b4f392a825aa4dae1e017185b1ff9b4d37a5aa0d834f696b76ca4b431d66a82",
+    "game/js/net/protocol.js": "ed0272b72111e8e5b3ed81eefaacdae8ef7e6a57f65ee6755fdb3e7f23406241",
+    "game/js/net/resume.js": "b473a00a9a95d805c713cbf396c008dad4f3961d634b3be5b99143d7059c0198",
+    "game/js/net/roomRules.js": "2f26f1fc730b1340381f3da2dbc5d2dd555ec42411472e1427784b8e95a08e2e",
+    "game/js/net/session.js": "6708ce3b875b29f607a759db2142c204660359516154cf76484da950e111d4a5",
+    "game/js/net/snapshot.js": "fb429d79b1a7f87c4cce28b09287c879c0843ebcb09b299a2089add8ba3af600",
+    "game/js/net/transport.js": "6e08cab0a4a151b52909212a825bd7ab9fad2cec1dbd057364d9dc63b9e16958",
+    "game/js/ui/hangar.js": "8a158be618b6cb2ae71df69b041e22e6eb750d51ae855dd442e14ac43c4cb9af",
+    "game/js/ui/hud.js": "d420585ac7152d56db5fc9d8599e3139877448c58002178249809b88cae54d78",
+    "game/js/ui/icons.js": "fa12161819142494cb9faaa4bf75501172a1dff1f1c2669a3f5f52a58c995e40",
+    "game/js/ui/netgarage.js": "f9ff592e6f79fc39be116935a1b7b3f7fbc35e6ad472c34a8401c1339b806acf",
+    "game/js/ui/netlobby.js": "a841b44b167ae8c5c96aa15692f0df17891f238d4a2e46b41821bd0cb4e106dd",
+    "game/js/ui/play.js": "eafa889e59623a809f04f12621b3370afa4d8afba8befa7e3653b586a58a50ec",
+    "game/js/ui/settings.js": "e2f644ab17bc9094e194fb092d765ce53c0f0bb05cf01576daaaa1fa3557692f",
+    "game/js/ui/shell.js": "0c14b0d17d44b576fce1cbee634cce30f75e3499eed8b51ad596ec35b2e3eecc",
+    "game/js/ui/windows.js": "0b86301ef8461404daf6312de3f0cd3f84a87fcc535d7be0216a911bf7d80457"
+  },
+  "safety": {
+    "headless": true,
+    "personalProfile": false,
+    "nativeInput": false,
+    "sound": false,
+    "maxPages": 2,
+    "renderSamplesPerVariant": 10,
+    "pauseBetweenSamplesMs": 80,
+    "browserClosed": true,
+    "serverClosed": true
+  },
+  "errors": [],
+  "warnings": [],
+  "errorStages": [],
+  "missing": [],
+  "requestFailures": [],
+  "harnessErrors": [],
+  "observations": [
+    {
+      "name": "environment",
+      "data": {
+        "renderer": "ANGLE (NVIDIA, NVIDIA GeForce GTX 760 (0x00001187) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "vendor": "Google Inc. (NVIDIA)",
+        "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "maxSamples": 8,
+        "timerQuery": true,
+        "harnessLocked": true,
+        "fullscreenBlocked": true,
+        "manual": true,
+        "audioVolume": 0,
+        "memory": {
+          "geometries": 0,
+          "textures": 0,
+          "programs": 0,
+          "jsHeapUsed": 12958644
+        }
+      }
+    },
+    {
+      "name": "local-stage5-fixed-input",
+      "data": {
+        "transport": "LocalTransport / BroadcastChannel",
+        "cases": [
+          {
+            "duration": 0.01,
+            "predicted": {
+              "phase": "replay",
+              "filterTicks": 3,
+              "applied": [
+                {
+                  "phase": "predict",
+                  "steer": 0.09803921568627452,
+                  "effects": {
+                    "dd": 0.01,
+                    "da": 0.01,
+                    "nitro": 0.01
+                  }
+                },
+                {
+                  "phase": "predict",
+                  "steer": 0.19607843137254904,
+                  "effects": {
+                    "dd": 0.01,
+                    "da": 0.01,
+                    "nitro": 0.01
+                  }
+                },
+                {
+                  "phase": "predict",
+                  "steer": 0.2941176470588236,
+                  "effects": {
+                    "dd": 0.01,
+                    "da": 0.01,
+                    "nitro": 0.01
+                  }
+                }
+              ],
+              "sent": [
+                {
+                  "seq": 1,
+                  "input": {
+                    "throttle": 0,
+                    "steer": 0.09803921568627452,
+                    "turret": 0,
+                    "center": false,
+                    "fire": false,
+                    "pitch": 0,
+                    "manualAim": false,
+                    "autoAim": "orig",
+                    "turretTo": null,
+                    "gunPitch": null,
+                    "aimPitch": null
+                  }
+                },
+                {
+                  "seq": 2,
+                  "input": {
+                    "throttle": 0,
+                    "steer": 0.2941176470588236,
+                    "turret": 0,
+                    "center": false,
+                    "fire": false,
+                    "pitch": 0,
+                    "manualAim": false,
+                    "autoAim": "orig",
+                    "turretTo": null,
+                    "gunPitch": null,
+                    "aimPitch": null
+                  }
+                }
+              ],
+              "aged": 0,
+              "cameraStart": 0,
+              "history": [
+                {
+                  "seq": 1,
+                  "input": {
+                    "throttle": 0,
+                    "steer": 0.09803921568627452,
+                    "turret": 0,
+                    "center": false,
+                    "fire": false,
+                    "pitch": 0,
+                    "manualAim": false,
+                    "autoAim": "orig",
+                    "turretTo": null,
+                    "gunPitch": null,
+                    "aimPitch": null
+                  }
+                },
+                {
+                  "seq": 1,
+                  "input": {
+                    "throttle": 0,
+                    "steer": 0.19607843137254904,
+                    "turret": 0,
+                    "center": false,
+                    "fire": false,
+                    "pitch": 0,
+                    "manualAim": false,
+                    "autoAim": "orig",
+                    "turretTo": null,
+                    "gunPitch": null,
+                    "aimPitch": null
+                  }
+                },
+                {
+                  "seq": 2,
+                  "input": {
+                    "throttle": 0,
+                    "steer": 0.2941176470588236,
+                    "turret": 0,
+                    "center": false,
+                    "fire": false,
+                    "pitch": 0,
+                    "manualAim": false,
+                    "autoAim": "orig",
+                    "turretTo": null,
+                    "gunPitch": null,
+                    "aimPitch": null
+                  }
+                }
+              ],
+              "value": 0.2941176470588236,
+              "predictedEffects": {
+                "dd": 0.01,
+                "da": 0.01,
+                "nitro": 0.01
+              },
+              "cameraSamples": 3
+            },
+            "replay": {
+              "trace": {
+                "phase": "replay",
+                "filterTicks": 3,
+                "applied": [
+                  {
+                    "phase": "predict",
+                    "steer": 0.09803921568627452,
+                    "effects": {
+                      "dd": 0.01,
+                      "da": 0.01,
+                      "nitro": 0.01
+                    }
+                  },
+                  {
+                    "phase": "predict",
+                    "steer": 0.19607843137254904,
+                    "effects": {
+                      "dd": 0.01,
+                      "da": 0.01,
+                      "nitro": 0.01
+                    }
+                  },
+                  {
+                    "phase": "predict",
+                    "steer": 0.2941176470588236,
+                    "effects": {
+                      "dd": 0.01,
+                      "da": 0.01,
+                      "nitro": 0.01
+                    }
+                  },
+                  {
+                    "phase": "replay",
+                    "steer": 0.09803921568627452,
+                    "effects": {
+                      "dd": 0.01,
+                      "da": 0.01,
+                      "nitro": 0.01
+                    }
+                  },
+                  {
+                    "phase": "replay",
+                    "steer": 0.19607843137254904,
+                    "effects": {
+                      "dd": 0.01,
+                      "da": 0.01,
+                      "nitro": 0.01
+                    }
+                  },
+                  {
+                    "phase": "replay",
+                    "steer": 0.2941176470588236,
+                    "effects": {
+                      "dd": 0.01,
+                      "da": 0.01,
+                      "nitro": 0.01
+                    }
+                  }
+                ],
+                "sent": [
+                  {
+                    "seq": 1,
+                    "input": {
+                      "throttle": 0,
+                      "steer": 0.09803921568627452,
+                      "turret": 0,
+                      "center": false,
+                      "fire": false,
+                      "pitch": 0,
+                      "manualAim": false,
+                      "autoAim": "orig",
+                      "turretTo": null,
+                      "gunPitch": null,
+                      "aimPitch": null
+                    }
+                  },
+                  {
+                    "seq": 2,
+                    "input": {
+                      "throttle": 0,
+                      "steer": 0.2941176470588236,
+                      "turret": 0,
+                      "center": false,
+                      "fire": false,
+                      "pitch": 0,
+                      "manualAim": false,
+                      "autoAim": "orig",
+                      "turretTo": null,
+                      "gunPitch": null,
+                      "aimPitch": null
+                    }
+                  }
+                ],
+                "aged": 0,
+                "cameraStart": 0,
+                "history": [
+                  {
+                    "seq": 1,
+                    "input": {
+                      "throttle": 0,
+                      "steer": 0.09803921568627452,
+                      "turret": 0,
+                      "center": false,
+                      "fire": false,
+                      "pitch": 0,
+                      "manualAim": false,
+                      "autoAim": "orig",
+                      "turretTo": null,
+                      "gunPitch": null,
+                      "aimPitch": null
+                    }
+                  },
+                  {
+                    "seq": 1,
+                    "input": {
+                      "throttle": 0,
+                      "steer": 0.19607843137254904,
+                      "turret": 0,
+                      "center": false,
+                      "fire": false,
+                      "pitch": 0,
+                      "manualAim": false,
+                      "autoAim": "orig",
+                      "turretTo": null,
+                      "gunPitch": null,
+                      "aimPitch": null
+                    }
+                  },
+                  {
+                    "seq": 2,
+                    "input": {
+                      "throttle": 0,
+                      "steer": 0.2941176470588236,
+                      "turret": 0,
+                      "center": false,
+                      "fire": false,
+                      "pitch": 0,
+                      "manualAim": false,
+                      "autoAim": "orig",
+                      "turretTo": null,
+                      "gunPitch": null,
+                      "aimPitch": null
+                    }
+                  }
+                ],
+                "value": 0.2941176470588236,
+                "predictedEffects": {
+                  "dd": 0.01,
+                  "da": 0.01,
+                  "nitro": 0.01
+                },
+                "cameraSamples": 3
+              },
+              "value": 0.2941176470588236,
+              "effects": {
+                "dd": 0.01,
+                "da": 0.01,
+                "nitro": 0.01
+              },
+              "cameraSamples": 3
+            },
+            "host": {
+              "rows": [
+                {
+                  "seq": 2,
+                  "steer": 0.2941176470588236,
+                  "effects": {
+                    "dd": 0.01,
+                    "da": 0.01,
+                    "nitro": 0.01
+                  }
+                },
+                {
+                  "seq": 2,
+                  "steer": 0.2941176470588236,
+                  "effects": {
+                    "dd": 0,
+                    "da": 0,
+                    "nitro": 0
+                  }
+                },
+                {
+                  "seq": 2,
+                  "steer": 0.2941176470588236,
+                  "effects": {
+                    "dd": 0,
+                    "da": 0,
+                    "nitro": 0
+                  }
+                }
+              ],
+              "effects": {
+                "dd": 0,
+                "da": 0,
+                "nitro": 0
+              },
+              "cameraSamples": 3
+            },
+            "expired": {
+              "effects": {
+                "dd": 0,
+                "da": 0,
+                "nitro": 0
+              },
+              "filterTicks": 3,
+              "aged": 0,
+              "history": 0
+            }
+          },
+          {
+            "duration": 0.02,
+            "predicted": {
+              "phase": "replay",
+              "filterTicks": 3,
+              "applied": [
+                {
+                  "phase": "predict",
+                  "steer": 0.09803921568627452,
+                  "effects": {
+                    "dd": 0.02,
+                    "da": 0.02,
+                    "nitro": 0.02
+                  }
+                },
+                {
+                  "phase": "predict",
+                  "steer": 0.19607843137254904,
+                  "effects": {
+                    "dd": 0.02,
+                    "da": 0.02,
+                    "nitro": 0.02
+                  }
+                },
+                {
+                  "phase": "predict",
+                  "steer": 0.2941176470588236,
+                  "effects": {
+                    "dd": 0.02,
+                    "da": 0.02,
+                    "nitro": 0.02
+                  }
+                }
+              ],
+              "sent": [
+                {
+                  "seq": 3,
+                  "input": {
+                    "throttle": 0,
+                    "steer": 0.09803921568627452,
+                    "turret": 0,
+                    "center": false,
+                    "fire": false,
+                    "pitch": 0,
+                    "manualAim": false,
+                    "autoAim": "orig",
+                    "turretTo": null,
+                    "gunPitch": null,
+                    "aimPitch": null
+                  }
+                },
+                {
+                  "seq": 4,
+                  "input": {
+                    "throttle": 0,
+                    "steer": 0.2941176470588236,
+                    "turret": 0,
+                    "center": false,
+                    "fire": false,
+                    "pitch": 0,
+                    "manualAim": false,
+                    "autoAim": "orig",
+                    "turretTo": null,
+                    "gunPitch": null,
+                    "aimPitch": null
+                  }
+                }
+              ],
+              "aged": 0,
+              "cameraStart": 3,
+              "history": [
+                {
+                  "seq": 3,
+                  "input": {
+                    "throttle": 0,
+                    "steer": 0.09803921568627452,
+                    "turret": 0,
+                    "center": false,
+                    "fire": false,
+                    "pitch": 0,
+                    "manualAim": false,
+                    "autoAim": "orig",
+                    "turretTo": null,
+                    "gunPitch": null,
+                    "aimPitch": null
+                  }
+                },
+                {
+                  "seq": 3,
+                  "input": {
+                    "throttle": 0,
+                    "steer": 0.19607843137254904,
+                    "turret": 0,
+                    "center": false,
+                    "fire": false,
+                    "pitch": 0,
+                    "manualAim": false,
+                    "autoAim": "orig",
+                    "turretTo": null,
+                    "gunPitch": null,
+                    "aimPitch": null
+                  }
+                },
+                {
+                  "seq": 4,
+                  "input": {
+                    "throttle": 0,
+                    "steer": 0.2941176470588236,
+                    "turret": 0,
+                    "center": false,
+                    "fire": false,
+                    "pitch": 0,
+                    "manualAim": false,
+                    "autoAim": "orig",
+                    "turretTo": null,
+                    "gunPitch": null,
+                    "aimPitch": null
+                  }
+                }
+              ],
+              "value": 0.2941176470588236,
+              "predictedEffects": {
+                "dd": 0.02,
+                "da": 0.02,
+                "nitro": 0.02
+              },
+              "cameraSamples": 3
+            },
+            "replay": {
+              "trace": {
+                "phase": "replay",
+                "filterTicks": 3,
+                "applied": [
+                  {
+                    "phase": "predict",
+                    "steer": 0.09803921568627452,
+                    "effects": {
+                      "dd": 0.02,
+                      "da": 0.02,
+                      "nitro": 0.02
+                    }
+                  },
+                  {
+                    "phase": "predict",
+                    "steer": 0.19607843137254904,
+                    "effects": {
+                      "dd": 0.02,
+                      "da": 0.02,
+                      "nitro": 0.02
+                    }
+                  },
+                  {
+                    "phase": "predict",
+                    "steer": 0.2941176470588236,
+                    "effects": {
+                      "dd": 0.02,
+                      "da": 0.02,
+                      "nitro": 0.02
+                    }
+                  },
+                  {
+                    "phase": "replay",
+                    "steer": 0.09803921568627452,
+                    "effects": {
+                      "dd": 0.02,
+                      "da": 0.02,
+                      "nitro": 0.02
+                    }
+                  },
+                  {
+                    "phase": "replay",
+                    "steer": 0.19607843137254904,
+                    "effects": {
+                      "dd": 0.02,
+                      "da": 0.02,
+                      "nitro": 0.02
+                    }
+                  },
+                  {
+                    "phase": "replay",
+                    "steer": 0.2941176470588236,
+                    "effects": {
+                      "dd": 0.02,
+                      "da": 0.02,
+                      "nitro": 0.02
+                    }
+                  }
+                ],
+                "sent": [
+                  {
+                    "seq": 3,
+                    "input": {
+                      "throttle": 0,
+                      "steer": 0.09803921568627452,
+                      "turret": 0,
+                      "center": false,
+                      "fire": false,
+                      "pitch": 0,
+                      "manualAim": false,
+                      "autoAim": "orig",
+                      "turretTo": null,
+                      "gunPitch": null,
+                      "aimPitch": null
+                    }
+                  },
+                  {
+                    "seq": 4,
+                    "input": {
+                      "throttle": 0,
+                      "steer": 0.2941176470588236,
+                      "turret": 0,
+                      "center": false,
+                      "fire": false,
+                      "pitch": 0,
+                      "manualAim": false,
+                      "autoAim": "orig",
+                      "turretTo": null,
+                      "gunPitch": null,
+                      "aimPitch": null
+                    }
+                  }
+                ],
+                "aged": 0,
+                "cameraStart": 3,
+                "history": [
+                  {
+                    "seq": 3,
+                    "input": {
+                      "throttle": 0,
+                      "steer": 0.09803921568627452,
+                      "turret": 0,
+                      "center": false,
+                      "fire": false,
+                      "pitch": 0,
+                      "manualAim": false,
+                      "autoAim": "orig",
+                      "turretTo": null,
+                      "gunPitch": null,
+                      "aimPitch": null
+                    }
+                  },
+                  {
+                    "seq": 3,
+                    "input": {
+                      "throttle": 0,
+                      "steer": 0.19607843137254904,
+                      "turret": 0,
+                      "center": false,
+                      "fire": false,
+                      "pitch": 0,
+                      "manualAim": false,
+                      "autoAim": "orig",
+                      "turretTo": null,
+                      "gunPitch": null,
+                      "aimPitch": null
+                    }
+                  },
+                  {
+                    "seq": 4,
+                    "input": {
+                      "throttle": 0,
+                      "steer": 0.2941176470588236,
+                      "turret": 0,
+                      "center": false,
+                      "fire": false,
+                      "pitch": 0,
+                      "manualAim": false,
+                      "autoAim": "orig",
+                      "turretTo": null,
+                      "gunPitch": null,
+                      "aimPitch": null
+                    }
+                  }
+                ],
+                "value": 0.2941176470588236,
+                "predictedEffects": {
+                  "dd": 0.02,
+                  "da": 0.02,
+                  "nitro": 0.02
+                },
+                "cameraSamples": 3
+              },
+              "value": 0.2941176470588236,
+              "effects": {
+                "dd": 0.02,
+                "da": 0.02,
+                "nitro": 0.02
+              },
+              "cameraSamples": 3
+            },
+            "host": {
+              "rows": [
+                {
+                  "seq": 4,
+                  "steer": 0.2941176470588236,
+                  "effects": {
+                    "dd": 0.02,
+                    "da": 0.02,
+                    "nitro": 0.02
+                  }
+                },
+                {
+                  "seq": 4,
+                  "steer": 0.2941176470588236,
+                  "effects": {
+                    "dd": 0.003333333333333334,
+                    "da": 0.003333333333333334,
+                    "nitro": 0.003333333333333334
+                  }
+                },
+                {
+                  "seq": 4,
+                  "steer": 0.2941176470588236,
+                  "effects": {
+                    "dd": 0,
+                    "da": 0,
+                    "nitro": 0
+                  }
+                }
+              ],
+              "effects": {
+                "dd": 0,
+                "da": 0,
+                "nitro": 0
+              },
+              "cameraSamples": 3
+            },
+            "expired": {
+              "effects": {
+                "dd": 0,
+                "da": 0,
+                "nitro": 0
+              },
+              "filterTicks": 3,
+              "aged": 0,
+              "history": 0
+            }
+          }
+        ],
+        "limitations": "Controlled manual frames and localhost delivery; no packet-loss/WAN latency or human handling claim. Snapshots are sent through the production producer/session/transport; only phase timing and short initial supply durations are fixture controlled."
+      }
+    }
+  ],
+  "shots": [],
+  "loads": [],
+  "renders": [],
+  "launchArgs": [
+    "--mute-audio",
+    "--disable-background-networking",
+    "--disable-component-update",
+    "--disable-sync",
+    "--num-raster-threads=1"
+  ],
+  "browserVersion": "158.0.8127.108",
+  "environment": {
+    "renderer": "ANGLE (NVIDIA, NVIDIA GeForce GTX 760 (0x00001187) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "vendor": "Google Inc. (NVIDIA)",
+    "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "maxSamples": 8,
+    "timerQuery": true,
+    "harnessLocked": true,
+    "fullscreenBlocked": true,
+    "manual": true,
+    "audioVolume": 0,
+    "memory": {
+      "geometries": 0,
+      "textures": 0,
+      "programs": 0,
+      "jsHeapUsed": 12958644
+    }
+  },
+  "software": false,
+  "stage5Network": {
+    "transport": "LocalTransport / BroadcastChannel",
+    "cases": [
+      {
+        "duration": 0.01,
+        "predicted": {
+          "phase": "replay",
+          "filterTicks": 3,
+          "applied": [
+            {
+              "phase": "predict",
+              "steer": 0.09803921568627452,
+              "effects": {
+                "dd": 0.01,
+                "da": 0.01,
+                "nitro": 0.01
+              }
+            },
+            {
+              "phase": "predict",
+              "steer": 0.19607843137254904,
+              "effects": {
+                "dd": 0.01,
+                "da": 0.01,
+                "nitro": 0.01
+              }
+            },
+            {
+              "phase": "predict",
+              "steer": 0.2941176470588236,
+              "effects": {
+                "dd": 0.01,
+                "da": 0.01,
+                "nitro": 0.01
+              }
+            }
+          ],
+          "sent": [
+            {
+              "seq": 1,
+              "input": {
+                "throttle": 0,
+                "steer": 0.09803921568627452,
+                "turret": 0,
+                "center": false,
+                "fire": false,
+                "pitch": 0,
+                "manualAim": false,
+                "autoAim": "orig",
+                "turretTo": null,
+                "gunPitch": null,
+                "aimPitch": null
+              }
+            },
+            {
+              "seq": 2,
+              "input": {
+                "throttle": 0,
+                "steer": 0.2941176470588236,
+                "turret": 0,
+                "center": false,
+                "fire": false,
+                "pitch": 0,
+                "manualAim": false,
+                "autoAim": "orig",
+                "turretTo": null,
+                "gunPitch": null,
+                "aimPitch": null
+              }
+            }
+          ],
+          "aged": 0,
+          "cameraStart": 0,
+          "history": [
+            {
+              "seq": 1,
+              "input": {
+                "throttle": 0,
+                "steer": 0.09803921568627452,
+                "turret": 0,
+                "center": false,
+                "fire": false,
+                "pitch": 0,
+                "manualAim": false,
+                "autoAim": "orig",
+                "turretTo": null,
+                "gunPitch": null,
+                "aimPitch": null
+              }
+            },
+            {
+              "seq": 1,
+              "input": {
+                "throttle": 0,
+                "steer": 0.19607843137254904,
+                "turret": 0,
+                "center": false,
+                "fire": false,
+                "pitch": 0,
+                "manualAim": false,
+                "autoAim": "orig",
+                "turretTo": null,
+                "gunPitch": null,
+                "aimPitch": null
+              }
+            },
+            {
+              "seq": 2,
+              "input": {
+                "throttle": 0,
+                "steer": 0.2941176470588236,
+                "turret": 0,
+                "center": false,
+                "fire": false,
+                "pitch": 0,
+                "manualAim": false,
+                "autoAim": "orig",
+                "turretTo": null,
+                "gunPitch": null,
+                "aimPitch": null
+              }
+            }
+          ],
+          "value": 0.2941176470588236,
+          "predictedEffects": {
+            "dd": 0.01,
+            "da": 0.01,
+            "nitro": 0.01
+          },
+          "cameraSamples": 3
+        },
+        "replay": {
+          "trace": {
+            "phase": "replay",
+            "filterTicks": 3,
+            "applied": [
+              {
+                "phase": "predict",
+                "steer": 0.09803921568627452,
+                "effects": {
+                  "dd": 0.01,
+                  "da": 0.01,
+                  "nitro": 0.01
+                }
+              },
+              {
+                "phase": "predict",
+                "steer": 0.19607843137254904,
+                "effects": {
+                  "dd": 0.01,
+                  "da": 0.01,
+                  "nitro": 0.01
+                }
+              },
+              {
+                "phase": "predict",
+                "steer": 0.2941176470588236,
+                "effects": {
+                  "dd": 0.01,
+                  "da": 0.01,
+                  "nitro": 0.01
+                }
+              },
+              {
+                "phase": "replay",
+                "steer": 0.09803921568627452,
+                "effects": {
+                  "dd": 0.01,
+                  "da": 0.01,
+                  "nitro": 0.01
+                }
+              },
+              {
+                "phase": "replay",
+                "steer": 0.19607843137254904,
+                "effects": {
+                  "dd": 0.01,
+                  "da": 0.01,
+                  "nitro": 0.01
+                }
+              },
+              {
+                "phase": "replay",
+                "steer": 0.2941176470588236,
+                "effects": {
+                  "dd": 0.01,
+                  "da": 0.01,
+                  "nitro": 0.01
+                }
+              }
+            ],
+            "sent": [
+              {
+                "seq": 1,
+                "input": {
+                  "throttle": 0,
+                  "steer": 0.09803921568627452,
+                  "turret": 0,
+                  "center": false,
+                  "fire": false,
+                  "pitch": 0,
+                  "manualAim": false,
+                  "autoAim": "orig",
+                  "turretTo": null,
+                  "gunPitch": null,
+                  "aimPitch": null
+                }
+              },
+              {
+                "seq": 2,
+                "input": {
+                  "throttle": 0,
+                  "steer": 0.2941176470588236,
+                  "turret": 0,
+                  "center": false,
+                  "fire": false,
+                  "pitch": 0,
+                  "manualAim": false,
+                  "autoAim": "orig",
+                  "turretTo": null,
+                  "gunPitch": null,
+                  "aimPitch": null
+                }
+              }
+            ],
+            "aged": 0,
+            "cameraStart": 0,
+            "history": [
+              {
+                "seq": 1,
+                "input": {
+                  "throttle": 0,
+                  "steer": 0.09803921568627452,
+                  "turret": 0,
+                  "center": false,
+                  "fire": false,
+                  "pitch": 0,
+                  "manualAim": false,
+                  "autoAim": "orig",
+                  "turretTo": null,
+                  "gunPitch": null,
+                  "aimPitch": null
+                }
+              },
+              {
+                "seq": 1,
+                "input": {
+                  "throttle": 0,
+                  "steer": 0.19607843137254904,
+                  "turret": 0,
+                  "center": false,
+                  "fire": false,
+                  "pitch": 0,
+                  "manualAim": false,
+                  "autoAim": "orig",
+                  "turretTo": null,
+                  "gunPitch": null,
+                  "aimPitch": null
+                }
+              },
+              {
+                "seq": 2,
+                "input": {
+                  "throttle": 0,
+                  "steer": 0.2941176470588236,
+                  "turret": 0,
+                  "center": false,
+                  "fire": false,
+                  "pitch": 0,
+                  "manualAim": false,
+                  "autoAim": "orig",
+                  "turretTo": null,
+                  "gunPitch": null,
+                  "aimPitch": null
+                }
+              }
+            ],
+            "value": 0.2941176470588236,
+            "predictedEffects": {
+              "dd": 0.01,
+              "da": 0.01,
+              "nitro": 0.01
+            },
+            "cameraSamples": 3
+          },
+          "value": 0.2941176470588236,
+          "effects": {
+            "dd": 0.01,
+            "da": 0.01,
+            "nitro": 0.01
+          },
+          "cameraSamples": 3
+        },
+        "host": {
+          "rows": [
+            {
+              "seq": 2,
+              "steer": 0.2941176470588236,
+              "effects": {
+                "dd": 0.01,
+                "da": 0.01,
+                "nitro": 0.01
+              }
+            },
+            {
+              "seq": 2,
+              "steer": 0.2941176470588236,
+              "effects": {
+                "dd": 0,
+                "da": 0,
+                "nitro": 0
+              }
+            },
+            {
+              "seq": 2,
+              "steer": 0.2941176470588236,
+              "effects": {
+                "dd": 0,
+                "da": 0,
+                "nitro": 0
+              }
+            }
+          ],
+          "effects": {
+            "dd": 0,
+            "da": 0,
+            "nitro": 0
+          },
+          "cameraSamples": 3
+        },
+        "expired": {
+          "effects": {
+            "dd": 0,
+            "da": 0,
+            "nitro": 0
+          },
+          "filterTicks": 3,
+          "aged": 0,
+          "history": 0
+        }
+      },
+      {
+        "duration": 0.02,
+        "predicted": {
+          "phase": "replay",
+          "filterTicks": 3,
+          "applied": [
+            {
+              "phase": "predict",
+              "steer": 0.09803921568627452,
+              "effects": {
+                "dd": 0.02,
+                "da": 0.02,
+                "nitro": 0.02
+              }
+            },
+            {
+              "phase": "predict",
+              "steer": 0.19607843137254904,
+              "effects": {
+                "dd": 0.02,
+                "da": 0.02,
+                "nitro": 0.02
+              }
+            },
+            {
+              "phase": "predict",
+              "steer": 0.2941176470588236,
+              "effects": {
+                "dd": 0.02,
+                "da": 0.02,
+                "nitro": 0.02
+              }
+            }
+          ],
+          "sent": [
+            {
+              "seq": 3,
+              "input": {
+                "throttle": 0,
+                "steer": 0.09803921568627452,
+                "turret": 0,
+                "center": false,
+                "fire": false,
+                "pitch": 0,
+                "manualAim": false,
+                "autoAim": "orig",
+                "turretTo": null,
+                "gunPitch": null,
+                "aimPitch": null
+              }
+            },
+            {
+              "seq": 4,
+              "input": {
+                "throttle": 0,
+                "steer": 0.2941176470588236,
+                "turret": 0,
+                "center": false,
+                "fire": false,
+                "pitch": 0,
+                "manualAim": false,
+                "autoAim": "orig",
+                "turretTo": null,
+                "gunPitch": null,
+                "aimPitch": null
+              }
+            }
+          ],
+          "aged": 0,
+          "cameraStart": 3,
+          "history": [
+            {
+              "seq": 3,
+              "input": {
+                "throttle": 0,
+                "steer": 0.09803921568627452,
+                "turret": 0,
+                "center": false,
+                "fire": false,
+                "pitch": 0,
+                "manualAim": false,
+                "autoAim": "orig",
+                "turretTo": null,
+                "gunPitch": null,
+                "aimPitch": null
+              }
+            },
+            {
+              "seq": 3,
+              "input": {
+                "throttle": 0,
+                "steer": 0.19607843137254904,
+                "turret": 0,
+                "center": false,
+                "fire": false,
+                "pitch": 0,
+                "manualAim": false,
+                "autoAim": "orig",
+                "turretTo": null,
+                "gunPitch": null,
+                "aimPitch": null
+              }
+            },
+            {
+              "seq": 4,
+              "input": {
+                "throttle": 0,
+                "steer": 0.2941176470588236,
+                "turret": 0,
+                "center": false,
+                "fire": false,
+                "pitch": 0,
+                "manualAim": false,
+                "autoAim": "orig",
+                "turretTo": null,
+                "gunPitch": null,
+                "aimPitch": null
+              }
+            }
+          ],
+          "value": 0.2941176470588236,
+          "predictedEffects": {
+            "dd": 0.02,
+            "da": 0.02,
+            "nitro": 0.02
+          },
+          "cameraSamples": 3
+        },
+        "replay": {
+          "trace": {
+            "phase": "replay",
+            "filterTicks": 3,
+            "applied": [
+              {
+                "phase": "predict",
+                "steer": 0.09803921568627452,
+                "effects": {
+                  "dd": 0.02,
+                  "da": 0.02,
+                  "nitro": 0.02
+                }
+              },
+              {
+                "phase": "predict",
+                "steer": 0.19607843137254904,
+                "effects": {
+                  "dd": 0.02,
+                  "da": 0.02,
+                  "nitro": 0.02
+                }
+              },
+              {
+                "phase": "predict",
+                "steer": 0.2941176470588236,
+                "effects": {
+                  "dd": 0.02,
+                  "da": 0.02,
+                  "nitro": 0.02
+                }
+              },
+              {
+                "phase": "replay",
+                "steer": 0.09803921568627452,
+                "effects": {
+                  "dd": 0.02,
+                  "da": 0.02,
+                  "nitro": 0.02
+                }
+              },
+              {
+                "phase": "replay",
+                "steer": 0.19607843137254904,
+                "effects": {
+                  "dd": 0.02,
+                  "da": 0.02,
+                  "nitro": 0.02
+                }
+              },
+              {
+                "phase": "replay",
+                "steer": 0.2941176470588236,
+                "effects": {
+                  "dd": 0.02,
+                  "da": 0.02,
+                  "nitro": 0.02
+                }
+              }
+            ],
+            "sent": [
+              {
+                "seq": 3,
+                "input": {
+                  "throttle": 0,
+                  "steer": 0.09803921568627452,
+                  "turret": 0,
+                  "center": false,
+                  "fire": false,
+                  "pitch": 0,
+                  "manualAim": false,
+                  "autoAim": "orig",
+                  "turretTo": null,
+                  "gunPitch": null,
+                  "aimPitch": null
+                }
+              },
+              {
+                "seq": 4,
+                "input": {
+                  "throttle": 0,
+                  "steer": 0.2941176470588236,
+                  "turret": 0,
+                  "center": false,
+                  "fire": false,
+                  "pitch": 0,
+                  "manualAim": false,
+                  "autoAim": "orig",
+                  "turretTo": null,
+                  "gunPitch": null,
+                  "aimPitch": null
+                }
+              }
+            ],
+            "aged": 0,
+            "cameraStart": 3,
+            "history": [
+              {
+                "seq": 3,
+                "input": {
+                  "throttle": 0,
+                  "steer": 0.09803921568627452,
+                  "turret": 0,
+                  "center": false,
+                  "fire": false,
+                  "pitch": 0,
+                  "manualAim": false,
+                  "autoAim": "orig",
+                  "turretTo": null,
+                  "gunPitch": null,
+                  "aimPitch": null
+                }
+              },
+              {
+                "seq": 3,
+                "input": {
+                  "throttle": 0,
+                  "steer": 0.19607843137254904,
+                  "turret": 0,
+                  "center": false,
+                  "fire": false,
+                  "pitch": 0,
+                  "manualAim": false,
+                  "autoAim": "orig",
+                  "turretTo": null,
+                  "gunPitch": null,
+                  "aimPitch": null
+                }
+              },
+              {
+                "seq": 4,
+                "input": {
+                  "throttle": 0,
+                  "steer": 0.2941176470588236,
+                  "turret": 0,
+                  "center": false,
+                  "fire": false,
+                  "pitch": 0,
+                  "manualAim": false,
+                  "autoAim": "orig",
+                  "turretTo": null,
+                  "gunPitch": null,
+                  "aimPitch": null
+                }
+              }
+            ],
+            "value": 0.2941176470588236,
+            "predictedEffects": {
+              "dd": 0.02,
+              "da": 0.02,
+              "nitro": 0.02
+            },
+            "cameraSamples": 3
+          },
+          "value": 0.2941176470588236,
+          "effects": {
+            "dd": 0.02,
+            "da": 0.02,
+            "nitro": 0.02
+          },
+          "cameraSamples": 3
+        },
+        "host": {
+          "rows": [
+            {
+              "seq": 4,
+              "steer": 0.2941176470588236,
+              "effects": {
+                "dd": 0.02,
+                "da": 0.02,
+                "nitro": 0.02
+              }
+            },
+            {
+              "seq": 4,
+              "steer": 0.2941176470588236,
+              "effects": {
+                "dd": 0.003333333333333334,
+                "da": 0.003333333333333334,
+                "nitro": 0.003333333333333334
+              }
+            },
+            {
+              "seq": 4,
+              "steer": 0.2941176470588236,
+              "effects": {
+                "dd": 0,
+                "da": 0,
+                "nitro": 0
+              }
+            }
+          ],
+          "effects": {
+            "dd": 0,
+            "da": 0,
+            "nitro": 0
+          },
+          "cameraSamples": 3
+        },
+        "expired": {
+          "effects": {
+            "dd": 0,
+            "da": 0,
+            "nitro": 0
+          },
+          "filterTicks": 3,
+          "aged": 0,
+          "history": 0
+        }
+      }
+    ],
+    "limitations": "Controlled manual frames and localhost delivery; no packet-loss/WAN latency or human handling claim. Snapshots are sent through the production producer/session/transport; only phase timing and short initial supply durations are fixture controlled."
+  },
+  "finalEnvironment": {
+    "renderer": "ANGLE (NVIDIA, NVIDIA GeForce GTX 760 (0x00001187) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "vendor": "Google Inc. (NVIDIA)",
+    "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "maxSamples": 8,
+    "timerQuery": true,
+    "harnessLocked": true,
+    "fullscreenBlocked": true,
+    "manual": true,
+    "audioVolume": 0,
+    "memory": {
+      "geometries": 0,
+      "textures": 0,
+      "programs": 4,
+      "jsHeapUsed": 33705672
+    }
+  },
+  "finished": "2026-12-09T05:09:31.883Z",
+  "captureComplete": true,
+  "runtimeClean": true
+}

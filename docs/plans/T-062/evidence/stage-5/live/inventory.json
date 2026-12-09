@@ -1,0 +1,18 @@
+{
+  "files": {
+    "live-gfx.json": "574190713f6f641f1c15173783d9270ac7adf86b1ef9536c2f48b4aeafcdda40",
+    "source-hashes.json": "abf78a9a4aa1d50eb8baa8c4f6fcebed029ec66a1fee4ad2d4b4445fa7b6191b",
+    ".gitattributes": "60d2d65db952072d0d743369600add02a6716d09854053b3b3bea3ccbb1381fb",
+    "qa-source.zip": "40667ae2c68fdddee7bbb93e64a5b1cf394973086d3a8c1c42da4d8ebe4b4710",
+    "live-gfx.png": "936ece0308d188b4bba2cb9bca38757bffdbc800de84256d7b8981be7afdbb0a",
+    "tank-closeup.png": "e89dfcb74aad3f7234f50ba69c0255cbbe9e3c9628c21c158bb3d3b6d629455e",
+    "night-headlights.png": "43b3f984eb905d240b3c36e68df6bd294d504897194539ac82b942f202909aa6",
+    "night-nitro.png": "7f3cfe91324b52563730b2b096463df347cfb127c37e8f2933c5e3ebabbe6491",
+    "night-off.png": "3ce1049e3fb68ad7c882c1c1d9b0ba734ceb5e98e2a460f2882534b3069be412"
+  },
+  "checks": 81,
+  "gameSource": {
+    "path": "../paired-after/game-source.zip",
+    "sha256": "8cf1bdd8dae5ca8daab78ade40091d19ba2d731342551dcb0796b547284c28d7"
+  }
+}

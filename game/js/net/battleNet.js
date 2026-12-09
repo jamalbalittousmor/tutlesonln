@@ -198,6 +198,7 @@ export class BattleSync {
     if (!t.isPlayer) Object.assign(t.input, s.input);
     t.turretYaw = s.ty; t.gunPitch = s.gp; assignVec(t.curPos, s.p); t.prevPos.copy(t.curPos); t.curQuat.fromArray(s.q); t.prevQuat.copy(t.curQuat);
     if (!wasAlive && s.alive || newSpawn || force) { t.setBurnt(!s.alive); if (t.isPlayer) { this.history.clear(); this.correction.set(0, 0, 0); b.tcam.mode = 'follow'; } }
+    if (t.isPlayer && (newSpawn || force || (!wasAlive && s.alive))) b.tcam?.resetPhysicsResponse?.();
     if (wasAlive && !s.alive) { t.setHeadlights(false); t.setBurnt(true); if (t.isPlayer) b.tcam.mode = 'dead'; }
     t.setOpacity(s.ghost > 0 ? 0.6 : 1);
     b.physics.setTankGhost(t.colliders, s.ghost > 0); if (!s.alive) b.physics.setTankWreck(t.colliders);
@@ -218,6 +219,7 @@ export class BattleSync {
       Object.assign(t.input, saved);
       this.correction.copy(oldPos).sub(t.curPos); if (this.correction.length() > 4) this.correction.set(0, 0, 0);
     }
+    if (t.isPlayer && s.alive && !newSpawn && !force) b.tcam?.rebasePhysics?.(t);
     if (force || newSpawn || t.isPlayer) { t.root.position.copy(t.curPos); t.root.quaternion.copy(t.curQuat); t.turretPivot.rotation.y = t.turretYaw; }
     t.netSpawnTime = s.spawnTime;
   }
@@ -268,6 +270,7 @@ export class BattleSync {
       if (this.sendAcc >= 1 / INPUT_HZ) { this.sendAcc %= 1 / INPUT_HZ; this.session.sendInput(t.input); this.ownSeq = this.session.seq; }
       if (predicting) {
         this.history.add(this.ownSeq, t.input, STEP); t.physicsStep(STEP); b.physics.step(STEP); t.postStep();
+        b.tcam?.samplePhysics?.(t, STEP);
       }
       this.acc = Math.max(0, this.acc - STEP);
     }

@@ -1,0 +1,106 @@
+{
+  "labels": [
+    "t062-stage5-paired-before-02",
+    "t062-stage5-paired-after-02"
+  ],
+  "sameQASources": true,
+  "identicalAppliedPrefixTicks": 1080,
+  "nitroActivations": 6,
+  "alignment": [
+    {
+      "pair": 1,
+      "matchedPositions": 37,
+      "maxPositionDeltaM": 0.0203634030113375
+    },
+    {
+      "pair": 2,
+      "matchedPositions": 37,
+      "maxPositionDeltaM": 0.011266873049949267
+    },
+    {
+      "pair": 3,
+      "matchedPositions": 37,
+      "maxPositionDeltaM": 0.018016647287200697
+    }
+  ],
+  "windows": [
+    {
+      "title": "До",
+      "trial": 1,
+      "frames": 1066,
+      "n": 1065,
+      "p50": 16.7,
+      "p95": 16.9,
+      "p99": 17.9,
+      "max": 116.7,
+      "above25": 9,
+      "above33": 6,
+      "run": 2
+    },
+    {
+      "title": "До",
+      "trial": 2,
+      "frames": 1076,
+      "n": 1075,
+      "p50": 16.7,
+      "p95": 16.9,
+      "p99": 17.9,
+      "max": 66.9,
+      "above25": 3,
+      "above33": 1,
+      "run": 1
+    },
+    {
+      "title": "До",
+      "trial": 3,
+      "frames": 1080,
+      "n": 1079,
+      "p50": 16.7,
+      "p95": 16.9,
+      "p99": 17,
+      "max": 33.3,
+      "above25": 1,
+      "above33": 0,
+      "run": 1
+    },
+    {
+      "title": "После",
+      "trial": 1,
+      "frames": 1069,
+      "n": 1068,
+      "p50": 16.7,
+      "p95": 16.9,
+      "p99": 18,
+      "max": 100,
+      "above25": 6,
+      "above33": 4,
+      "run": 3
+    },
+    {
+      "title": "После",
+      "trial": 2,
+      "frames": 1078,
+      "n": 1077,
+      "p50": 16.7,
+      "p95": 16.8,
+      "p99": 17.6,
+      "max": 50.1,
+      "above25": 2,
+      "above33": 2,
+      "run": 1
+    },
+    {
+      "title": "После",
+      "trial": 3,
+      "frames": 1081,
+      "n": 1080,
+      "p50": 16.7,
+      "p95": 16.8,
+      "p99": 17,
+      "max": 18,
+      "above25": 0,
+      "above33": 0,
+      "run": 0
+    }
+  ]
+}

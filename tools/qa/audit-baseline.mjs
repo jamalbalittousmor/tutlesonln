@@ -38,41 +38,37 @@ const study = Object.hasOwn(studyBlocks, focus);
 const stage4 = focus.startsWith('stage4');
 const stage5 = focus.startsWith('stage5');
 const stage1 = ['stage1','stage1net','stage3net'].includes(focus);
-if (!study && !stage1 && !['full', 'visual', 'lighting','stage4net'].includes(focus)) throw Error('Unknown focus');
+if (!study && !stage1 && !['full', 'visual', 'lighting','stage4net','stage5net'].includes(focus)) throw Error('Unknown focus');
 if (!/^[a-zA-Z0-9_-]+$/.test(label)) throw Error('Invalid label');
 const out = path.join(root, 'qa/out/t061', label);
 if (fs.existsSync(path.join(out, 'report.json'))) throw Error('Choose a new label; existing evidence is immutable.');
 fs.mkdirSync(out, { recursive: true });
 fs.mkdirSync(path.join(out, 'source'), { recursive: true });
-for (const file of ['audit-page.mjs', 'audit-baseline.mjs', 'browserHarness.mjs']) fs.copyFileSync(path.join(root, 'tools/qa', file), path.join(out, 'source', file));
-if (study) fs.copyFileSync(path.join(root,'tools/qa/light-study.mjs'),path.join(out,'source/light-study.mjs'));
-if (stage4 || stage5) for (const file of ['stage-four.mjs','stage-five.mjs','effects.test.mjs','rail-light.test.mjs','gameModules.mjs']) {
-  if(fs.existsSync(path.join(root,'tools/qa',file))) fs.copyFileSync(path.join(root,'tools/qa',file),path.join(out,'source',file));
-}
-if (focus === 'cadence' || stage5) fs.copyFileSync(path.join(root,'tools/qa/frame-recorder.js'),path.join(out,'source/frame-recorder.js'));
+const qaSourceFiles=['audit-page.mjs','audit-baseline.mjs','browserHarness.mjs',
+  ...(study?['light-study.mjs']:[]),
+  ...(stage4?['stage-four.mjs','effects.test.mjs','rail-light.test.mjs','gameModules.mjs','game-loader.mjs']:[]),
+  ...(stage5?['stage-five.mjs','stage-five-network.test.mjs','camera-physics-samples.test.mjs','gameModules.mjs','game-loader.mjs']:[]),
+  ...(focus==='cadence'||(stage5&&study)?['frame-recorder.js']:[])];
+for(const file of qaSourceFiles)fs.copyFileSync(path.join(root,'tools/qa',file),path.join(out,'source',file));
 const require = createRequire(path.join(process.env.TO2011_QA_DEPS || path.join(root, '../to2011-agent'), 'package.json'));
 const { chromium } = require('playwright-core');
 const revision = execFileSync('git', ['rev-parse', 'HEAD'], { cwd: root, encoding: 'utf8' }).trim();
 const pinnedRevision=gameRevision?execFileSync('git',['rev-parse','--verify',gameRevision+'^{commit}'],{cwd:root,encoding:'utf8'}).trim():null;
 const sourceFiles = execFileSync('git', pinnedRevision?['ls-tree','-r','--name-only',pinnedRevision,'--','game/js','game/assets/tuning']:
-  ['ls-files', '--cached', '--others', '--exclude-standard', '--', 'game/js', 'game/assets/tuning', 'tools/qa/audit-page.mjs'], { cwd: root, encoding: 'utf8' }).trim().split(/\r?\n/).filter(Boolean);
-sourceFiles.push('tools/qa/audit-page.mjs', 'tools/qa/audit-baseline.mjs', 'tools/qa/browserHarness.mjs');
-if (study) sourceFiles.push('tools/qa/light-study.mjs');
-if (stage4 || stage5) for(const file of ['stage-four.mjs','stage-five.mjs','effects.test.mjs','rail-light.test.mjs','gameModules.mjs']) {
-  if(fs.existsSync(path.join(root,'tools/qa',file))) sourceFiles.push('tools/qa/'+file);
-}
-if (focus === 'cadence' || stage5) sourceFiles.push('tools/qa/frame-recorder.js');
-const sourceHashes = Object.fromEntries([...new Set(sourceFiles)].map(f => [f, createHash('sha256').update(fs.readFileSync(path.join(root, f))).digest('hex')]));
+  ['ls-files', '--cached', '--others', '--exclude-standard', '--', 'game/js', 'game/assets/tuning'], { cwd: root, encoding: 'utf8' }).trim().split(/\r?\n/).filter(Boolean);
+// Hash the copied QA bytes, which are also the ones served for this run.
+const sourceHashes = Object.fromEntries(qaSourceFiles.map(f=>['tools/qa/'+f,createHash('sha256').update(fs.readFileSync(path.join(out,'source',f))).digest('hex')]));
 const gameInputs=new Map();
 // Serve a coherent in-memory snapshot for this run, even while another worker
 // edits the checkout. A pinned revision permits paired before/after experiments.
-for(const relative of Object.keys(sourceHashes).filter(f=>f.startsWith('game/'))){
+for(const relative of [...new Set(sourceFiles)]){
   const bytes=pinnedRevision?execFileSync('git',['show',pinnedRevision+':'+relative],{cwd:root,maxBuffer:10*1024*1024}):fs.readFileSync(path.join(root,relative));
   gameInputs.set(relative,bytes);sourceHashes[relative]=createHash('sha256').update(bytes).digest('hex');
   const saved=path.join(out,'source',relative);fs.mkdirSync(path.dirname(saved),{recursive:true});fs.writeFileSync(saved,bytes);
 }
 const report = { label, focus, revision, started: new Date().toISOString(), node: process.version,
   gameRevision:pinnedRevision,sourceSnapshot:true,
+  sourceInventory:{game:[...gameInputs.keys()],qa:qaSourceFiles.map(f=>'tools/qa/'+f),scope:'Game JS/tuning and listed QA files; original assets and bundled libraries remain local checkout inputs.'},
   os: { platform: os.platform(), release: os.release(), cpu: os.cpus()[0]?.model, cores: os.cpus().length },
   viewport: [800, 450], dpr: 1, seed: 6201, sourceHashes,
   safety: { headless: true, personalProfile: false, nativeInput: false, sound: false, maxPages: 1,
@@ -332,6 +328,88 @@ async function stageFourNetwork(context,init){
     await guest.evaluate(()=>__net.leave()).catch(()=>{});await guest.close();await page.evaluate(()=>__net.leave());
   }
 }
+async function stageFiveNetwork(context,init){
+  stage='stage5-local-session';const guest=await context.newPage();report.safety.maxPages=2;
+  try{
+    await init(guest);
+    for(const pg of [page,guest])await pg.evaluate(()=>{qa.graphics({gLit:true,gDynLights:true});__app.goNet();});
+    const code=await page.evaluate(async()=>{
+      __net.setIdentity({name:'QA fixed host',loadout:{hull:'hornet',hullMod:3,turret:'ricochet',turretMod:3,paint:'colormap',skin:null},rank:12});
+      await __net.host('QA fixed host',{transport:'local',mapId:'summer_2042',mode:'DM',bots:0,timeLimit:10,supplies:'all'});return __net.code;
+    });
+    await guest.evaluate(async code=>{__net.setIdentity({name:'QA fixed guest',loadout:{hull:'hornet',hullMod:3,turret:'ricochet',turretMod:3,paint:'colormap',skin:null},rank:12});await __net.join(code,'QA fixed guest');},code);
+    await page.waitForFunction(()=>__net.players.size===2);await page.evaluate(()=>__net.startMatch());
+    const playing=pg=>pg.waitForFunction(()=>__app.battle?.netSync&&__net.localJoined&&__app.battle.state==='play');
+    await playing(page);await guest.evaluate(()=>__net.enterMatch());await playing(guest);
+    for(const pg of [page,guest])await pg.evaluate(()=>{const b=__app.battle;b.bonuses.timer=1e6;b.cfg.gold=false;__input.clear();});
+    await page.waitForFunction(()=>__app.battle.tanks.filter(t=>t.netPeer).length===2);
+    await call('advanceNetwork',24);
+    await guest.waitForFunction(()=>__app.battle.tanks.length===2&&__app.battle.netSync.latest?.tick>=24);
+    // Keep the host still while collecting unacknowledged predicted ticks.
+    // Corrections below travel through the real snapshot channel, including replay.
+    const publish=()=>page.evaluate(()=>{const s=__app.battle.netSync;s.snapAcc=1;s.afterFrame(0);return s.seq;});
+    const receive=seq=>guest.waitForFunction(seq=>__app.battle.netSync.latest?.seq>=seq,seq);
+    report.stage5Network={transport:'LocalTransport / BroadcastChannel',cases:[],limitations:'Controlled manual frames and localhost delivery; no packet-loss/WAN latency or human handling claim. Snapshots are sent through the production producer/session/transport; only phase timing and short initial supply durations are fixture controlled.'};
+    for(const duration of [.01,.02]){
+      await page.evaluate(duration=>{const b=__app.battle,t=b.tanks.find(t=>t.netPeer&&!t.isPlayer);Object.assign(t.effects,{dd:duration,da:duration,nitro:duration});t.netAppliedSeq=0;},duration);
+      await receive(await publish());
+      await guest.evaluate(async()=>{
+        const b=__app.battle,s=b.netSync,t=b.player;__input.enabled=true;__input.down.add('KeyA');
+        b.app.settings.set('cSteerSmooth',.5);if(b.steering)b.steering.reset();s.acc=0;s.sendAcc=1;s.history.clear();
+        window.__s5={phase:'predict',filterTicks:0,applied:[],sent:[],aged:0,cameraStart:b.tcam.motion.sampleCount};
+        b.frame(0);__input.endFrame();
+        if(!b.__s5Wrapped){
+          const advance=b.steering.advance.bind(b.steering);b.steering.advance=dt=>{__s5.filterTicks++;return advance(dt);};
+          const physical=t.physicsStep.bind(t);t.physicsStep=dt=>{__s5.applied.push({phase:__s5.phase,steer:t.input.steer,effects:{...t.effects}});return physical(dt);};
+          const age=t.ageSupplyEffects.bind(t);t.ageSupplyEffects=dt=>{__s5.aged++;return age(dt);};
+          const send=s.session.sendInput.bind(s.session);s.session.sendInput=command=>{const result=send(command);__s5.sent.push({seq:s.session.seq,input:{...command}});return result;};
+          b.__s5Wrapped=true;
+        }
+        // A synchronous multi-tick burst intentionally drops volatile writes
+        // while LocalTransport's previous Promise is still in flight. Yield
+        // between these manually delivered frames like the normal RAF driver.
+        for(let i=0;i<3;i++){b.frame(1/60);__input.endFrame();await new Promise(resolve=>setTimeout(resolve,0));}
+        __s5.history=s.history.frames.map(f=>({seq:f.seq,input:{...f.input}}));__s5.value=b.steering.value;__s5.predictedEffects={...t.effects};
+        __s5.cameraSamples=b.tcam.motion.sampleCount-__s5.cameraStart;
+        __s5.phase='replay';t.effects.nitro=99;
+      });
+      const predicted=await guest.evaluate(()=>structuredClone(__s5));
+      report.stage5Network.lastPrediction=predicted;save();
+      const last=predicted.sent.at(-1);
+      insist(last&&predicted.history.length===3&&predicted.filterTicks===3,'Guest prediction did not advance/store exactly three filter ticks');
+      insist(predicted.cameraSamples===3,'Guest prediction did not sample the camera exactly three times');
+      insist(predicted.history.every((f,i)=>f.input.steer===predicted.applied[i].steer),'Guest history stores target instead of applied input');
+      insist(predicted.sent.every(f=>predicted.applied.some(row=>row.steer===f.input.steer)),'Wire input differs from the applied guest command');
+      insist(Object.values(predicted.predictedEffects).every(v=>v===duration),'Guest prediction aged replicated timers');
+      await page.waitForFunction(({seq})=>[...__net.remoteInputs.values()].some(f=>f.seq===seq),{seq:last.seq});
+      // Host has received input but has not applied/acked it: this snapshot must
+      // restore the remaining duration and replay all three stored commands.
+      await receive(await publish());
+      const replay=await guest.evaluate(()=>{const b=__app.battle;return {trace:structuredClone(__s5),value:b.steering.value,
+        effects:{...b.player.effects},cameraSamples:b.tcam.motion.sampleCount-__s5.cameraStart};});
+      const replayRows=replay.trace.applied.filter(r=>r.phase==='replay');
+      insist(replayRows.length===3&&replayRows.every((r,i)=>r.steer===predicted.history[i].input.steer),'Snapshot replay changed or omitted stored applied commands');
+      insist(replay.trace.filterTicks===3&&replay.value===predicted.value&&replay.trace.aged===0,'Replay advanced the filter or supply clock');
+      insist(replay.cameraSamples===predicted.cameraSamples,'Replay advanced or reset the camera response');
+      insist(Object.values(replay.effects).every(v=>v===duration),'Local snapshot failed to restore remaining supplies');
+      const host=await page.evaluate(()=>{
+        const b=__app.battle,t=b.tanks.find(t=>t.netPeer&&!t.isPlayer),rows=[];
+        const physical=t.physicsStep;t.physicsStep=function(dt){rows.push({seq:this.netAppliedSeq,steer:this.input.steer,effects:{...this.effects}});return physical.call(this,dt);};
+        const cameraStart=b.tcam.motion.sampleCount;
+        try{for(let i=0;i<3;i++)b.step(1/60);}finally{t.physicsStep=physical;}
+        return {rows,effects:{...t.effects},cameraSamples:b.tcam.motion.sampleCount-cameraStart};
+      });
+      insist(host.rows.length===3&&host.rows.every(r=>r.seq===last.seq&&r.steer===last.input.steer),'Host filtered the applied remote command again');
+      insist(host.cameraSamples===3,'Host did not sample the local camera exactly three times');
+      for(const key of ['dd','da','nitro'])insist(host.rows.filter(r=>r.effects[key]>0).length===(duration===.01?1:2)&&host.effects[key]===0,'Wrong host expiry entry ticks: '+key);
+      await receive(await publish());
+      const expired=await guest.evaluate(()=>({effects:{...__app.battle.player.effects},filterTicks:__s5.filterTicks,aged:__s5.aged,history:__app.battle.netSync.history.frames.length}));
+      insist(Object.values(expired.effects).every(v=>v===0)&&expired.filterTicks===3&&expired.aged===0&&expired.history===0,'Expired snapshot/replay changed filter, timers or ack history');
+      report.stage5Network.cases.push({duration,predicted,replay,host,expired});delete report.stage5Network.lastPrediction;save();
+    }
+    note('local-stage5-fixed-input',report.stage5Network);
+  }finally{await guest.evaluate(()=>__net.leave()).catch(()=>{});await guest.close();await page.evaluate(()=>__net.leave());}
+}
 try {
   await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
   const flags = ['--mute-audio', '--disable-background-networking', '--disable-component-update', '--disable-sync', '--num-raster-threads=1'];
@@ -380,6 +458,8 @@ try {
     await stageOne(context,init);
   } else if(focus==='stage4net') {
     await stageFourNetwork(context,init);
+  } else if(focus==='stage5net') {
+    await stageFiveNetwork(context,init);
   } else if(study) {
     // Sequential; no visible browser, external navigation, native input or screenshots while timing.
     delete report.safety.renderSamplesPerVariant; delete report.safety.pauseBetweenSamplesMs;
@@ -501,10 +581,11 @@ try {
   if (browser) { try { await browser.close(); report.safety.browserClosed = true; } catch (e) { report.harnessErrors.push(String(e)); } }
   server.closeAllConnections(); await new Promise(resolve => server.close(resolve)); report.safety.serverClosed = true;
   report.finished = new Date().toISOString();
-  report.captureComplete = !report.harnessErrors.length;
-  report.runtimeClean = !report.errors.length && !report.missing.length && !report.requestFailures.length;
+  report.captureComplete = !report.harnessErrors.length && (focus !== 'stage5net' || !report.warnings.length);
+  report.runtimeClean = !report.errors.length && !report.missing.length && !report.requestFailures.length &&
+    (focus !== 'stage5net' || !report.warnings.length);
   save();
 }
 console.log(JSON.stringify({ out, captureComplete: report.captureComplete, runtimeClean: report.runtimeClean,
-  errors: report.errors, harnessErrors: report.harnessErrors, missing: report.missing, renderer: report.environment?.renderer }));
+  errors: report.errors, warnings:report.warnings,harnessErrors: report.harnessErrors, missing: report.missing, renderer: report.environment?.renderer }));
 if (!report.captureComplete || !report.runtimeClean) process.exitCode = 1;

@@ -196,7 +196,7 @@ export class Battle extends Emitter {
     const wfx = new Set(); for (const t of this.tanks) for (const f of t.weapon.fxFiles()) if (f) wfx.add(f);
     await this.fx.packReady;
     for (const id of ['tank/explosion', 'tank/shockwave', 'tank/smoke', 'smoky/explosion', 'shaft/explosion', 'mine/main', 'dust']) if (this.fx.has(id)) wfx.add('pack:' + id);
-    await this.fx.preload([...wfx]).catch(() => {});
+    await this.fx.preload([...wfx], ['pack:tank/smoke']).catch(() => {});
     this.on('scope', (v) => { if (this.tcam.mode === 'scope' || this.tcam.mode === 'follow' || this.tcam.mode === 'swoop') this.tcam.mode = v ? 'scope' : 'follow'; });
     // initial spawn
     for (const t of this.tanks) this.respawn(t, true);

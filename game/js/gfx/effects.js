@@ -175,9 +175,11 @@ export class FX {
     }
   }
   // original sprite strip: path relative to orig/
-  async preload(paths) {
+  async preload(paths, normalBlendPaths = []) {
     await this.packReady;
-    await Promise.all(paths.filter(Boolean).map(p => this.sheet(p)).map(b => b.ready));
+    // Blend mode is part of the batch key. Warm the actual variant in place,
+    // not an unused additive duplicate of an alpha-blended sheet.
+    await Promise.all(paths.filter(Boolean).map(p => this.sheet(p, !normalBlendPaths.includes(p)).ready));
   }
   sheet(path, additive = true) {
     const key = path + (additive ? '+' : '');

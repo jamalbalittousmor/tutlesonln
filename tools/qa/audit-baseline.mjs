@@ -20,6 +20,7 @@ const audit63 = {t063shadows:'t063-shadows.mjs', t063events:'t063-events.mjs',
   t063aim:'t063-aim.mjs', t063materials:'t063-materials.mjs', t063delivery:'t063-delivery.mjs',
   t063seams:'t063-seams.mjs', t063match:'t063-match.mjs', t063shape:'t063-shape.mjs',
   t063contact:'t063-contact.mjs', t063startup:'t063-startup.mjs', t063card:'t063-card.mjs',
+  t063firstfx:'t063-firstfx.mjs',t063firstfxwarm:'t063-firstfx.mjs',t063firstfxnatural:'t063-firstfx.mjs',
   t063corpus:'t063-corpus.mjs',t063shapeenv:'t063-shape.mjs'};
 const module63 = Object.hasOwn(audit63,focus) ? audit63[focus] : null;
 const studyBlocks = {
@@ -479,6 +480,8 @@ try {
     delete report.safety.renderSamplesPerVariant; delete report.safety.pauseBetweenSamplesMs;
     if (focus === 'cadence' || stage5 || module63) await page.addScriptTag({path:path.join(out, 'source/frame-recorder.js')});
     const module=module63 || (stage4?'stage-four.mjs':stage5?'stage-five.mjs':'light-study.mjs');
+    if (focus==='t063firstfxwarm') await page.evaluate(()=>{window.__qaEarlyFX=true;});
+    if (focus==='t063firstfxnatural') await page.evaluate(()=>{window.__qaNaturalFirstFX=true;});
     await page.evaluate(async name=>{window.study=await import('/__qa/'+name);},module);
     for(const name of ['start', ...studyBlocks[focus]]) {
       stage=name;const part=await page.evaluate(async k=>await window.study[k](),name);

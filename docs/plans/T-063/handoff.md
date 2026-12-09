@@ -1,8 +1,8 @@
 # T-063 — карта работ и точка продолжения
 
-**Корень демо:** `to2011-demo`. **База:** `b348917` из `main` (T-062). **Рабочая ветка:** `t063-scene-audit`; сначала `git status --short --branch` и `git log -4 --oneline`. `main`, GitHub, старые доказательства T-062 и оригинальные ассеты не менять. [Контракт](../../specs/scene-readability.md). Не переносить незавершённые работы поверх грязного дерева и не путать с соседним проектом «Танки онлайн».
+**Корень демо:** `to2011-demo`. **База до обновления:** `b348917` (T-062). Ветка разработки — `t063-scene-audit`, ветка выкладки — `main`. Перед продолжением: `git status --short --branch` и `git log -4 --oneline`. Старые доказательства и оригинальные ассеты не менять. [Контракт](../../specs/scene-readability.md).
 
-**Финальный статус:** локальный кандидат T-063, игровой код `db8cd43`, дерево `game/` `1070d8c83d96f44a1a4b096d5589f6b04892e414`. [237/237 Node](evidence/release/node.tap), [81/81 live-gfx](evidence/release-live/live-gfx.json), [offline/LocalTransport](evidence/release/network/report.json), [финальный 1080p-бой](evidence/release/match/report.json). Команда сверки: `python tools/qa/t063-verify.py --game-at afa41a5 --release-at db8cd43`. Для каждого из четырёх финальных прогонов подтверждаются все 64 файла JS/tuning. `main`/Pages по-прежнему T-062. Отдельного разрешения на выкладку T-063 нет.
+**Релиз T-063:** игровой код `db8cd43`, дерево `game/` `1070d8c83d96f44a1a4b096d5589f6b04892e414`, приёмка зафиксирована в `d6a8dbb`. [237/237 Node](evidence/release/node.tap), [81/81 live-gfx](evidence/release-live/live-gfx.json), [offline/LocalTransport](evidence/release/network/report.json), [финальный 1080p-бой](evidence/release/match/report.json). Команда сверки: `python tools/qa/t063-verify.py --game-at afa41a5 --release-at db8cd43`. Выкладка этой версии на [GitHub Pages](https://jamalbalittousmor.github.io/tutlesonln/game/) разрешена отдельной командой владельца.
 
 ## Порядок диагностики
 
@@ -33,7 +33,7 @@ python tools/qa/freeze-iteration.py <метка> docs/plans/T-063/evidence/<па
 
 `b9e6a9f` — запуск без VSync; `0873c2a` — pickup/скрытие остова; `121a294` — интеграция точного наведения. [Солнце и реальный свет фары](shadows.md), [открытые поверхности и щели](seams.md), [кинематические подходы и маска контакта](contact.md), [локальный контраст корпуса](shape.md), [интерактивная галерея](evidence/index.html). Офлайн-аудит пакетов: `python tools/qa/t063-verify.py` и `python tools/qa/t063-check-materials.py`. Незавершённый опыт `seams-after03/04` не брать за исправление: он закрыл свет, но добавил self-shadow acne. Финальный `seams-final07` проверен и в soft, и в hard.
 
-`9373b8a` — каскады и глубина открытых поверхностей; `d32026e` — прогрев настоящей композиции и обеих фаз защиты. Принятые интеграционные inputs: [90 секунд 1080p](match.md), [прицельные события](evidence/events/integrated/report.json), [сеть](evidence/final-network/report.json), [ночная зима/нулевая луна, Кунгур и Сандал](evidence/corpus/report.json). [236/236 Node](evidence/integration-node.tap) и [81/81 live-gfx](evidence/live/live-gfx.json). Проверенные изменения не публиковались. Это кандидат для игрового A/B, не утверждение о закрытии всех открытых D-xxx.
+`9373b8a` — каскады и глубина открытых поверхностей; `d32026e` — прогрев настоящей композиции и обеих фаз защиты. Принятые интеграционные inputs: [90 секунд 1080p](match.md), [прицельные события](evidence/events/integrated/report.json), [сеть](evidence/final-network/report.json), [ночная зима/нулевая луна, Кунгур и Сандал](evidence/corpus/report.json). [236/236 Node](evidence/integration-node.tap) и [81/81 live-gfx](evidence/live/live-gfx.json) — промежуточная приёмка, не утверждение о закрытии всех открытых D-xxx.
 
 ### Первые действия следующего инженера
 
